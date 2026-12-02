@@ -172,6 +172,60 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
  window.print=function(){};
 })();
 </script>
+<style id="dpgl-col">
+/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
+:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
+@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
+body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body header .t{max-width:var(--dpgl-col)!important}
+#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
+.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
+.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
+.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
+.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
+@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+<style id="dpgl-uni">
+/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
+body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
+body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
+body header.top .meta a{color:#fff}
+.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
+.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
+.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
+.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
+.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
+#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
+#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
+.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
+@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
+@media print{body header.top{position:static!important}}
+</style>
+<script id="dpgl-back">
+(function(){
+ function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.classList.contains('back')&&a.closest('header.top')){
+   if(same()&&history.length>1){e.preventDefault();history.back();}
+   return;
+  }
+  var h=a.getAttribute('href');
+  if(h&&h.length>1&&h.charAt(0)==='#'){
+   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
+   var t=document.getElementById(id);
+   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
+  }
+ },false);
+})();
+</script>
 </head><body class="vts" id="top">
 <a class="skip" href="#content">К содержанию</a>
 <header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>ВТС Турции: Казахстан</h1><a class="back" href="index.html">Назад</a></div><div class="meta">Раздел «Военно-техническое сотрудничество Турции» · данные на 29.11.2026 · составлена 29 ноября 2026 г.</div></div></div></div></header>
@@ -186,5 +240,4 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
 <section class="card" id="sources"><h2>7. Источники</h2><ol class="src-list"><li id="src-1">SIPRI: <a href="https://www.sipri.org/databases/armstransfers" target="_blank" rel="noopener noreferrer">SIPRI Arms Transfers Database — Trade Register (выгрузка 27.11.2026, годы поставок 1950–2025)</a></li><li id="src-2">SIPRI: <a href="https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf" target="_blank" rel="noopener noreferrer">Trends in International Arms Transfers, 2025 (Fact Sheet, March 2026)</a></li><li id="src-3">Anadolu Ajansı: <a href="https://aa.com.tr/tr/bilim-teknoloji/milli-iha-ankadan-kazakistana-ihracat-basarisi/2432096" target="_blank" rel="noopener noreferrer">Milli İHA ANKA&#x27;dan Kazakistan&#x27;a ihracat başarısı (27.11.2021)</a></li><li id="src-4">Kazakhstan Engineering: <a href="https://ke.kz/en/press-center/news/511/2152/" target="_blank" rel="noopener noreferrer">Production of Turkish ANKA UAVs will be organized in Kazakhstan (11.05.2022)</a></li><li id="src-5">Tengrinews: <a href="https://tengrinews.kz/kazakhstan_news/opyitnyie-zapuski-turetskih-bespilotnikov-pokazali-521072/" target="_blank" rel="noopener noreferrer">Опытные запуски турецких беспилотников показали в Минобороны Казахстана (22.12.2023)</a></li><li id="src-6">Управление коммуникаций Администрации Президента Турции: <a href="https://www.iletisim.gov.tr/english/haberler/detay/13-agreements-signed-between-turkiye-and-kazakhstan" target="_blank" rel="noopener noreferrer">13 agreements signed between Türkiye and Kazakhstan (14.05.2026)</a></li><li id="src-7">Anadolu Ajansı: <a href="https://www.aa.com.tr/tr/bilim-teknoloji/turkiye-ve-kazakistan-savunmadaki-isbirligini-ortakliklarla-percinliyor/4107117" target="_blank" rel="noopener noreferrer">Türkiye ve Kazakistan savunmadaki işbirliğini ortaklıklarla perçinliyor (31.10.2026)</a></li><li id="src-8">Kazakhstan Aselsan Engineering: <a href="https://kae.ke.kz/en/company/o-predpriyatii/" target="_blank" rel="noopener noreferrer">About enterprise — история KAE</a></li><li id="src-9">Kazakhstan Engineering: <a href="https://ke.kz/en/company/affiliates-and-dependents-the-company/443/" target="_blank" rel="noopener noreferrer">«Kazakhstan Aselsan Engineering» LLP — учредители и продукция</a></li><li id="src-10">Kazinform: <a href="https://qazinform.com/news/kazakhstans-besqaru-produces-up-to-200-amphibious-armored-vehicles-e61053" target="_blank" rel="noopener noreferrer">Kazakhstan’s Besqaru produces up to 200 amphibious armored vehicles (24.12.2025)</a></li><li id="src-11">Daily Sabah: <a href="https://www.dailysabah.com/business/defense/kenya-considering-purchase-of-turkish-armored-vehicles" target="_blank" rel="noopener noreferrer">Kenya considering purchase of Turkish armored vehicles (07.04.2021; об испытаниях Arma 8×8 в Казахстане)</a></li><li id="src-12">Forbes Kazakhstan: <a href="https://forbes.kz/articles/budut-li-v-kazahstane-proizvodit-drony-kamikadze-bayraktar-00aad2" target="_blank" rel="noopener noreferrer">Будут ли в Казахстане производить дроны-камикадзе Bayraktar (10.02.2026)</a></li><li id="src-13">Interfax-Kazakhstan: <a href="https://www.interfax.kz/en/news/79783" target="_blank" rel="noopener noreferrer">No decision yet on localizing Baykar drone production in Kazakhstan – Defense Ministry (30.04.2026)</a></li><li id="src-14">QHA: <a href="https://www.qha.com.tr/turk-dunyasi/turkiye-ve-kazakistan-dan-stratejik-askeri-ortaklik-anlasmasi-501670" target="_blank" rel="noopener noreferrer">Türkiye ve Kazakistan&#x27;dan stratejik askeri ortaklık anlaşması (27.01.2025)</a></li><li id="src-15">Kazinform: <a href="https://qazinform.com/news/kazakh-minister-of-defense-pays-official-visit-to-trkiye-ec8b03" target="_blank" rel="noopener noreferrer">Kazakh Minister of Defense pays official visit to Türkiye (20.11.2025)</a></li><li id="src-16">Kazinform: <a href="https://qazinform.com/news/kazakh-militaries-participate-in-efes-2024-exercise-in-trkiye-4d7749" target="_blank" rel="noopener noreferrer">Kazakh militaries participate in EFES-2024 exercise in Türkiye (27.05.2024)</a></li><li id="src-17">Orda.kz: <a href="https://en.orda.kz/kazakhstans-special-forces-join-multinational-anadolu-2025-drills-in-turkiye-7164/" target="_blank" rel="noopener noreferrer">Kazakhstan&#x27;s Special Forces Join Multinational Anadolu-2025 Drills in Türkiye (01.07.2025)</a></li><li id="src-18">C4Defence: <a href="https://www.c4defence.com/en/efes-2026-exercise-next-gen-technologies/" target="_blank" rel="noopener noreferrer">Future War Concepts take Shape in the Field at EFES 2026 Exercise (27.05.2026; список стран-участниц, сроки EFES-2024)</a></li><li id="src-19">Anadolu Ajansı: <a href="https://www.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-sanayisi-2021i-yeni-ihracat-rekoruyla-kapatti/2464139" target="_blank" rel="noopener noreferrer">Savunma ve havacılık sanayisi 2021&#x27;i yeni ihracat rekoruyla kapattı (03.01.2022)</a></li><li id="src-20">Defensehere: <a href="https://defensehere.com/tr/turkiye-2022-ocak-kasim-doneminde-872-milyon-dolarlik-iha-ihrac-etti/" target="_blank" rel="noopener noreferrer">Türkiye 2022 Ocak-Kasım döneminde 872 milyon dolarlık İHA ihraç etti (19.12.2022, данные SSI)</a></li><li id="src-21">Anadolu Ajansı: <a href="https://m.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-ihracatta-10-milyar-dolar-esigini-asti/3788818" target="_blank" rel="noopener noreferrer">Savunma ve havacılık ihracatta 10 milyar dolar eşiğini aştı (03.01.2026)</a></li></ol></section>
 <p class="note">Страница составлена 29 ноября 2026 г. по Анкаре. Используются только открытые источники; неподтверждённые и оценочные данные помечены.</p>
 </main>
-<a class="totop" href="#top" aria-label="Наверх">Наверх</a>
 <style id="dpgl-pdf-link-style">@media print{#dpgl-pdf-link{display:none!important}}</style><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_3c2541dc3d1879dd0740">Скачать PDF</a></p></body></html>

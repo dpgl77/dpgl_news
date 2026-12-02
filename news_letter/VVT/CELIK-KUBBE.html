@@ -166,9 +166,62 @@ header.top a.emblem:focus-visible{outline:2px solid #c69b4b;outline-offset:3px}
 header.top a.emblem img{display:block;height:52px;width:auto}
 header.top .brand-text{flex:1 1 auto;min-width:0}
 @media (max-width:640px){header.top .brand-lockup{gap:10px}header.top a.emblem img{height:40px}header.top .brand-lockup:has(.meta){align-items:flex-start}header.top .brand-lockup:has(.meta) a.emblem{margin-top:2px}}
-</style></head><body id="top">
+</style><style id="dpgl-col">
+/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
+:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
+@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
+body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body header .t{max-width:var(--dpgl-col)!important}
+#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
+.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
+.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
+.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
+.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
+@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+<style id="dpgl-uni">
+/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
+body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
+body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
+body header.top .meta a{color:#fff}
+.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
+.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
+.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
+.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
+.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
+#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
+#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
+.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
+@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
+@media print{body header.top{position:static!important}}
+</style>
+<script id="dpgl-back">
+(function(){
+ function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.classList.contains('back')&&a.closest('header.top')){
+   if(same()&&history.length>1){e.preventDefault();history.back();}
+   return;
+  }
+  var h=a.getAttribute('href');
+  if(h&&h.length>1&&h.charAt(0)==='#'){
+   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
+   var t=document.getElementById(id);
+   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
+  }
+ },false);
+})();
+</script>
+</head><body id="top">
 <a class="skip" href="#content">К содержанию</a>
-<nav class="crumb" aria-label="Навигация по каталогу"><div class="inner"><a href="index.html">Каталог образцов ВВТ Турции</a><a href="#top">Наверх</a></div></nav>
 <header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>ÇELİK KUBBE</h1><a class="back" href="index.html">Назад</a></div><div class="meta">кооперация предприятий турецкой оборонной промышленности (архитектура ПВО) · ПО и архитектуры · эшелонированная архитектура противовоздушной и противоракетной обороны · каталог ВВТ · базовая справка</div>
 <div><span class="badge badge-base">базовая справка</span></div></div></div></div></header><div class="wrap" id="content">
 <nav class="toc" aria-label="Содержание страницы"><p class="toc-title">Содержание</p><ol><li><a href="#sec-1">Коротко</a></li><li><a href="#sec-2">Тактико-технические характеристики</a></li><li><a href="#sec-3">Источники</a></li></ol></nav><section id="sec-1"><h2>Коротко</h2><ul class="kp"><li><b>ÇELİK KUBBE</b> — эшелонированная архитектура противовоздушной и противоракетной обороны. Разработчик (производитель): <b>кооперация предприятий турецкой оборонной промышленности (архитектура ПВО)</b>.</li><li><b>Что это:</b> национальная эшелонированная архитектура ПВО Турции, объединяющая сенсоры, средства поражения и системы управления всех уровней (от противодроновых до дальнего действия)</li><li><b>Головной исполнитель:</b> ASELSAN, в кооперации с ROKETSAN, MKE, TÜBİTAK SAGE и др.; заказчик — Управление оборонной промышленности при Администрации Президента Турецкой Республики (УОП)</li><li><b>Публичный запуск:</b> проект объявлен в августе 2024 г.</li><li>Полнота этой страницы: <b>базовая справка</b>. Текст собран из уже опубликованных справок в обзорах DPGL NEWS, без дополнительного исследования. Пустые разделы шаблона опущены.</li></ul></section><section id="sec-2"><h2>Тактико-технические характеристики</h2><div class="tw"><table class="ttx"><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody><tr><td>Что это</td><td>национальная эшелонированная архитектура ПВО Турции, объединяющая сенсоры, средства поражения и системы управления всех уровней (от противодроновых до дальнего действия)</td></tr><tr><td>Головной исполнитель</td><td>ASELSAN, в кооперации с ROKETSAN, MKE, TÜBİTAK SAGE и др.; заказчик — Управление оборонной промышленности при Администрации Президента Турецкой Республики (УОП)</td></tr><tr><td>Публичный запуск</td><td>проект объявлен в августе 2024 г.</td></tr></tbody></table></div></section><section id="sec-3"><h2>Источники</h2><p>Страница каталога составлена 23 ноября 2026 г. по Анкаре. Для готовых справок использованы только тексты, таблицы и фотографии из уже опубликованных обзоров DPGL NEWS (ссылки ниже). Для заготовок дополнительно приведены официальные открытые источники, они указаны отдельно. Подпись и источник фотографии сохранены. Неизвестное не заполнялось.</p><ol><li>Обзор: <a href="https://dpgl77.github.io/dpgl_news/news_letter/DefenceTurk/2026-11-16%20Defence%20Turk%20-%20%D0%93%D0%BB%D0%B0%D0%B2%D0%BD%D0%BE%D0%B5%20%D0%B7%D0%B0%20%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8E.html">Defence Turk — главное за неделю, 16.11.2026</a></li><li>Обзор: <a href="https://dpgl77.github.io/dpgl_news/news_letter/SSBulten/2026-11-15%20%D0%95%D0%B6%D0%B5%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%20SSB%C3%BClten%2009.11.2026-14.11.2026.html">Еженедельный бюллетень Управления оборонной промышленности при Администрации Президента Турецкой Республики (УОП), 15.11.2026</a></li><li>Обзор: <a href="https://dpgl77.github.io/dpgl_news/news_letter/ASELSAN/ASELSAN_newsletter_26_ru.html">ASELSAN Newsletter #26 — перевод и справки</a></li></ol></section>

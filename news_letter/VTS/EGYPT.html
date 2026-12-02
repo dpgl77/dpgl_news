@@ -172,6 +172,60 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
  window.print=function(){};
 })();
 </script>
+<style id="dpgl-col">
+/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
+:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
+@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
+body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body header .t{max-width:var(--dpgl-col)!important}
+#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
+.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
+.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
+.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
+.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
+@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+<style id="dpgl-uni">
+/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
+body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
+body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
+body header.top .meta a{color:#fff}
+.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
+.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
+.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
+.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
+.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
+#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
+#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
+.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
+@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
+@media print{body header.top{position:static!important}}
+</style>
+<script id="dpgl-back">
+(function(){
+ function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.classList.contains('back')&&a.closest('header.top')){
+   if(same()&&history.length>1){e.preventDefault();history.back();}
+   return;
+  }
+  var h=a.getAttribute('href');
+  if(h&&h.length>1&&h.charAt(0)==='#'){
+   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
+   var t=document.getElementById(id);
+   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
+  }
+ },false);
+})();
+</script>
 </head><body class="vts" id="top">
 <a class="skip" href="#content">К содержанию</a>
 <header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>ВТС Турции: Египет</h1><a class="back" href="index.html">Назад</a></div><div class="meta">Раздел «Военно-техническое сотрудничество Турции» · данные на 28.11.2026 · составлена 28 ноября 2026 г.</div></div></div></div></header>
@@ -186,5 +240,4 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
 <section class="card" id="sources"><h2>7. Источники</h2><ol class="src-list"><li id="src-1">SIPRI: <a href="https://www.sipri.org/databases/armstransfers" target="_blank" rel="noopener noreferrer">SIPRI Arms Transfers Database — Trade Register (выгрузка 27.11.2026, годы поставок 1950–2025)</a></li><li id="src-2">Defence Turkey: <a href="https://defenceturkey.com/news/sea-of-friendship-2026-the-shifting-balance-in-the-eastern-mediterranean" target="_blank" rel="noopener noreferrer">Sea of Friendship-2026: The Shifting Balance in the Eastern Mediterranean (12.11.2026)</a></li><li id="src-3">Reuters: <a href="https://www.reuters.com/world/middle-east/turkey-agrees-provide-drones-egypt-2024-02-04/" target="_blank" rel="noopener noreferrer">Turkey agrees to provide drones to Egypt (04.02.2024)</a></li><li id="src-4">Ahram Online: <a href="https://english.ahram.org.eg/NewsContent/1/1237/517170/Egypt/Defence/Turkey-to-supply-drones-to-Egypt-Turkish-foreign-m.aspx" target="_blank" rel="noopener noreferrer">Turkey to supply drones to Egypt: Turkish foreign minister (02.2024)</a></li><li id="src-5">Reuters: <a href="https://www.reuters.com/world/middle-east/egypts-sisi-heads-turkey-first-presidential-visit-12-years-2024-09-04/" target="_blank" rel="noopener noreferrer">Egypt&#x27;s Sisi makes first presidential visit to Turkey in 12 years (04.09.2024)</a></li><li id="src-6">Управление коммуникаций Администрации Президента Турции: <a href="https://www.iletisim.gov.tr/english/haberler/detay/turkiye-and-egypt-sign-17-agreements" target="_blank" rel="noopener noreferrer">Türkiye and Egypt sign 17 agreements (04.09.2024)</a></li><li id="src-7">Middle East Eye: <a href="https://www.middleeasteye.net/news/turkey-signs-350m-arms-deal-egypt" target="_blank" rel="noopener noreferrer">Turkey signs $350m arms deal with Egypt (06.02.2026)</a></li><li id="src-8">DHA: <a href="https://www.dha.com.tr/foto-galeri/mkeden-misira-350-milyon-dolarlik-ihracat-2812481" target="_blank" rel="noopener noreferrer">MKE&#x27;den Mısır&#x27;a 350 milyon dolarlık ihracat (02.2026)</a></li><li id="src-9">Anadolu Ajansı: <a href="https://www.aa.com.tr/tr/ekonomi/makine-ve-kimya-endustrisinden-misirda-zafer-adimi/4051742" target="_blank" rel="noopener noreferrer">Makine ve Kimya Endüstrisinden Mısır&#x27;da «Zafer» adımı (09.09.2026)</a></li><li id="src-10">Anadolu Agency: <a href="https://www.aa.com.tr/en/turkiye/turkiye-s-havelsan-egyptian-aoi-ink-sales-deal-for-jointly-developed-drone/4053268" target="_blank" rel="noopener noreferrer">Türkiye&#x27;s Havelsan, Egyptian AOI ink sales deal for jointly developed drone (10.09.2026)</a></li><li id="src-11">Anadolu Agency: <a href="https://www.aa.com.tr/en/middle-east/turkish-defense-giant-aselsan-opens-representative-office-in-egypt/3762827" target="_blank" rel="noopener noreferrer">Turkish defense giant Aselsan opens representative office in Egypt (05.12.2025)</a></li><li id="src-12">Anadolu Agency: <a href="https://www.aa.com.tr/en/turkiye/turkiye-egypt-sign-letter-of-intent-on-defense-industry-cooperation/3996660" target="_blank" rel="noopener noreferrer">Türkiye, Egypt sign letter of intent on defense industry cooperation (13.07.2026)</a></li><li id="src-13">Ahram Online: <a href="https://english.ahram.org.eg/NewsContent/1/1237/554046/Egypt/Defence/Egypt,-Turkey-conclude-Sea-of-Friendship--naval-dr.aspx" target="_blank" rel="noopener noreferrer">Egypt, Turkey conclude Sea of Friendship 2025 naval drills (09.2025)</a></li><li id="src-14">Anadolu Agency: <a href="https://www.aa.com.tr/en/middle-east/turkiye-egypt-hold-distinguished-observer-day-of-joint-naval-exercise/3699237" target="_blank" rel="noopener noreferrer">Türkiye, Egypt hold Distinguished Observer Day of joint naval exercise (25.09.2025)</a></li><li id="src-15">Egypt Independent: <a href="https://www.egyptindependent.com/egypt-turkey-conclude-anatolian-eagle-2026-air-exercise/" target="_blank" rel="noopener noreferrer">Egypt, Turkey conclude &#x27;Anatolian Eagle 2026&#x27; air exercise (09.07.2026)</a></li><li id="src-16">Egypt Independent: <a href="https://www.egyptindependent.com/egypt-turkey-wrap-up-joint-golden-eagle-military-exercise/" target="_blank" rel="noopener noreferrer">Egypt, Turkey wrap up joint &#x27;Golden Eagle&#x27; military exercise (19.07.2026)</a></li><li id="src-17">Janes: <a href="https://www.janes.com/defence-intelligence-insights/defence-news/air/akinci-uav-deployed-to-southern-egypt-airbase" target="_blank" rel="noopener noreferrer">Akinci UAV deployed to southern Egypt airbase (03.02.2026)</a></li><li id="src-18">Reuters: <a href="https://www.reuters.com/world/africa/egypts-drone-deployment-border-raises-stakes-sudans-civil-war-2026-02-02/" target="_blank" rel="noopener noreferrer">Egypt&#x27;s drone deployment to border raises stakes in Sudan&#x27;s civil war (02.02.2026)</a></li><li id="src-19">Türkiye Today: <a href="https://www.turkiyetoday.com/nation/egypt-approved-to-join-turkiyes-5th-generation-kaan-fighter-jet-program-report-3205052" target="_blank" rel="noopener noreferrer">Egypt approved to join Türkiye&#x27;s 5th-generation KAAN fighter jet program: Report (2025)</a></li><li id="src-20">DefenceMENA: <a href="https://defencemena.com/egypt-kaan-fighter-programme-confirmed-vs-reported/" target="_blank" rel="noopener noreferrer">Egypt KAAN Fighter: Confirmed Facts vs Reported Claims (12.11.2026)</a></li><li id="src-21">TUSAŞ: <a href="https://www.tusas.com/en/media-center/news/hurjet-achieves-its-first-intercontinental-flight" target="_blank" rel="noopener noreferrer">HÜRJET Achieves Its First Intercontinental Flight (09.2024)</a></li><li id="src-22">SIPRI: <a href="https://www.sipri.org/sites/default/files/2026-03/fs_2603_at_2025.pdf" target="_blank" rel="noopener noreferrer">Trends in International Arms Transfers, 2025 (Fact Sheet, March 2026)</a></li><li id="src-23">Anadolu Ajansı: <a href="https://www.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-sanayisi-2021i-yeni-ihracat-rekoruyla-kapatti/2464139" target="_blank" rel="noopener noreferrer">Savunma ve havacılık sanayisi 2021&#x27;i yeni ihracat rekoruyla kapattı (03.01.2022)</a></li><li id="src-24">Defensehere: <a href="https://defensehere.com/tr/turkiye-2022-ocak-kasim-doneminde-872-milyon-dolarlik-iha-ihrac-etti/" target="_blank" rel="noopener noreferrer">Türkiye 2022 Ocak-Kasım döneminde 872 milyon dolarlık İHA ihraç etti (19.12.2022, данные SSI)</a></li><li id="src-25">Anadolu Ajansı: <a href="https://m.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-ihracatta-10-milyar-dolar-esigini-asti/3788818" target="_blank" rel="noopener noreferrer">Savunma ve havacılık ihracatta 10 milyar dolar eşiğini aştı (03.01.2026)</a></li><li id="src-26">DefenceMENA: <a href="https://defencemena.com/turkish-defence-products-egypt-inventory-contracted-reported/" target="_blank" rel="noopener noreferrer">Turkish Defence Products in Egypt&#x27;s Inventory: Contracted vs Reported (15.11.2026)</a></li><li id="src-27">DPGL NEWS: <a href="https://dpgl77.github.io/dpgl_news/news_letter/SSBulten/2026-11-15%20%D0%95%D0%B6%D0%B5%D0%BD%D0%B5%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B1%D1%8E%D0%BB%D0%BB%D0%B5%D1%82%D0%B5%D0%BD%D1%8C%20SSB%C3%BClten%2009.11.2026-14.11.2026.html">Бюллетень SSBülten 09–14.11.2026 (обзор; интерес Египта к KAAN)</a></li></ol></section>
 <p class="note">Страница составлена 28 ноября 2026 г. по Анкаре. Используются только открытые источники; неподтверждённые и оценочные данные помечены.</p>
 </main>
-<a class="totop" href="#top" aria-label="Наверх">Наверх</a>
 <style id="dpgl-pdf-link-style">@media print{#dpgl-pdf-link{display:none!important}}</style><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_b8c5facdf3387827c20b">Скачать PDF</a></p></body></html>

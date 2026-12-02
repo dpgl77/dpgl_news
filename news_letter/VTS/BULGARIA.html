@@ -172,6 +172,60 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
  window.print=function(){};
 })();
 </script>
+<style id="dpgl-col">
+/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
+:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
+@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
+body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
+body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
+body header .t{max-width:var(--dpgl-col)!important}
+#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
+.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
+.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
+.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
+.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
+@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+</style>
+<style id="dpgl-uni">
+/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
+body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
+body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
+body header.top .meta a{color:#fff}
+.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
+.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
+.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
+.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
+.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
+#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
+#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
+.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
+@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
+@media print{body header.top{position:static!important}}
+</style>
+<script id="dpgl-back">
+(function(){
+ function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  if(a.classList.contains('back')&&a.closest('header.top')){
+   if(same()&&history.length>1){e.preventDefault();history.back();}
+   return;
+  }
+  var h=a.getAttribute('href');
+  if(h&&h.length>1&&h.charAt(0)==='#'){
+   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
+   var t=document.getElementById(id);
+   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
+  }
+ },false);
+})();
+</script>
 </head><body class="vts" id="top">
 <a class="skip" href="#content">К содержанию</a>
 <header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>ВТС Турции: Болгария</h1><a class="back" href="index.html">Назад</a></div><div class="meta">Раздел «Военно-техническое сотрудничество Турции» · данные на 02.12.2026 · составлена 2 декабря 2026 г.</div></div></div></div></header>
@@ -186,5 +240,4 @@ img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:non
 <section class="card" id="sources"><h2>7. Источники</h2><ol class="src-list"><li id="src-1">SIPRI: <a href="https://www.sipri.org/databases/armstransfers" target="_blank" rel="noopener noreferrer">SIPRI Arms Transfers Database — Trade Register (выгрузка 27.11.2026, годы поставок 1950–2025)</a></li><li id="src-2">TEI: <a href="https://www.tei.com.tr/en/media/press-releases/international-expansion-tei-begins-bulgaria" target="_blank" rel="noopener noreferrer">International Expansion of TEI Begins with Bulgaria (пресс-релиз TEI, объявлено 25.11.2026)</a></li><li id="src-3">Министерство на икономиката, инвестициите и индустрията (Болгария): <a href="https://www.mi.government.bg/news/nova-strategicheska-investicziya-za-90-mln-dolara-v-aviaczionnata-industriya-v-balgariya/" target="_blank" rel="noopener noreferrer">Нова стратегическа инвестиция за 90 млн. долара в авиационната индустрия в България (25.11.2026)</a></li><li id="src-4">Economic.bg: <a href="https://www.economic.bg/bg/a/view/turska-kompanija-shte-investira-90-mln-dolara-v-zavod-za-aviochasti-v-plovdiv" target="_blank" rel="noopener noreferrer">Турска компания ще инвестира 90 млн. долара в завод за авиочасти в Пловдив (25.11.2026)</a></li><li id="src-5">Aviation Week: <a href="https://aviationweek.com/mro/supply-chain/turkeys-tei-establish-engine-component-manufacturing-hub-bulgaria" target="_blank" rel="noopener noreferrer">Turkey&#x27;s TEI To Establish Engine Component Manufacturing Hub In Bulgaria (25.11.2026)</a></li><li id="src-6">TURDEF: <a href="https://turdef.com/article/tei-to-establish-its-first-overseas-factory-in-bulgaria" target="_blank" rel="noopener noreferrer">TEI to Establish Its First Overseas Factory in Bulgaria (26.11.2026)</a></li><li id="src-7">BGNES: <a href="https://www.bgnes.com/no-filter/turkish-defence-industry-giants-seek-strategic-foothold-in-the-eu-through-bulgaria" target="_blank" rel="noopener noreferrer">Turkish defence industry giants seek strategic foothold in the EU through Bulgaria (25.11.2026; структура собственности TEI, завод порохов, АО ARVT)</a></li><li id="src-8">БТА: <a href="https://www.bta.bg/bg/news/bulgaria/oficial-messages/1253374-ministarat-na-otbranata-dimitar-stoyanov-i-poslanikat-na-republika-turtsiya-mehm" target="_blank" rel="noopener noreferrer">Министърът на отбраната Димитър Стоянов и посланикът на Република Турция Мехмет Саит Уянък обсъдиха сътрудничество във военната сфера и отбранителната индустрия (24.11.2026)</a></li><li id="src-9">Държавен вестник: <a href="https://dv.dela.bg/2022/87/33039-sporazumenie-za-satrudnichestvo-vav-voennata-oblast-mezhdu-ministerstvoto-na" target="_blank" rel="noopener noreferrer">Споразумение за сътрудничество във военната област между Министерството на отбраната на Република България и Генералния щаб на Република Турция (ДВ, бр. 87/2022; одобрено 19.06.1997, в сила от 30.12.1999)</a></li><li id="src-10">Insight Turkey: <a href="https://www.insightturkey.com/articles/boosting-influence-turkiyes-renewed-military-activism-in-the-balkans" target="_blank" rel="noopener noreferrer">Boosting Influence: Türkiye&#x27;s Renewed Military Activism in the Balkans (документ 1991 г., соглашения 1992 и 1997 гг.)</a></li><li id="src-11">Novinite.com: <a href="https://m.novinite.com/view_news.php?id=124165" target="_blank" rel="noopener noreferrer">Bulgaria, Turkey to Go for New Military-Industrial Agreement (14.01.2011)</a></li><li id="src-12">БТА: <a href="https://www.bta.bg/en/news/balkans/599142-bulgaria-romania-turkiye-sign-mou-on-mine-counter-measures-task-group-black-se" target="_blank" rel="noopener noreferrer">Bulgaria, Romania, Turkiye Sign MoU on Mine Counter-measures Task Group Black Sea (11.01.2024)</a></li><li id="src-13">Envanter Medya: <a href="https://envantermedya.com/en/en-bulgaria-military-inventory/" target="_blank" rel="noopener noreferrer">Bulgaria&#x27;s Military Strength: How Many Tanks, Aircraft and Ships Are in the Inventory? (2026) — раздел «The Turkey Angle» (13.10.2026)</a></li><li id="src-14">Радио Болгария: <a href="https://bnrnews.bg/en/post/116282/bulgaria-turkiye-and-romania-sign-letter-of-intent-for-joint-action-in-defence" target="_blank" rel="noopener noreferrer">Bulgaria, Turkiye and Romania sign letter of intent for joint action in defence (18.10.2024)</a></li><li id="src-15">Flank.bg: <a href="https://flank.bg/en/news/mcm-black-sea-group-12th-activation-joins-nusret-2026" target="_blank" rel="noopener noreferrer">Black Sea mine countermeasures group ends its 12th activation under Bulgarian command (14.10.2026)</a></li><li id="src-16">БТА: <a href="https://www.bta.bg/en/news/bulgaria/1167286-ships-take-part-in-breeze-2026-naval-exercise" target="_blank" rel="noopener noreferrer">Ships Take Part in Breeze 2026 Naval Exercise (15.07.2026)</a></li><li id="src-17">Joint Forces News: <a href="https://www.joint-forces.com/features/36463-bulgarian-mechanised-infantry-8x8-procurement" target="_blank" rel="noopener noreferrer">Bulgarian Mechanised Infantry 8×8 Procurement (11.10.2020)</a></li><li id="src-18">Envanter Medya: <a href="https://envantermedya.com/en/en-why-is-the-turkish-defence-industry-growing-in-the-balkans/" target="_blank" rel="noopener noreferrer">Why Is Turkish Defence Growing in the Balkans? (17.09.2026)</a></li><li id="src-19">Saferworld: <a href="https://www.saferworld-global.org/downloadfile.php?filepath=downloads%2Fpubdocs%2FBeast+Bulgaria.pdf" target="_blank" rel="noopener noreferrer">Bulgaria (доклад об экспорте оружия; сведения о пулемётах «Арсенала», поставленных Турции в 2001 г.)</a></li><li id="src-20">Anadolu Ajansı: <a href="https://www.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-sanayisi-2021i-yeni-ihracat-rekoruyla-kapatti/2464139" target="_blank" rel="noopener noreferrer">Savunma ve havacılık sanayisi 2021&#x27;i yeni ihracat rekoruyla kapattı (03.01.2022)</a></li><li id="src-21">Defensehere: <a href="https://defensehere.com/tr/turkiye-2022-ocak-kasim-doneminde-872-milyon-dolarlik-iha-ihrac-etti/" target="_blank" rel="noopener noreferrer">Türkiye 2022 Ocak-Kasım döneminde 872 milyon dolarlık İHA ihraç etti (19.12.2022, данные SSI)</a></li><li id="src-22">Anadolu Ajansı: <a href="https://m.aa.com.tr/tr/ekonomi/savunma-ve-havacilik-ihracatta-10-milyar-dolar-esigini-asti/3788818" target="_blank" rel="noopener noreferrer">Savunma ve havacılık ihracatta 10 milyar dolar eşiğini aştı (03.01.2026)</a></li><li id="src-23">IBNA: <a href="https://www.ibnaeu.com/en/2024/10/18/neos-diadromos-stratiotikis-kinitikotitas-tha-dimiourgithei-metaxy-roumanias-voulgarias-kai-tourkias/" target="_blank" rel="noopener noreferrer">Νέος διάδρομος στρατιωτικής κινητικότητας θα δημιουργηθεί μεταξύ Ρουμανίας, Βουλγαρίας και Τουρκίας (18.10.2024)</a></li><li id="src-24">TEI (LinkedIn): <a href="https://tr.linkedin.com/comm/pulse/tei-b%C3%BClten-kas%C4%B1m-2026-tei-ahvrf" target="_blank" rel="noopener noreferrer">TEI Bülten | Kasım 2026 (рассылка TEI в LinkedIn, 01.12.2026)</a></li><li id="src-25">C4Defence: <a href="https://www.c4defence.com/en/efes-2026-exercise-next-gen-technologies/" target="_blank" rel="noopener noreferrer">Future War Concepts take Shape in the Field at EFES 2026 Exercise (27.05.2026; список стран-участниц)</a></li></ol></section>
 <p class="note">Страница составлена 2 декабря 2026 г. по Анкаре. Используются только открытые источники; неподтверждённые и оценочные данные помечены.</p>
 </main>
-<a class="totop" href="#top" aria-label="Наверх">Наверх</a>
 <style id="dpgl-pdf-link-style">@media print{#dpgl-pdf-link{display:none!important}}</style><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_ee56a96c8ad3c754895d">Скачать PDF</a></p></body></html>

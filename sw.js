@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dpgl-news-v10';
+const CACHE_NAME = 'dpgl-news-v11';
 const SHELL = [
   './index.html',
   './style.css',
