@@ -12,6 +12,10 @@ If watermarking fails, the unmarked original is NOT sent to subscribers
 (they get an error message; the owner is notified). Admins still receive
 the raw file with a warning. Check the PC with:  python telegram_gate.py --check-watermark
 
+04.12.2026: the PDF caption in the private chat also links to the HTML page on
+the site (and says «Обновлено: …» when the page was refreshed). The channel
+posts («Новый материал» / «Обновлено») are made by publish_catalog.py.
+
 Successful subscriber downloads are counted in _private/download_stats.json
 (and a PII-free _private/download_counts.json). The channel owner gets a daily
 summary at 23:00 local time, or immediately via /stats in a private chat.
@@ -59,6 +63,24 @@ WATERMARK_OPACITY = 0.08
 # A phone can appear only if the user taps a custom keyboard «request_contact»
 # button and shares the contact. The footer therefore uses @username, or the
 # first+last name, or just the numeric Telegram ID.
+
+
+def page_url(relpath):
+    """Public URL of a page; relpath is its path under news_letter/ (the state key)."""
+    quoted = "/".join(urllib.parse.quote(part) for part in str(relpath).replace("\\", "/").split("/"))
+    return f"{SITE_URL}news_letter/{quoted}"
+
+
+def pdf_caption(record):
+    """HTML caption of the PDF sent in a private chat (without the limit note)."""
+    caption = f"<b>{html.escape(str(record.get('title') or ''))}</b>\n{html.escape(str(record.get('date_label') or ''))}"
+    if record.get("updated_label"):
+        caption += f"\n\U0001F504 Обновлено: {html.escape(str(record['updated_label']))}"
+    relpath = record.get("relpath")
+    if relpath:
+        url = html.escape(page_url(relpath), quote=True)
+        caption += f'\n\U0001F310 <a href="{url}">Страница на сайте</a>'
+    return caption
 
 
 def token():
@@ -981,7 +1003,7 @@ def handle(bot_token, message):
             })
             record_stat("limit_blocked", record=record, user_id=user["id"])
             return
-    caption = f"<b>{record['title']}</b>\n{record['date_label']}"
+    caption = pdf_caption(record)
     if not is_admin:
         caption += f"\n<i>Лимит по подписке: не более {DAILY_LIMIT} PDF в сутки (осталось сегодня: {remaining}).</i>"
     try:

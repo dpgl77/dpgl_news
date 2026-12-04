@@ -6,10 +6,17 @@ only by the assistant. This script no longer writes, commits or pushes
 anything in the repo. On every run it:
   1. syncs the local clone to origin/main (git fetch + git reset --hard);
      uncommitted local edits are saved to _private/backup first;
-  2. builds a PDF for every review / VVT / VTS page that has none, and rebuilds it
-     when the page HTML changed (sha256 of the HTML kept in catalog.json);
-  3. registers PDFs in _private/catalog.json and posts NEW reviews to the
-     channel (an updated page is not posted again).
+  2. builds a PDF for every review / VVT / VTS / COMPANIES page that has none, and
+     rebuilds it when the page HTML changed (sha256 of the HTML kept in catalog.json);
+  3. registers PDFs in _private/catalog.json and posts NEW pages (news, VVT, VTS,
+     COMPANIES) to the channel, with a link to the HTML page on the site;
+  4. (04.12.2026, t221u) when the TEXT of an already announced page changed, rebuilds
+     its PDF and posts one separate «Обновлено» message (page + PDF updated).
+     Technical edits (Metrika, protect script, PDF link block, styles, hrefs) do not
+     count. Section indexes (index.html) are never announced. On the first run,
+     every already existing VVT / VTS / COMPANIES page is silently baselined
+     (not posted as «new»). If more than MASS_UPDATE_LIMIT pages change in one
+     run (a site-wide template edit) nothing is announced and the owner is told.
 The «Скачать PDF» link, page headers, news_letter/index.html and sitemap.xml
 are now put by the assistant before publishing.
 
@@ -45,12 +52,20 @@ CHANNEL = "@dpgl_news"
 SKIP_DIRS = {"_private", "__pycache__"}
 # VVT (equipment catalog) and VTS (military-technical cooperation by country)
 # are catalogs opened from the site root. They stay inside news_letter so the
-# published URLs stay valid; they are not news tabs and are never announced.
+# published URLs stay valid; they are not news tabs. They are announced in the
+# channel (new + updated) like COMPANIES pages; see ANNOUNCE_CATALOG_UPDATES.
 CATALOG_SKIP = {"VVT", "VTS"}
 # PDFs built per run, so the bot keeps answering every 5 minutes. The first
 # run after the update rebuilds all PDFs once (no hash stored yet) over
 # several runs; pages whose HTML is newer than their PDF go first.
 MAX_PDF_PER_RUN = 12
+# «Обновлено» posts: at most one per page per run, at most this many per run.
+MAX_UPDATES_PER_RUN = 10
+# More changed pages than this in one run = site-wide technical edit: no posts.
+MASS_UPDATE_LIMIT = 5
+# New and updated VVT / VTS / COMPANIES pages are announced (index.html never is).
+# False turns catalog announcements off and keeps the old silent behaviour.
+ANNOUNCE_CATALOG_UPDATES = True
 GATE_SCRIPTS = ("publish_catalog.py", "register_pdf.py", "telegram_gate.py", "register_tasks.ps1")
 
 
@@ -156,7 +171,11 @@ def equipment_files():
 
 def pdf_source_files():
     tracked = tracked_html()
-    files = review_files() + equipment_files()
+    # Section indexes (COMPANIES/index.html, ...) are navigation pages: no PDF, no post.
+    files = [
+        path for path in review_files() + equipment_files()
+        if path.name.lower() != "index.html"
+    ]
     if not tracked:
         return files
     return [path for path in files if path.relative_to(REPO).as_posix() in tracked]
@@ -382,8 +401,9 @@ def send_channel(bot_token, text):
 
 def announce_new(bot_token):
     # register() keeps telegram_posted=True for pages already announced, so an
-    # updated page (new PDF) is not posted again. Only new reviews are posted.
-    pending = register_pdf.register(False) or []
+    # updated page (new PDF) is not posted again here. Only new reviews are posted;
+    # updated pages are handled by announce_updates().
+    pending = register_pdf.register(False, announce_catalogs=ANNOUNCE_CATALOG_UPDATES) or []
     posted = []
     for item in pending:
         if send_channel(bot_token, item["text"]):
@@ -392,12 +412,108 @@ def announce_new(bot_token):
     return posted
 
 
+def source_pairs():
+    return [(path.relative_to(ROOT).as_posix(), path) for path in pdf_source_files()]
+
+
+def owner_chat_id():
+    path = PRIVATE / "owner_chat_id.txt"
+    try:
+        return int(path.read_text(encoding="utf-8").strip())
+    except (OSError, ValueError):
+        return None
+
+
+def notify_owner(bot_token, text):
+    """Best-effort private message to the channel owner (same chat id the Gate saves for /stats)."""
+    chat = owner_chat_id()
+    if not chat:
+        return False
+    payload = urllib.parse.urlencode({"chat_id": chat, "text": text[:3900]}).encode("utf-8")
+    request = urllib.request.Request(
+        f"https://api.telegram.org/bot{bot_token}/sendMessage",
+        data=payload,
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return bool(json.loads(response.read().decode("utf-8")).get("ok"))
+    except Exception as exc:
+        print(f"telegram owner notice failed: {exc}")
+        return False
+
+
+def detect_updates(bot_token=None):
+    """Find pages whose text changed since they were announced (see register_pdf.detect_updates)."""
+    result = register_pdf.detect_updates(
+        source_pairs(), mass_limit=MASS_UPDATE_LIMIT, announce_catalogs=ANNOUNCE_CATALOG_UPDATES,
+    )
+    if result["seeded"]:
+        print(f"updates: baseline stored silently for {len(result['seeded'])} page(s)")
+    for relative in result["flagged"]:
+        print(f"updates: text changed, post queued: {relative}")
+    if result["mass"]:
+        pages = result["mass_pages"]
+        print(f"updates: {len(pages)} pages changed at once (> {MASS_UPDATE_LIMIT}), "
+              "treated as a site-wide edit, nothing announced")
+        if bot_token:
+            notify_owner(bot_token, (
+                f"Гейт: за один прогон изменились {len(pages)} страниц "
+                f"(порог {MASS_UPDATE_LIMIT}). Похоже на общую правку шаблона, поэтому сообщения "
+                "«Обновлено» в канал не отправлены. Если какую-то страницу нужно объявить, "
+                "скажите ассистенту."
+            ))
+    return result
+
+
+def ready_for_update_post():
+    """Pages whose PDF was built from the current HTML (the post may promise a new PDF)."""
+    state = register_pdf.load_state().get("files", {})
+    ready = set()
+    for path in pdf_source_files():
+        relative = path.relative_to(ROOT).as_posix()
+        destination = PDF_ROOT / Path(relative).with_suffix(".pdf")
+        if (
+            destination.exists() and destination.stat().st_size > 1000
+            and state.get(relative, {}).get("html_sha256") == html_sha256(path)
+        ):
+            ready.add(relative)
+    return ready
+
+
+def announce_updates(bot_token):
+    """One «Обновлено» post per changed page, after its PDF was rebuilt.
+
+    The pending marker is cleared only after Telegram accepted the post, so a restart
+    neither loses nor repeats it; a failed send is retried on the next run."""
+    items = register_pdf.pending_updates(ready=ready_for_update_post(), limit=MAX_UPDATES_PER_RUN)
+    posted = []
+    for item in items:
+        if send_channel(bot_token, item["text"]):
+            register_pdf.mark_update_sent(item["token"], item["sha"])
+            posted.append(item["relative"])
+    return posted
+
+
 # ---------------------------------------------------------------- entry points
+def seed_baseline():
+    """Silently accept every existing VVT / VTS / COMPANIES page on first run."""
+    result = register_pdf.seed_announce_baseline(source_pairs())
+    if result["already"]:
+        return result
+    n = len(result["seeded"])
+    print(f"baseline: stored silently for {n} existing VVT/VTS/COMPANIES page(s); none announced as new")
+    return result
+
+
 def publish_new(bot_token):
     synced = sync_repo()
+    seed_baseline()
+    detect_updates(bot_token)
     built = build_pdfs()
     posted = announce_new(bot_token) if bot_token else []
-    print(f"catalog: synced {synced}, pdf {len(built)}, posted {len(posted)}")
+    updated = announce_updates(bot_token) if bot_token else []
+    print(f"catalog: synced {synced}, pdf {len(built)}, posted {len(posted)}, updated {len(updated)}")
 
 
 def dry_run():
@@ -408,15 +524,38 @@ def dry_run():
     print(f"pdf: {len(plan)} to build ({MAX_PDF_PER_RUN} per run)")
     for _path, relative, reason, _sha in plan:
         print(f"  {reason}: {relative}")
-    state = register_pdf.load_state().get("files", {})
-    new = [
-        path.relative_to(ROOT).as_posix() for path in pdf_source_files()
-        if path.parent.name not in CATALOG_SKIP
-        and not state.get(path.relative_to(ROOT).as_posix(), {}).get("telegram_posted")
-    ]
-    print(f"channel: {len(new)} new review(s) would be posted after their PDF is built")
+    state = register_pdf.load_state()
+    files = state.get("files", {})
+    seed_preview = register_pdf.seed_announce_baseline(source_pairs(), save=False)
+    if not seed_preview["already"]:
+        print(f"baseline: first run would silently accept {len(seed_preview['seeded'])} "
+              "existing VVT/VTS/COMPANIES page(s); none of them would be announced as new")
+    new = []
+    for path in pdf_source_files():
+        relative = path.relative_to(ROOT).as_posix()
+        if files.get(relative, {}).get("telegram_posted"):
+            continue
+        if not seed_preview["already"] and register_pdf.is_catalog_section(relative):
+            continue
+        new.append(relative)
+    print(f"channel: {len(new)} new page(s) would be posted after their PDF is built")
     for relative in new:
         print(f"  {relative}")
+    preview = register_pdf.detect_updates(
+        source_pairs(), mass_limit=MASS_UPDATE_LIMIT, announce_catalogs=ANNOUNCE_CATALOG_UPDATES, save=False,
+    )
+    # The real run seeds catalog pages first, so they would not produce «Обновлено» posts
+    # on that first run even if detect_updates (on the unsaved current state) flags them.
+    flagged = list(preview["flagged"])
+    if not seed_preview["already"]:
+        flagged = [r for r in flagged if not register_pdf.is_catalog_section(r)]
+    print(f"updates: {len(preview['seeded'])} page(s) would get a silent baseline (first run of this version)")
+    if preview["mass"]:
+        print(f"updates: {len(preview['mass_pages'])} pages changed at once, would be treated as a site-wide edit (no posts)")
+    else:
+        print(f"updates: {len(flagged)} «Обновлено» post(s) would be queued")
+        for relative in flagged:
+            print(f"  {relative}")
     print(f"git: the Gate does not commit or push (option A)")
 
 
