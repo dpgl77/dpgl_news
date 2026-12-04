@@ -69,108 +69,15 @@ figure{margin:14px 0}figure img{width:100%;border-radius:8px}figcaption{font-siz
 .ref{border-left:5px solid #0b1f3a;background:#f5f7fb;padding:12px 16px;margin:14px 0;border-radius:6px}.ref h4{margin:0 0 8px;color:#0b1f3a}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid figure{margin:0}
 .meta{font-size:13px;color:#666}.note{font-size:13px;color:#8b0000}footer ol{font-size:13px;word-break:break-all}a{color:#0b4a8b}
-.tall{max-width:400px;margin:14px auto}.hdr{display:block;width:100%;max-height:420px;object-fit:cover;object-position:center 30%}</style><!--protect-v1-->
-<style id="protect-css">
-html,body,*{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
-img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:none!important}
-@media print{html,body{display:none!important;visibility:hidden!important}}
-</style>
-<script id="protect-js">
-(function(){
- var stop=function(e){e.preventDefault();e.stopPropagation();return false;};
- ['copy','cut','paste','contextmenu','selectstart','dragstart','beforeprint'].forEach(function(t){document.addEventListener(t,stop,true);});
- document.addEventListener('keydown',function(e){
-  var k=(e.key||'').toLowerCase(), m=e.ctrlKey||e.metaKey;
-  if((m&&['c','x','a','p','s','u'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>=0)||k==='f12'||k==='printscreen'){return stop(e);}
- },true);
- window.print=function(){};
-})();
-</script>
-<style id="site-header-v1">
-/* site-wide header, same as news_letter/index.html. The title bar stays put. */
-header.top{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff;padding:16px 20px 14px}
-header.top .top-inner{max-width:42rem;margin:0 auto}
-header.top .brand{margin:0 0 2px;letter-spacing:.14em;font-size:11px;font-weight:700}
-header.top h1{margin:0;font-size:26px;font-weight:700;line-height:1.25}
-header.top .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header.top .title-row h1{flex:1 1 auto;min-width:0}
-header.top a.back{flex:0 0 auto;background:#fff;color:#0b1f3a;border-radius:6px;padding:6px 14px;font-size:15px;font-weight:700;text-decoration:none;line-height:1.2}
-header.top a.back:hover{background:#eef1f5}
-header.top a.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
-header.top .meta{margin-top:6px}
-.hero{margin:0}
-.hero img{width:100%;max-height:460px;object-fit:cover;display:block}
-#dpgl-guard:empty{display:none}
-body.is-index header.top .top-inner{max-width:72rem}
-@media (max-width:640px){header.top h1{font-size:20px}}
-@media print{header.top{position:static}header.top a.back{display:none}}
-</style>
-<style id="site-emblem-2b2">
-header.top{border-bottom:2px solid #c69b4b}
-header.top .brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
-header.top a.emblem{flex:0 0 auto;display:block;line-height:0;border-radius:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(198,155,75,.4))}
-header.top a.emblem:focus-visible{outline:2px solid #c69b4b;outline-offset:3px}
-header.top a.emblem img{display:block;height:52px;width:auto}
-header.top .brand-text{flex:1 1 auto;min-width:0}
-@media (max-width:640px){header.top .brand-lockup{gap:10px}header.top a.emblem img{height:40px}header.top .brand-lockup:has(.meta){align-items:flex-start}header.top .brand-lockup:has(.meta) a.emblem{margin-top:2px}}
-</style>
+.tall{max-width:400px;margin:14px auto}.hdr{display:block;width:100%;max-height:420px;object-fit:cover;object-position:center 30%}</style><!--dpgl-layout:v1 kind=page-->
+<link rel="stylesheet" href="../../assets/site.css?v=1" data-dpgl="css">
+<link rel="stylesheet" href="../../assets/protect.css?v=1" data-dpgl="live">
+<script src="../../assets/protect.js?v=1" data-dpgl="live"></script>
+<script src="../../assets/site.js?v=1" defer data-dpgl="live"></script>
+<!--/dpgl-layout-->
 <link rel="icon" href="https://dpgl77.github.io/dpgl_news/favicon.ico" sizes="any">
-<style id="dpgl-col">
-/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
-:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
-@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
-body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
-body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
-body header .t{max-width:var(--dpgl-col)!important}
-#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
-.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
-.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
-.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
-.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
-@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
-</style>
-<style id="dpgl-uni">
-/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
-body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
-body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
-body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
-body header.top .meta a{color:#fff}
-.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
-.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
-.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
-.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
-.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
-#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
-#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
-.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
-@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
-@media print{body header.top{position:static!important}}
-</style>
-<script id="dpgl-back">
-(function(){
- function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
- document.addEventListener('click',function(e){
-  var a=e.target&&e.target.closest?e.target.closest('a'):null;
-  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  if(a.classList.contains('back')&&a.closest('header.top')){
-   if(same()&&history.length>1){e.preventDefault();history.back();}
-   return;
-  }
-  var h=a.getAttribute('href');
-  if(h&&h.length>1&&h.charAt(0)==='#'){
-   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
-   var t=document.getElementById(id);
-   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
-  }
- },false);
-})();
-</script>
 </head><body>
-<header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>Новости ВПК Турции — 16 ноября 2026</h1><a class="back" href="../index.html">Назад</a></div><div class="meta">Обзор событий по публикациям официальных аккаунтов турецких оборонных компаний в X (с 23:00 15.11 до 23:00 16.11.2026 по Анкаре)</div></div></div></div></header><div class="wrap">
+<!--dpgl:header--><header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>Новости ВПК Турции — 16 ноября 2026</h1><a class="back" href="../index.html">Назад</a></div><div class="meta">Обзор событий по публикациям официальных аккаунтов турецких оборонных компаний в X (с 23:00 15.11 до 23:00 16.11.2026 по Анкаре)</div></div></div></div></header><!--/dpgl:header--><div class="wrap">
 
 <section><h2>STM представит решения в области управления войсками и поддержки принятия решений на NATO EDGE 2026 в Измире (17–19 ноября)</h2>
 <p class="meta">STM, 16.11.2026, 14:00 (по Анкаре) · <a href="https://x.com/STMDefence/status/2122283782220705822" target="_blank" rel="noopener noreferrer">пост в X</a> (видео)</p>
@@ -214,4 +121,4 @@ body header.top .meta a{color:#fff}
 
 <p><b>Значение.</b> Для STM NATO EDGE — профильная площадка: именно NCIA является заказчиком её наиболее заметных натовских программ (INTEL-FS2, INT-CORE), а заявленные темы конференции — C2, данные и ИИ, киберзащита — совпадают с «программной» частью портфеля компании. Проведение мероприятия в Турции и формат с предзакупочными семинарами дают STM возможность заявить о себе в новых конкурсах NCIA, в том числе в связи с ожидаемым завершением INTEL-FS2 (<i>оценка</i>). Показ рядом с C2-решениями противодронового перехватчика TUNGA-X и роевых морских беспилотников отражает стремление позиционировать компанию как поставщика не только программных систем, но и автономных средств для союзников. О подписании новых соглашений в рамках NATO EDGE 2026 на момент публикации не сообщалось.</p>
 <p class="meta">Источники: <a href="https://x.com/STMDefence/status/2122283782220705822" target="_blank" rel="noopener noreferrer">STM / X (16.11.2026)</a>, <a href="https://www.stm.com.tr/en/news/stm-showcase-advanced-defence-technologies-six-international-exhibitions" target="_blank" rel="noopener noreferrer">STM — пресс-релиз о шести выставках (26.10.2026)</a>, <a href="https://defensehere.com/tr/stm-4-kitada-6-uluslararasi-savunma-fuarina-katilacak/" target="_blank" rel="noopener noreferrer">Defensehere</a>, <a href="https://www.natoedge.nato.int/event/14e84c3e-cf67-42ff-8bb2-07d6e2c96f33/home" target="_blank" rel="noopener noreferrer">NATO Edge 26 (официальный сайт)</a>, <a href="https://www.ncia.nato.int/newsroom/news/save-the-date-nato-edge-26" target="_blank" rel="noopener noreferrer">NCIA — Save the date: NATO Edge 26 (10.09.2025)</a>, <a href="https://www.ncia.nato.int/newsroom/events/past-conferences" target="_blank" rel="noopener noreferrer">NCIA — прошлые конференции</a>, <a href="https://www.mindev.gov.gr/wp-content/uploads/2026/04/NATO-Edge-26-Factsheet.pdf" target="_blank" rel="noopener noreferrer">NATO Edge 26 — факт-лист (PDF)</a>, <a href="https://envantermedya.com/en/en-nato-edge-2026-izmir-284-technology-firms/" target="_blank" rel="noopener noreferrer">Envanter Medya (12.11.2026)</a>, <a href="https://lc.nato.int/about-us" target="_blank" rel="noopener noreferrer">NATO LANDCOM</a>, <a href="https://www.stm.com.tr/tr/hakkimizda" target="_blank" rel="noopener noreferrer">STM — о компании</a>, <a href="https://centreforaviation.com/data/profiles/suppliers/savunma-teknolojileri-muhendislik-ve-ticaret-a-stm" target="_blank" rel="noopener noreferrer">CAPA — профиль STM</a>, <a href="https://www.stm.com.tr/en/nato-intel-fs2-project" target="_blank" rel="noopener noreferrer">STM — проект INTEL-FS2</a>, <a href="https://www.stm.com.tr/en/news/stm-carry-out-technological-transformation-natos-intelligence-infrastructure" target="_blank" rel="noopener noreferrer">STM — контракты INTEL-FS2</a>, <a href="https://www.defensenews.com/industry/2023/02/01/turkeys-stm-to-modernize-natos-intelligence-infrastructure/" target="_blank" rel="noopener noreferrer">Defense News (01.02.2023)</a>, <a href="https://www.mindev.gov.gr/wp-content/uploads/2020/08/NOI-IFB-CO-14873-INTELFS2.pdf" target="_blank" rel="noopener noreferrer">NCIA — уведомление о торгах IFB-CO-14873-INTELFS2 (PDF)</a>, <a href="https://www.stm.com.tr/en/press-releases/stm-continues-develop-int-core-software-enable-information-flow-within-nato" target="_blank" rel="noopener noreferrer">STM — INT-CORE (17.03.2026)</a>, <a href="https://www.stm.com.tr/en/news/stm-showcases-its-command-and-control-capabilities-nato-edge" target="_blank" rel="noopener noreferrer">STM — NATO Edge 24 (28.11.2024)</a>, <a href="https://www.stm.com.tr/tr/siber-fuzyon-merkezi" target="_blank" rel="noopener noreferrer">STM — Центр киберфузии</a>, <a href="https://www.stm.com.tr/tr/haberler/stmnin-siber-guvenlik-uzmanlari-nato-tatbikatinda-yeteneklerini-sergiledi" target="_blank" rel="noopener noreferrer">STM — Locked Shields 2024</a>, <a href="https://www.stm.com.tr/en/tunga-x-954" target="_blank" rel="noopener noreferrer">STM — TUNGA-X</a>, <a href="https://www.stm.com.tr/en/stm-yaktu" target="_blank" rel="noopener noreferrer">STM — YAKTU</a>, <a href="https://www.stm.com.tr/en/stm-neta-300-en" target="_blank" rel="noopener noreferrer">STM — NETA 300</a>, <a href="https://www.stm.com.tr/en/news/stms-autonomous-underwater-vehicle-neta-300-captures-images-sunken-tank" target="_blank" rel="noopener noreferrer">STM — NETA 300 и затонувший танк (11.11.2026)</a></p></section>
-</div><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_73242ee15b8c0e3c3a86">Скачать PDF</a></p></body></html>
+</div><!--dpgl:pdf--><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_73242ee15b8c0e3c3a86" target="_blank" rel="noopener noreferrer">Скачать PDF</a></p><!--/dpgl:pdf--></body></html>

@@ -65,110 +65,16 @@ figure{margin:14px 0}figure img{width:100%;border-radius:8px}figcaption{font-siz
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid figure{margin:0}
 .meta{font-size:13px;color:#666}.note{font-size:13px;color:#8b0000}footer ol{font-size:13px;word-break:break-all}a{color:#0b4a8b}
 .tall{max-width:400px;margin:14px auto}</style>
-<style id="site-header-v1">
-/* site-wide header, same as news_letter/index.html. The title bar stays put. */
-header.top{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff;padding:16px 20px 14px}
-header.top .top-inner{max-width:42rem;margin:0 auto}
-header.top .brand{margin:0 0 2px;letter-spacing:.14em;font-size:11px;font-weight:700}
-header.top h1{margin:0;font-size:26px;font-weight:700;line-height:1.25}
-header.top .title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header.top .title-row h1{flex:1 1 auto;min-width:0}
-header.top a.back{flex:0 0 auto;background:#fff;color:#0b1f3a;border-radius:6px;padding:6px 14px;font-size:15px;font-weight:700;text-decoration:none;line-height:1.2}
-header.top a.back:hover{background:#eef1f5}
-header.top a.back:focus-visible{outline:2px solid #fff;outline-offset:2px}
-header.top .meta{margin-top:6px}
-.hero{margin:0}
-.hero img{width:100%;max-height:460px;object-fit:cover;display:block}
-#dpgl-guard:empty{display:none}
-body.is-index header.top .top-inner{max-width:72rem}
-@media (max-width:640px){header.top h1{font-size:20px}}
-@media print{header.top{position:static}header.top a.back{display:none}}
-section,h2,h3{scroll-margin-top:7.5rem}
-</style>
-<!--protect-v1-->
-<style id="protect-css">
-html,body,*{-webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
-img{pointer-events:none!important;-webkit-user-drag:none!important;user-drag:none!important}
-@media print{html,body{display:none!important;visibility:hidden!important}}
-</style>
-<script id="protect-js">
-(function(){
- var stop=function(e){e.preventDefault();e.stopPropagation();return false;};
- ['copy','cut','paste','contextmenu','selectstart','dragstart','beforeprint'].forEach(function(t){document.addEventListener(t,stop,true);});
- document.addEventListener('keydown',function(e){
-  var k=(e.key||'').toLowerCase(), m=e.ctrlKey||e.metaKey;
-  if((m&&['c','x','a','p','s','u'].indexOf(k)>=0)||(m&&e.shiftKey&&['i','j','c'].indexOf(k)>=0)||k==='f12'||k==='printscreen'){return stop(e);}
- },true);
- window.print=function(){};
-})();
-</script>
-<style id="site-emblem-2b2">
-header.top{border-bottom:2px solid #c69b4b}
-header.top .brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
-header.top a.emblem{flex:0 0 auto;display:block;line-height:0;border-radius:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(198,155,75,.4))}
-header.top a.emblem:focus-visible{outline:2px solid #c69b4b;outline-offset:3px}
-header.top a.emblem img{display:block;height:52px;width:auto}
-header.top .brand-text{flex:1 1 auto;min-width:0}
-@media (max-width:640px){header.top .brand-lockup{gap:10px}header.top a.emblem img{height:40px}header.top .brand-lockup:has(.meta){align-items:flex-start}header.top .brand-lockup:has(.meta) a.emblem{margin-top:2px}}
-</style>
+<!--dpgl-layout:v1 kind=page-->
+<link rel="stylesheet" href="../../assets/site.css?v=1" data-dpgl="css">
+<link rel="stylesheet" href="../../assets/protect.css?v=1" data-dpgl="live">
+<script src="../../assets/protect.js?v=1" data-dpgl="live"></script>
+<script src="../../assets/site.js?v=1" defer data-dpgl="live"></script>
+<!--/dpgl-layout-->
 <link rel="icon" href="https://dpgl77.github.io/dpgl_news/favicon.ico" sizes="any">
-<style id="dpgl-col">
-/* dpgl-col v1: one content column site-wide = the card of the first tab on the home page (1400px - 2x16px); running text inside a card is capped at --dpgl-measure for readability. Change only in tools/page_width.py */
-:root{--dpgl-col:1368px;--dpgl-measure:64rem;--dpgl-gut:16px;--dpgl-pad:12px}
-@media (max-width:640px){:root{--dpgl-gut:8px;--dpgl-pad:4px}}
-body .wrap{box-sizing:border-box!important;width:100%!important;max-width:calc(var(--dpgl-col) + 2*var(--dpgl-gut))!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body header.top{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body header.top .top-inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
-body nav.crumb{padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important}
-body nav.crumb .inner{box-sizing:border-box!important;width:100%!important;max-width:var(--dpgl-col)!important;margin-left:auto!important;margin-right:auto!important;padding-left:var(--dpgl-pad)!important;padding-right:var(--dpgl-pad)!important}
-body header .t{max-width:var(--dpgl-col)!important}
-#dpgl-pdf-link{max-width:var(--dpgl-col)!important;padding-left:var(--dpgl-gut)!important;padding-right:var(--dpgl-gut)!important;box-sizing:content-box!important}
-.wrap :where(p,li,figcaption,blockquote,h2,h3,h4,footer){overflow-wrap:anywhere}
-.wrap :where(p,li,figcaption,blockquote,footer) a{overflow-wrap:anywhere}
-.wrap section>:where(p,ul,ol,blockquote){max-width:var(--dpgl-measure)!important}
-.wrap section>figure:not(.tall){max-width:var(--dpgl-measure)}
-@media (max-width:640px){.wrap :is(section,.ref)>table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
-</style>
-<style id="dpgl-uni">
-/* dpgl-uni v1: one template for all pages (header, card, headings, TOC, links, footer, PDF link). Change only in tools/page_unify.py */
-body{font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.55;color:#1d2433}
-body header.top{position:sticky!important;top:0!important;z-index:40!important;border-bottom:2px solid #c69b4b!important;background:linear-gradient(135deg,#0b1f3a,#8b0000);color:#fff}
-body header.top .meta{margin-top:6px;font-size:14px;line-height:1.45;color:#fff;opacity:.95}
-body header.top .meta a{color:#fff}
-.wrap>section:not([data-panel]){background:#fff;border-radius:12px;padding:22px 26px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.wrap section h2{color:#8b0000;font-size:20px;font-weight:700;line-height:1.3;margin-top:0}
-.wrap section h3{color:#0b1f3a;font-size:18px;font-weight:700;line-height:1.3;margin:18px 0 6px}
-.wrap .toc,.wrap nav.toc{background:#fff!important;border-radius:12px!important;padding:16px 22px!important;margin:18px 0!important;box-shadow:0 2px 10px rgba(0,0,0,.06)!important}
-.wrap :is(p,li,td,th,dd,figcaption,blockquote,footer) a:not([class]){color:#0b4a8b}
-.wrap footer,.wrap footer ol{font-size:14px;line-height:1.5}
-#dpgl-pdf-link{margin-top:24px!important;margin-bottom:24px!important;font:16px/1.4 "Segoe UI",Roboto,Arial,sans-serif!important}
-#dpgl-pdf-link a{display:inline-flex;align-items:center;min-height:44px;color:#0b4a8b;font-weight:600;text-decoration:underline}
-.to-top,a.totop,.site-nav,nav.crumb{display:none!important}
-@media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
-@media print{body header.top{position:static!important}}
-</style>
-<script id="dpgl-back">
-(function(){
- function same(){try{return !!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){return false}}
- document.addEventListener('click',function(e){
-  var a=e.target&&e.target.closest?e.target.closest('a'):null;
-  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  if(a.classList.contains('back')&&a.closest('header.top')){
-   if(same()&&history.length>1){e.preventDefault();history.back();}
-   return;
-  }
-  var h=a.getAttribute('href');
-  if(h&&h.length>1&&h.charAt(0)==='#'){
-   var id;try{id=decodeURIComponent(h.slice(1))}catch(x){id=h.slice(1)}
-   var t=document.getElementById(id);
-   if(t||id==='top'){e.preventDefault();if(t&&id!=='top')t.scrollIntoView();else window.scrollTo(0,0);try{history.replaceState(history.state,'',h)}catch(x){}}
-  }
- },false);
-})();
-</script>
 </head><body>
-<header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>Новости ВПК Турции — 24 ноября 2026</h1><a class="back" href="../index.html">Назад</a></div>
-<div class="meta">Обзор событий по публикациям официальных аккаунтов турецких оборонных ведомств и компаний в X и LinkedIn (с 20:05 23.11 до 20:05 24.11.2026 по Анкаре)</div></div></div></div></header><div class="wrap">
+<!--dpgl:header--><header class="top"><div class="top-inner"><div class="brand-lockup"><a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную"><img src="../../img/dpgl77-shield.png" alt="" width="118" height="160"></a><div class="brand-text"><p class="brand">DPGL NEWS</p><div class="title-row"><h1>Новости ВПК Турции — 24 ноября 2026</h1><a class="back" href="../index.html">Назад</a></div>
+<div class="meta">Обзор событий по публикациям официальных аккаунтов турецких оборонных ведомств и компаний в X и LinkedIn (с 20:05 23.11 до 20:05 24.11.2026 по Анкаре)</div></div></div></div></header><!--/dpgl:header--><div class="wrap">
 
 <section><h2>Турция и Гватемала подписали соглашение о сотрудничестве в оборонной промышленности</h2>
 <p class="meta">24.11.2026, 18:25 (по Анкаре) · <a href="https://x.com/i/status/2125249493498994974" target="_blank" rel="noopener noreferrer">публикация УОП в X</a> · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7531016028689063937/" target="_blank" rel="noopener noreferrer">публикация УОП в LinkedIn</a> (две фотографии)</p>
@@ -206,4 +112,4 @@ body header.top .meta a{color:#fff}
 <li><a href="https://www.navalnews.com/naval-news/2024/06/aselsans-gokdeniz-ciws-onboard-philippine-navys-new-corvette/" target="_blank" rel="noopener noreferrer">Naval News: Aselsan's Gökdeniz CIWS onboard Philippine Navy's new corvette (27.06.2024)</a></li>
 <li><a href="https://www.turdef.com/article/aselsan-exports-81-mm-alkar-and-goekdeniz-ciws-to-east-europe" target="_blank" rel="noopener noreferrer">TURDEF: ASELSAN Exports 81 mm ALKAR and GÖKDENİZ CIWS to East Europe (15.05.2025)</a></li>
 </ol></section></footer></div>
-<p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_9cc2ce9185a00f072ac7">Скачать PDF</a></p></body></html>
+<!--dpgl:pdf--><p id="dpgl-pdf-link" style="max-width:900px;margin:24px auto;padding:0 16px;font-family:Segoe UI,Roboto,Arial,sans-serif;font-size:16px;line-height:1.4"><a href="https://t.me/dpgl77_bot?start=nl_9cc2ce9185a00f072ac7" target="_blank" rel="noopener noreferrer">Скачать PDF</a></p><!--/dpgl:pdf--></body></html>
