@@ -211,6 +211,45 @@ def content_fingerprint(raw):
     return hashlib.sha256(content_text(raw).encode("utf-8")).hexdigest()
 
 
+# ---------------------------------------------------------------- PDF source fingerprint
+# 04.12.2026 (t225u): block layout. Shared CSS/JS moved to /assets, the header and the PDF
+# block got <!--dpgl:…--> markers. Such a migration changes the bytes of every page but not
+# what the PDF shows, so the PDF is NOT rebuilt: the Gate accepts the new byte hash silently
+# when this fingerprint is unchanged, and rebuilds only when the page source itself changed.
+# The fingerprint keeps the body markup (text, tables, images, links) and the <title>; it
+# drops comments, <script>, <style>, <noscript>, <link>, the «Скачать PDF» block and the guard
+# blocks, and normalises whitespace. CSS-only edits therefore never rebuild a PDF; to force a
+# rebuild of every PDF change PDF_BUILD_SALT in publish_catalog.py (it is part of the hash).
+_PDF_DROP_BLOCKS = (
+    re.compile(r"<!--.*?-->", re.S),
+    re.compile(r"<script\b.*?</script>", re.S | re.I),
+    re.compile(r"<style\b.*?</style>", re.S | re.I),
+    re.compile(r"<noscript\b.*?</noscript>", re.S | re.I),
+    re.compile(r"<link\b[^>]*>", re.I),
+    re.compile(r'<p id="dpgl-pdf-link"[^>]*>.*?</p>', re.S),
+    re.compile(r'<div id="dpgl-guard">.*?</div>', re.S),
+    re.compile(r'<div id="dpgl-print-only">.*?</div>', re.S),
+)
+
+
+def pdf_source_text(raw):
+    """What the PDF is made of: <title> + body markup without presentation-only parts."""
+    title = re.search(r"<title>(.*?)</title>", raw, re.S | re.I)
+    body = re.search(r"<body\b[^>]*>(.*)</body>", raw, re.S | re.I)
+    chunk = body.group(1) if body else raw
+    for pattern in _PDF_DROP_BLOCKS:
+        chunk = pattern.sub(" ", chunk)
+    chunk = re.sub(r"\s+", " ", chunk)
+    chunk = re.sub(r">\s+<", "><", chunk).strip()
+    return (title.group(1).strip() if title else "") + "\n" + chunk
+
+
+def pdf_source_fingerprint(raw, salt=b""):
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", "replace")
+    return hashlib.sha256(salt + pdf_source_text(raw).encode("utf-8")).hexdigest()
+
+
 def pairs():
     found = []
     if not PDF_ROOT.exists():

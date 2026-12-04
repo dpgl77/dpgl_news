@@ -20,6 +20,14 @@ anything in the repo. On every run it:
 The «Скачать PDF» link, page headers, news_letter/index.html and sitemap.xml
 are now put by the assistant before publishing.
 
+04.12.2026 (t225u, block layout): pages may link shared CSS from /assets
+(<link data-dpgl="css">); printable_html() puts that CSS inline and drops
+live-only tags (data-dpgl="live": protect.css/js, site.js). A PDF is rebuilt
+only when the page source changed (pdf_source_sha: body markup + title);
+byte-only changes (layout migration, styles, Metrika, protect, asset links)
+are accepted silently and the existing PDF is kept. Old self-contained pages
+work exactly as before.
+
 Dry run (writes nothing; only `git fetch` updates remote refs):
     python publish_catalog.py --dry-run
 """
@@ -192,6 +200,38 @@ def html_sha256(path):
     return hashlib.sha256(PDF_BUILD_SALT + path.read_bytes()).hexdigest()
 
 
+def pdf_source_sha(raw):
+    """Fingerprint of what the PDF shows (register_pdf.pdf_source_fingerprint, salted)."""
+    return register_pdf.pdf_source_fingerprint(raw, PDF_BUILD_SALT)
+
+
+def fingerprint_from_history(relative, known_sha, limit=30):
+    """pdf_source_sha of the committed version whose byte hash is known_sha (or None).
+
+    Used once per page when catalog.json has no pdf_source_sha yet (pages that changed before
+    this version of the Gate ever saw them unchanged). CRLF checkouts are tried too."""
+    repo_path = f"news_letter/{relative}"
+    try:
+        log = subprocess.run(["git", "log", "--format=%H", "-n", str(limit), "--", repo_path],
+                             cwd=REPO, capture_output=True, text=True, check=False)
+    except OSError:
+        return None
+    if log.returncode != 0 or not isinstance(log.stdout, str):
+        return None
+    for commit in log.stdout.split():
+        blob = subprocess.run(["git", "show", f"{commit}:{repo_path}"], cwd=REPO, capture_output=True, check=False)
+        if blob.returncode != 0 or not isinstance(blob.stdout, bytes):
+            continue
+        data = blob.stdout
+        variants = [data]
+        if b"\r\n" not in data:
+            variants.append(data.replace(b"\n", b"\r\n"))
+        for v in variants:
+            if hashlib.sha256(PDF_BUILD_SALT + v).hexdigest() == known_sha:
+                return pdf_source_sha(v)
+    return None
+
+
 # ---------------------------------------------------------------- PDF
 _EMBLEM_SRC_RE = re.compile(
     r'(?P<pre>src\s*=\s*["\'])(?P<path>[^"\']*img/dpgl77-shield(?:-large)?\.png)(?P<post>["\'])',
@@ -246,7 +286,42 @@ def inline_site_emblem(raw):
     return raw
 
 
-def printable_html(raw):
+_LAYOUT_CSS_RE = re.compile(r'<link rel="stylesheet" href="([^"]+)" data-dpgl="css">')
+_LAYOUT_LIVE_RE = re.compile(
+    r'<link rel="stylesheet" href="[^"]+" data-dpgl="live">\s*'
+    r'|<script src="[^"]+"(?: defer)? data-dpgl="live"></script>\s*'
+)
+
+
+def layout_asset_path(href, source):
+    """File of a /assets stylesheet linked from source (query string ?v=… ignored)."""
+    clean = urllib.parse.unquote(href.split("?", 1)[0].split("#", 1)[0])
+    candidates = []
+    if source is not None:
+        candidates.append((Path(source).parent / clean).resolve())
+    candidates.append(REPO / "assets" / Path(clean).name)
+    for path in candidates:
+        if path.is_file():
+            return path
+    return None
+
+
+def inline_layout_assets(raw, source=None):
+    """Block layout pages (04.12.2026): put /assets CSS inline (the temp print file lives in
+    _private/pdf/, where ../../assets/ does not resolve) and drop live-only tags
+    (protect.css/js, site.js). Raises FileNotFoundError when a stylesheet is missing,
+    so a PDF is never built without its styles. Pages without data-dpgl tags are unchanged."""
+    def css(match):
+        path = layout_asset_path(match.group(1), source)
+        if path is None:
+            raise FileNotFoundError(f"layout stylesheet not found: {match.group(1)}")
+        return "<style>" + path.read_text(encoding="utf-8") + "</style>"
+    raw = _LAYOUT_CSS_RE.sub(css, raw)
+    return _LAYOUT_LIVE_RE.sub("", raw)
+
+
+def printable_html(raw, source=None):
+    raw = inline_layout_assets(raw, source)
     raw = inline_site_emblem(raw)
     # Drop the live-site Metrika tag: headless print must not fetch mc.yandex.ru.
     raw = re.sub(
@@ -283,30 +358,69 @@ def printable_html(raw):
     return raw.replace("</head>", extra + "</head>", 1)
 
 
-def pdf_plan():
-    """List of (path, relative, reason, sha) that need a PDF build, in build order."""
-    state = register_pdf.load_state().get("files", {})
-    missing, changed, unhashed = [], [], []
+def classify_pdf_sources(save=True):
+    """Decide which PDFs to build. Returns {"plan": [(path, relative, reason, sha)], "adopted": [...],
+    "seeded": [...]}.
+
+    04.12.2026 (t225u): a page whose bytes changed but whose PDF source fingerprint did not
+    (block-layout migration, Metrika, protect, styles, asset links, PDF block markup) is
+    «adopted»: the new byte hash is stored and the existing PDF is kept. A page whose bytes
+    did not change gets its fingerprint stored silently («seeded»). With save=False nothing
+    is written (dry run)."""
+    state = register_pdf.load_state()
+    files = state.setdefault("files", {})
+    missing, changed, unhashed, adopted, seeded = [], [], [], [], []
     for path in pdf_source_files():
         relative = path.relative_to(ROOT).as_posix()
         destination = PDF_ROOT / Path(relative).with_suffix(".pdf")
         sha = html_sha256(path)
-        known = state.get(relative, {}).get("html_sha256")
+        record = files.get(relative, {})
+        known = record.get("html_sha256")
         if not destination.exists() or destination.stat().st_size <= 1000:
             missing.append((path, relative, "new", sha))
-        elif known is None:
+            continue
+        if known is None:
             age = path.stat().st_mtime - destination.stat().st_mtime
             unhashed.append((age, (path, relative, "no hash yet", sha)))
-        elif known != sha:
+            continue
+        if known == sha:
+            if not record.get("pdf_source_sha"):
+                files.setdefault(relative, {})["pdf_source_sha"] = pdf_source_sha(path.read_bytes())
+                seeded.append(relative)
+            continue
+        current = pdf_source_sha(path.read_bytes())
+        base = record.get("pdf_source_sha") or fingerprint_from_history(relative, known)
+        if base and base == current:
+            rec = files.setdefault(relative, {})
+            rec["html_sha256"] = sha
+            rec["pdf_source_sha"] = current
+            adopted.append(relative)
+        else:
             changed.append((path, relative, "page changed", sha))
+    if save and (adopted or seeded):
+        register_pdf.save_state(state)
     unhashed.sort(key=lambda item: item[0], reverse=True)  # HTML newer than PDF first
-    return missing + changed + [item for _, item in unhashed]
+    return {"plan": missing + changed + [item for _, item in unhashed], "adopted": adopted, "seeded": seeded}
 
 
-def remember_hash(relative, sha):
+def pdf_plan():
+    """List of (path, relative, reason, sha) that need a PDF build, in build order."""
+    result = classify_pdf_sources(save=True)
+    if result["adopted"]:
+        print(f"pdf: {len(result['adopted'])} page(s) changed only in layout/styles, "
+              "new hash accepted, PDF kept (no rebuild)")
+    if result["seeded"]:
+        print(f"pdf: source fingerprint stored silently for {len(result['seeded'])} page(s)")
+    return result["plan"]
+
+
+def remember_hash(relative, sha, source_sha=None):
     state = register_pdf.load_state()
     files = state.setdefault("files", {})
-    files.setdefault(relative, {})["html_sha256"] = sha
+    record = files.setdefault(relative, {})
+    record["html_sha256"] = sha
+    if source_sha:
+        record["pdf_source_sha"] = source_sha
     register_pdf.save_state(state)
 
 
@@ -325,7 +439,14 @@ def build_pdfs():
         temp_pdf = destination.with_suffix(".tmp.pdf")
         profile = Path(tempfile.mkdtemp(prefix="dpgl-pdf-"))
         temp_html = destination.with_suffix(".print.html")
-        temp_html.write_text(printable_html(path.read_text(encoding="utf-8")), encoding="utf-8")
+        raw_source = path.read_text(encoding="utf-8")
+        try:
+            temp_html.write_text(printable_html(raw_source, path), encoding="utf-8")
+        except FileNotFoundError as error:
+            print(f"pdf skipped: {relative}: {error}")
+            shutil.rmtree(profile, ignore_errors=True)
+            continue
+        source_sha = pdf_source_sha(path.read_bytes())
         if temp_pdf.exists():
             temp_pdf.unlink()
         command = [
@@ -353,7 +474,7 @@ def build_pdfs():
         if temp_pdf.exists() and temp_pdf.stat().st_size > 1000:
             # The old PDF stays in place until the new one is ready.
             os.replace(temp_pdf, destination)
-            remember_hash(relative, sha)
+            remember_hash(relative, sha, source_sha)
             built.append(relative)
             print(f"pdf ({reason}): {relative}")
         else:
@@ -520,10 +641,17 @@ def dry_run():
     print("DRY RUN: nothing is written, built, posted or committed")
     sync_repo(dry_run=True)
     print("note: the list below is for the current local files; a real run resets them to origin/main first")
-    plan = pdf_plan()
+    classified = classify_pdf_sources(save=False)
+    plan = classified["plan"]
     print(f"pdf: {len(plan)} to build ({MAX_PDF_PER_RUN} per run)")
     for _path, relative, reason, _sha in plan:
         print(f"  {reason}: {relative}")
+    print(f"pdf: {len(classified['adopted'])} page(s) changed only in layout/styles: "
+          "new hash would be accepted, PDF kept (no rebuild)")
+    for relative in classified["adopted"]:
+        print(f"  layout only: {relative}")
+    if classified["seeded"]:
+        print(f"pdf: source fingerprint would be stored silently for {len(classified['seeded'])} unchanged page(s)")
     state = register_pdf.load_state()
     files = state.get("files", {})
     seed_preview = register_pdf.seed_announce_baseline(source_pairs(), save=False)

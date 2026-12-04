@@ -197,7 +197,28 @@ class FlowTests(Base):
         with patch.object(self.pub, "build_pdfs", spy):
             self.page.write_text(sample_page(1).replace("114715666", "1").replace("var a=1;", "var a=3;"), encoding="utf-8")
             self.run_gate()
-        self.assertEqual(built, ["Articles/rev_1.html"])  # PDF rebuilt (HTML hash changed)
+        # 04.12.2026 (t225u): Metrika/script changes do not touch the PDF source:
+        # the new hash is accepted, the old PDF is kept, nothing is posted.
+        self.assertEqual(built, [])
+        self.assertEqual(self.sent, [])
+        record = self.state()["Articles/rev_1.html"]
+        self.assertEqual(record["html_sha256"], self.pub.html_sha256(self.page))
+
+    def test_markup_change_without_text_rebuilds_pdf_but_no_post(self):
+        self.run_gate()
+        self.sent.clear()
+        built = []
+        orig = self.pub.build_pdfs
+
+        def spy():
+            result = orig()
+            built.extend(result)
+            return result
+
+        with patch.object(self.pub, "build_pdfs", spy):
+            self.page.write_text(sample_page(1).replace("<p>Второй абзац.</p>", '<p class="lead">Второй абзац.</p>'), encoding="utf-8")
+            self.run_gate()
+        self.assertEqual(built, ["Articles/rev_1.html"])  # what the PDF shows may differ: rebuild
         self.assertEqual(self.sent, [])
 
     def test_failed_send_is_retried_without_duplicates(self):
@@ -343,6 +364,134 @@ class FlowTests(Base):
         self.page.write_text(sample_page(1).replace("Второй абзац.", "Новое"), encoding="utf-8")
         self.pub.dry_run()
         self.assertEqual(before, (self.root / "_private" / "catalog.json").read_text(encoding="utf-8"))
+
+
+LAYOUT = """<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Тест {n} — DPGL NEWS</title>
+<!--dpgl-layout:v1 kind=vts-->
+<link rel="stylesheet" href="../../assets/vts.css?v=1" data-dpgl="css">
+<link rel="stylesheet" href="../../assets/site.css?v=1" data-dpgl="css">
+<link rel="stylesheet" href="../../assets/protect.css?v=1" data-dpgl="live">
+<script src="../../assets/protect.js?v=1" data-dpgl="live"></script>
+<script src="../../assets/site.js?v=1" defer data-dpgl="live"></script>
+<!--/dpgl-layout-->
+<!-- Yandex.Metrika counter --><script>ym(114715666,"init",{{}})</script><!-- /Yandex.Metrika counter -->
+</head>
+<body><!--dpgl:header--><header><h1>Обзор {n}</h1><p>3 декабря 2026</p></header><!--/dpgl:header-->
+<main><p>Первый абзац обзора.</p><p>Второй абзац.</p></main>
+<!--dpgl:pdf--><p id="dpgl-pdf-link"><a href="https://t.me/dpgl77_bot?start=nl_abc" target="_blank" rel="noopener noreferrer">Скачать PDF</a></p><!--/dpgl:pdf-->
+</body></html>"""
+
+
+class LayoutTests(Base):
+    """Block layout (04.12.2026, t225u): migration keeps PDFs, posts nothing; CSS is inlined into PDFs."""
+
+    def setUp(self):
+        super().setUp()
+        self.assets = self.tmp / "assets"
+        self.assets.mkdir()
+        for name, body in (("vts.css", ".vts{color:red}"), ("site.css", ".site{color:blue}"),
+                           ("protect.css", "body{user-select:none}"), ("protect.js", "1"), ("site.js", "2")):
+            (self.assets / name).write_text(body, encoding="utf-8")
+        self.pages = [f"Articles/rev_{n}.html" for n in range(1, 8)]
+        for n, rel in enumerate(self.pages, 1):
+            self.put(rel, sample_page(n))
+        self.run_gate()
+        self.sent.clear()
+        self.built = []
+        orig = self.pub.build_pdfs
+
+        def spy():
+            result = orig()
+            self.built.extend(result)
+            return result
+
+        self.spy = spy
+
+    def migrate_all(self):
+        for n, rel in enumerate(self.pages, 1):
+            self.put(rel, LAYOUT.format(n=n))
+
+    def test_fingerprint_ignores_layout(self):
+        self.assertEqual(self.reg.pdf_source_fingerprint(sample_page(1)), self.reg.pdf_source_fingerprint(LAYOUT.format(n=1)))
+        self.assertEqual(self.reg.content_fingerprint(sample_page(1)), self.reg.content_fingerprint(LAYOUT.format(n=1)))
+        self.assertNotEqual(self.reg.pdf_source_fingerprint(sample_page(1)), self.reg.pdf_source_fingerprint(sample_page(2)))
+
+    def test_seeded_silently_on_first_run(self):
+        for rel in self.pages:
+            self.assertTrue(self.state()[rel].get("pdf_source_sha"))
+
+    def test_migration_keeps_pdfs_and_posts_nothing(self):
+        pdfs = {rel: (self.pub.PDF_ROOT / rel).with_suffix(".pdf").stat().st_mtime_ns for rel in self.pages}
+        self.migrate_all()
+        with patch.object(self.pub, "build_pdfs", self.spy):
+            out = self.run_gate()
+        self.assertEqual(self.built, [])
+        self.assertEqual(self.sent, [])  # no posts and no mass-update notice: visible text is the same
+        for rel in self.pages:
+            record = self.state()[rel]
+            self.assertEqual(record["html_sha256"], self.pub.html_sha256(self.root / rel))
+            self.assertNotIn("update_pending_sha", record)
+            self.assertEqual((self.pub.PDF_ROOT / rel).with_suffix(".pdf").stat().st_mtime_ns, pdfs[rel])
+
+    def test_migration_without_stored_fingerprint_rebuilds_safely(self):
+        # old catalog.json (no pdf_source_sha) and no git history: falls back to a normal rebuild
+        state = self.reg.load_state()
+        for rel in self.pages:
+            state["files"][rel].pop("pdf_source_sha", None)
+        self.reg.save_state(state)
+        self.migrate_all()
+        with patch.object(self.pub, "build_pdfs", self.spy):
+            self.run_gate()
+        self.assertEqual(len(self.built), len(self.pages))
+        self.assertEqual(self.sent, [])
+
+    def test_content_change_after_migration_rebuilds_and_posts(self):
+        self.migrate_all()
+        self.run_gate()
+        self.sent.clear()
+        self.put(self.pages[0], LAYOUT.format(n=1).replace("Второй абзац.", "Новый текст."))
+        with patch.object(self.pub, "build_pdfs", self.spy):
+            self.run_gate()
+        self.assertEqual(self.built, [self.pages[0]])
+        self.run_gate()
+        self.assertEqual(len(self.sent), 1)
+
+    def test_salt_bump_rebuilds(self):
+        with patch.object(self.pub, "PDF_BUILD_SALT", b"pdf-v6-test"):
+            with patch.object(self.pub, "build_pdfs", self.spy):
+                self.run_gate()
+        self.assertEqual(sorted(self.built), sorted(self.pages)[: self.pub.MAX_PDF_PER_RUN])
+
+    def test_printable_html_inlines_css_and_drops_live(self):
+        page = self.root / "VTS" / "X.html"
+        self.put("VTS/X.html", LAYOUT.format(n=1))
+        out = self.pub.printable_html(page.read_text(encoding="utf-8"), page)
+        self.assertIn(".vts{color:red}", out)
+        self.assertIn(".site{color:blue}", out)
+        self.assertNotIn("data-dpgl", out)
+        self.assertNotIn("user-select:none", out)
+        self.assertNotIn("site.js", out)
+
+    def test_printable_html_legacy_page_unchanged(self):
+        raw = sample_page(1)
+        self.assertEqual(self.pub.printable_html(raw, None), self.pub.printable_html(raw))
+        self.assertNotIn("<link", self.pub.printable_html(raw))
+
+    def test_missing_css_skips_build(self):
+        (self.assets / "site.css").unlink()
+        self.put("VTS/X.html", LAYOUT.format(n=1))
+        with self.assertRaises(FileNotFoundError):
+            self.pub.printable_html(LAYOUT.format(n=1), self.root / "VTS" / "X.html")
+
+    def test_dry_run_reports_layout_only(self):
+        self.migrate_all()
+        before = (self.pub.PRIVATE / "catalog.json").read_bytes()
+        from io import StringIO
+        buf = StringIO()
+        with patch("sys.stdout", buf):
+            self.pub.dry_run()
+        self.assertIn("layout only: Articles/rev_1.html", buf.getvalue())
+        self.assertEqual((self.pub.PRIVATE / "catalog.json").read_bytes(), before)
 
 
 class RealPagesTests(Base):
