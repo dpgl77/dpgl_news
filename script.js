@@ -406,7 +406,7 @@ try { (function initFloatingButtons() {
 try { (function initIdleScreensaver() {
     const IDLE_MS = 90 * 1000; // 90 seconds of inactivity
     const BASE_H = 180;        // base emblem height (px)
-    const ASPECT = 656 / 894;  // shield aspect ratio
+    const ASPECT = 1;          // animated monogram GIF is square (10.12.2026, was 656 / 894 shield)
     const MIN_SCALE = 0.55;
     const MAX_SCALE = 1.65;
 
@@ -424,7 +424,7 @@ try { (function initIdleScreensaver() {
         overlay.id = 'dpgl-screensaver';
         overlay.setAttribute('aria-hidden', 'true');
         img = document.createElement('img');
-        img.src = 'img/dpgl77-shield-large.png';
+        img.src = 'img/dpgl77-mono-spark.gif';  // animated GL/DP monogram (10.12.2026, was img/dpgl77-shield-large.png)
         img.alt = '';
         img.decoding = 'async';
         overlay.appendChild(img);
