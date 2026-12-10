@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dpgl-news-v11';
+const CACHE_NAME = 'dpgl-news-v12';
 const SHELL = [
   './index.html',
   './style.css',
@@ -80,7 +80,8 @@ function isAppShell(url) {
 async function networkFirst(request) {
   const cache = await caches.open(CACHE_NAME);
   try {
-    const response = await fetch(request);
+    // cache: 'no-cache' = revalidate with the server (ETag) instead of using a still-fresh HTTP-cache copy (10.12.2026)
+    const response = await fetch(request, { cache: 'no-cache' });
     if (response && response.ok && response.type === 'basic') {
       try {
         await cache.put(request, response.clone());
