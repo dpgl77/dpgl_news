@@ -5,7 +5,8 @@ The channel post contains https://t.me/dpgl77_bot?start=nl_<token>.
 This process reads that /start, checks getChatMember, then sends the file in a private chat.
 
 Before sendDocument the PDF is watermarked in memory (the file in _private
-is never modified): a faint DPGL77 shield on every page and a footer with
+is never modified; since 10.12.2026 the sent copy is also AES-256 encrypted with
+owner-password permissions, see PDF_OWNER_ENV below): a faint DPGL77 shield on every page and a footer with
 the site URL plus «специально для @username (ID …) · DD.MM.YYYY».
 Needs pymupdf:  pip install pymupdf
 If watermarking fails, the unmarked original is NOT sent to subscribers
@@ -59,6 +60,16 @@ DAILY_LIMIT = 3
 DAILY_WINDOW_SEC = 24 * 3600
 SITE_URL = "https://dpgl77.github.io/dpgl_news/"
 WATERMARK_OPACITY = 0.08
+# 10.12.2026: every PDF sent to a user is encrypted (AES-256) with an owner password and an
+# EMPTY user password: it opens without a password, links stay clickable, but editing,
+# page assembly, annotating, form filling and copying/extracting content are forbidden.
+# Printing stays allowed (the Gate never restricted it). Owner password, first found wins:
+#   1) environment variable DPGL_PDF_OWNER_PASSWORD
+#   2) file _private/pdf_owner_password.txt (first line)
+#   3) a new random password for every file (never stored; nobody can unlock that copy)
+# The PDF files in _private/pdf stay unencrypted: edit/rebuild from them, not from the sent copy.
+PDF_OWNER_ENV = "DPGL_PDF_OWNER_PASSWORD"
+PDF_OWNER_PATH = PRIVATE / "pdf_owner_password.txt"
 # Telegram Bot API never sends a user's phone number with a normal message.
 # A phone can appear only if the user taps a custom keyboard «request_contact»
 # button and shares the contact. The footer therefore uses @username, or the
@@ -198,6 +209,50 @@ def _watermark_pixmap(fitz, emblem_path, opacity):
     return pix
 
 
+def pdf_owner_password():
+    """Owner password from the environment, the settings file, or a fresh random one."""
+    value = (os.environ.get(PDF_OWNER_ENV) or "").strip()
+    if not value:
+        try:
+            lines = PDF_OWNER_PATH.read_text(encoding="utf-8").splitlines()
+            value = lines[0].strip() if lines else ""
+        except OSError:
+            value = ""
+    if not value:
+        import secrets
+        value = secrets.token_urlsafe(24)
+    return value
+
+
+def pdf_permissions(fitz):
+    """Only printing is allowed (normal and high quality). Everything else is forbidden:
+    modify, copy/extract (also for accessibility), annotate, fill forms, assemble pages."""
+    return fitz.PDF_PERM_PRINT | fitz.PDF_PERM_PRINT_HQ
+
+
+def pdf_save_args(fitz):
+    return dict(
+        deflate=True,
+        garbage=0,
+        encryption=fitz.PDF_ENCRYPT_AES_256,
+        owner_pw=pdf_owner_password(),
+        user_pw="",
+        permissions=pdf_permissions(fitz),
+    )
+
+
+def protect_pdf(pdf_bytes):
+    """Return pdf_bytes encrypted with the permissions above (no watermark)."""
+    fitz = _import_pymupdf()
+    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+    try:
+        if doc.page_count == 0:
+            raise RuntimeError("PDF has no pages")
+        return doc.tobytes(**pdf_save_args(fitz))
+    finally:
+        doc.close()
+
+
 def watermark_pdf(pdf_bytes, user, when=None):
     """Return a new PDF (bytes) with emblem + footer on every page.
 
@@ -266,7 +321,7 @@ def watermark_pdf(pdf_bytes, user, when=None):
                 color=(0.12, 0.18, 0.32),
                 overlay=True,
             )
-        return doc.tobytes(deflate=True)
+        return doc.tobytes(**pdf_save_args(fitz))
     finally:
         doc.close()
 
@@ -296,6 +351,15 @@ def watermark_status():
     return True, f"pymupdf, font {font_path}, emblem {emblem_path}"
 
 
+def _protected_or_raw(file_bytes):
+    """Admin fallback: still try to encrypt the unmarked file; send it as is if that fails too."""
+    try:
+        return protect_pdf(file_bytes)
+    except Exception as exc:
+        print(f"pdf protect: could not encrypt the admin fallback file: {exc}")
+        return file_bytes
+
+
 def prepare_pdf_bytes(pdf_path, user=None, allow_unmarked=False):
     """Read the stored PDF and watermark it in memory.
 
@@ -308,7 +372,7 @@ def prepare_pdf_bytes(pdf_path, user=None, allow_unmarked=False):
         print("WATERMARK FAILED: no Telegram user provided.")
         if allow_unmarked:
             print("watermark: sending the original unmarked PDF (admin fallback).")
-            return file_bytes, False
+            return _protected_or_raw(file_bytes), False
         raise WatermarkError("no Telegram user provided; refusing to send an unmarked PDF")
     try:
         return watermark_pdf(file_bytes, user), True
@@ -320,7 +384,7 @@ def prepare_pdf_bytes(pdf_path, user=None, allow_unmarked=False):
         print("=" * 70)
         if allow_unmarked:
             print("watermark: sending the original unmarked PDF (admin fallback).")
-            return file_bytes, False
+            return _protected_or_raw(file_bytes), False
         raise WatermarkError(str(exc)) from exc
 
 
