@@ -57,3 +57,4 @@ body header.top .meta a{color:#fff}
 @media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
 @media print{body header.top{position:static!important}}
 @media print{#dpgl-pdf-link{display:none!important}}
+sup.dpgl-ref{font-size:.75em;line-height:0;white-space:nowrap}.dpgl-ref-grp{white-space:nowrap}@media print{sup.dpgl-ref,.dpgl-ref-grp{white-space:nowrap;break-inside:avoid}}
