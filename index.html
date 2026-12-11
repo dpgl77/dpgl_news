@@ -53,7 +53,7 @@
     <link rel="apple-touch-icon" href="https://dpgl77.github.io/dpgl_news/apple-touch-icon.png?v=3">
     
     <title>Агрегатор новостных лент, телеграмм-каналов и ежедневные обзоры - DPGL NEWS</title>
-    <link rel="stylesheet" href="style.css?v=20261202a">
+    <link rel="stylesheet" href="style.css?v=20261211b">
     <style>header.top .brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}header.top a.emblem{flex:0 0 auto;display:block;line-height:0;filter:none!important}header.top a.emblem img.emblem-small{display:block;height:52px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(198,155,75,.4))}header.top .brand-text{flex:1 1 auto;min-width:0}@media (max-width:640px){header.top a.emblem img.emblem-small{height:40px}}header.top a.emblem .emblem-zoom{position:fixed;top:0;left:0;width:100vw;height:100vh;padding:24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:rgba(11,31,58,.80);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;z-index:9999;transition:opacity .22s ease,visibility .22s ease}header.top a.emblem .emblem-zoom img{display:block;width:auto;height:min(88vh,88vw);max-height:calc(100vh - 48px);max-width:calc(100vw - 48px);object-fit:contain;filter:drop-shadow(0 14px 40px rgba(0,0,0,.7)) drop-shadow(0 0 28px rgba(198,155,75,.55));transform:scale(.86);transition:transform .24s cubic-bezier(.2,.8,.2,1)}@media (hover:hover){header.top a.emblem:hover .emblem-zoom,header.top a.emblem:focus-visible .emblem-zoom{opacity:1;visibility:visible}header.top a.emblem:hover .emblem-zoom img,header.top a.emblem:focus-visible .emblem-zoom img{transform:scale(1)}}</style>
     
     <link rel="manifest" href="manifest.json?v=3">
@@ -81,7 +81,7 @@
 <header class="top">
   <div class="top-inner">
     <div class="brand-lockup">
-      <a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную">
+      <a class="emblem" href="https://dpgl77.github.io/dpgl_news/" aria-label="DPGL NEWS — на главную" data-i18n-aria="emblem_aria">
         <img class="emblem-small" src="img/dpgl77-shield.png" alt="" width="118" height="160">
         <span class="emblem-zoom" aria-hidden="true"><img src="img/dpgl77-shield-large.png" alt="" decoding="async" width="656" height="894"></span>
       </a>
@@ -90,20 +90,54 @@
         <div class="title-row">
           <h1 class="motto" aria-label="Информация — тоже оружие">Информация — тоже оружие</h1>
           <div class="header-tools">
-            <div class="timer-box"><span class="timer-label">Обновление через:</span><span id="countdown" class="timer-countdown">30:00</span></div>
+            <div class="timer-box"><span class="timer-label" data-i18n="timer_label">Обновление через:</span><span id="countdown" class="timer-countdown">30:00</span></div>
             <button id="float-toggle" class="theme-btn" type="button" aria-label="Остановить движение кнопок и девиза" title="Остановить движение кнопок и девиза">⏸</button>
-            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить тему">🌙</button>
+            <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить тему" data-i18n-aria="theme_toggle">🌙</button>
+            <div class="lang-switch" id="lang-switch" role="group" aria-label="Язык интерфейса" data-i18n-aria="lang_group"><button type="button" class="lang-btn active" data-lang="ru" aria-pressed="true">RU</button><button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button></div>
           </div>
         </div>
       </div>
     </div>
-    <div class="tg-banner"><div class="tg-text">📢 Читайте аналитику там, где удобно! <a href="https://t.me/dpgl_news" target="_blank" rel="noopener noreferrer" style="color: white; font-weight: bold; text-decoration: underline;">Подпишитесь на наш канал.</a></div></div>
+    <div class="tg-banner"><div class="tg-text"><span data-i18n="tg_text">📢 Читайте аналитику там, где удобно!</span> <a data-i18n="tg_link" href="https://t.me/dpgl_news" target="_blank" rel="noopener noreferrer" style="color: white; font-weight: bold; text-decoration: underline;">Подпишитесь на наш канал.</a></div></div>
   </div>
 </header>
 
 <div class="container">
-    <nav class="tabs-nav tabs-feeds" aria-label="Ленты Inoreader">
-        <button class="tab-btn active" onclick="openTab(event, 'tag1')">Turkiye</button>
+    <nav class="tabs-nav tabs-feeds" id="feed-tabs" aria-label="Ленты новостей выбранной страны" data-i18n-aria="feeds_nav">
+        <span class="tab-btn country-tab active" id="country-tab" role="group" aria-label="Страна и её основная лента" data-i18n-aria="country_group">
+            <button type="button" class="country-tab-main" id="country-tab-main" data-feed="tag1" title="Показать основную ленту выбранной страны" data-i18n-title="country_primary_title">Турция</button>
+            <span class="country-tab-sep" aria-hidden="true"></span>
+            <span class="country-tab-pick">
+                <select id="country-select" class="country-select" aria-label="Выбор страны" data-i18n-aria="country_select">
+                        <option value="tr" selected>Турция</option>
+                        <option value="az">Азербайджан</option>
+                        <option value="al">Албания</option>
+                        <option value="dz">Алжир</option>
+                        <option value="bd">Бангладеш</option>
+                        <option value="bg">Болгария</option>
+                        <option value="bo">Боливия</option>
+                        <option value="eg">Египет</option>
+                        <option value="id">Индонезия</option>
+                        <option value="es">Испания</option>
+                        <option value="it">Италия</option>
+                        <option value="kz">Казахстан</option>
+                        <option value="qa">Катар</option>
+                        <option value="ke">Кения</option>
+                        <option value="my">Малайзия</option>
+                        <option value="ng">Нигерия</option>
+                        <option value="ae">ОАЭ</option>
+                        <option value="pk">Пакистан</option>
+                        <option value="pl">Польша</option>
+                        <option value="pt">Португалия</option>
+                        <option value="ro">Румыния</option>
+                        <option value="sa">Саудовская Аравия</option>
+                        <option value="us">США</option>
+                        <option value="ua">Украина</option>
+                        <option value="cl">Чили</option>
+                </select>
+                <span class="country-tab-caret" aria-hidden="true">▾</span>
+            </span>
+        </span>
         <button class="tab-btn" onclick="openTab(event, 'tag2')">Recep Tayyip Erdoğan</button>
         <button class="tab-btn" onclick="openTab(event, 'tag3')">Hakan Fidan</button>
         <button class="tab-btn" onclick="openTab(event, 'tag8')">Yaşar Güler</button>
@@ -112,49 +146,50 @@
         <button class="tab-btn" onclick="openTab(event, 'tag5')">Syria</button>
         <button class="tab-btn" onclick="openTab(event, 'tag6')">Iran</button>
         <button class="tab-btn" onclick="openTab(event, 'tag7')">All published</button>
+        <a class="tab-btn ranking-link" id="ranking-link" href="sources_ranking.html" data-i18n="ranking">Рейтинг источников</a>
     </nav>
-    <nav class="tabs-nav tabs-links" aria-label="Разделы сайта">
-        <a class="tab-btn ranking-link" href="news_letter/index.html">Новости ВПК Турции</a>
-        <a class="tab-btn ranking-link" href="news_letter/VVT/index.html">Каталог ВВТ Турции</a>
-        <a class="tab-btn ranking-link" href="news_letter/VTS/index.html">ВТС Турции</a>
-        <a class="tab-btn ranking-link" href="news_letter/COMPANIES/index.html">Компании ВПК Турции</a>
-        <a class="tab-btn ranking-link" href="sources_ranking.html">Рейтинг источников</a>
+    <nav class="tabs-nav tabs-links" aria-label="Разделы сайта" data-i18n-aria="sections_nav">
+        <a class="tab-btn ranking-link" href="news_letter/index.html" data-i18n="link_news">Новости ВПК Турции</a>
+        <a class="tab-btn ranking-link" href="news_letter/VVT/index.html" data-i18n="link_vvt">Каталог ВВТ Турции</a>
+        <a class="tab-btn ranking-link" href="news_letter/VTS/index.html" data-i18n="link_vts">ВТС Турции</a>
+        <a class="tab-btn ranking-link" href="news_letter/COMPANIES/index.html" data-i18n="link_companies">Компании ВПК Турции</a>
     </nav>
 
     <div class="main-layout">
         <div class="content-area">
             <div id="tag1" class="tab-content active">
-                <iframe title="Лента Inoreader: Turkiye" src="https://www.inoreader.com/stream/user/1003999326/tag/Turkiye/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Turkiye/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m" onload="this.setAttribute('data-loaded','1')"></iframe>
+                <iframe title="Лента Inoreader: Turkiye" src="https://www.inoreader.com/stream/user/1003999326/tag/Turkiye/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Turkiye/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m" onload="this.setAttribute('data-loaded','1')"></iframe>
             </div>
             <div id="tag2" class="tab-content">
-                <iframe title="Лента Inoreader: Recep Tayyip Erdoğan" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Recep%20Tayyip%20Erdo%C4%9Fan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
+                <iframe title="Лента Inoreader: Recep Tayyip Erdoğan" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Recep%20Tayyip%20Erdo%C4%9Fan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
             </div>
             <div id="tag3" class="tab-content">
-                <iframe title="Лента Inoreader: Hakan Fidan" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Hakan%20Fidan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
-            </div>
-            <div id="tag4" class="tab-content">
-                <iframe title="Лента Inoreader: Ukraine" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Ukraine/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
-            </div>
-            <div id="tag5" class="tab-content">
-                <iframe title="Лента Inoreader: Syria" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Syria/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
-            </div>
-            <div id="tag6" class="tab-content">
-                <iframe title="Лента Inoreader: Iran" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Iran/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
+                <iframe title="Лента Inoreader: Hakan Fidan" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Hakan%20Fidan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
             </div>
             <div id="tag8" class="tab-content">
-                <iframe title="Лента Inoreader: Yaşar Güler" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Ya%C5%9Far%20G%C3%BCler/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
+                <iframe title="Лента Inoreader: Yaşar Güler" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Ya%C5%9Far%20G%C3%BCler/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
             </div>
             <div id="tag9" class="tab-content">
-                <iframe title="Лента Inoreader: İbrahim Kalın" data-src="https://www.inoreader.com/stream/user/1003999326/tag/%C4%B0brahim%20Kal%C4%B1n/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
+                <iframe title="Лента Inoreader: İbrahim Kalın" data-src="https://www.inoreader.com/stream/user/1003999326/tag/%C4%B0brahim%20Kal%C4%B1n/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
             </div>
-
+            <div id="tag4" class="tab-content">
+                <iframe title="Лента Inoreader: Ukraine" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Ukraine/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
+            </div>
+            <div id="tag5" class="tab-content">
+                <iframe title="Лента Inoreader: Syria" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Syria/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
+            </div>
+            <div id="tag6" class="tab-content">
+                <iframe title="Лента Inoreader: Iran" data-src="https://www.inoreader.com/stream/user/1003999326/tag/Iran/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
+            </div>
             <div id="tag7" class="tab-content">
-                <iframe title="Лента Inoreader: All published" data-src="https://www.inoreader.com/stream/user/1003999326/tag/All%20published/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m"></iframe>
+                <iframe title="Лента Inoreader: All published" data-src="https://www.inoreader.com/stream/user/1003999326/tag/All%20published/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&amp;cs=m"></iframe>
             </div>
         </div>
     </div>
 </div>
 
-<script src="script.js?v=20261210b"></script>
+<script type="application/json" id="dpgl-countries">{"default": "tr", "default_lang": "ru", "languages": ["ru", "en"], "include_queued": false, "countries": [{"code": "tr", "status": "active", "native_lang": "tr", "names": {"ru": "Турция", "en": "Turkey", "native": "Türkiye"}, "label": {"ru": "Турция", "en": "Turkey"}, "provider": "inoreader", "ranking_url": "sources_ranking.html", "vts_url": null, "hub_url": "tr/index.html", "feeds": [{"id": "tag1", "label": "Turkiye", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Turkiye/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Turkiye", "en": "Inoreader feed: Turkiye"}}, {"id": "tag2", "label": "Recep Tayyip Erdoğan", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Recep%20Tayyip%20Erdo%C4%9Fan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Recep Tayyip Erdoğan", "en": "Inoreader feed: Recep Tayyip Erdoğan"}}, {"id": "tag3", "label": "Hakan Fidan", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Hakan%20Fidan/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Hakan Fidan", "en": "Inoreader feed: Hakan Fidan"}}, {"id": "tag8", "label": "Yaşar Güler", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Ya%C5%9Far%20G%C3%BCler/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Yaşar Güler", "en": "Inoreader feed: Yaşar Güler"}}, {"id": "tag9", "label": "İbrahim Kalın", "url": "https://www.inoreader.com/stream/user/1003999326/tag/%C4%B0brahim%20Kal%C4%B1n/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: İbrahim Kalın", "en": "Inoreader feed: İbrahim Kalın"}}, {"id": "tag4", "label": "Ukraine", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Ukraine/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Ukraine", "en": "Inoreader feed: Ukraine"}}, {"id": "tag5", "label": "Syria", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Syria/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Syria", "en": "Inoreader feed: Syria"}}, {"id": "tag6", "label": "Iran", "url": "https://www.inoreader.com/stream/user/1003999326/tag/Iran/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: Iran", "en": "Inoreader feed: Iran"}}, {"id": "tag7", "label": "All published", "url": "https://www.inoreader.com/stream/user/1003999326/tag/All%20published/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m", "primary": false, "title": {"ru": "Лента Inoreader: All published", "en": "Inoreader feed: All published"}}]}, {"code": "al", "status": "vts_partner", "native_lang": "sq", "names": {"ru": "Албания", "en": "Albania", "native": "Shqipëria"}, "label": {"ru": "Албания", "en": "Albania"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/ALBANIA.html", "hub_url": "al/index.html", "feeds": []}, {"code": "dz", "status": "vts_partner", "native_lang": "ar", "names": {"ru": "Алжир", "en": "Algeria", "native": "الجزائر"}, "label": {"ru": "Алжир", "en": "Algeria"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/ALGERIA.html", "hub_url": "dz/index.html", "feeds": []}, {"code": "az", "status": "vts_partner", "native_lang": "az", "names": {"ru": "Азербайджан", "en": "Azerbaijan", "native": "Azərbaycan"}, "label": {"ru": "Азербайджан", "en": "Azerbaijan"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/AZERBAIJAN.html", "hub_url": "az/index.html", "feeds": []}, {"code": "bd", "status": "vts_partner", "native_lang": "bn", "names": {"ru": "Бангладеш", "en": "Bangladesh", "native": "বাংলাদেশ"}, "label": {"ru": "Бангладеш", "en": "Bangladesh"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/BANGLADESH.html", "hub_url": "bd/index.html", "feeds": []}, {"code": "bo", "status": "vts_partner", "native_lang": "es", "names": {"ru": "Боливия", "en": "Bolivia", "native": "Bolivia"}, "label": {"ru": "Боливия", "en": "Bolivia"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/BOLIVIA.html", "hub_url": "bo/index.html", "feeds": []}, {"code": "bg", "status": "vts_partner", "native_lang": "bg", "names": {"ru": "Болгария", "en": "Bulgaria", "native": "България"}, "label": {"ru": "Болгария", "en": "Bulgaria"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/BULGARIA.html", "hub_url": "bg/index.html", "feeds": []}, {"code": "cl", "status": "vts_partner", "native_lang": "es", "names": {"ru": "Чили", "en": "Chile", "native": "Chile"}, "label": {"ru": "Чили", "en": "Chile"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/CHILE.html", "hub_url": "cl/index.html", "feeds": []}, {"code": "eg", "status": "vts_partner", "native_lang": "ar", "names": {"ru": "Египет", "en": "Egypt", "native": "مصر"}, "label": {"ru": "Египет", "en": "Egypt"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/EGYPT.html", "hub_url": "eg/index.html", "feeds": []}, {"code": "id", "status": "vts_partner", "native_lang": "id", "names": {"ru": "Индонезия", "en": "Indonesia", "native": "Indonesia"}, "label": {"ru": "Индонезия", "en": "Indonesia"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/INDONESIA.html", "hub_url": "id/index.html", "feeds": []}, {"code": "it", "status": "vts_partner", "native_lang": "it", "names": {"ru": "Италия", "en": "Italy", "native": "Italia"}, "label": {"ru": "Италия", "en": "Italy"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/ITALY.html", "hub_url": "it/index.html", "feeds": []}, {"code": "kz", "status": "vts_partner", "native_lang": "kk", "names": {"ru": "Казахстан", "en": "Kazakhstan", "native": "Қазақстан"}, "label": {"ru": "Казахстан", "en": "Kazakhstan"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/KAZAKHSTAN.html", "hub_url": "kz/index.html", "feeds": []}, {"code": "ke", "status": "vts_partner", "native_lang": "sw", "names": {"ru": "Кения", "en": "Kenya", "native": "Kenya"}, "label": {"ru": "Кения", "en": "Kenya"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/KENYA.html", "hub_url": "ke/index.html", "feeds": []}, {"code": "my", "status": "vts_partner", "native_lang": "ms", "names": {"ru": "Малайзия", "en": "Malaysia", "native": "Malaysia"}, "label": {"ru": "Малайзия", "en": "Malaysia"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/MALAYSIA.html", "hub_url": "my/index.html", "feeds": []}, {"code": "ng", "status": "vts_partner", "native_lang": "en", "names": {"ru": "Нигерия", "en": "Nigeria", "native": "Nigeria"}, "label": {"ru": "Нигерия", "en": "Nigeria"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/NIGERIA.html", "hub_url": "ng/index.html", "feeds": []}, {"code": "pk", "status": "vts_partner", "native_lang": "ur", "names": {"ru": "Пакистан", "en": "Pakistan", "native": "پاکستان"}, "label": {"ru": "Пакистан", "en": "Pakistan"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/PAKISTAN.html", "hub_url": "pk/index.html", "feeds": []}, {"code": "pl", "status": "vts_partner", "native_lang": "pl", "names": {"ru": "Польша", "en": "Poland", "native": "Polska"}, "label": {"ru": "Польша", "en": "Poland"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/POLAND.html", "hub_url": "pl/index.html", "feeds": []}, {"code": "pt", "status": "vts_partner", "native_lang": "pt", "names": {"ru": "Португалия", "en": "Portugal", "native": "Portugal"}, "label": {"ru": "Португалия", "en": "Portugal"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/PORTUGAL.html", "hub_url": "pt/index.html", "feeds": []}, {"code": "qa", "status": "vts_partner", "native_lang": "ar", "names": {"ru": "Катар", "en": "Qatar", "native": "قطر"}, "label": {"ru": "Катар", "en": "Qatar"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/QATAR.html", "hub_url": "qa/index.html", "feeds": []}, {"code": "ro", "status": "vts_partner", "native_lang": "ro", "names": {"ru": "Румыния", "en": "Romania", "native": "România"}, "label": {"ru": "Румыния", "en": "Romania"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/ROMANIA.html", "hub_url": "ro/index.html", "feeds": []}, {"code": "sa", "status": "vts_partner", "native_lang": "ar", "names": {"ru": "Саудовская Аравия", "en": "Saudi Arabia", "native": "المملكة العربية السعودية"}, "label": {"ru": "Саудовская Аравия", "en": "Saudi Arabia"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/SAUDI_ARABIA.html", "hub_url": "sa/index.html", "feeds": []}, {"code": "es", "status": "vts_partner", "native_lang": "es", "names": {"ru": "Испания", "en": "Spain", "native": "España"}, "label": {"ru": "Испания", "en": "Spain"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/SPAIN.html", "hub_url": "es/index.html", "feeds": []}, {"code": "ae", "status": "vts_partner", "native_lang": "ar", "names": {"ru": "ОАЭ", "en": "UAE", "native": "الإمارات العربية المتحدة"}, "label": {"ru": "ОАЭ", "en": "UAE"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/UAE.html", "hub_url": "ae/index.html", "feeds": []}, {"code": "ua", "status": "vts_partner", "native_lang": "uk", "names": {"ru": "Украина", "en": "Ukraine", "native": "Україна"}, "label": {"ru": "Украина", "en": "Ukraine"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/UKRAINE.html", "hub_url": "ua/index.html", "feeds": []}, {"code": "us", "status": "vts_partner", "native_lang": "en", "names": {"ru": "США", "en": "USA", "native": "United States"}, "label": {"ru": "США", "en": "USA"}, "provider": "inoreader", "ranking_url": null, "vts_url": "news_letter/VTS/USA.html", "hub_url": "us/index.html", "feeds": []}, {"code": "br", "status": "queued", "native_lang": "pt", "names": {"ru": "Бразилия", "en": "Brazil", "native": "Brasil"}, "label": {"ru": "Бразилия", "en": "Brazil"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "br/index.html", "feeds": []}, {"code": "gb", "status": "queued", "native_lang": "en", "names": {"ru": "Великобритания", "en": "United Kingdom", "native": "United Kingdom"}, "label": {"ru": "Великобритания", "en": "United Kingdom"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "gb/index.html", "feeds": []}, {"code": "hu", "status": "queued", "native_lang": "hu", "names": {"ru": "Венгрия", "en": "Hungary", "native": "Magyarország"}, "label": {"ru": "Венгрия", "en": "Hungary"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "hu/index.html", "feeds": []}, {"code": "vn", "status": "queued", "native_lang": "vi", "names": {"ru": "Вьетнам", "en": "Vietnam", "native": "Việt Nam"}, "label": {"ru": "Вьетнам", "en": "Vietnam"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "vn/index.html", "feeds": []}, {"code": "jo", "status": "queued", "native_lang": "ar", "names": {"ru": "Иордания", "en": "Jordan", "native": "الأردن"}, "label": {"ru": "Иордания", "en": "Jordan"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "jo/index.html", "feeds": []}, {"code": "kw", "status": "queued", "native_lang": "ar", "names": {"ru": "Кувейт", "en": "Kuwait", "native": "الكويت"}, "label": {"ru": "Кувейт", "en": "Kuwait"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "kw/index.html", "feeds": []}, {"code": "ly", "status": "queued", "native_lang": "ar", "names": {"ru": "Ливия", "en": "Libya", "native": "ليبيا"}, "label": {"ru": "Ливия", "en": "Libya"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "ly/index.html", "feeds": []}, {"code": "om", "status": "queued", "native_lang": "ar", "names": {"ru": "Оман", "en": "Oman", "native": "عُمان"}, "label": {"ru": "Оман", "en": "Oman"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "om/index.html", "feeds": []}, {"code": "mk", "status": "queued", "native_lang": "mk", "names": {"ru": "Северная Македония", "en": "North Macedonia", "native": "Северна Македонија"}, "label": {"ru": "Северная Македония", "en": "North Macedonia"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "mk/index.html", "feeds": []}, {"code": "sn", "status": "queued", "native_lang": "fr", "names": {"ru": "Сенегал", "en": "Senegal", "native": "Sénégal"}, "label": {"ru": "Сенегал", "en": "Senegal"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "sn/index.html", "feeds": []}, {"code": "uz", "status": "queued", "native_lang": "uz", "names": {"ru": "Узбекистан", "en": "Uzbekistan", "native": "Oʻzbekiston"}, "label": {"ru": "Узбекистан", "en": "Uzbekistan"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "uz/index.html", "feeds": []}, {"code": "ph", "status": "queued", "native_lang": "fil", "names": {"ru": "Филиппины", "en": "Philippines", "native": "Pilipinas"}, "label": {"ru": "Филиппины", "en": "Philippines"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "ph/index.html", "feeds": []}, {"code": "hr", "status": "queued", "native_lang": "hr", "names": {"ru": "Хорватия", "en": "Croatia", "native": "Hrvatska"}, "label": {"ru": "Хорватия", "en": "Croatia"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "hr/index.html", "feeds": []}, {"code": "cz", "status": "queued", "native_lang": "cs", "names": {"ru": "Чехия", "en": "Czechia", "native": "Česko"}, "label": {"ru": "Чехия", "en": "Czechia"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "cz/index.html", "feeds": []}, {"code": "sk", "status": "queued", "native_lang": "sk", "names": {"ru": "Словакия", "en": "Slovakia", "native": "Slovensko"}, "label": {"ru": "Словакия", "en": "Slovakia"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "sk/index.html", "feeds": []}, {"code": "ee", "status": "queued", "native_lang": "et", "names": {"ru": "Эстония", "en": "Estonia", "native": "Eesti"}, "label": {"ru": "Эстония", "en": "Estonia"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "ee/index.html", "feeds": []}, {"code": "za", "status": "queued", "native_lang": "en", "names": {"ru": "ЮАР", "en": "South Africa", "native": "South Africa"}, "label": {"ru": "ЮАР", "en": "South Africa"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "za/index.html", "feeds": []}, {"code": "kr", "status": "queued", "native_lang": "ko", "names": {"ru": "Южная Корея", "en": "South Korea", "native": "대한민국"}, "label": {"ru": "Южная Корея", "en": "South Korea"}, "provider": "inoreader", "ranking_url": null, "vts_url": null, "hub_url": "kr/index.html", "feeds": []}]}</script>
+<script src="i18n.js?v=20261211b"></script>
+<script src="script.js?v=20261211b"></script>
 </body>
 </html>

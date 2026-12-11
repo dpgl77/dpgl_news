@@ -405,3 +405,58 @@ header.top h1.motto.motto-calm .motto-fx { display: none !important; }
     0%, 100% { filter: drop-shadow(0 0 4px rgba(198, 155, 75, .30)); }
     50% { filter: drop-shadow(0 0 9px rgba(243, 215, 138, .55)) drop-shadow(0 0 14px rgba(232, 93, 42, .22)); }
 }
+
+/* ---- multi-country home (11.12.2026, v2): the country tab «Turkiye ▾» is a split pill in the feed row;
+   its label shows the country's primary feed, the ▾ opens the country list. «Рейтинг источников» ends the same row. ---- */
+[hidden] { display: none !important; }
+.tab-btn.country-tab { padding: 0; overflow: hidden; align-items: stretch; cursor: default; }
+.country-tab-main {
+    appearance: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600;
+    padding: 6px 10px 6px 12px; margin: 0; cursor: pointer; display: inline-flex; align-items: center; white-space: nowrap;
+}
+.country-tab-sep { width: 1px; align-self: stretch; margin: 6px 0; background: currentColor; opacity: .35; flex: 0 0 auto; }
+.country-tab-pick { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 30px; cursor: pointer; }
+.country-tab-pick select.country-select {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    opacity: 0; cursor: pointer; font: inherit; -webkit-appearance: none; appearance: none;
+}
+.country-tab-caret { font-size: 13px; line-height: 1; color: #8a6a2a; padding: 0 9px 0 7px; pointer-events: none; }
+.country-tab.active .country-tab-caret { color: #e0bb72; }
+.country-tab-pick:hover .country-tab-caret { color: #c69b4b; }
+.country-tab.active .country-tab-pick:hover .country-tab-caret { color: #f3d78a; }
+.country-tab-main:focus-visible, .country-tab-pick select:focus-visible { outline: 3px solid #0b4a8b; outline-offset: -3px; }
+.country-tab-pick select option { background: #fff; color: var(--ink); font-weight: 600; }
+body.dark .country-tab-caret { color: #c69b4b; }
+body.dark .country-tab.active .country-tab-caret { color: #8a6a2a; }
+@media (max-width: 640px) {
+    .country-tab-main { padding: 5px 8px 5px 10px; }
+    .country-tab-pick { min-width: 28px; }
+    .country-tab-caret { padding: 0 8px 0 6px; }
+}
+
+/* ---- RU | EN language switch (header, top right) ---- */
+.lang-switch { display: inline-flex; align-items: stretch; height: 34px; border: 1px solid #c69b4b; border-radius: 6px; overflow: hidden; background: rgba(11,31,58,.55); flex: 0 0 auto; }
+.lang-btn { appearance: none; border: 0; background: transparent; color: #fff; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 0 10px; cursor: pointer; line-height: 1; }
+.lang-btn + .lang-btn { border-left: 1px solid rgba(198,155,75,.55); }
+.lang-btn:hover { background: rgba(198,155,75,.25); }
+.lang-btn.active { background: #c69b4b; color: #0b1f3a; cursor: default; }
+.lang-btn:focus-visible { outline: 2px solid #f3d78a; outline-offset: -2px; }
+@media (max-width: 640px) { .lang-switch { height: 32px; } .lang-btn { padding: 0 8px; font-size: 12px; } }
+
+/* ---- partner country without own feeds yet: helpful card instead of a blank iframe ---- */
+.country-empty { margin: auto; max-width: 560px; padding: 28px 22px; text-align: center; }
+.country-empty h2 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; color: var(--navy); }
+body.dark .country-empty h2 { color: #e9ecef; }
+.country-empty p { margin: 0 0 16px; color: var(--muted); }
+.country-empty-note { font-size: 14px; }
+.country-empty-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.ph-link {
+    display: inline-flex; align-items: center; min-height: 34px; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid #e2c4c4; background: #fff; color: var(--burgundy); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.ph-link:hover { border-color: var(--burgundy); background: #fbf3f3; }
+.ph-link-main { background: var(--navy); border-color: #c69b4b; color: #fff; box-shadow: inset 0 -2px 0 #c69b4b; }
+.ph-link-main:hover { background: #12305a; border-color: #c69b4b; }
+body.dark .ph-link { background: #212529; color: #f2b8b8; border-color: #5a2a2a; }
+body.dark .ph-link-main { background: #e9ecef; color: var(--navy); border-color: #c69b4b; }
+@media (max-width: 640px) { .country-empty { padding: 20px 12px; } .country-empty h2 { font-size: 19px; } }

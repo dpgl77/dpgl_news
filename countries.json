@@ -1,0 +1,985 @@
+{
+ "schema_version": 2,
+ "_doc": "Реестр стран главной. status: active — есть ленты (Турция); vts_partner — есть страница «ВТС Турции с …» (news_letter/VTS/<КОД>.html), своих лент пока нет: на главной показывается карточка «ленты настраиваются» со ссылкой на страницу ВТС; queued — партнёр из очереди ВТС (dev_queue_vts.json), страницы ещё нет; в списке скрыт, пока settings.menu_include_queued=false; planned/disabled — скрыты. Список в меню: Турция первой, остальные по алфавиту названия на языке интерфейса. Чтобы страна получила ленты: заполнить feeds[] (tag или embed_url), status -> active, source_ranking_url, затем python3 build_home.py. Язык интерфейса: languages + i18n.js (добавить язык = добавить ключи в i18n.js и names.<код>/primary_feed_label.<код> по желанию; нет перевода -> берётся en, затем ru).",
+ "default_country": "tr",
+ "default_lang": "ru",
+ "languages": [
+  "ru",
+  "en"
+ ],
+ "settings": {
+  "menu_include_queued": false
+ },
+ "providers": {
+  "inoreader": {
+   "kind": "iframe",
+   "title_prefix": {
+    "ru": "Лента Inoreader",
+    "en": "Inoreader feed"
+   },
+   "user_id": "1003999326",
+   "logo_url": "https://dpgl77.github.io/dpgl_news/img/dpgl77-white-bg-1024.jpg",
+   "view": "html",
+   "cs": "m"
+  },
+  "go_collector": {
+   "kind": "iframe",
+   "title_prefix": {
+    "ru": "Лента DPGL",
+    "en": "DPGL feed"
+   },
+   "_note": "Зарезервировано под собственный сборщик/парсер/фильтр на Go: у каждой ленты задаётся feeds[].embed_url. Пока сервиса нет, страны с этим провайдером не создаются."
+  }
+ },
+ "countries": [
+  {
+   "code": "tr",
+   "status": "active",
+   "iso2": "TR",
+   "native_lang": "tr",
+   "names": {
+    "ru": "Турция",
+    "en": "Turkey",
+    "native": "Türkiye"
+   },
+   "primary_feed_label": {
+    "ru": "Турция",
+    "en": "Turkey"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": "sources_ranking.html",
+   "vts_with_tr_url": null,
+   "path_scheme": "legacy",
+   "hub_url": "tr/index.html",
+   "feeds": [
+    {
+     "id": "tag1",
+     "label": "Turkiye",
+     "tag": "Turkiye"
+    },
+    {
+     "id": "tag2",
+     "label": "Recep Tayyip Erdoğan",
+     "tag": "Recep Tayyip Erdoğan"
+    },
+    {
+     "id": "tag3",
+     "label": "Hakan Fidan",
+     "tag": "Hakan Fidan"
+    },
+    {
+     "id": "tag8",
+     "label": "Yaşar Güler",
+     "tag": "Yaşar Güler"
+    },
+    {
+     "id": "tag9",
+     "label": "İbrahim Kalın",
+     "tag": "İbrahim Kalın"
+    },
+    {
+     "id": "tag4",
+     "label": "Ukraine",
+     "tag": "Ukraine"
+    },
+    {
+     "id": "tag5",
+     "label": "Syria",
+     "tag": "Syria"
+    },
+    {
+     "id": "tag6",
+     "label": "Iran",
+     "tag": "Iran"
+    },
+    {
+     "id": "tag7",
+     "label": "All published",
+     "tag": "All published"
+    }
+   ]
+  },
+  {
+   "code": "al",
+   "status": "vts_partner",
+   "iso2": "AL",
+   "native_lang": "sq",
+   "names": {
+    "ru": "Албания",
+    "en": "Albania",
+    "native": "Shqipëria"
+   },
+   "primary_feed_label": {
+    "ru": "Албания",
+    "en": "Albania"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/ALBANIA.html",
+   "path_scheme": "standard",
+   "hub_url": "al/index.html",
+   "feeds": []
+  },
+  {
+   "code": "dz",
+   "status": "vts_partner",
+   "iso2": "DZ",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Алжир",
+    "en": "Algeria",
+    "native": "الجزائر"
+   },
+   "primary_feed_label": {
+    "ru": "Алжир",
+    "en": "Algeria"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/ALGERIA.html",
+   "path_scheme": "standard",
+   "hub_url": "dz/index.html",
+   "feeds": []
+  },
+  {
+   "code": "az",
+   "status": "vts_partner",
+   "iso2": "AZ",
+   "native_lang": "az",
+   "names": {
+    "ru": "Азербайджан",
+    "en": "Azerbaijan",
+    "native": "Azərbaycan"
+   },
+   "primary_feed_label": {
+    "ru": "Азербайджан",
+    "en": "Azerbaijan"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/AZERBAIJAN.html",
+   "path_scheme": "standard",
+   "hub_url": "az/index.html",
+   "feeds": []
+  },
+  {
+   "code": "bd",
+   "status": "vts_partner",
+   "iso2": "BD",
+   "native_lang": "bn",
+   "names": {
+    "ru": "Бангладеш",
+    "en": "Bangladesh",
+    "native": "বাংলাদেশ"
+   },
+   "primary_feed_label": {
+    "ru": "Бангладеш",
+    "en": "Bangladesh"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/BANGLADESH.html",
+   "path_scheme": "standard",
+   "hub_url": "bd/index.html",
+   "feeds": []
+  },
+  {
+   "code": "bo",
+   "status": "vts_partner",
+   "iso2": "BO",
+   "native_lang": "es",
+   "names": {
+    "ru": "Боливия",
+    "en": "Bolivia",
+    "native": "Bolivia"
+   },
+   "primary_feed_label": {
+    "ru": "Боливия",
+    "en": "Bolivia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/BOLIVIA.html",
+   "path_scheme": "standard",
+   "hub_url": "bo/index.html",
+   "feeds": []
+  },
+  {
+   "code": "bg",
+   "status": "vts_partner",
+   "iso2": "BG",
+   "native_lang": "bg",
+   "names": {
+    "ru": "Болгария",
+    "en": "Bulgaria",
+    "native": "България"
+   },
+   "primary_feed_label": {
+    "ru": "Болгария",
+    "en": "Bulgaria"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/BULGARIA.html",
+   "path_scheme": "standard",
+   "hub_url": "bg/index.html",
+   "feeds": []
+  },
+  {
+   "code": "cl",
+   "status": "vts_partner",
+   "iso2": "CL",
+   "native_lang": "es",
+   "names": {
+    "ru": "Чили",
+    "en": "Chile",
+    "native": "Chile"
+   },
+   "primary_feed_label": {
+    "ru": "Чили",
+    "en": "Chile"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/CHILE.html",
+   "path_scheme": "standard",
+   "hub_url": "cl/index.html",
+   "feeds": []
+  },
+  {
+   "code": "eg",
+   "status": "vts_partner",
+   "iso2": "EG",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Египет",
+    "en": "Egypt",
+    "native": "مصر"
+   },
+   "primary_feed_label": {
+    "ru": "Египет",
+    "en": "Egypt"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/EGYPT.html",
+   "path_scheme": "standard",
+   "hub_url": "eg/index.html",
+   "feeds": []
+  },
+  {
+   "code": "id",
+   "status": "vts_partner",
+   "iso2": "ID",
+   "native_lang": "id",
+   "names": {
+    "ru": "Индонезия",
+    "en": "Indonesia",
+    "native": "Indonesia"
+   },
+   "primary_feed_label": {
+    "ru": "Индонезия",
+    "en": "Indonesia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/INDONESIA.html",
+   "path_scheme": "standard",
+   "hub_url": "id/index.html",
+   "feeds": []
+  },
+  {
+   "code": "it",
+   "status": "vts_partner",
+   "iso2": "IT",
+   "native_lang": "it",
+   "names": {
+    "ru": "Италия",
+    "en": "Italy",
+    "native": "Italia"
+   },
+   "primary_feed_label": {
+    "ru": "Италия",
+    "en": "Italy"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/ITALY.html",
+   "path_scheme": "standard",
+   "hub_url": "it/index.html",
+   "feeds": []
+  },
+  {
+   "code": "kz",
+   "status": "vts_partner",
+   "iso2": "KZ",
+   "native_lang": "kk",
+   "names": {
+    "ru": "Казахстан",
+    "en": "Kazakhstan",
+    "native": "Қазақстан"
+   },
+   "primary_feed_label": {
+    "ru": "Казахстан",
+    "en": "Kazakhstan"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/KAZAKHSTAN.html",
+   "path_scheme": "standard",
+   "hub_url": "kz/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ke",
+   "status": "vts_partner",
+   "iso2": "KE",
+   "native_lang": "sw",
+   "names": {
+    "ru": "Кения",
+    "en": "Kenya",
+    "native": "Kenya"
+   },
+   "primary_feed_label": {
+    "ru": "Кения",
+    "en": "Kenya"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/KENYA.html",
+   "path_scheme": "standard",
+   "hub_url": "ke/index.html",
+   "feeds": []
+  },
+  {
+   "code": "my",
+   "status": "vts_partner",
+   "iso2": "MY",
+   "native_lang": "ms",
+   "names": {
+    "ru": "Малайзия",
+    "en": "Malaysia",
+    "native": "Malaysia"
+   },
+   "primary_feed_label": {
+    "ru": "Малайзия",
+    "en": "Malaysia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/MALAYSIA.html",
+   "path_scheme": "standard",
+   "hub_url": "my/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ng",
+   "status": "vts_partner",
+   "iso2": "NG",
+   "native_lang": "en",
+   "names": {
+    "ru": "Нигерия",
+    "en": "Nigeria",
+    "native": "Nigeria"
+   },
+   "primary_feed_label": {
+    "ru": "Нигерия",
+    "en": "Nigeria"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/NIGERIA.html",
+   "path_scheme": "standard",
+   "hub_url": "ng/index.html",
+   "feeds": []
+  },
+  {
+   "code": "pk",
+   "status": "vts_partner",
+   "iso2": "PK",
+   "native_lang": "ur",
+   "names": {
+    "ru": "Пакистан",
+    "en": "Pakistan",
+    "native": "پاکستان"
+   },
+   "primary_feed_label": {
+    "ru": "Пакистан",
+    "en": "Pakistan"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/PAKISTAN.html",
+   "path_scheme": "standard",
+   "hub_url": "pk/index.html",
+   "feeds": []
+  },
+  {
+   "code": "pl",
+   "status": "vts_partner",
+   "iso2": "PL",
+   "native_lang": "pl",
+   "names": {
+    "ru": "Польша",
+    "en": "Poland",
+    "native": "Polska"
+   },
+   "primary_feed_label": {
+    "ru": "Польша",
+    "en": "Poland"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/POLAND.html",
+   "path_scheme": "standard",
+   "hub_url": "pl/index.html",
+   "feeds": []
+  },
+  {
+   "code": "pt",
+   "status": "vts_partner",
+   "iso2": "PT",
+   "native_lang": "pt",
+   "names": {
+    "ru": "Португалия",
+    "en": "Portugal",
+    "native": "Portugal"
+   },
+   "primary_feed_label": {
+    "ru": "Португалия",
+    "en": "Portugal"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/PORTUGAL.html",
+   "path_scheme": "standard",
+   "hub_url": "pt/index.html",
+   "feeds": []
+  },
+  {
+   "code": "qa",
+   "status": "vts_partner",
+   "iso2": "QA",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Катар",
+    "en": "Qatar",
+    "native": "قطر"
+   },
+   "primary_feed_label": {
+    "ru": "Катар",
+    "en": "Qatar"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/QATAR.html",
+   "path_scheme": "standard",
+   "hub_url": "qa/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ro",
+   "status": "vts_partner",
+   "iso2": "RO",
+   "native_lang": "ro",
+   "names": {
+    "ru": "Румыния",
+    "en": "Romania",
+    "native": "România"
+   },
+   "primary_feed_label": {
+    "ru": "Румыния",
+    "en": "Romania"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/ROMANIA.html",
+   "path_scheme": "standard",
+   "hub_url": "ro/index.html",
+   "feeds": []
+  },
+  {
+   "code": "sa",
+   "status": "vts_partner",
+   "iso2": "SA",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Саудовская Аравия",
+    "en": "Saudi Arabia",
+    "native": "المملكة العربية السعودية"
+   },
+   "primary_feed_label": {
+    "ru": "Саудовская Аравия",
+    "en": "Saudi Arabia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/SAUDI_ARABIA.html",
+   "path_scheme": "standard",
+   "hub_url": "sa/index.html",
+   "feeds": []
+  },
+  {
+   "code": "es",
+   "status": "vts_partner",
+   "iso2": "ES",
+   "native_lang": "es",
+   "names": {
+    "ru": "Испания",
+    "en": "Spain",
+    "native": "España"
+   },
+   "primary_feed_label": {
+    "ru": "Испания",
+    "en": "Spain"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/SPAIN.html",
+   "path_scheme": "standard",
+   "hub_url": "es/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ae",
+   "status": "vts_partner",
+   "iso2": "AE",
+   "native_lang": "ar",
+   "names": {
+    "ru": "ОАЭ",
+    "en": "UAE",
+    "native": "الإمارات العربية المتحدة"
+   },
+   "primary_feed_label": {
+    "ru": "ОАЭ",
+    "en": "UAE"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/UAE.html",
+   "path_scheme": "standard",
+   "hub_url": "ae/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ua",
+   "status": "vts_partner",
+   "iso2": "UA",
+   "native_lang": "uk",
+   "names": {
+    "ru": "Украина",
+    "en": "Ukraine",
+    "native": "Україна"
+   },
+   "primary_feed_label": {
+    "ru": "Украина",
+    "en": "Ukraine"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/UKRAINE.html",
+   "path_scheme": "standard",
+   "hub_url": "ua/index.html",
+   "feeds": []
+  },
+  {
+   "code": "us",
+   "status": "vts_partner",
+   "iso2": "US",
+   "native_lang": "en",
+   "names": {
+    "ru": "США",
+    "en": "USA",
+    "native": "United States"
+   },
+   "primary_feed_label": {
+    "ru": "США",
+    "en": "USA"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": "news_letter/VTS/USA.html",
+   "path_scheme": "standard",
+   "hub_url": "us/index.html",
+   "feeds": []
+  },
+  {
+   "code": "br",
+   "status": "queued",
+   "iso2": "BR",
+   "native_lang": "pt",
+   "names": {
+    "ru": "Бразилия",
+    "en": "Brazil",
+    "native": "Brasil"
+   },
+   "primary_feed_label": {
+    "ru": "Бразилия",
+    "en": "Brazil"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "br/index.html",
+   "feeds": []
+  },
+  {
+   "code": "gb",
+   "status": "queued",
+   "iso2": "GB",
+   "native_lang": "en",
+   "names": {
+    "ru": "Великобритания",
+    "en": "United Kingdom",
+    "native": "United Kingdom"
+   },
+   "primary_feed_label": {
+    "ru": "Великобритания",
+    "en": "United Kingdom"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "gb/index.html",
+   "feeds": []
+  },
+  {
+   "code": "hu",
+   "status": "queued",
+   "iso2": "HU",
+   "native_lang": "hu",
+   "names": {
+    "ru": "Венгрия",
+    "en": "Hungary",
+    "native": "Magyarország"
+   },
+   "primary_feed_label": {
+    "ru": "Венгрия",
+    "en": "Hungary"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "hu/index.html",
+   "feeds": []
+  },
+  {
+   "code": "vn",
+   "status": "queued",
+   "iso2": "VN",
+   "native_lang": "vi",
+   "names": {
+    "ru": "Вьетнам",
+    "en": "Vietnam",
+    "native": "Việt Nam"
+   },
+   "primary_feed_label": {
+    "ru": "Вьетнам",
+    "en": "Vietnam"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "vn/index.html",
+   "feeds": []
+  },
+  {
+   "code": "jo",
+   "status": "queued",
+   "iso2": "JO",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Иордания",
+    "en": "Jordan",
+    "native": "الأردن"
+   },
+   "primary_feed_label": {
+    "ru": "Иордания",
+    "en": "Jordan"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "jo/index.html",
+   "feeds": []
+  },
+  {
+   "code": "kw",
+   "status": "queued",
+   "iso2": "KW",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Кувейт",
+    "en": "Kuwait",
+    "native": "الكويت"
+   },
+   "primary_feed_label": {
+    "ru": "Кувейт",
+    "en": "Kuwait"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "kw/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ly",
+   "status": "queued",
+   "iso2": "LY",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Ливия",
+    "en": "Libya",
+    "native": "ليبيا"
+   },
+   "primary_feed_label": {
+    "ru": "Ливия",
+    "en": "Libya"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "ly/index.html",
+   "feeds": []
+  },
+  {
+   "code": "om",
+   "status": "queued",
+   "iso2": "OM",
+   "native_lang": "ar",
+   "names": {
+    "ru": "Оман",
+    "en": "Oman",
+    "native": "عُمان"
+   },
+   "primary_feed_label": {
+    "ru": "Оман",
+    "en": "Oman"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "om/index.html",
+   "feeds": []
+  },
+  {
+   "code": "mk",
+   "status": "queued",
+   "iso2": "MK",
+   "native_lang": "mk",
+   "names": {
+    "ru": "Северная Македония",
+    "en": "North Macedonia",
+    "native": "Северна Македонија"
+   },
+   "primary_feed_label": {
+    "ru": "Северная Македония",
+    "en": "North Macedonia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "mk/index.html",
+   "feeds": []
+  },
+  {
+   "code": "sn",
+   "status": "queued",
+   "iso2": "SN",
+   "native_lang": "fr",
+   "names": {
+    "ru": "Сенегал",
+    "en": "Senegal",
+    "native": "Sénégal"
+   },
+   "primary_feed_label": {
+    "ru": "Сенегал",
+    "en": "Senegal"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "sn/index.html",
+   "feeds": []
+  },
+  {
+   "code": "uz",
+   "status": "queued",
+   "iso2": "UZ",
+   "native_lang": "uz",
+   "names": {
+    "ru": "Узбекистан",
+    "en": "Uzbekistan",
+    "native": "Oʻzbekiston"
+   },
+   "primary_feed_label": {
+    "ru": "Узбекистан",
+    "en": "Uzbekistan"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "uz/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ph",
+   "status": "queued",
+   "iso2": "PH",
+   "native_lang": "fil",
+   "names": {
+    "ru": "Филиппины",
+    "en": "Philippines",
+    "native": "Pilipinas"
+   },
+   "primary_feed_label": {
+    "ru": "Филиппины",
+    "en": "Philippines"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "ph/index.html",
+   "feeds": []
+  },
+  {
+   "code": "hr",
+   "status": "queued",
+   "iso2": "HR",
+   "native_lang": "hr",
+   "names": {
+    "ru": "Хорватия",
+    "en": "Croatia",
+    "native": "Hrvatska"
+   },
+   "primary_feed_label": {
+    "ru": "Хорватия",
+    "en": "Croatia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "hr/index.html",
+   "feeds": []
+  },
+  {
+   "code": "cz",
+   "status": "queued",
+   "iso2": "CZ",
+   "native_lang": "cs",
+   "names": {
+    "ru": "Чехия",
+    "en": "Czechia",
+    "native": "Česko"
+   },
+   "primary_feed_label": {
+    "ru": "Чехия",
+    "en": "Czechia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "cz/index.html",
+   "feeds": []
+  },
+  {
+   "code": "sk",
+   "status": "queued",
+   "iso2": "SK",
+   "native_lang": "sk",
+   "names": {
+    "ru": "Словакия",
+    "en": "Slovakia",
+    "native": "Slovensko"
+   },
+   "primary_feed_label": {
+    "ru": "Словакия",
+    "en": "Slovakia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "sk/index.html",
+   "feeds": []
+  },
+  {
+   "code": "ee",
+   "status": "queued",
+   "iso2": "EE",
+   "native_lang": "et",
+   "names": {
+    "ru": "Эстония",
+    "en": "Estonia",
+    "native": "Eesti"
+   },
+   "primary_feed_label": {
+    "ru": "Эстония",
+    "en": "Estonia"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "ee/index.html",
+   "feeds": []
+  },
+  {
+   "code": "za",
+   "status": "queued",
+   "iso2": "ZA",
+   "native_lang": "en",
+   "names": {
+    "ru": "ЮАР",
+    "en": "South Africa",
+    "native": "South Africa"
+   },
+   "primary_feed_label": {
+    "ru": "ЮАР",
+    "en": "South Africa"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "za/index.html",
+   "feeds": []
+  },
+  {
+   "code": "kr",
+   "status": "queued",
+   "iso2": "KR",
+   "native_lang": "ko",
+   "names": {
+    "ru": "Южная Корея",
+    "en": "South Korea",
+    "native": "대한민국"
+   },
+   "primary_feed_label": {
+    "ru": "Южная Корея",
+    "en": "South Korea"
+   },
+   "feed_provider": "inoreader",
+   "source_ranking_url": null,
+   "vts_with_tr_url": null,
+   "path_scheme": "standard",
+   "hub_url": "kr/index.html",
+   "feeds": []
+  }
+ ]
+}

@@ -16,6 +16,22 @@ const dpglStore = (function () {
     };
 })();
 
+// UI language (RU default, EN ready; dictionary in i18n.js). ?lang= wins over the remembered choice.
+const dpglI18n = window.dpglI18n || { lang: 'ru', T: k => k, pick: o => o && (o.ru || o) };
+function T(key, vars) { return dpglI18n.T(key, vars); }
+
+(function resolveLang() {
+    let langs = ['ru'], def = 'ru';
+    try { const d = JSON.parse(document.getElementById('dpgl-countries').textContent); langs = d.languages || langs; def = d.default_lang || def; } catch (e) {}
+    let wanted = null;
+    try { wanted = new URL(window.location.href).searchParams.get('lang'); } catch (e) {}
+    if (wanted && langs.indexOf(wanted) >= 0) dpglStore.set('dpgl-lang', wanted);   // an explicit ?lang= link is remembered
+    else wanted = dpglStore.get('dpgl-lang');
+    dpglI18n.lang = (wanted && langs.indexOf(wanted) >= 0) ? wanted : def;
+    dpglI18n.languages = langs;
+    dpglI18n.defaultLang = def;
+})();
+
 const REFRESH_INTERVAL = 30 * 60;
 // Wall-clock deadline instead of "one tick = one second": phones freeze timers when the screen is off
 // or the tab is in the background, a tick counter then stays frozen/stale.
@@ -226,7 +242,7 @@ try { (function initFloatingButtons() {
     function updateToggleUi() {
         if (!toggleBtn) return;
         toggleBtn.textContent = enabled ? '⏸' : '▶';
-        toggleBtn.title = enabled ? 'Остановить движение кнопок и девиза' : 'Включить движение кнопок и девиза';
+        toggleBtn.title = enabled ? T('float_off') : T('float_on');
         toggleBtn.setAttribute('aria-label', toggleBtn.title);
     }
 
@@ -249,7 +265,7 @@ try { (function initFloatingButtons() {
     }
 
     function buildArena(nav) {
-        const els = Array.from(nav.querySelectorAll('.tab-btn'));
+        const els = Array.from(nav.querySelectorAll('.tab-btn')).filter(el => !el.hidden); // hidden «Рейтинг источников» (country without ranking) does not drift
         if (!els.length) return null;
 
         // Measure natural single-row height and button positions before absolute positioning
@@ -386,6 +402,10 @@ try { (function initFloatingButtons() {
         });
     }
 
+    // multi-country home: the feed tabs were replaced for another country -> rebuild the drifting arena at once
+    document.addEventListener('dpgl-feeds-changed', () => { if (enabled) start(); else teardown(); });
+    document.addEventListener('dpgl-lang-changed', () => { updateToggleUi(); if (enabled) start(); else teardown(); });
+
     let resizeTimer = null;
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -401,6 +421,250 @@ try { (function initFloatingButtons() {
         start();
     }
 })(); } catch (e) { if (window.console) console.warn("dpgl init failed", e); }
+
+// Multi-country home (11.12.2026): the country list, feeds, «Рейтинг источников» and the RU/EN texts come from the registry
+// countries.json (inlined by build_home.py as #dpgl-countries) and from i18n.js. The script never builds feed URLs itself,
+// so a future own collector (Go) is just another feed_provider with ready embed_url values. No t= params, ever.
+const dpglCountries = (function initCountries() {
+    let data = null;
+    try { data = JSON.parse(document.getElementById('dpgl-countries').textContent); } catch (e) { data = null; }
+    const api = { data, current: null, select: null, setCountry: function () { return false; }, menu: function () { return []; } };
+    if (!data || !data.countries || !data.countries.length) return api;
+
+    const select = document.getElementById('country-select');
+    const tabsNav = document.getElementById('feed-tabs');
+    const pill = document.getElementById('country-tab');
+    const main = document.getElementById('country-tab-main');
+    const area = document.querySelector('.content-area');
+    const rank = document.getElementById('ranking-link');
+    if (!select || !tabsNav || !pill || !main || !area) return api;
+    api.select = select;
+
+    const pick = o => dpglI18n.pick(o);
+    const byCode = code => data.countries.find(c => c.code === code) || null;
+    const primaryOf = c => c.feeds.find(f => f.primary) || c.feeds[0] || null;
+    const inMenu = c => c.status === 'active' || c.status === 'vts_partner' || c.feeds.length > 0 || (data.include_queued && c.status === 'queued');
+    const EMPTY_ID = 'country-empty';
+
+    // menu: the default country first, the rest alphabetical in the interface language (re-sorted on language change)
+    api.menu = function () {
+        const coll = new Intl.Collator(dpglI18n.lang, { sensitivity: 'base' });
+        const items = data.countries.filter(inMenu);
+        return items.filter(c => c.code === data.default)
+            .concat(items.filter(c => c.code !== data.default).sort((a, b) => coll.compare(pick(a.names), pick(b.names))));
+    };
+
+    function renderMenu() {
+        select.textContent = '';
+        api.menu().forEach(c => {
+            const o = document.createElement('option');
+            o.value = c.code;
+            o.textContent = pick(c.names);
+            select.appendChild(o);
+        });
+        if (api.current) select.value = api.current;
+    }
+
+    function pillLabel(country) { return pick(country.label || country.names); }
+
+    // the label part of the split pill works like the old «Turkiye» tab: one click shows the country's primary feed
+    function showPrimary(evt) {
+        const id = main.dataset.feed;
+        if (!id) return;
+        openTab(evt, id);
+        pill.classList.add('active');
+    }
+    main.addEventListener('click', showPrimary);
+
+    function buildPlaceholder(country, pane) {
+        pane.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'country-empty';
+        const h = document.createElement('h2');
+        h.textContent = T('ph_title', { country: pick(country.names) });
+        const p = document.createElement('p');
+        p.textContent = T('ph_text');
+        box.appendChild(h);
+        box.appendChild(p);
+        const actions = document.createElement('div');
+        actions.className = 'country-empty-actions';
+        if (country.vts_url) {
+            const a = document.createElement('a');
+            a.className = 'ph-link ph-link-main';
+            a.href = country.vts_url;
+            a.textContent = T('ph_vts', { country: pick(country.names) });
+            actions.appendChild(a);
+        } else {
+            const n = document.createElement('p');
+            n.className = 'country-empty-note';
+            n.textContent = T('ph_vts_none');
+            box.appendChild(n);
+        }
+        if (country.hub_url) {
+            const a = document.createElement('a');
+            a.className = 'ph-link';
+            a.href = country.hub_url;
+            a.textContent = T('ph_hub');
+            actions.appendChild(a);
+        }
+        if (actions.children.length) box.appendChild(actions);
+        pane.appendChild(box);
+    }
+
+    function renderFeeds(country) {
+        const prim = primaryOf(country);
+        Array.from(tabsNav.children).forEach(el => { if (el !== pill && el !== rank) el.remove(); });
+        area.textContent = '';
+        main.textContent = pillLabel(country);
+        main.dataset.feed = prim ? prim.id : EMPTY_ID;
+        document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+        pill.classList.add('active');
+        if (!prim) {
+            // no feeds yet (VTS partner): a helpful card instead of a blank iframe
+            const pane = document.createElement('div');
+            pane.id = EMPTY_ID;
+            pane.className = 'tab-content active';
+            buildPlaceholder(country, pane);
+            area.appendChild(pane);
+            return;
+        }
+        country.feeds.filter(f => f !== prim).forEach(f => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tab-btn';
+            btn.textContent = f.label;
+            btn.addEventListener('click', evt => openTab(evt, f.id));
+            tabsNav.insertBefore(btn, rank || null);
+        });
+        country.feeds.forEach(f => {
+            const pane = document.createElement('div');
+            pane.id = f.id;
+            pane.className = 'tab-content' + (f === prim ? ' active' : '');
+            const frame = document.createElement('iframe');
+            frame.title = pick(f.title);
+            frame.dataset.src = f.url;
+            if (f === prim) frame.src = f.url;   // URL comes ready from the registry; never add t=
+            frame.addEventListener('load', () => { if (frame.getAttribute('src')) frame.setAttribute('data-loaded', '1'); });
+            pane.appendChild(frame);
+            area.appendChild(pane);
+        });
+        const first = area.querySelector('.tab-content.active iframe');
+        if (first && first.getAttribute('src')) { first.dataset.tries = '0'; watchIframe(first); }
+    }
+
+    function renderRanking(country) {
+        if (!rank) return;
+        if (country.ranking_url) {
+            rank.href = country.ranking_url;
+            rank.hidden = false;
+        } else {
+            rank.removeAttribute('href');
+            rank.hidden = true;
+        }
+    }
+
+    api.setCountry = function (code, opts) {
+        const country = byCode(code);
+        if (!country) return false;
+        const o = opts || {};
+        const changed = api.current !== country.code;
+        api.current = country.code;
+        if (!Array.from(select.options).some(op => op.value === country.code)) renderMenu();
+        select.value = country.code;
+        renderRanking(country);
+        if (changed && !o.initial) {
+            renderFeeds(country);
+            document.dispatchEvent(new CustomEvent('dpgl-feeds-changed', { detail: { country: country.code } }));
+        }
+        if (o.persist !== false) {
+            dpglStore.set('dpgl-country', country.code);
+            try {
+                const url = new URL(window.location.href);
+                if (country.code === data.default) url.searchParams.delete('c'); else url.searchParams.set('c', country.code);
+                window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+            } catch (e) {}
+        }
+        return true;
+    };
+
+    // language switched: re-sort the menu, relabel the pill, feed titles and the placeholder card (feeds themselves stay)
+    api.relabel = function () {
+        renderMenu();
+        const country = byCode(api.current);
+        if (!country) return;
+        main.textContent = pillLabel(country);
+        country.feeds.forEach(f => {
+            const pane = document.getElementById(f.id);
+            const fr = pane && pane.querySelector('iframe');
+            if (fr) fr.title = pick(f.title);
+        });
+        const empty = document.getElementById(EMPTY_ID);
+        if (empty) buildPlaceholder(country, empty);
+    };
+    document.addEventListener('dpgl-lang-changed', api.relabel);
+
+    select.addEventListener('change', () => api.setCountry(select.value));
+
+    // the HTML already shows the default country; a ?c= link or the remembered choice switches after load
+    api.current = data.default;
+    renderMenu();
+    let wanted = null;
+    try { wanted = new URL(window.location.href).searchParams.get('c'); } catch (e) {}
+    wanted = (wanted && byCode(wanted) && inMenu(byCode(wanted))) ? wanted : dpglStore.get('dpgl-country');
+    if (wanted && wanted !== data.default && byCode(wanted) && inMenu(byCode(wanted))) api.setCountry(wanted, { persist: false });
+    return api;
+})();
+
+// Language switcher RU | EN: texts marked data-i18n / data-i18n-aria / data-i18n-title, <html lang>, document title,
+// country menu (sorted per language), the pill label, placeholder card; then the drifting row is rebuilt (widths change).
+const dpglLang = (function initLanguage() {
+    const box = document.getElementById('lang-switch');
+    const api = { set: null };
+    const staticTexts = () => {
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.getAttribute('data-i18n')); });
+        document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', T(el.getAttribute('data-i18n-aria'))); });
+        document.querySelectorAll('[data-i18n-title]').forEach(el => { el.setAttribute('title', T(el.getAttribute('data-i18n-title'))); });
+        const h1 = document.querySelector('header.top h1.motto');
+        if (h1) h1.setAttribute('aria-label', T('site_motto_aria'));
+        document.documentElement.lang = dpglI18n.lang;
+        document.title = T('doc_title');
+    };
+    function paintButtons() {
+        if (!box) return;
+        box.querySelectorAll('.lang-btn').forEach(b => {
+            const on = b.getAttribute('data-lang') === dpglI18n.lang;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+    api.set = function (lang, opts) {
+        if (!dpglI18n.languages || dpglI18n.languages.indexOf(lang) < 0) return false;
+        const o = opts || {};
+        const changed = dpglI18n.lang !== lang;
+        dpglI18n.lang = lang;
+        staticTexts();
+        paintButtons();
+        if (changed || o.force) document.dispatchEvent(new CustomEvent('dpgl-lang-changed', { detail: { lang } }));
+        if (o.persist !== false) {
+            dpglStore.set('dpgl-lang', lang);
+            try {
+                const url = new URL(window.location.href);
+                if (lang === dpglI18n.defaultLang) url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+                window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+            } catch (e) {}
+        }
+        return true;
+    };
+    if (box) box.addEventListener('click', evt => {
+        const b = evt.target.closest ? evt.target.closest('.lang-btn') : null;
+        if (b) api.set(b.getAttribute('data-lang'));
+    });
+    // the HTML is Russian; apply a non-default language right away (also relabels the country menu / pill)
+    if (dpglI18n.lang !== dpglI18n.defaultLang) api.set(dpglI18n.lang, { persist: false, force: true });
+    return api;
+})();
+window.dpglLang = dpglLang;
+window.dpglCountries = dpglCountries;
 
 // Idle screensaver: dims screen and floats DPGL77 emblem while smoothly changing its size
 try { (function initIdleScreensaver() {

@@ -1,0 +1,95 @@
+/* DPGL NEWS — interface dictionary (RU default, EN ready). Adding a language = add one block below and its code to
+   "languages" in countries.json; no other code changes. A missing key falls back to en, then ru. Country names and
+   primary-feed labels live in countries.json (names.<lang>, primary_feed_label.<lang>), not here. */
+(function () {
+    const dict = {
+        ru: {
+            lang_name: 'Русский',
+            site_motto_aria: 'Информация — тоже оружие',
+            emblem_aria: 'DPGL NEWS — на главную',
+            timer_label: 'Обновление через:',
+            float_off: 'Остановить движение кнопок и девиза',
+            float_on: 'Включить движение кнопок и девиза',
+            theme_toggle: 'Переключить тему',
+            lang_group: 'Язык интерфейса',
+            tg_text: '📢 Читайте аналитику там, где удобно!',
+            tg_link: 'Подпишитесь на наш канал.',
+            country_select: 'Выбор страны',
+            country_group: 'Страна и её основная лента',
+            country_primary_title: 'Показать основную ленту выбранной страны',
+            feeds_nav: 'Ленты новостей выбранной страны',
+            sections_nav: 'Разделы сайта',
+            ranking: 'Рейтинг источников',
+            link_news: 'Новости ВПК Турции',
+            link_vvt: 'Каталог ВВТ Турции',
+            link_vts: 'ВТС Турции',
+            link_companies: 'Компании ВПК Турции',
+            ph_title: 'Ленты по стране «{country}» настраиваются',
+            ph_text: 'Собственные новостные ленты для этой страны пока не подключены. Пока доступно:',
+            ph_vts: 'ВТС Турции: {country}',
+            ph_vts_none: 'Страница «ВТС Турции с этой страной» готовится: страна стоит в очереди разработки.',
+            ph_hub: 'Страница страны',
+            hub_note: 'Страница страны в разработке: здесь появятся новости, каталог ВВТ, компании ВПК и ВТС.',
+            hub_home: '← На главную',
+            hub_vts: 'ВТС Турции: {country}',
+            hub_sections: 'Разделы по Турции',
+            hub_title: '{country} — DPGL NEWS',
+            countries_title: 'Страны',
+            countries_note: 'Турция и её партнёры по военно-техническому сотрудничеству. Страницы стран пополняются по мере подготовки материалов.',
+            doc_title: 'Агрегатор новостных лент, телеграмм-каналов и ежедневные обзоры - DPGL NEWS'
+        },
+        en: {
+            lang_name: 'English',
+            site_motto_aria: 'Information is a weapon too',
+            emblem_aria: 'DPGL NEWS — home',
+            timer_label: 'Refresh in:',
+            float_off: 'Stop the drifting of buttons and the motto',
+            float_on: 'Resume the drifting of buttons and the motto',
+            theme_toggle: 'Toggle theme',
+            lang_group: 'Interface language',
+            tg_text: '📢 Read our analysis wherever you like!',
+            tg_link: 'Subscribe to our channel.',
+            country_select: 'Choose a country',
+            country_group: 'Country and its main feed',
+            country_primary_title: 'Show the main feed of the selected country',
+            feeds_nav: 'News feeds of the selected country',
+            sections_nav: 'Site sections',
+            ranking: 'Source ranking',
+            link_news: 'Turkish Defense News',
+            link_vvt: 'Turkish Defense Systems',
+            link_vts: 'Turkey Defense Cooperation',
+            link_companies: 'Turkish Defense Companies',
+            ph_title: 'News feeds for {country} are being set up',
+            ph_text: 'Dedicated news feeds for this country are not connected yet. Available now:',
+            ph_vts: 'Turkey’s defense cooperation: {country}',
+            ph_vts_none: 'The page «Turkey’s defense cooperation with this country» is being prepared: the country is in the development queue.',
+            ph_hub: 'Country page',
+            hub_note: 'The country page is under construction: news, the defense-systems catalog, defense companies and cooperation pages will appear here.',
+            hub_home: '← Home',
+            hub_vts: 'Turkey’s defense cooperation: {country}',
+            hub_sections: 'Turkey sections',
+            hub_title: '{country} — DPGL NEWS',
+            countries_title: 'Countries',
+            countries_note: 'Turkey and its partners in military-technical cooperation. Country pages grow as material is prepared.',
+            doc_title: 'News feed aggregator, Telegram channels and daily reviews - DPGL NEWS'
+        }
+    };
+    const order = ['en', 'ru'];
+    function T(key, vars, lang) {
+        const l = lang || (window.dpglI18n && window.dpglI18n.lang) || 'ru';
+        let s;
+        for (const code of [l].concat(order)) {
+            if (dict[code] && dict[code][key] != null) { s = dict[code][key]; break; }
+        }
+        if (s == null) return key;
+        if (vars) Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+        return s;
+    }
+    // pick a localized value out of {ru:..., en:..., <native>:...}
+    function pick(obj, lang) {
+        if (!obj || typeof obj !== 'object') return obj;
+        const l = lang || (window.dpglI18n && window.dpglI18n.lang) || 'ru';
+        return obj[l] != null ? obj[l] : (obj.en != null ? obj.en : obj.ru);
+    }
+    window.dpglI18n = { dict: dict, lang: 'ru', T: T, pick: pick };
+})();
