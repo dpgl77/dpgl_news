@@ -1,0 +1,1 @@
+{"version":1,"note":"Individual silhouette overrides: add <vvt_id>.svg here and list the id below. Zones inside the SVG: any element with data-zone=\"<slot_zone>\" and data-pts=\"x,y;x,y\" (viewBox 0 0 1000 540).","overrides":[]}

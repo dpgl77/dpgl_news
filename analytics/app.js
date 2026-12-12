@@ -86,6 +86,7 @@ en: {
  shown_contracts:'Contracts excl. duplicates', from_db:'from the database',
 }
 };
+if (window.DPGLPlatforms) { Object.assign(T.ru, DPGLPlatforms.i18n.ru); Object.assign(T.en, DPGLPlatforms.i18n.en); }
 let lang = 'ru';
 try { const q = new URLSearchParams(location.search).get('lang'); lang = (q === 'en' || q === 'ru') ? q : (localStorage.getItem('dpgl_lang') || 'ru'); } catch (e) {}
 if (lang !== 'en') lang = 'ru';
@@ -544,6 +545,7 @@ function showTab(tab) {
   if (tab === 'companies') { renderCompanies(); renderCompanyCard(); }
   if (tab === 'compare') renderCompare();
   if (tab === 'glossary') { glFilters(); renderGlossary(); }
+  if (tab === 'platforms' && window.DPGLPlatforms) DPGLPlatforms.render();
 }
 function renderFoot() {
   const m = {}; all('SELECT key,value FROM db_meta').forEach(r => m[r.key] = r.value);
@@ -561,7 +563,7 @@ function fullRender() {
   $('cmpCount').textContent = S.cmp.length;
   showTab(S.tab); renderFoot();
 }
-function resetForFocus() { S.vvt = { q:'', rubric:'', company:'', level:'', sort:'score', limit:PAGE }; S.vts = { ...S.vts, country:'', company:'', type:'', year:'', onlyUsd:false, q:'', limit:PAGE }; S.co = { q:'', group:'', onlyPage:false, sort:'contracts', limit:PAGE, sel:null }; S.cmp = defaultCmp(); }
+function resetForFocus() { if (window.DPGLPlatforms) DPGLPlatforms.reset(); S.vvt = { q:'', rubric:'', company:'', level:'', sort:'score', limit:PAGE }; S.vts = { ...S.vts, country:'', company:'', type:'', year:'', onlyUsd:false, q:'', limit:PAGE }; S.co = { q:'', group:'', onlyPage:false, sort:'contracts', limit:PAGE, sel:null }; S.cmp = defaultCmp(); }
 function defaultCmp() {
   const want = ['akinci', 'tb2', 'anka'];
   const have = want.filter(id => one('SELECT count(*) c FROM vvt_specs WHERE vvt_id=?', [id]).c > 0);
@@ -572,7 +574,7 @@ const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = se
 
 function bind() {
   document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary'].includes(h) && h !== S.tab) showTab(h); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary', 'platforms'].includes(h) && h !== S.tab) showTab(h); });
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('dpgl_lang', lang); } catch (e) {} fullRender(); }));
   $('focusSel').addEventListener('change', e => { S.focus = e.target.value; resetForFocus(); fullRender(); });
   // VVT
@@ -637,7 +639,11 @@ async function boot() {
     perf.dbReady = performance.now();
     loadRefs();
     S.cmp = defaultCmp();
-    const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary'].includes(h)) S.tab = h;
+    const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary', 'platforms'].includes(h)) S.tab = h;
+    if (window.DPGLPlatforms) {
+      DPGLPlatforms.init({ all, one, esc, $, S, R, SITE, nf, pick, cname, coname, rubname, specLabel, lang: () => lang });
+      await DPGLPlatforms.preload();
+    }
     bind();
     fullRender();
     $('loading').hidden = true;

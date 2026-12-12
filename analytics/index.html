@@ -35,7 +35,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../img/dpgl77-shield.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 <link rel="stylesheet" href="../assets/copy500.protect.css?v=1">
 </head>
 <body>
@@ -70,6 +70,7 @@
     <button class="tab-btn" role="tab" data-tab="companies" data-i18n="tab_co">Компании ВПК</button>
     <button class="tab-btn" role="tab" data-tab="compare" data-i18n="tab_cmp">Сравнение ВВТ по ТТХ <span class="badge" id="cmpCount">0</span></button>
     <button class="tab-btn" role="tab" data-tab="glossary" data-i18n="tab_gl">Справочник</button>
+    <button class="tab-btn" role="tab" data-tab="platforms" data-i18n="tab_pl">Платформы</button>
   </nav>
 
   <div id="loading" class="loading" data-i18n="loading">Загрузка sql.js и базы данных…</div>
@@ -160,11 +161,16 @@
     <div class="gl-list" id="glList"></div>
     <p class="hint" data-i18n="gl_hint">Справочники хранятся в базе dpgl.sqlite (ref_glossary, ref_abbreviations, ref_spec_defs) и пополняются вместе с сайтом.</p>
   </section>
+  <!-- 6. Platforms (Рентген платформ) -->
+  <section class="tab-panel" id="tab-platforms" role="tabpanel" hidden>
+    <div id="plRoot"></div>
+  </section>
   <footer class="foot" id="foot"></footer>
 </main>
 
 <script src="vendor/sql-wasm.js?v=1"></script>
-<script src="app.js?v=2"></script>
+<script src="platforms.js?v=1"></script>
+<script src="app.js?v=3"></script>
 <script src="../assets/copy500.protect.js?v=1"></script>
 </body>
 </html>
