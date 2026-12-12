@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114715666', 'ym');
+
+    ym(114715666, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114715666" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPGL NEWS · Аналитика ВВТ и ВТС</title>
+<meta name="description" content="Интерактивная аналитика DPGL NEWS: рейтинг и каталог ВВТ Турции, матрица военно-технического сотрудничества и контракты, компании ВПК, сравнение образцов по ТТХ. Данные из базы dpgl.sqlite.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="DPGL NEWS">
+<link rel="canonical" href="https://dpgl77.github.io/dpgl_news/analytics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DPGL NEWS">
+<meta property="og:title" content="DPGL NEWS · Аналитика ВВТ и ВТС">
+<meta property="og:description" content="Интерактивная аналитика DPGL NEWS: рейтинг и каталог ВВТ Турции, матрица военно-технического сотрудничества и контракты, компании ВПК, сравнение образцов по ТТХ. Данные из базы dpgl.sqlite.">
+<meta property="og:url" content="https://dpgl77.github.io/dpgl_news/analytics/">
+<meta property="og:image" content="https://dpgl77.github.io/dpgl_news/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="../img/dpgl77-shield.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="../assets/copy500.protect.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div class="brand-lockup">
+        <a class="emblem" href="../" aria-label="DPGL NEWS — на главную" data-i18n-aria="home_aria"><img src="../img/dpgl77-shield.png" alt="DPGL77" width="39" height="52"></a>
+        <div class="brand-text">
+          <p class="brand"><a class="home-link" href="../" data-i18n="home">← На главную</a> <span class="brand-name">DPGL NEWS</span></p>
+          <h1 data-i18n="title">Аналитика ВВТ и ВТС</h1>
+        </div>
+      </div>
+      <div class="header-tools">
+        <label class="sel-wrap"><span class="sr" data-i18n="focus_country">Фокусная страна</span>
+          <select id="focusSel" aria-label="Фокусная страна"></select></label>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="ru" class="on">RU</button><span>|</span><button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+    <p class="meta" id="metaLine"></p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="kpis" id="kpis" aria-live="polite"></section>
+
+  <nav class="tabs-nav" role="tablist">
+    <button class="tab-btn active" role="tab" data-tab="vvt" data-i18n="tab_vvt">Рейтинг и каталог ВВТ</button>
+    <button class="tab-btn" role="tab" data-tab="vts" data-i18n="tab_vts">Матрица ВТС и контракты</button>
+    <button class="tab-btn" role="tab" data-tab="companies" data-i18n="tab_co">Компании ВПК</button>
+    <button class="tab-btn" role="tab" data-tab="compare" data-i18n="tab_cmp">Сравнение ВВТ по ТТХ <span class="badge" id="cmpCount">0</span></button>
+  </nav>
+
+  <div id="loading" class="loading" data-i18n="loading">Загрузка sql.js и базы данных…</div>
+  <div id="fatal" class="fatal" hidden></div>
+
+  <!-- 1. VVT -->
+  <section class="tab-panel active" id="tab-vvt" role="tabpanel" hidden>
+    <div class="filters">
+      <label class="f f-grow"><span data-i18n="search">Поиск</span><input id="vvtQ" type="search" data-i18n-ph="vvt_search_ph" placeholder="Название или псевдоним…" autocomplete="off"></label>
+      <label class="f"><span data-i18n="rubric">Рубрика</span><select id="vvtRubric"></select></label>
+      <label class="f"><span data-i18n="maker">Производитель</span><select id="vvtCompany"></select></label>
+      <label class="f"><span data-i18n="level">Готовность</span><select id="vvtLevel"></select></label>
+      <label class="f"><span data-i18n="sort">Сортировка</span><select id="vvtSort"></select></label>
+    </div>
+    <div class="cmpbar" id="cmpBar"></div>
+    <div class="summary" id="vvtSummary"></div>
+    <div class="tbl-wrap"><table class="tbl" id="vvtTbl"></table></div>
+    <div class="more"><button type="button" class="btn" id="vvtMore" hidden></button></div>
+    <p class="hint" data-i18n="vvt_hint">Индекс рейтинга (черновик v0) = 3 × стран-партнёров + 2 × контрактов + упоминаний в обзорах. Позже добавится статистика посещений.</p>
+  </section>
+
+  <!-- 2. VTS -->
+  <section class="tab-panel" id="tab-vts" role="tabpanel" hidden>
+    <div class="filters">
+      <div class="f"><span data-i18n="direction">Направление</span>
+        <div class="seg" id="vtsDir" role="group">
+          <button type="button" data-dir="out" class="on" data-i18n="dir_out">Экспорт</button><button type="button" data-dir="in" data-i18n="dir_in">Импорт</button><button type="button" data-dir="all" data-i18n="dir_all">Все сделки</button>
+        </div></div>
+      <label class="chk"><input type="checkbox" id="vtsHideDup" checked><span data-i18n="hide_dup">Скрыть возможные дубли</span></label>
+    </div>
+    <p class="hint" id="dirHint"></p>
+    <h2 class="h2" data-i18n="matrix_h">Страны-партнёры</h2>
+    <div class="tbl-wrap"><table class="tbl" id="matrixTbl"></table></div>
+    <h2 class="h2" id="contractsH" data-i18n="contracts_h">Контракты и сделки</h2>
+    <div class="filters">
+      <label class="f"><span data-i18n="partner">Страна-партнёр</span><select id="cCountry"></select></label>
+      <label class="f"><span data-i18n="company">Компания</span><select id="cCompany"></select></label>
+      <label class="f"><span data-i18n="deal_type">Тип сделки</span><select id="cType"></select></label>
+      <label class="f"><span data-i18n="year">Год</span><select id="cYear"></select></label>
+      <label class="f f-grow"><span data-i18n="subject">Предмет</span><input id="cQ" type="search" data-i18n-ph="subject_ph" placeholder="Поиск по предмету…" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" id="cOnlyUsd"><span data-i18n="only_usd">Только с суммой USD</span></label>
+    </div>
+    <div class="summary" id="cSummary"></div>
+    <div class="tbl-wrap"><table class="tbl" id="cTbl"></table></div>
+    <div class="more"><button type="button" class="btn" id="cMore" hidden></button></div>
+  </section>
+
+  <!-- 3. Companies -->
+  <section class="tab-panel" id="tab-companies" role="tabpanel" hidden>
+    <div class="filters">
+      <label class="f f-grow"><span data-i18n="search">Поиск</span><input id="coQ" type="search" data-i18n-ph="co_search_ph" placeholder="Название компании…" autocomplete="off"></label>
+      <label class="f"><span data-i18n="group">Группа</span><select id="coGroup"></select></label>
+      <label class="f"><span data-i18n="sort">Сортировка</span><select id="coSort"></select></label>
+      <label class="chk"><input type="checkbox" id="coOnlyPage"><span data-i18n="only_page">Только со справкой</span></label>
+    </div>
+    <div class="summary" id="coSummary"></div>
+    <div class="tbl-wrap"><table class="tbl" id="coTbl"></table></div>
+    <div class="more"><button type="button" class="btn" id="coMore" hidden></button></div>
+    <article class="card-co" id="coCard" hidden></article>
+  </section>
+
+  <!-- 4. Compare -->
+  <section class="tab-panel" id="tab-compare" role="tabpanel" hidden>
+    <div class="picker">
+      <label class="f f-grow"><span data-i18n="cmp_add">Добавить образец (2–4)</span>
+        <input id="cmpQ" type="search" data-i18n-ph="cmp_ph" placeholder="Начните вводить название…" autocomplete="off">
+      </label>
+      <div class="pick-list" id="pickList" hidden></div>
+    </div>
+    <div class="chips" id="cmpChips"></div>
+    <div class="summary" id="cmpSummary"></div>
+    <div class="tbl-wrap"><table class="tbl cmp" id="cmpTbl"></table></div>
+    <p class="hint" data-i18n="cmp_hint">Зелёным выделено наибольшее значение в строке (пересчёт в единицы СИ), если в ней сравнимо ≥ 2 числовых значения.</p>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script src="vendor/sql-wasm.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="../assets/copy500.protect.js?v=1"></script>
+</body>
+</html>
