@@ -300,3 +300,10 @@ header.top .brand a.home-link:hover{background:rgba(198,155,75,.18);color:#fff}
 .pl-chip{font-size:12px;padding:2px 9px;min-height:26px}
 .pl-cv-top{margin-bottom:6px}
 .pl-pill{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+
+/* «Назад» button in the header, same look as header.top a.back in assets/site.css (12.12.2026) */
+header.top .header-tools a.back-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:34px;padding:0 14px;background:#fff;color:#0b1f3a;border:1px solid #fff;border-radius:6px;font-size:15px;font-weight:700;line-height:1;text-decoration:none;white-space:nowrap}
+header.top .header-tools a.back-btn:hover{background:#eef1f5;border-color:#eef1f5}
+header.top .header-tools a.back-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:420px){header.top .header-tools{gap:6px}header.top .header-tools a.back-btn{padding:0 10px;font-size:14px}header.top .header-tools select{max-width:46vw}}
+@media print{header.top .header-tools a.back-btn{display:none}}

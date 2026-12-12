@@ -45,7 +45,7 @@ ru: {
  close:'Закрыть', ownership:'Собственность', founded:'Основана', site:'Сайт', fin_h:'Финансовые показатели (USD)', fin_none:'Нет финансовых данных в базе',
  metric:'Показатель', his_vvt:'ВВТ компании', his_contracts:'Контракты', his_countries:'Страны-партнёры', none:'—',
  co_s_contracts:'Контракты', co_s_countries:'Страны', co_s_vvt:'ВВТ', co_s_rev:'Выручка', co_s_name:'Название',
- footer:'Данные: dpgl.sqlite (обновляется вместе с публикациями сайта)', home:'← На главную', home_aria:'DPGL NEWS — на главную', loaded:'БД загружена за', ms:'мс', soon:'скоро', countries_data:'С данными', countries_soon:'Партнёры ВТС (далее)',
+ footer:'Данные: dpgl.sqlite (обновляется вместе с публикациями сайта)', home:'← На главную', back:'← Назад', home_aria:'DPGL NEWS — на главную', loaded:'БД загружена за', ms:'мс', soon:'скоро', countries_data:'С данными', countries_soon:'Партнёры ВТС (далее)',
  co_search_ph:'Название компании…', partial:'ч.', approx:'≈', units_thousand:'тыс.', conf:'достоверность', no_amount:'не раскрыта',
  shown_contracts:'Показаны контракты без дублей', from_db:'из базы',
 },
@@ -81,7 +81,7 @@ en: {
  close:'Close', ownership:'Ownership', founded:'Founded', site:'Website', fin_h:'Financials (USD)', fin_none:'No financial data in the database',
  metric:'Metric', his_vvt:'Company equipment', his_contracts:'Contracts', his_countries:'Partner countries', none:'—',
  co_s_contracts:'Contracts', co_s_countries:'Countries', co_s_vvt:'Items', co_s_rev:'Revenue', co_s_name:'Name',
- footer:'Data: dpgl.sqlite (updated with every site publication)', home:'← Home', home_aria:'DPGL NEWS — home', loaded:'DB loaded in', ms:'ms', soon:'soon', countries_data:'With data', countries_soon:'MTC partners (next)',
+ footer:'Data: dpgl.sqlite (updated with every site publication)', home:'← Home', back:'← Back', home_aria:'DPGL NEWS — home', loaded:'DB loaded in', ms:'ms', soon:'soon', countries_data:'With data', countries_soon:'MTC partners (next)',
  co_search_ph:'Company name…', partial:'part.', approx:'≈', units_thousand:'k', conf:'confidence', no_amount:'undisclosed',
  shown_contracts:'Contracts excl. duplicates', from_db:'from the database',
 }
@@ -657,4 +657,15 @@ async function boot() {
   }
 }
 boot();
+})();
+
+/* «Назад»: previous page via browser history when we came from the same site, else fallback href (as assets/site.js; 12.12.2026) */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('header.top a.back-btn') : null;
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var same = false;
+    try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (x) {}
+    if (same && history.length > 1) { e.preventDefault(); history.back(); }
+  }, false);
 })();
