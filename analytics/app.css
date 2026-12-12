@@ -147,3 +147,24 @@ header.top .meta{margin:4px 0 0;font-size:12px;opacity:.85}
 /* production: home link in header (12.12.2026) */
 header.top .brand a.home-link{color:#f3d9a4;text-decoration:none;font-weight:600;letter-spacing:.04em;margin-right:8px;border:1px solid rgba(198,155,75,.55);border-radius:999px;padding:1px 8px}
 header.top .brand a.home-link:hover{background:rgba(198,155,75,.18);color:#fff}
+
+/* 0.2.0 (12.12.2026): spec help, smart highlight, glossary tab */
+.qhelp{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-left:4px;border-radius:50%;border:1px solid #c69b4b;background:#fff8ea;color:#7a5a1d;font-weight:700;font-size:12px;line-height:1;cursor:pointer;vertical-align:middle;padding:0}
+.qhelp:hover,.qhelp[aria-expanded="true"]{background:#c69b4b;color:#fff}
+.spec-desc{margin-top:6px;font-size:12.5px;line-height:1.4;color:#33415c;background:#f6f8fc;border-left:3px solid #c69b4b;padding:6px 8px;border-radius:4px;max-width:340px}
+.dir{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid #d5dbe6;color:#55617a;background:#fff;white-space:nowrap}
+.dir-higher{border-color:#8cc9a0;color:#1d6b38;background:#eefaf2}
+.dir-lower{border-color:#8fb8e8;color:#1c4f8a;background:#eef5fd}
+.plabel{font-weight:600}
+.gl-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:8px 0}
+.gl-list>.tbl-wrap{grid-column:1/-1}
+.gl-card{background:#fff;border:1px solid #e1e6ef;border-radius:8px;padding:10px 12px;min-width:0}
+.gl-card header{line-height:1.5}
+.gl-card p{margin:6px 0 0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere}
+.gl-card code{font-size:11px;background:#f1f3f8;padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#eef1f6;color:#3a4763;margin-left:2px}
+.tag.tr{background:#fdf1e3;color:#8a4b12}
+.rule{margin-top:8px;font-size:12.5px;background:#fff6e0;border:1px solid #ecd39a;border-left:4px solid #c69b4b;color:#5c4210;padding:6px 8px;border-radius:4px;overflow-wrap:anywhere}
+.rule.sm,.muted.sm,.sm{font-size:12px}
+.gl-tbl td{vertical-align:top}
+@media (max-width:600px){.gl-list{grid-template-columns:1fr}.spec-desc{max-width:none}#glMode{flex-wrap:wrap}}

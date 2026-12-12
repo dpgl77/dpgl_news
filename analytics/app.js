@@ -24,7 +24,9 @@ ru: {
  matrix_h:'Страны-партнёры', contracts_h:'Контракты и сделки',
  partner:'Страна-партнёр', company:'Компания', deal_type:'Тип сделки', year:'Год', subject:'Предмет', subject_ph:'Поиск по предмету…', only_usd:'Только с суммой USD',
  group:'Группа', only_page:'Только со справкой',
- cmp_add:'Добавить образец (2–4)', cmp_ph:'Начните вводить название…', cmp_hint:'Зелёным выделено наибольшее значение в строке (пересчёт в единицы СИ), если в ней сравнимо ≥ 2 числовых значения.',
+ cmp_add:'Добавить образец (2–4)', cmp_ph:'Начните вводить название…', cmp_hint:'Зелёным выделено лучшее значение в строке по справочнику параметров ТТХ (пересчёт в СИ, сравнимо ≥ 2 значений): «больше — лучше» — максимум (дальность, скорость, потолок…), «меньше — лучше» — минимум (КВО), нейтральные параметры (масса, длина, калибр…) не подсвечиваются. Кнопка ? — расшифровка параметра.',
+ tab_gl:'Справочник', gl_terms:'Термины', gl_abbr:'Аббревиатуры', gl_specs:'Параметры ТТХ', gl_ph:'Поиск (RU / EN / TR)…', gl_cat:'Категория', gl_country:'Страна', gl_common:'Общие', gl_rule:'Редакционное правило', gl_found:'Найдено', gl_dir:'Сравнение', dir_higher:'больше — лучше', dir_lower:'меньше — лучше', dir_neutral:'нейтральный', gl_unit:'Базовая единица', gl_rubrics:'Рубрики', gl_expansion:'Расшифровка', gl_orig:'Оригинал', gl_lang:'Язык', gl_term:'Термин', gl_def:'Определение', spec_help:'Что означает параметр', gl_hint:'Справочники хранятся в базе dpgl.sqlite (ref_glossary, ref_abbreviations, ref_spec_defs) и пополняются вместе с сайтом.',
+ cat_vvt:'ВВТ', cat_vts:'ВТС', cat_finance:'Финансы', cat_editorial:'Редакционные', cat_radar_ew:'РЛС и РЭБ', cat_aviation:'Авиация', cat_naval:'Флот', cat_land:'Сухопутная техника',
  // table heads
  h_rank:'№', h_vvt:'ВВТ', h_rubric:'Рубрика', h_maker:'Производитель', h_level:'Готовность', h_contracts:'Контр.', h_countries:'Стран', h_mentions:'Упом.', h_score:'Индекс', h_cmp:'Сравнение',
  h_country:'Страна', h_deals:'Сделок', h_usd:'Сумма, USD', h_rubrics:'Топ-рубрики', h_binding:'Обяз.',
@@ -61,7 +63,9 @@ en: {
  matrix_h:'Partner countries', contracts_h:'Contracts and deals',
  partner:'Partner country', company:'Company', deal_type:'Deal type', year:'Year', subject:'Subject', subject_ph:'Search by subject…', only_usd:'Only with USD amount',
  group:'Group', only_page:'Only with a reference page',
- cmp_add:'Add an item (2–4)', cmp_ph:'Start typing a name…', cmp_hint:'Green marks the highest value in a row (converted to SI units) when ≥ 2 numeric values are comparable.',
+ cmp_add:'Add an item (2–4)', cmp_ph:'Start typing a name…', cmp_hint:'Green marks the best value in a row per the specification dictionary (SI-converted, ≥ 2 comparable values): “higher is better” — maximum (range, speed, ceiling…), “lower is better” — minimum (CEP); neutral parameters (mass, length, calibre…) are not highlighted. The ? button explains a parameter.',
+ tab_gl:'Glossary', gl_terms:'Terms', gl_abbr:'Abbreviations', gl_specs:'Spec parameters', gl_ph:'Search (RU / EN / TR)…', gl_cat:'Category', gl_country:'Country', gl_common:'General', gl_rule:'Editorial rule', gl_found:'Found', gl_dir:'Comparison', dir_higher:'higher is better', dir_lower:'lower is better', dir_neutral:'neutral', gl_unit:'Base unit', gl_rubrics:'Categories', gl_expansion:'Expansion', gl_orig:'Original', gl_lang:'Language', gl_term:'Term', gl_def:'Definition', spec_help:'What this parameter means', gl_hint:'Dictionaries live in the dpgl.sqlite database (ref_glossary, ref_abbreviations, ref_spec_defs) and grow with the site.',
+ cat_vvt:'Equipment', cat_vts:'Cooperation', cat_finance:'Finance', cat_editorial:'Editorial', cat_radar_ew:'Radar & EW', cat_aviation:'Aviation', cat_naval:'Naval', cat_land:'Land systems',
  h_rank:'#', h_vvt:'Item', h_rubric:'Category', h_maker:'Manufacturer', h_level:'Coverage', h_contracts:'Contr.', h_countries:'Countries', h_mentions:'Ment.', h_score:'Index', h_cmp:'Compare',
  h_country:'Country', h_deals:'Deals', h_usd:'Amount, USD', h_rubrics:'Top categories', h_binding:'Binding',
  h_year:'Year', h_subject:'Subject', h_type:'Type', h_amount:'Amount', h_source:'Source', h_vvt1:'Item',
@@ -117,13 +121,14 @@ const one = (sql, p) => (all(sql, p)[0] || {});
 const ph = n => new Array(n).fill('?').join(',');
 
 /* reference maps */
-const R = { countries:{}, rubrics:{}, groups:{}, ctypes:{}, levels:{}, metrics:{}, conf:{}, companies:{}, units:{} };
+const R = { countries:{}, rubrics:{}, groups:{}, ctypes:{}, levels:{}, metrics:{}, conf:{}, companies:{}, units:{}, specdefs:{} };
 
 const S = {
   focus: 'TR', tab: 'vvt', cmp: [],
   vvt: { q:'', rubric:'', company:'', level:'', sort:'score', limit:PAGE },
   vts: { dir:'out', hideDup:true, country:'', company:'', type:'', year:'', onlyUsd:false, q:'', limit:PAGE, msort:'usd', mdir:-1 },
   co: { q:'', group:'', onlyPage:false, sort:'contracts', limit:PAGE, sel:null },
+  gl: { mode:'terms', q:'', cat:'', country:'' }, help: {},
 };
 const DIRSQL = { out:"t.direction='out'", in:"t.code='import'", all:'1=1' };
 
@@ -137,6 +142,7 @@ function loadRefs() {
   all('SELECT code,name_ru,name_en FROM ref_confidence_levels').forEach(r => R.conf[r.code] = r);
   all('SELECT code,name_ru,name_en,to_si_factor f,quantity FROM ref_units').forEach(r => R.units[r.code] = r);
   all('SELECT id,country_iso2,name_ru,name_en,group_code,page_url,page_level,org_type FROM companies').forEach(r => R.companies[r.id] = r);
+  try { all('SELECT * FROM ref_spec_defs ORDER BY sort_order').forEach(r => R.specdefs[r.spec_key] = r); } catch (e) { /* schema < 0.2.0 */ }
 }
 const cname = iso => (R.countries[iso] ? pick(R.countries[iso], 'name') : (iso || '—'));
 const coname = id => (R.companies[id] ? (lang === 'en' ? (R.companies[id].name_en || R.companies[id].name_ru) : R.companies[id].name_ru) : (id || '—'));
@@ -410,6 +416,9 @@ const KEY_LABELS = {
  developer_status:['Разработчик / статус','Developer / status'], export:['Экспорт','Export'], history:['История','History'], variants:['Модификации','Variants'],
 };
 const KEY_ORDER = Object.keys(KEY_LABELS);
+const specLabel = k => (R.specdefs[k] ? pick(R.specdefs[k], 'name') : (KEY_LABELS[k] ? KEY_LABELS[k][lang === 'en' ? 1 : 0] : ''));
+const specOrder = k => (R.specdefs[k] && R.specdefs[k].sort_order != null ? R.specdefs[k].sort_order : (KEY_ORDER.indexOf(k) < 0 ? 99 : KEY_ORDER.indexOf(k)));
+const specDir = k => (R.specdefs[k] ? R.specdefs[k].better_direction : 'neutral');
 const strip = s => String(s || '').replace(/\s+\d+$/, '').trim();
 function renderPicker() {
   const q = lc($('cmpQ').value.trim()), box = $('pickList');
@@ -425,7 +434,7 @@ function specCell(rows, bestKey) {
     const txt = String(r.value_text || '').trim();
     let h = '';
     if (r.value_num != null) {
-      const isBest = bestKey && r.si != null && r.si === bestKey.max;
+      const isBest = bestKey && r.si != null && r.si === bestKey.v;
       h += '<span class="numchip' + (isBest ? ' best' : '') + '"><b>' + esc(nf(r.value_num, 2)) + '</b>' + (unit ? '<i>' + esc(unit) + '</i>' : '') + '</span>';
       if (txt.length > 24) h += '<span class="vtxt" title="' + esc(txt) + '">' + esc(txt.length > 150 ? txt.slice(0, 150) + '…' : txt) + '</span>';
     } else h += '<span title="' + esc(txt) + '">' + esc(txt.length > 220 ? txt.slice(0, 220) + '…' : txt) + '</span>';
@@ -443,30 +452,85 @@ function renderCompare() {
   specs.forEach(r => {
     const nmRu = strip(r.spec_name_ru), nmEn = strip(r.spec_name_en);
     const gk = r.spec_key === 'misc' ? 'misc:' + lc(nmRu) : r.spec_key;
-    if (!groups.has(gk)) groups.set(gk, { key: r.spec_key, label: r.spec_key === 'misc' ? (lang === 'en' && nmEn ? nmEn : nmRu) : (KEY_LABELS[r.spec_key] ? KEY_LABELS[r.spec_key][lang === 'en' ? 1 : 0] : (lang === 'en' && nmEn ? nmEn : nmRu)), by: {} });
+    if (!groups.has(gk)) groups.set(gk, { gk, key: r.spec_key, label: r.spec_key === 'misc' ? (lang === 'en' && nmEn ? nmEn : nmRu) : (specLabel(r.spec_key) || (lang === 'en' && nmEn ? nmEn : nmRu)), by: {} });
     const g = groups.get(gk);
     const f = r.unit_code && R.units[r.unit_code] ? R.units[r.unit_code].f : null;
     r.si = r.value_num != null && f ? r.value_num * f : null;
     r.qty = r.unit_code && R.units[r.unit_code] ? R.units[r.unit_code].quantity : null;
-    const base = KEY_LABELS[r.spec_key] ? KEY_LABELS[r.spec_key][lang === 'en' ? 1 : 0] : '';
+    const base = specLabel(r.spec_key);
     const mine = lang === 'en' && nmEn ? nmEn : nmRu;
     r.sub = r.spec_key !== 'misc' && mine && base && lc(mine) !== lc(base) ? mine : '';
     (g.by[r.vvt_id] = g.by[r.vvt_id] || []).push(r);
   });
   const arr = [...groups.values()].map(g => ({ ...g, cover: ids.filter(i => g.by[i]).length }));
-  arr.sort((a, b) => (b.cover - a.cover) || ((KEY_ORDER.indexOf(a.key) < 0 ? 99 : KEY_ORDER.indexOf(a.key)) - (KEY_ORDER.indexOf(b.key) < 0 ? 99 : KEY_ORDER.indexOf(b.key))) || a.label.localeCompare(b.label, lang));
+  arr.sort((a, b) => (b.cover - a.cover) || (specOrder(a.key) - specOrder(b.key)) || a.label.localeCompare(b.label, lang));
   const meta = {}; all('SELECT id,name,page_url,page_level FROM vvt_items WHERE id IN (' + ph(ids.length) + ')', ids).forEach(r => meta[r.id] = r);
   const head = '<thead><tr><th>' + t('cmp_param') + '</th>' + ids.map(i => '<th>' + (meta[i] && meta[i].page_url && meta[i].page_level !== 'planned' ? '<a href="' + esc(meta[i].page_url) + '" target="_blank" rel="noopener noreferrer">' + esc(meta[i].name) + '</a>' : esc(i)) + '</th>').join('') + '</tr></thead>';
   const body = arr.map(g => {
     const all2 = ids.flatMap(i => g.by[i] || []).filter(r => r.si != null);
     let bestKey = null;
     const qtys = new Set(all2.map(r => r.qty));
-    if (all2.length >= 2 && qtys.size === 1 && new Set(all2.map(r => r.vvt_id)).size >= 2) bestKey = { max: Math.max(...all2.map(r => r.si)) };
-    return '<tr><td>' + esc(g.label) + '</td>' + ids.map(i => '<td>' + specCell(g.by[i] || [], bestKey) + '</td>').join('') + '</tr>';
+    const dir = specDir(g.key);
+    if (dir !== 'neutral' && all2.length >= 2 && qtys.size === 1 && new Set(all2.map(r => r.vvt_id)).size >= 2) bestKey = { v: dir === 'lower' ? Math.min(...all2.map(r => r.si)) : Math.max(...all2.map(r => r.si)) };
+    const d = R.specdefs[g.key];
+    const desc = d ? pick(d, 'description') : '';
+    const dirTag = d ? '<span class="dir dir-' + esc(dir) + '">' + esc(t('dir_' + dir)) + '</span>' : '';
+    const helpBtn = desc ? ' <button type="button" class="qhelp" data-act="spec-help" data-gk="' + esc(g.gk) + '" title="' + esc(desc) + '" aria-label="' + esc(t('spec_help')) + '" aria-expanded="' + (S.help[g.gk] ? 'true' : 'false') + '">?</button>' : '';
+    const helpBox = desc && S.help[g.gk] ? '<div class="spec-desc">' + esc(desc) + ' ' + dirTag + '</div>' : '';
+    return '<tr data-dir="' + esc(dir) + '"><td><span class="plabel">' + esc(g.label) + '</span>' + helpBtn + helpBox + '</td>' + ids.map(i => '<td>' + specCell(g.by[i] || [], bestKey) + '</td>').join('') + '</tr>';
   }).join('');
   tbl.innerHTML = head + '<tbody>' + (body || '<tr><td class="empty" colspan="' + (ids.length + 1) + '">' + t('cmp_no_match') + '</td></tr>') + '</tbody>';
   $('cmpSummary').textContent = t('cmp_selected') + ': ' + ids.length + ' · ' + (lang === 'ru' ? 'параметров: ' : 'parameters: ') + arr.length + ' · ' + (lang === 'ru' ? 'общих для всех: ' : 'common to all: ') + arr.filter(g => g.cover === ids.length).length;
   window.__dpgl.cmpRows = arr.length;
+}
+
+/* ---------- TAB 5: glossary ---------- */
+function glFilters() {
+  const m = S.gl.mode;
+  document.querySelectorAll('#glMode button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  let cats = [], ctry = [];
+  if (m === 'terms') { cats = all('SELECT DISTINCT category c FROM ref_glossary ORDER BY 1').map(r => [r.c, t('cat_' + r.c)]); ctry = all('SELECT DISTINCT country_iso2 c FROM ref_glossary WHERE country_iso2 IS NOT NULL').map(r => r.c); }
+  else if (m === 'abbr') { cats = all('SELECT DISTINCT lang c FROM ref_abbreviations ORDER BY 1').map(r => [r.c, r.c.toUpperCase()]); ctry = all('SELECT DISTINCT country_iso2 c FROM ref_abbreviations WHERE country_iso2 IS NOT NULL').map(r => r.c); }
+  else { cats = [['higher', t('dir_higher')], ['lower', t('dir_lower')], ['neutral', t('dir_neutral')]]; }
+  $('glCatLbl').textContent = m === 'abbr' ? t('gl_lang') : (m === 'specs' ? t('gl_dir') : t('gl_cat'));
+  fillSelect($('glCat'), [['', t('all_f')]].concat(cats), S.gl.cat);
+  S.gl.cat = $('glCat').value;
+  $('glCountryWrap').hidden = m === 'specs';
+  fillSelect($('glCountry'), [['', t('all_f')], ['_common', t('gl_common')]].concat(ctry.map(c => [c, cname(c)]).sort(byLabel)), S.gl.country);
+  S.gl.country = $('glCountry').value;
+  $('glQ').value = S.gl.q;
+}
+function glMatch(q, fields) { if (!q) return true; return fields.some(f => lc(f).includes(q)); }
+function renderGlossary() {
+  const m = S.gl.mode, q = lc(S.gl.q.trim()), cat = S.gl.cat, ctry = S.gl.country, box = $('glList');
+  const ctryOk = r => !ctry || (ctry === '_common' ? !r.country_iso2 : r.country_iso2 === ctry);
+  let html = '', n = 0;
+  if (m === 'terms') {
+    const rows = all('SELECT * FROM ref_glossary ORDER BY term_ru').filter(r => (!cat || r.category === cat) && ctryOk(r) && glMatch(q, [r.code, r.term_ru, r.term_en, r.term_local, r.definition_ru, r.definition_en, r.editorial_rule]));
+    rows.sort((a, b) => pick(a, 'term').localeCompare(pick(b, 'term'), lang));
+    n = rows.length;
+    html = rows.map(r => '<article class="gl-card"><header><b>' + esc(pick(r, 'term')) + '</b>' + (lang === 'ru' && r.term_en ? ' <span class="muted">· ' + esc(r.term_en) + '</span>' : (lang === 'en' && r.term_ru ? ' <span class="muted">· ' + esc(r.term_ru) + '</span>' : '')) +
+      (r.term_local ? ' <span class="tag tr">' + esc(r.term_local) + '</span>' : '') + ' <span class="tag">' + esc(t('cat_' + r.category)) + '</span>' + (r.country_iso2 ? ' <span class="tag">' + esc(cname(r.country_iso2)) + '</span>' : '') + '</header>' +
+      '<p>' + esc(pick(r, 'definition')) + '</p>' + (r.editorial_rule ? '<div class="rule"><b>' + esc(t('gl_rule')) + ':</b> ' + esc(r.editorial_rule) + '</div>' : '') + '</article>').join('');
+  } else if (m === 'abbr') {
+    const rows = all('SELECT a.*, g.term_ru g_ru, g.term_en g_en FROM ref_abbreviations a LEFT JOIN ref_glossary g ON g.code=a.glossary_code ORDER BY a.abbr').filter(r => (!cat || r.lang === cat) && ctryOk(r) && glMatch(q, [r.abbr, r.expansion_orig, r.expansion_ru, r.expansion_en, r.notes_ru]));
+    n = rows.length;
+    html = '<div class="tbl-wrap"><table class="tbl gl-tbl"><thead><tr><th>' + esc(lang === 'ru' ? 'Сокращение' : 'Abbreviation') + '</th><th>' + esc(t('gl_expansion')) + '</th><th>' + esc(t('gl_orig')) + '</th><th>' + esc(t('gl_lang')) + '</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td><b>' + esc(r.abbr) + '</b>' + (r.country_iso2 ? ' <span class="tag">' + esc(r.country_iso2) + '</span>' : '') + '</td><td>' + esc(pick(r, 'expansion')) +
+        (r.company_id && R.companies[r.company_id] && R.companies[r.company_id].page_url && R.companies[r.company_id].page_level !== 'planned' ? ' <a href="' + esc(R.companies[r.company_id].page_url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('open_page')) + ' ↗</a>' : '') +
+        (r.g_ru ? '<div class="muted sm">→ ' + esc(lang === 'en' ? (r.g_en || r.g_ru) : r.g_ru) + '</div>' : '') + (r.notes_ru && lang === 'ru' ? '<div class="rule sm">' + esc(r.notes_ru) + '</div>' : '') + '</td><td class="muted">' + esc(r.expansion_orig || '') + '</td><td>' + esc(String(r.lang).toUpperCase()) + '</td></tr>').join('') + '</tbody></table></div>';
+  } else {
+    const used = {}; all('SELECT spec_key k, count(*) n FROM vvt_specs GROUP BY 1').forEach(r => used[r.k] = r.n);
+    const rows = Object.values(R.specdefs).filter(r => (!cat || r.better_direction === cat) && glMatch(q, [r.spec_key, r.name_ru, r.name_en, r.description_ru, r.description_en]));
+    n = rows.length;
+    html = rows.map(r => { let rubs = []; try { rubs = JSON.parse(r.applicable_rubrics || '[]'); } catch (e) {}
+      return '<article class="gl-card"><header><b>' + esc(pick(r, 'name')) + '</b> <span class="muted">· ' + esc(lang === 'ru' ? r.name_en : r.name_ru) + '</span> <code>' + esc(r.spec_key) + '</code> <span class="dir dir-' + esc(r.better_direction) + '">' + esc(t('dir_' + r.better_direction)) + '</span></header>' +
+        '<p>' + esc(pick(r, 'description')) + '</p><p class="muted sm">' + (r.base_unit_code ? esc(t('gl_unit')) + ': ' + esc(R.units[r.base_unit_code] ? pick(R.units[r.base_unit_code], 'name') : r.base_unit_code) + ' · ' : '') +
+        (lang === 'ru' ? 'строк ТТХ в базе: ' : 'spec rows in DB: ') + (used[r.spec_key] || 0) + (rubs.length ? ' · ' + esc(t('gl_rubrics')) + ': ' + esc(rubs.map(rubname).filter(Boolean).join(', ')) : '') + '</p></article>'; }).join('');
+  }
+  $('glSummary').textContent = t('gl_found') + ': ' + n;
+  box.innerHTML = html || '<p class="empty">' + esc(t('empty')) + '</p>';
+  window.__dpgl.glRows = n;
 }
 
 /* ---------- shell ---------- */
@@ -479,6 +543,7 @@ function showTab(tab) {
   if (tab === 'vts') renderVts();
   if (tab === 'companies') { renderCompanies(); renderCompanyCard(); }
   if (tab === 'compare') renderCompare();
+  if (tab === 'glossary') { glFilters(); renderGlossary(); }
 }
 function renderFoot() {
   const m = {}; all('SELECT key,value FROM db_meta').forEach(r => m[r.key] = r.value);
@@ -507,7 +572,7 @@ const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = se
 
 function bind() {
   document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
-  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare'].includes(h) && h !== S.tab) showTab(h); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary'].includes(h) && h !== S.tab) showTab(h); });
   document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; try { localStorage.setItem('dpgl_lang', lang); } catch (e) {} fullRender(); }));
   $('focusSel').addEventListener('change', e => { S.focus = e.target.value; resetForFocus(); fullRender(); });
   // VVT
@@ -527,6 +592,11 @@ function bind() {
   [['coGroup', 'group'], ['coSort', 'sort']].forEach(([id, k]) => $(id).addEventListener('change', e => { S.co[k] = e.target.value; S.co.limit = PAGE; renderCompanies(); }));
   $('coOnlyPage').addEventListener('change', e => { S.co.onlyPage = e.target.checked; S.co.limit = PAGE; renderCompanies(); });
   $('coMore').addEventListener('click', () => { S.co.limit += PAGE; renderCompanies(); });
+  // glossary
+  document.querySelectorAll('#glMode button').forEach(b => b.addEventListener('click', () => { S.gl.mode = b.dataset.mode; S.gl.cat = ''; S.gl.country = ''; glFilters(); renderGlossary(); }));
+  $('glQ').addEventListener('input', debounce(e => { S.gl.q = e.target.value; renderGlossary(); }, 100));
+  $('glCat').addEventListener('change', e => { S.gl.cat = e.target.value; renderGlossary(); });
+  $('glCountry').addEventListener('change', e => { S.gl.country = e.target.value; renderGlossary(); });
   // compare picker
   $('cmpQ').addEventListener('input', debounce(renderPicker, 80));
   $('cmpQ').addEventListener('focus', renderPicker);
@@ -539,6 +609,7 @@ function bind() {
     else if (act === 'cmp-rm') { S.cmp = S.cmp.filter(i => i !== el.dataset.id); $('cmpCount').textContent = S.cmp.length; renderCmpBar(); if (S.tab === 'vvt') renderVvt(); if (S.tab === 'compare') { renderCompare(); renderPicker(); } }
     else if (act === 'cmp-add') { if (S.cmp.length < 4 && !S.cmp.includes(el.dataset.id)) S.cmp.push(el.dataset.id); $('cmpQ').value = ''; $('pickList').hidden = true; renderCompare(); renderCmpBar(); }
     else if (act === 'goto') showTab(el.dataset.tab);
+    else if (act === 'spec-help') { const k = el.dataset.gk; S.help[k] = !S.help[k]; renderCompare(); }
     else if (act === 'country') {
       if (e.target.closest('a')) return;
       const iso = el.dataset.iso; S.vts.country = (iso && S.vts.country === iso) ? '' : iso; S.vts.limit = PAGE; $('cCountry').value = S.vts.country; renderVts();
@@ -566,7 +637,7 @@ async function boot() {
     perf.dbReady = performance.now();
     loadRefs();
     S.cmp = defaultCmp();
-    const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare'].includes(h)) S.tab = h;
+    const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary'].includes(h)) S.tab = h;
     bind();
     fullRender();
     $('loading').hidden = true;

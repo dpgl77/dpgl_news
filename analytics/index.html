@@ -35,7 +35,7 @@
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="../img/dpgl77-shield.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="app.css?v=2">
 <link rel="stylesheet" href="../assets/copy500.protect.css?v=1">
 </head>
 <body>
@@ -69,6 +69,7 @@
     <button class="tab-btn" role="tab" data-tab="vts" data-i18n="tab_vts">Матрица ВТС и контракты</button>
     <button class="tab-btn" role="tab" data-tab="companies" data-i18n="tab_co">Компании ВПК</button>
     <button class="tab-btn" role="tab" data-tab="compare" data-i18n="tab_cmp">Сравнение ВВТ по ТТХ <span class="badge" id="cmpCount">0</span></button>
+    <button class="tab-btn" role="tab" data-tab="glossary" data-i18n="tab_gl">Справочник</button>
   </nav>
 
   <div id="loading" class="loading" data-i18n="loading">Загрузка sql.js и базы данных…</div>
@@ -141,14 +142,29 @@
     <div class="chips" id="cmpChips"></div>
     <div class="summary" id="cmpSummary"></div>
     <div class="tbl-wrap"><table class="tbl cmp" id="cmpTbl"></table></div>
-    <p class="hint" data-i18n="cmp_hint">Зелёным выделено наибольшее значение в строке (пересчёт в единицы СИ), если в ней сравнимо ≥ 2 числовых значения.</p>
+    <p class="hint" data-i18n="cmp_hint">Зелёным выделено лучшее значение в строке по справочнику параметров ТТХ: «больше — лучше» — максимум, «меньше — лучше» — минимум (КВО), нейтральные параметры не подсвечиваются. Кнопка ? — расшифровка параметра.</p>
   </section>
 
+  <!-- 5. Glossary -->
+  <section class="tab-panel" id="tab-glossary" role="tabpanel" hidden>
+    <div class="filters">
+      <div class="f"><span>&nbsp;</span>
+        <div class="seg" id="glMode" role="group">
+          <button type="button" data-mode="terms" class="on" data-i18n="gl_terms">Термины</button><button type="button" data-mode="abbr" data-i18n="gl_abbr">Аббревиатуры</button><button type="button" data-mode="specs" data-i18n="gl_specs">Параметры ТТХ</button>
+        </div></div>
+      <label class="f f-grow"><span data-i18n="search">Поиск</span><input id="glQ" type="search" data-i18n-ph="gl_ph" placeholder="Поиск (RU / EN / TR)…" autocomplete="off"></label>
+      <label class="f"><span id="glCatLbl">Категория</span><select id="glCat"></select></label>
+      <label class="f" id="glCountryWrap"><span data-i18n="gl_country">Страна</span><select id="glCountry"></select></label>
+    </div>
+    <div class="summary" id="glSummary"></div>
+    <div class="gl-list" id="glList"></div>
+    <p class="hint" data-i18n="gl_hint">Справочники хранятся в базе dpgl.sqlite (ref_glossary, ref_abbreviations, ref_spec_defs) и пополняются вместе с сайтом.</p>
+  </section>
   <footer class="foot" id="foot"></footer>
 </main>
 
 <script src="vendor/sql-wasm.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 <script src="../assets/copy500.protect.js?v=1"></script>
 </body>
 </html>
