@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T11:33:48+03:00",
+ "generated": "2026-12-13T11:50:15+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/OMAN.html",
+    "status": "new",
+    "date": "2026-12-13T11:50:15+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Оман"
+   },
    {
     "url": "analytics/",
     "status": "updated",
@@ -308,14 +315,6 @@
     "section": "vpk",
     "title": "ARCA Savunma — частный производитель боеприпасов",
     "commit": "8d062bd"
-   },
-   {
-    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-09.html",
-    "status": "updated",
-    "date": "2026-12-09T21:06:20+03:00",
-    "section": "reviews",
-    "title": "Новости ВПК Турции — 9 декабря 2026",
-    "commit": "5eb6631"
    }
   ],
   "az": [
@@ -624,6 +623,15 @@
     "date": "2026-12-13T11:05:06+03:00",
     "section": "vts",
     "title": "ВТС Турции: Ливия"
+   }
+  ],
+  "om": [
+   {
+    "url": "news_letter/VTS/OMAN.html",
+    "status": "new",
+    "date": "2026-12-13T11:50:15+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Оман"
    }
   ]
  }
