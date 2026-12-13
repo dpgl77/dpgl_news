@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T23:39:54+03:00",
+ "generated": "2026-12-13T23:44:38+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/PALIGEN.html",
+    "status": "new",
+    "date": "2026-12-13T23:44:38+03:00",
+    "section": "vpk",
+    "title": "Paligen Technologies (бывш. Repkon USA) — тротил, взрывчатка IMX-104 и корпуса авиабомб"
+   },
    {
     "url": "news_letter/VTS/SENEGAL.html",
     "status": "new",
@@ -299,14 +306,6 @@
     "section": "vpk",
     "title": "ASELSAN A.Ş.",
     "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASFAT.html",
-    "status": "new",
-    "date": "2026-12-10T23:45:36+03:00",
-    "section": "vpk",
-    "title": "ASFAT — компания Минобороны Турции по управлению военными заводами и верфями",
-    "commit": "171bbd8"
    }
   ],
   "az": [
