@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T10:38:16+03:00",
+ "generated": "2026-12-13T10:51:53+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/BOYGA.html",
+    "status": "updated",
+    "date": "2026-12-13T10:51:53+03:00",
+    "section": "vvt",
+    "title": "BOYGA"
+   },
    {
     "url": "news_letter/COMPANIES/METEKSAN.html",
     "status": "new",
@@ -312,14 +319,6 @@
     "date": "2026-12-08T07:01:42+03:00",
     "section": "vvt",
     "title": "ASELFLIR-500",
-    "commit": "a89cfce"
-   },
-   {
-    "url": "news_letter/VTS/USA.html",
-    "status": "new",
-    "date": "2026-12-08T07:01:42+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: США",
     "commit": "a89cfce"
    }
   ],
