@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T11:32:30+03:00",
+ "generated": "2026-12-13T11:33:48+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-13T11:33:48+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/VVT/BULUT.html",
     "status": "updated",
@@ -149,14 +156,6 @@
     "section": "vvt",
     "title": "ANKA-3",
     "commit": "6987f32"
-   },
-   {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-12T17:39:17+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС",
-    "commit": "2c22dc5"
    },
    {
     "url": "news_letter/COMPANIES/ASISGUARD.html",

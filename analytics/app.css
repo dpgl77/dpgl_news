@@ -188,6 +188,7 @@ header.top .brand a.home-link:hover{background:rgba(198,155,75,.18);color:#fff}
 .pl-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
 .pl-pill{display:inline-block;font-size:12px;line-height:1.5;padding:1px 9px;border-radius:999px;border:1px solid #cfd7e3;background:#fff;color:#33415c;white-space:nowrap}
 .pl-pill.rub{background:#eef3fb}.pl-pill.cls{background:#fff8ea;border-color:#ecd39a;color:#6b4e12}.pl-pill.life{background:#eefaf2;border-color:#9fd1b1;color:#1d6b38}
+.pl-pill.ext{background:#f4f6fa;border-style:dashed;border-color:#8a97ad;color:#33415c}
 .pl-pill.queued{background:#fff3e0;border-color:#e3b66c;color:#8a4b12}
 .pl-pill.st-integrated{background:#eefaf2;border-color:#8cc9a0;color:#1d6b38}
 .pl-pill.st-tested{background:#eef5fd;border-color:#8fb8e8;color:#1c4f8a}
@@ -307,3 +308,5 @@ header.top .header-tools a.back-btn:hover{background:#eef1f5;border-color:#eef1f
 header.top .header-tools a.back-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media (max-width:420px){header.top .header-tools{gap:6px}header.top .header-tools a.back-btn{padding:0 10px;font-size:14px}header.top .header-tools select{max-width:46vw}}
 @media print{header.top .header-tools a.back-btn{display:none}}
+
+@media (max-width:640px){.cmp td:first-child,.cmp th:first-child{position:static;left:auto;z-index:auto;box-shadow:none}}

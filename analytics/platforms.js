@@ -10,7 +10,7 @@ const W = 1000, H = 540, CY = 270;
 /* ---------- i18n ---------- */
 const I18N = {
 ru: {
- tab_pl:'Платформы', pl_title:'Рентген платформ', pl_intro:'Схема комплектации: связи «платформа ↔ подсистема / вооружение» из базы dpgl.sqlite (таблица vvt_relations). Силуэты — классовые, не чертёж конкретного борта; положение узла задаёт поле slot_zone.',
+ tab_pl:'Платформы', pl_ext:'внешний компонент · без справки ВВТ', pl_ext_hint:'Внешний компонент: собственной справки ВВТ на портале нет; страна, производитель и роль — из базы (ext_components).', pl_ext_link:'Внешний источник', pl_title:'Рентген платформ', pl_intro:'Схема комплектации: связи «платформа ↔ подсистема / вооружение» из базы dpgl.sqlite (таблицы vvt_relations и vvt_ext_relations — внешние компоненты; класс силуэта — vvt_platform_profile). Силуэты — классовые, не чертёж конкретного борта; положение узла задаёт поле slot_zone.',
  pl_mode_fwd:'Платформа → комплектация', pl_mode_rev:'Подсистема → носители', pl_platform:'Платформа', pl_platforms:'Платформы с данными о комплектации',
  pl_layers:'Слои', layer_all:'Все', layer_engine:'Силовая установка', layer_sensors:'ОЭС / БРЭО / РЛС', layer_weapons:'Вооружение', layer_ew:'РЭБ / контейнеры', layer_other:'Прочее',
  pl_maker:'Производитель', pl_rubric:'Рубрика', pl_class:'Класс силуэта', pl_life:'Жизненный цикл', pl_page:'Справка ВВТ', pl_open_page:'Открыть справку ВВТ →', pl_queued:'Страница в очереди',
@@ -30,7 +30,7 @@ ru: {
  pl_pin:'элемент', pl_count:'связей', pl_unit_none:'', pl_more:'ещё',
 },
 en: {
- tab_pl:'Platforms', pl_title:'Platform X-ray', pl_intro:'Loadout schematic built from the platform ↔ subsystem / weapon links stored in dpgl.sqlite (table vvt_relations). Silhouettes are class templates, not a drawing of a specific airframe; the slot_zone field sets where an element sits.',
+ tab_pl:'Platforms', pl_ext:'external component · no VVT page', pl_ext_hint:'External component: no VVT reference page on the portal; country, manufacturer and role come from the database (ext_components).', pl_ext_link:'External source', pl_title:'Platform X-ray', pl_intro:'Loadout schematic built from the platform ↔ subsystem / weapon links stored in dpgl.sqlite (tables vvt_relations and vvt_ext_relations for external components; silhouette class from vvt_platform_profile). Silhouettes are class templates, not a drawing of a specific airframe; the slot_zone field sets where an element sits.',
  pl_mode_fwd:'Platform → loadout', pl_mode_rev:'Subsystem → carriers', pl_platform:'Platform', pl_platforms:'Platforms with loadout data',
  pl_layers:'Layers', layer_all:'All', layer_engine:'Powerplant', layer_sensors:'EO / avionics / radar', layer_weapons:'Weapons', layer_ew:'EW / pods', layer_other:'Other',
  pl_maker:'Manufacturer', pl_rubric:'Category', pl_class:'Silhouette class', pl_life:'Lifecycle', pl_page:'VVT page', pl_open_page:'Open VVT page →', pl_queued:'Page queued',
@@ -289,13 +289,16 @@ function mirrorTpl(t) {
 }
 const TPL = {};
 const tplOf = c => (TPL[c] || (TPL[c] = mirrorTpl(TPL_BUILDERS[c]())));
-const CLASS_OVERRIDE = { 'anka-3':'flying_wing', 'kizilelma':'fighter_jet', 'kaan':'fighter_jet', 'hurkus':'turboprop', 'milgem-babur':'warship', 'simsek-1':'launch_vehicle' };
+/* 13.12.2026: class / individual silhouette come from dpgl.sqlite (table vvt_platform_profile, built from db/platform_profiles.json
+   and rubric rules by build_db.py). Below is only a safe default for an old DB without the table. */
+let PROF = {};
 function classOf(it) {
-  if (CLASS_OVERRIDE[it.id]) return CLASS_OVERRIDE[it.id];
-  const r = it.rubric_code, s = it.subrubric_code || '';
+  const p = it && PROF[it.id];
+  if (p && TPL_BUILDERS[p.platform_class]) return p.platform_class;
+  const r = it && it.rubric_code;
   if (r === 'uav') return 'uav_male';
-  if (r === 'aviation') return /heli/.test(s) ? 'helicopter' : 'fighter_jet';
-  if (r === 'naval' || r === 'usv') return 'warship';
+  if (r === 'aviation') return 'fighter_jet';
+  if (r === 'naval' || r === 'usv' || r === 'uuv') return 'warship';
   if (r === 'armored' || r === 'ugv') return 'armored_vehicle';
   if (r === 'space') return 'launch_vehicle';
   return 'uav_male';
@@ -325,6 +328,19 @@ function loadData() {
   const ids = [...new Set(rels.flatMap(r => [r.parent_vvt_id, r.child_vvt_id]))];
   const items = {};
   if (ids.length) A.all('SELECT id,country_iso2,file_stem,name,name_ru,name_en,rubric_code,subrubric_code,manufacturer_company_id mc,manufacturer_raw,page_url,page_level,lifecycle_status_code lcs FROM vvt_items WHERE id IN (' + ids.map(() => '?').join(',') + ')', ids).forEach(i => items[i.id] = i);
+  /* 13.12.2026: external components (no VVT page): child id 'ext:<component_id>', rid offset 100000 */
+  let xr = [];
+  try { xr = A.all("SELECT x.id xid, x.parent_vvt_id, x.component_id, x.relation_type, x.slot_zone, x.quantity_note, x.status, x.source_page, x.confidence_code, x.method, x.notes, e.name, e.name_ru, e.name_en, e.country_iso2, e.manufacturer_raw, e.company_id, e.page_url FROM vvt_ext_relations x JOIN ext_components e ON e.id=x.component_id JOIN vvt_items p ON p.id=x.parent_vvt_id WHERE p.country_iso2=? ORDER BY x.id", [A.S.focus]); } catch (e) { /* schema < 0.3.0 */ }
+  const pids = xr.map(x => x.parent_vvt_id).filter(id => !items[id]);
+  if (pids.length) A.all('SELECT id,country_iso2,file_stem,name,name_ru,name_en,rubric_code,subrubric_code,manufacturer_company_id mc,manufacturer_raw,page_url,page_level,lifecycle_status_code lcs FROM vvt_items WHERE id IN (' + pids.map(() => '?').join(',') + ')', pids).forEach(i => items[i.id] = i);
+  xr.forEach(x => {
+    const cid = 'ext:' + x.component_id;
+    items[cid] = items[cid] || { id:cid, ext:true, name:x.name, name_ru:x.name_ru, name_en:x.name_en, country_iso2:x.country_iso2 || '', mc:x.company_id, manufacturer_raw:x.manufacturer_raw, page_level:'none', ext_url:x.page_url || '' };
+    rels.push({ rid:100000 + x.xid, parent_vvt_id:x.parent_vvt_id, child_vvt_id:cid, relation_type:x.relation_type, slot_zone:x.slot_zone, quantity_note:x.quantity_note, status:x.status, source_page:x.source_page, confidence_code:x.confidence_code, method:x.method, notes:x.notes, ext:true });
+  });
+  PROF = {};
+  try { A.all('SELECT vvt_id, platform_class, silhouette_svg, class_method FROM vvt_platform_profile').forEach(p => { PROF[p.vvt_id] = p; }); } catch (e) { /* schema < 0.3.0 */ }
+  loadDbSilhouettes();
   const byParent = {}, byChild = {};
   rels.forEach(r => { (byParent[r.parent_vvt_id] = byParent[r.parent_vvt_id] || []).push(r); (byChild[r.child_vvt_id] = byChild[r.child_vvt_id] || []).push(r); r.layer = layerOf(r.relation_type).id; });
   const platforms = Object.keys(byParent).map(id => ({ id, n:byParent[id].length })).sort((a, b) => b.n - a.n || String(items[a.id].name).localeCompare(items[b.id].name));
@@ -333,7 +349,7 @@ function loadData() {
 }
 const iname = id => (DATA.items[id] ? DATA.items[id].name : id);
 const isub = id => { const i = DATA.items[id]; if (!i) return ''; const s = A.lang() === 'en' ? (i.name_en || i.name_ru) : (i.name_ru || i.name_en); return s && s !== i.name ? s : ''; };
-const pageUrl = i => (i && i.page_level && i.page_level !== 'none' ? (i.page_url || (i.file_stem ? A.SITE + 'news_letter/VVT/' + i.file_stem + '.html' : '')) : '');
+const pageUrl = i => (i && i.ext ? '' : i && i.page_level && i.page_level !== 'none' ? (i.page_url || (i.file_stem ? A.SITE + 'news_letter/VVT/' + i.file_stem + '.html' : '')) : '');
 const makerCountry = i => { const c = i && i.mc && A.R.companies[i.mc]; return (c && c.country_iso2) || (i && i.country_iso2) || ''; };
 const makerName = i => (i && i.mc ? A.coname(i.mc) : (i && i.manufacturer_raw) || '—');
 const lifeName = c => { const l = LIFE[c]; return l ? (A.lang() === 'en' ? (l.name_en || l.name_ru) : l.name_ru) : (c || '—'); };
@@ -474,11 +490,13 @@ function keySpecs(vid, layer, n) {
   });
 }
 function specsHtml(vid, layer) {
+  if (String(vid).indexOf('ext:') === 0) return '<p class="muted sm">' + esc(tx('pl_ext_hint')) + '</p>';
   const ks = keySpecs(vid, layer, 4);
   if (!ks.length) return '<p class="muted sm">' + esc(tx('pl_no_specs')) + '</p>';
   return '<dl class="pl-specs">' + ks.map(k => '<div><dt>' + esc(k.lab) + '</dt><dd>' + esc(k.v) + '</dd></div>').join('') + '</dl>';
 }
 function pageBtn(i, cls) {
+  if (i && i.ext) return i.ext_url ? '<a class="btn pl-btn ' + (cls || '') + '" href="' + esc(i.ext_url) + '" target="_blank" rel="noopener noreferrer">' + esc(tx('pl_ext_link')) + ' ↗</a>' : '<span class="pl-pill ext">' + esc(tx('pl_ext')) + '</span>';
   const u = pageUrl(i);
   return u ? '<a class="btn pl-btn ' + (cls || '') + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(tx('pl_open_page')) + '</a>' : '<span class="pl-pill queued">' + esc(tx('pl_queued')) + '</span>';
 }
@@ -503,7 +521,7 @@ function detailCard(m, r) {
     '<div><dt>' + esc(tx('pl_role')) + '</dt><dd>' + esc(rtName(r.relation_type)) + '</dd></div>' +
     '<div><dt>' + esc(tx('pl_zone')) + '</dt><dd>' + esc(zoneName(m.cls, r.zone)) + (r.zsrc !== 'db' ? ' <span class="pl-approx" title="' + esc(zsrc) + '">≈</span>' : '') + '<span class="muted sm"> · ' + esc(zsrc) + '</span></dd></div>' +
     '<div><dt>' + esc(tx('pl_status')) + '</dt><dd>' + esc(stName(r.status)) + '</dd></div>' +
-    '<div><dt>' + esc(tx('pl_maker')) + '</dt><dd>' + esc(makerName(c)) + '</dd></div>' +
+    '<div><dt>' + esc(tx('pl_maker')) + '</dt><dd>' + esc(makerName(c)) + (c && c.ext && c.country_iso2 ? ' · ' + esc(A.cname(c.country_iso2)) : '') + '</dd></div>' +
     (r.quantity_note ? '<div><dt>' + esc(tx('pl_qty')) + '</dt><dd>' + esc(r.quantity_note) + '</dd></div>' : '') +
     '<div><dt>' + esc(tx('pl_conf')) + '</dt><dd>' + esc(r.confidence_code && A.R.conf[r.confidence_code] ? A.pick(A.R.conf[r.confidence_code], 'name') : '—') + ' · <span class="muted">' + esc(tx(r.method === 'manual' ? 'm_manual' : 'm_auto')) + '</span></dd></div>' +
     '</dl>' + (r.notes ? '<p class="pl-note"><b>' + esc(tx('pl_note')) + ':</b> ' + esc(cleanNote(r.notes)) + '</p>' : '') +
@@ -576,7 +594,7 @@ function renderReverse() {
       '<div class="pl-actions">' + pageBtn(p, 'sm') + '<button type="button" class="btn pl-btn" data-pl-act="scheme" data-id="' + esc(p.id) + '" data-rid="' + r.rid + '">' + esc(tx('pl_open_scheme')) + '</button></div></article>'; }).join('');
   const right = sub ? '<div class="pl-card pl-detail" style="border-top-color:' + lay.color + '"><div class="pl-dh"><span class="pl-lbadge" style="background:' + lay.color + '">' + esc(layerName(lay.id)) + '</span>' + pill(tx('pl_life') + ': ' + lifeName(sub.lcs)) + '</div>' +
     '<h3 class="pl-dn">' + esc(sub.name) + '</h3>' + (isub(sub.id) ? '<p class="pl-sub">' + esc(trunc(isub(sub.id), 140)) + '</p>' : '') +
-    '<p class="pl-maker"><b>' + esc(tx('pl_maker')) + ':</b> ' + esc(makerName(sub)) + ' · ' + esc(A.cname(makerCountry(sub))) + '</p><p class="pl-maker"><b>' + esc(tx('pl_rubric')) + ':</b> ' + esc(A.rubname(sub.rubric_code)) + '</p>' +
+    '<p class="pl-maker"><b>' + esc(tx('pl_maker')) + ':</b> ' + esc(makerName(sub)) + ' · ' + esc(A.cname(makerCountry(sub))) + '</p>' + (sub.ext ? '' : '<p class="pl-maker"><b>' + esc(tx('pl_rubric')) + ':</b> ' + esc(A.rubname(sub.rubric_code)) + '</p>') +
     '<h4 class="pl-h4">' + esc(tx('pl_key_specs')) + '</h4>' + specsHtml(sub.id, lay.id) + '<div class="pl-actions">' + pageBtn(sub) + '</div></div>' +
     '<h4 class="pl-h4 pl-h4b">' + esc(tx('pl_carriers')) + ' · ' + rs.length + '</h4><div class="pl-carriers" id="plCarriers">' + carriers + '</div>' : '<p class="muted">' + esc(tx('pl_no_sub')) + '</p>';
   return '<div class="pl-grid rev"><aside class="pl-left">' + left + '</aside><div class="pl-right">' + right + '</div></div>';
@@ -638,6 +656,15 @@ async function parseOverride(id) {
   });
   return { deco:new XMLSerializer().serializeToString(doc.documentElement).replace(/^<svg[^>]*>|<\/svg>$/g, ''), zones };
 }
+/* individual outlines named in vvt_platform_profile.silhouette_svg (DB) — loaded lazily, then re-render */
+function loadDbSilhouettes() {
+  Object.keys(PROF).forEach(id => {
+    const f = PROF[id].silhouette_svg;
+    if (!f || OVR[id] || OVR['__pending_' + id]) return;
+    OVR['__pending_' + id] = 1;
+    parseOverride(String(f).replace(/\.svg$/i, '')).then(o => { OVR[id] = o; if (A && A.S.tab === 'platforms') render(); }).catch(() => { /* broken or missing file: class silhouette stays */ });
+  });
+}
 async function preload() {
   try {
     const r = await fetch('platforms/svg/index.json', { cache:'no-cache' });
@@ -657,5 +684,5 @@ function init(api) {
 }
 function reset() { DATA = null; ST.platform = null; ST.sel = null; ST.sub = null; ST.layer = 'all'; ST.q = ''; ST.subLayer = 'all'; }
 
-window.DPGLPlatforms = { i18n:I18N, init, preload, render, reset, _t:{ TPL_BUILDERS, classOf, resolveZone, BYTYPE, CLASS_OVERRIDE, LAYERS } };
+window.DPGLPlatforms = { i18n:I18N, init, preload, render, reset, _t:{ TPL_BUILDERS, classOf, resolveZone, BYTYPE, LAYERS, prof:() => PROF } };
 })();
