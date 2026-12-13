@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T10:26:18+03:00",
+ "generated": "2026-12-13T10:38:16+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/METEKSAN.html",
+    "status": "new",
+    "date": "2026-12-13T10:38:16+03:00",
+    "section": "vpk",
+    "title": "Meteksan Savunma — радары Retinar и MİLSAR, сонары YAKAMOS, средства РЭБ и тренажёры группы Bilkent"
+   },
    {
     "url": "news_letter/VTS/KUWAIT.html",
     "status": "new",
@@ -314,14 +321,6 @@
     "section": "vts",
     "title": "ВТС Турции: США",
     "commit": "a89cfce"
-   },
-   {
-    "url": "news_letter/COMPANIES/HAVELSAN.html",
-    "status": "new",
-    "date": "2026-12-07T23:33:59+03:00",
-    "section": "vpk",
-    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции",
-    "commit": "b5b4aa0"
    }
   ],
   "az": [
