@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T11:19:59+03:00",
+ "generated": "2026-12-13T11:32:30+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/BULUT.html",
+    "status": "updated",
+    "date": "2026-12-13T11:32:30+03:00",
+    "section": "vvt",
+    "title": "BULUT"
+   },
    {
     "url": "news_letter/COMPANIES/NUROL.html",
     "status": "new",
@@ -310,14 +317,6 @@
     "section": "reviews",
     "title": "Новости ВПК Турции — 9 декабря 2026",
     "commit": "5eb6631"
-   },
-   {
-    "url": "news_letter/COMPANIES/BAYKAR.html",
-    "status": "updated",
-    "date": "2026-12-09T20:35:47+03:00",
-    "section": "vpk",
-    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
-    "commit": "21b4911"
    }
   ],
   "az": [
