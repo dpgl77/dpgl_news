@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T10:51:53+03:00",
+ "generated": "2026-12-13T11:05:06+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/LIBYA.html",
+    "status": "new",
+    "date": "2026-12-13T11:05:06+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Ливия"
+   },
    {
     "url": "news_letter/VVT/BOYGA.html",
     "status": "updated",
@@ -312,14 +319,6 @@
     "section": "vvt",
     "title": "Bayraktar TB2",
     "commit": "e4388e2"
-   },
-   {
-    "url": "news_letter/VVT/ASELFLIR-500.html",
-    "status": "new",
-    "date": "2026-12-08T07:01:42+03:00",
-    "section": "vvt",
-    "title": "ASELFLIR-500",
-    "commit": "a89cfce"
    }
   ],
   "az": [
@@ -619,6 +618,15 @@
     "date": "2026-12-13T10:26:18+03:00",
     "section": "vts",
     "title": "ВТС Турции: Кувейт"
+   }
+  ],
+  "ly": [
+   {
+    "url": "news_letter/VTS/LIBYA.html",
+    "status": "new",
+    "date": "2026-12-13T11:05:06+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Ливия"
    }
   ]
  }
