@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T11:50:15+03:00",
+ "generated": "2026-12-13T12:08:31+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/ROMANIA.html",
+    "status": "updated",
+    "date": "2026-12-13T12:08:31+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Румыния"
+   },
+   {
+    "url": "news_letter/COMPANIES/OTOKAR.html",
+    "status": "new",
+    "date": "2026-12-13T12:08:31+03:00",
+    "section": "vpk",
+    "title": "Otokar — колёсные и гусеничные бронемашины COBRA II, ARMA и TULPAR группы Koç"
+   },
    {
     "url": "news_letter/VTS/OMAN.html",
     "status": "new",
@@ -299,22 +313,6 @@
     "section": "vvt",
     "title": "ALP 100",
     "commit": "3a51bce"
-   },
-   {
-    "url": "news_letter/VTS/SAUDI_ARABIA.html",
-    "status": "updated",
-    "date": "2026-12-10T10:51:21+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Саудовская Аравия",
-    "commit": "3a51bce"
-   },
-   {
-    "url": "news_letter/COMPANIES/ARCA.html",
-    "status": "new",
-    "date": "2026-12-09T23:39:52+03:00",
-    "section": "vpk",
-    "title": "ARCA Savunma — частный производитель боеприпасов",
-    "commit": "8d062bd"
    }
   ],
   "az": [
@@ -441,10 +439,9 @@
    {
     "url": "news_letter/VTS/ROMANIA.html",
     "status": "updated",
-    "date": "2026-12-04T12:18:51+03:00",
+    "date": "2026-12-13T12:08:31+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Румыния",
-    "commit": "fa6b2da"
+    "title": "ВТС Турции: Румыния"
    }
   ],
   "bd": [
