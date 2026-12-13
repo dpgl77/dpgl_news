@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T13:09:19+03:00",
+ "generated": "2026-12-13T13:23:47+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/DENIZHAN-76.html",
+    "status": "updated",
+    "date": "2026-12-13T13:23:47+03:00",
+    "section": "vvt",
+    "title": "DENİZHAN-76"
+   },
    {
     "url": "news_letter/COMPANIES/REPKON.html",
     "status": "new",
@@ -302,14 +309,6 @@
     "section": "vvt",
     "title": "ALPAY-D",
     "commit": "8e0ca19"
-   },
-   {
-    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-10.html",
-    "status": "updated",
-    "date": "2026-12-10T21:49:03+03:00",
-    "section": "reviews",
-    "title": "Новости ВПК Турции — 10 декабря 2026",
-    "commit": "1bdb2cb"
    }
   ],
   "az": [
