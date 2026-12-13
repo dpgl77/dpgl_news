@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T12:08:31+03:00",
+ "generated": "2026-12-13T12:34:15+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/CELIK-KUBBE.html",
+    "status": "updated",
+    "date": "2026-12-13T12:34:15+03:00",
+    "section": "vvt",
+    "title": "ÇELİK KUBBE"
+   },
    {
     "url": "news_letter/VTS/ROMANIA.html",
     "status": "updated",
@@ -305,14 +312,6 @@
     "section": "vts",
     "title": "ВТС Турции: Боливия",
     "commit": "2924081"
-   },
-   {
-    "url": "news_letter/VVT/ALP-100.html",
-    "status": "updated",
-    "date": "2026-12-10T10:51:21+03:00",
-    "section": "vvt",
-    "title": "ALP 100",
-    "commit": "3a51bce"
    }
   ],
   "az": [
