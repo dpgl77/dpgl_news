@@ -762,6 +762,162 @@ try { (function initWhatsNew() {
     document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); });
 })(); } catch (e) { if (window.console) console.warn('dpgl whats-new init failed', e); }
 
+// «Итоги дня» / Daily Summary (13.12.2026, t379u): short daily summary of the selected country. Data: data/itogi/index.json
+// (countries -> available days) and one small JSON per day data/itogi/<iso2>/YYYY-MM-DD.json, loaded lazily
+// (written by turk_def/db/build_itogi.py on every publish). Two columns: summary text on the left, a vertical week
+// calendar on the right (Mon..Sun, days without a summary disabled, ‹ › switch weeks); on phones the week is a row above the text.
+try { (function initItogi() {
+    const btn = document.getElementById('itogi-tab');
+    const area = document.querySelector('.content-area');
+    if (!btn || !area) return;
+    const BASE = 'data/itogi/';
+    let idx = null, idxLoading = null, idxFailed = false;
+    const dayCache = {};          // 'tr/2026-12-12' -> doc | 'loading' | 'error'
+    let sel = null;               // selected ISO date
+    let weekStart = null;         // ISO date of the Monday shown
+    let pane = document.getElementById('itogi');
+    if (!pane) {
+        pane = document.createElement('div');
+        pane.id = 'itogi';
+        pane.className = 'tab-content itogi-pane';
+        pane.setAttribute('role', 'region');
+        pane.setAttribute('data-keep', '');
+        area.appendChild(pane);
+    }
+    const isOpen = () => pane.classList.contains('active');
+    const countryCode = () => (window.dpglCountries && dpglCountries.current) || 'tr';
+    const countryObj = () => { const d = window.dpglCountries && dpglCountries.data; return d ? d.countries.find(c => c.code === countryCode()) : null; };
+    const info = () => (idx && idx.countries && idx.countries[countryCode()]) || null;
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function parseISO(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+    function iso(d) { return d.toISOString().slice(0, 10); }
+    function addDays(s, n) { const d = parseISO(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); }
+    function monday(s) { const d = parseISO(s); const wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return iso(d); }
+    function fmt(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+    function fmtShort(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '.' + m[2] : ''; }
+    function loadIndex() {
+        if (idx || idxLoading) return idxLoading;
+        idxFailed = false;
+        idxLoading = fetch(BASE + 'index.json', { cache: 'no-cache' })
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(d => { idx = d; })
+            .catch(() => { idxFailed = true; })
+            .then(() => { idxLoading = null; if (isOpen()) { pickDefault(); render(); } });
+        return idxLoading;
+    }
+    function loadDay(cc, d) {
+        const key = cc + '/' + d;
+        if (dayCache[key]) return;
+        dayCache[key] = 'loading';
+        fetch(BASE + cc + '/' + d + '.json', { cache: 'no-cache' })
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(doc => { dayCache[key] = doc; })
+            .catch(() => { dayCache[key] = 'error'; })
+            .then(() => { if (isOpen() && sel === d && countryCode() === cc) render(); });
+    }
+    function pickDefault() {
+        const c = info();
+        if (!c) { sel = null; weekStart = null; return; }
+        const have = new Set(c.days.map(x => x.d));
+        if (!sel || !have.has(sel)) sel = c.latest;
+        weekStart = monday(sel);
+    }
+    function renderCalendar(c) {
+        const aside = el('aside', 'it-cal');
+        aside.setAttribute('aria-label', T('it_week'));
+        const have = new Map(c.days.map(x => [x.d, x]));
+        const nav = el('div', 'it-week-nav');
+        const prev = el('button', 'it-wk-btn', '‹'); prev.type = 'button';
+        const next = el('button', 'it-wk-btn', '›'); next.type = 'button';
+        prev.title = T('it_prev_week'); prev.setAttribute('aria-label', prev.title);
+        next.title = T('it_next_week'); next.setAttribute('aria-label', next.title);
+        prev.disabled = weekStart <= monday(c.first);
+        next.disabled = weekStart >= monday(c.latest);
+        prev.addEventListener('click', () => { weekStart = addDays(weekStart, -7); render(); });
+        next.addEventListener('click', () => { weekStart = addDays(weekStart, 7); render(); });
+        const lbl = el('span', 'it-week-label', fmtShort(weekStart) + ' – ' + fmtShort(addDays(weekStart, 6)));
+        nav.appendChild(prev); nav.appendChild(lbl); nav.appendChild(next);
+        aside.appendChild(nav);
+        const list = el('ol', 'it-days');
+        const wd = T('it_wd').split(',');
+        for (let i = 0; i < 7; i++) {
+            const d = addDays(weekStart, i);
+            const li = el('li');
+            const b = el('button', 'it-day' + (d === sel ? ' active' : '') + (i >= 5 ? ' it-we' : ''));
+            b.type = 'button';
+            b.dataset.d = d;
+            b.appendChild(el('span', 'it-wd', wd[i] || ''));
+            b.appendChild(el('span', 'it-dn', String(+d.slice(8, 10))));
+            b.appendChild(el('span', 'it-mo', d.slice(5, 7) + '.' + d.slice(2, 4)));
+            if (!have.has(d)) { b.disabled = true; b.title = T('it_no_day'); }
+            else {
+                b.title = (T('itogi') + ' · ' + fmt(d));
+                if (d === sel) b.setAttribute('aria-current', 'date');
+                b.addEventListener('click', () => { sel = d; render(); const t = pane.querySelector('.it-main'); if (t && t.scrollIntoView && window.innerWidth > 640) pane.scrollTop = 0; });
+            }
+            li.appendChild(b);
+            list.appendChild(li);
+        }
+        aside.appendChild(list);
+        return aside;
+    }
+    function render() {
+        const co = countryObj();
+        const cname = co ? dpglI18n.pick(co.names) : '';
+        pane.setAttribute('aria-label', T('itogi'));
+        pane.textContent = '';
+        const wrap = el('div', 'it-wrap');
+        if (!idx) {
+            wrap.appendChild(el('p', 'wn-empty', idxFailed ? T('it_error') : T('wn_loading')));
+            pane.appendChild(wrap); return;
+        }
+        const c = info();
+        if (!c || !c.days || !c.days.length) {
+            const main = el('div', 'it-main');
+            main.appendChild(el('h2', 'it-title', T('itogi')));
+            main.appendChild(el('p', 'wn-empty', T('it_none', { country: cname })));
+            wrap.appendChild(main); pane.appendChild(wrap); return;
+        }
+        if (!sel || !weekStart) pickDefault();
+        const main = el('div', 'it-main');
+        main.appendChild(el('h2', 'it-title', T('itogi') + ' · ' + fmt(sel)));
+        const key = countryCode() + '/' + sel;
+        const doc = dayCache[key];
+        if (!doc || doc === 'loading') {
+            main.appendChild(el('p', 'wn-empty', T('wn_loading')));
+            loadDay(countryCode(), sel);
+        } else if (doc === 'error') {
+            main.appendChild(el('p', 'wn-empty', T('it_error')));
+            delete dayCache[key];
+        } else {
+            const meta = el('p', 'it-meta');
+            if (doc.period) meta.appendChild(el('span', null, T('it_period') + ': ' + doc.period));
+            if (doc.focus) meta.appendChild(el('span', null, T('it_focus') + ': ' + doc.focus));
+            if (meta.children.length) main.appendChild(meta);
+            if (dpglI18n.lang !== 'ru') main.appendChild(el('p', 'it-lang', T('it_lang_note')));
+            const body = el('div', 'it-body');
+            body.innerHTML = doc.html;    // built and escaped by build_itogi.py (links: http/https only)
+            body.querySelectorAll('a[href]').forEach(a => { if (!/^https?:\/\//i.test(a.getAttribute('href'))) a.removeAttribute('href'); else { a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+            main.appendChild(body);
+        }
+        wrap.appendChild(main);
+        wrap.appendChild(renderCalendar(c));
+        pane.appendChild(wrap);
+    }
+    function open(evt) {
+        openTab(evt && evt.currentTarget ? evt : { currentTarget: btn }, 'itogi');
+        if (idx) pickDefault();
+        render();
+        pane.scrollTop = 0;
+        if (!idx) loadIndex();
+    }
+    btn.addEventListener('click', open);
+    let wasOpen = false;
+    document.addEventListener('change', e => { if (e.target && e.target.id === 'country-select') wasOpen = isOpen(); }, true);
+    document.addEventListener('dpgl-feeds-changed', () => { sel = null; weekStart = null; if (wasOpen) { wasOpen = false; open(null); } });
+    document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); });
+})(); } catch (e) { if (window.console) console.warn('dpgl itogi init failed', e); }
+
 // Idle screensaver: dims screen and floats DPGL77 emblem while smoothly changing its size
 try { (function initIdleScreensaver() {
     const IDLE_MS = 90 * 1000; // 90 seconds of inactivity

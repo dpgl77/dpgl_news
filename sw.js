@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dpgl-news-v15';
+const CACHE_NAME = 'dpgl-news-v16';
 const SHELL = [
   './index.html',
   './style.css',
@@ -64,6 +64,8 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('.sqlite') || url.pathname.includes('/analytics/data/')) return;
   // 13.12.2026: «Что нового» list (data/whats_new.json) is always fetched from the network
   if (url.pathname.endsWith('/data/whats_new.json')) return;
+  // 13.12.2026: «Итоги дня» data (data/itogi/**) is always fetched from the network
+  if (url.pathname.includes('/data/itogi/')) return;
 
   if (!isAppShell(url)) {
     if (request.mode === 'navigate') {
