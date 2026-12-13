@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T12:34:15+03:00",
+ "generated": "2026-12-13T12:52:21+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/NORTH_MACEDONIA.html",
+    "status": "new",
+    "date": "2026-12-13T12:52:21+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Северная Македония"
+   },
    {
     "url": "news_letter/VVT/CELIK-KUBBE.html",
     "status": "updated",
@@ -304,14 +311,6 @@
     "section": "vpk",
     "title": "ROKETSAN — ракетостроительная компания Турции",
     "commit": "96b19d1"
-   },
-   {
-    "url": "news_letter/VTS/BOLIVIA.html",
-    "status": "updated",
-    "date": "2026-12-10T12:28:00+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Боливия",
-    "commit": "2924081"
    }
   ],
   "az": [
@@ -628,6 +627,15 @@
     "date": "2026-12-13T11:50:15+03:00",
     "section": "vts",
     "title": "ВТС Турции: Оман"
+   }
+  ],
+  "mk": [
+   {
+    "url": "news_letter/VTS/NORTH_MACEDONIA.html",
+    "status": "new",
+    "date": "2026-12-13T12:52:21+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Северная Македония"
    }
   ]
  }
