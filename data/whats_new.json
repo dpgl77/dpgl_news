@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T11:05:06+03:00",
+ "generated": "2026-12-13T11:19:59+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/NUROL.html",
+    "status": "new",
+    "date": "2026-12-13T11:19:59+03:00",
+    "section": "vpk",
+    "title": "Nurol Makina — колёсные бронемашины 4×4 Ejder Yalçın, NMS/Yörük и Gidrán группы Nurol Holding"
+   },
    {
     "url": "news_letter/VTS/LIBYA.html",
     "status": "new",
@@ -311,14 +318,6 @@
     "section": "vpk",
     "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
     "commit": "21b4911"
-   },
-   {
-    "url": "news_letter/VVT/BAYRAKTAR-TB2.html",
-    "status": "updated",
-    "date": "2026-12-09T07:55:33+03:00",
-    "section": "vvt",
-    "title": "Bayraktar TB2",
-    "commit": "e4388e2"
    }
   ],
   "az": [
