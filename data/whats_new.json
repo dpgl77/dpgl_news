@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T13:23:47+03:00",
+ "generated": "2026-12-13T23:36:25+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/DERINGOZ.html",
+    "status": "updated",
+    "date": "2026-12-13T23:36:25+03:00",
+    "section": "vvt",
+    "title": "DERİNGÖZ 100M/600"
+   },
    {
     "url": "news_letter/VVT/DENIZHAN-76.html",
     "status": "updated",
@@ -301,14 +308,6 @@
     "section": "vts",
     "title": "ВТС Турции: Алжир",
     "commit": "f6adb3c"
-   },
-   {
-    "url": "news_letter/VVT/ALPAY-D.html",
-    "status": "updated",
-    "date": "2026-12-10T23:36:18+03:00",
-    "section": "vvt",
-    "title": "ALPAY-D",
-    "commit": "8e0ca19"
    }
   ],
   "az": [
