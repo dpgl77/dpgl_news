@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T23:36:25+03:00",
+ "generated": "2026-12-13T23:39:54+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/SENEGAL.html",
+    "status": "new",
+    "date": "2026-12-13T23:39:54+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Сенегал"
+   },
    {
     "url": "news_letter/VVT/DERINGOZ.html",
     "status": "updated",
@@ -300,14 +307,6 @@
     "section": "vpk",
     "title": "ASFAT — компания Минобороны Турции по управлению военными заводами и верфями",
     "commit": "171bbd8"
-   },
-   {
-    "url": "news_letter/VTS/ALGERIA.html",
-    "status": "new",
-    "date": "2026-12-10T23:39:38+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Алжир",
-    "commit": "f6adb3c"
    }
   ],
   "az": [
@@ -633,6 +632,15 @@
     "date": "2026-12-13T12:52:21+03:00",
     "section": "vts",
     "title": "ВТС Турции: Северная Македония"
+   }
+  ],
+  "sn": [
+   {
+    "url": "news_letter/VTS/SENEGAL.html",
+    "status": "new",
+    "date": "2026-12-13T23:39:54+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Сенегал"
    }
   ]
  }
