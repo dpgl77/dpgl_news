@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T12:52:21+03:00",
+ "generated": "2026-12-13T13:09:19+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/REPKON.html",
+    "status": "new",
+    "date": "2026-12-13T13:09:19+03:00",
+    "section": "vpk",
+    "title": "Repkon — станки металлоформовки, линии 155-мм боеприпасов «под ключ», завод в Мескит и американская структура Paligen"
+   },
    {
     "url": "news_letter/VTS/NORTH_MACEDONIA.html",
     "status": "new",
@@ -303,14 +310,6 @@
     "section": "reviews",
     "title": "Новости ВПК Турции — 10 декабря 2026",
     "commit": "1bdb2cb"
-   },
-   {
-    "url": "news_letter/COMPANIES/ROKETSAN.html",
-    "status": "updated",
-    "date": "2026-12-10T20:33:05+03:00",
-    "section": "vpk",
-    "title": "ROKETSAN — ракетостроительная компания Турции",
-    "commit": "96b19d1"
    }
   ],
   "az": [
