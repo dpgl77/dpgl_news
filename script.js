@@ -762,19 +762,22 @@ try { (function initWhatsNew() {
     document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); });
 })(); } catch (e) { if (window.console) console.warn('dpgl whats-new init failed', e); }
 
-// «Итоги дня» / Daily Summary (13.12.2026, t379u): short daily summary of the selected country. Data: data/itogi/index.json
-// (countries -> available days) and one small JSON per day data/itogi/<iso2>/YYYY-MM-DD.json, loaded lazily
-// (written by turk_def/db/build_itogi.py on every publish). Two columns: summary text on the left, a vertical week
-// calendar on the right (Mon..Sun, days without a summary disabled, ‹ › switch weeks); on phones the week is a row above the text.
+// «Итоги дня» / Daily Summary (13.12.2026, t379u/t380u/t381u): short daily summary of the selected country. Data:
+// data/itogi/index.json (countries -> available days), one small JSON per day data/itogi/<iso2>/YYYY-MM-DD.json and the
+// search file data/itogi/<iso2>/search.json (loaded only on the first search); all written by turk_def/db/build_itogi.py.
+// Search bar on top (query, «с»/«по» from the available days, reset, «?» help popup); below: summary text on the left,
+// a vertical week calendar on the right (Mon..Sun, ‹ › weeks); on phones the week is a row above the text.
 try { (function initItogi() {
     const btn = document.getElementById('itogi-tab');
     const area = document.querySelector('.content-area');
     if (!btn || !area) return;
     const BASE = 'data/itogi/';
+    const PAGE = 20;
     let idx = null, idxLoading = null, idxFailed = false;
-    const dayCache = {};          // 'tr/2026-12-12' -> doc | 'loading' | 'error'
-    let sel = null;               // selected ISO date
-    let weekStart = null;         // ISO date of the Monday shown
+    const dayCache = {};
+    const searchCache = {};
+    let sel = null, weekStart = null;
+    let q = '', from = '', to = '', mode = 'day', limit = PAGE, hl = '';
     let pane = document.getElementById('itogi');
     if (!pane) {
         pane = document.createElement('div');
@@ -795,6 +798,70 @@ try { (function initItogi() {
     function monday(s) { const d = parseISO(s); const wd = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - wd); return iso(d); }
     function fmt(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
     function fmtShort(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? m[3] + '.' + m[2] : ''; }
+
+    // text normalisation: lower case, ё=е, no diacritics (ı ş ç ğ ö ü …); one output char per input char (keeps offsets)
+    const normCache = new Map();
+    function normChar(c) {
+        let n = normCache.get(c);
+        if (n === undefined) {
+            n = c.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (n === 'ı') n = 'i';
+            if (n.length !== 1) n = n.charAt(0) || ' ';
+            normCache.set(c, n);
+        }
+        return n;
+    }
+    function norm(s) { let o = ''; for (let i = 0; i < s.length; i++) o += normChar(s[i]); return o; }
+    function esc(s) { return s.replace(/[.*+?^$\{}()|[\]\\]/g, '\\$&'); }
+    // query -> RegExps over normalised text (all must match): "phrase" exact, words by word start (prefix)
+    function parseQuery(s) {
+        const res = [];
+        const str = norm(String(s || '').replace(/[«»„“”]/g, '"'));
+        const re = /"([^"]+)"|(\S+)/g; let m;
+        while ((m = re.exec(str))) {
+            if (m[1] != null) { const ph = m[1].trim().replace(/\s+/g, ' '); if (ph) res.push(new RegExp(esc(ph).replace(/ /g, '\\s+'), 'g')); }
+            else { const w = m[2].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''); if (w) res.push(new RegExp('(?<![\\p{L}\\p{N}])' + esc(w), 'gu')); }
+        }
+        return res;
+    }
+    function ranges(ntext, regs) {
+        const out = [];
+        regs.forEach(r => { r.lastIndex = 0; let m; while ((m = r.exec(ntext))) { if (!m[0].length) { r.lastIndex++; continue; } out.push([m.index, m.index + m[0].length]); } });
+        out.sort((a, b) => a[0] - b[0]);
+        const merged = [];
+        out.forEach(x => { const l = merged[merged.length - 1]; if (l && x[0] <= l[1]) l[1] = Math.max(l[1], x[1]); else merged.push(x.slice()); });
+        return merged;
+    }
+    function appendMarked(parent, text, rs, offset) {
+        let pos = 0;
+        rs.forEach(([a, b]) => {
+            a -= offset; b -= offset;
+            if (b <= 0 || a >= text.length) return;
+            a = Math.max(0, a); b = Math.min(text.length, b);
+            if (a > pos) parent.appendChild(document.createTextNode(text.slice(pos, a)));
+            parent.appendChild(el('mark', 'it-hl', text.slice(a, b)));
+            pos = b;
+        });
+        if (pos < text.length) parent.appendChild(document.createTextNode(text.slice(pos)));
+    }
+    function highlightIn(root, query) {
+        const regs = parseQuery(query);
+        if (!regs.length) return null;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = []; let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        let first = null;
+        nodes.forEach(t => {
+            const rs = ranges(norm(t.nodeValue), regs);
+            if (!rs.length) return;
+            const frag = document.createDocumentFragment();
+            appendMarked(frag, t.nodeValue, rs, 0);
+            if (!first) first = frag.querySelector('mark');
+            t.parentNode.replaceChild(frag, t);
+        });
+        return first;
+    }
+
     function loadIndex() {
         if (idx || idxLoading) return idxLoading;
         idxFailed = false;
@@ -802,7 +869,7 @@ try { (function initItogi() {
             .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(d => { idx = d; })
             .catch(() => { idxFailed = true; })
-            .then(() => { idxLoading = null; if (isOpen()) { pickDefault(); render(); } });
+            .then(() => { idxLoading = null; if (isOpen()) { pickDefault(); syncBar(); render(); } });
         return idxLoading;
     }
     function loadDay(cc, d) {
@@ -813,7 +880,16 @@ try { (function initItogi() {
             .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(doc => { dayCache[key] = doc; })
             .catch(() => { dayCache[key] = 'error'; })
-            .then(() => { if (isOpen() && sel === d && countryCode() === cc) render(); });
+            .then(() => { if (isOpen() && sel === d && countryCode() === cc && mode === 'day') render(); });
+    }
+    function loadSearch(cc) {
+        if (searchCache[cc]) return;
+        searchCache[cc] = 'loading';
+        fetch(BASE + cc + '/search.json', { cache: 'no-cache' })
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(d => { searchCache[cc] = d.map(x => ({ d: x[0], t: x[1], n: norm(x[1]) })); })
+            .catch(() => { searchCache[cc] = 'error'; })
+            .then(() => { if (isOpen() && mode === 'results' && countryCode() === cc) render(); });
     }
     function pickDefault() {
         const c = info();
@@ -822,6 +898,75 @@ try { (function initItogi() {
         if (!sel || !have.has(sel)) sel = c.latest;
         weekStart = monday(sel);
     }
+
+    // persistent search bar (not rebuilt on render, so typing keeps focus)
+    const bar = el('div', 'it-search');
+    bar.setAttribute('role', 'search');
+    const input = el('input', 'it-q'); input.type = 'search'; input.autocomplete = 'off'; input.spellcheck = false;
+    const qWrap = el('div', 'it-q-wrap');
+    const helpBtn = el('button', 'it-help-btn', '?'); helpBtn.type = 'button'; helpBtn.setAttribute('aria-expanded', 'false'); helpBtn.setAttribute('aria-controls', 'itogi-help');
+    const help = el('div', 'it-help'); help.id = 'itogi-help'; help.setAttribute('role', 'tooltip'); help.hidden = true;
+    qWrap.appendChild(input); qWrap.appendChild(helpBtn); qWrap.appendChild(help);
+    const fromLbl = el('label', 'it-range'); const fromTxt = el('span'); const fromSel = el('select', 'it-from'); fromLbl.appendChild(fromTxt); fromLbl.appendChild(fromSel);
+    const toLbl = el('label', 'it-range'); const toTxt = el('span'); const toSel = el('select', 'it-to'); toLbl.appendChild(toTxt); toLbl.appendChild(toSel);
+    const reset = el('button', 'it-reset'); reset.type = 'button';
+    const dates = el('div', 'it-dates'); dates.appendChild(fromLbl); dates.appendChild(toLbl); dates.appendChild(reset);
+    bar.appendChild(qWrap); bar.appendChild(dates);
+    bar.hidden = true;
+    pane.appendChild(bar);
+    let body = el('div', 'it-wrap'); pane.appendChild(body);
+
+    function labelBar() {
+        input.placeholder = T('it_search_ph'); input.setAttribute('aria-label', T('it_search_ph'));
+        helpBtn.title = T('it_help_title'); helpBtn.setAttribute('aria-label', T('it_help_title'));
+        help.textContent = '';
+        help.appendChild(el('p', 'it-help-h', T('it_help_title')));
+        const ul = el('ul');
+        T('it_help').split('|').forEach(s => ul.appendChild(el('li', null, s)));
+        help.appendChild(ul);
+        fromTxt.textContent = T('it_from'); toTxt.textContent = T('it_to');
+        reset.textContent = T('it_reset'); reset.title = T('it_reset_title');
+    }
+    function syncBar() {
+        const c = info();
+        const days = c ? c.days.map(x => x.d) : [];
+        [fromSel, toSel].forEach(s => { s.textContent = ''; days.forEach(d => { const o = el('option', null, fmt(d)); o.value = d; s.appendChild(o); }); s.disabled = !days.length; });
+        input.disabled = !days.length; reset.disabled = !days.length;
+        if (!days.length) return;
+        if (!from || days.indexOf(from) < 0) from = days[0];
+        if (!to || days.indexOf(to) < 0) to = days[days.length - 1];
+        if (from > to) { const t = from; from = to; to = t; }
+        fromSel.value = from; toSel.value = to;
+        Array.from(fromSel.options).forEach(o => { o.disabled = o.value > to; });
+        Array.from(toSel.options).forEach(o => { o.disabled = o.value < from; });
+    }
+    // help popup: hover / focus / tap; Esc and an outside click close it
+    let helpPinned = false;
+    function showHelp(on, pin) {
+        if (pin != null) helpPinned = pin;
+        help.hidden = !on; helpBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    }
+    helpBtn.addEventListener('click', e => { e.preventDefault(); const opening = help.hidden || !helpPinned; showHelp(opening, opening); });
+    helpBtn.addEventListener('mouseenter', () => { if (!helpPinned) showHelp(true); });
+    helpBtn.addEventListener('mouseleave', () => { if (!helpPinned) showHelp(false); });
+    helpBtn.addEventListener('focus', () => { if (!helpPinned) showHelp(true); });
+    helpBtn.addEventListener('blur', () => { if (!helpPinned) showHelp(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !help.hidden) showHelp(false, false); });
+    document.addEventListener('pointerdown', e => { if (!help.hidden && !qWrap.contains(e.target)) showHelp(false, false); }, true);
+
+    let tmr = null;
+    function runSearch() {
+        q = input.value.trim(); limit = PAGE;
+        if (q && parseQuery(q).length) { mode = 'results'; loadSearch(countryCode()); }
+        else { mode = 'day'; hl = ''; }
+        render();
+    }
+    input.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(runSearch, 250); });
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { clearTimeout(tmr); runSearch(); } });
+    fromSel.addEventListener('change', () => { from = fromSel.value; if (from > to) to = from; syncBar(); if (q) { limit = PAGE; mode = 'results'; render(); } });
+    toSel.addEventListener('change', () => { to = toSel.value; if (to < from) from = to; syncBar(); if (q) { limit = PAGE; mode = 'results'; render(); } });
+    reset.addEventListener('click', () => { input.value = ''; q = ''; hl = ''; from = ''; to = ''; mode = 'day'; syncBar(); render(); });
+
     function renderCalendar(c) {
         const aside = el('aside', 'it-cal');
         aside.setAttribute('aria-label', T('it_week'));
@@ -835,78 +980,118 @@ try { (function initItogi() {
         next.disabled = weekStart >= monday(c.latest);
         prev.addEventListener('click', () => { weekStart = addDays(weekStart, -7); render(); });
         next.addEventListener('click', () => { weekStart = addDays(weekStart, 7); render(); });
-        const lbl = el('span', 'it-week-label', fmtShort(weekStart) + ' – ' + fmtShort(addDays(weekStart, 6)));
-        nav.appendChild(prev); nav.appendChild(lbl); nav.appendChild(next);
+        nav.appendChild(prev); nav.appendChild(el('span', 'it-week-label', fmtShort(weekStart) + ' – ' + fmtShort(addDays(weekStart, 6)))); nav.appendChild(next);
         aside.appendChild(nav);
         const list = el('ol', 'it-days');
         const wd = T('it_wd').split(',');
         for (let i = 0; i < 7; i++) {
             const d = addDays(weekStart, i);
             const li = el('li');
-            const b = el('button', 'it-day' + (d === sel ? ' active' : '') + (i >= 5 ? ' it-we' : ''));
-            b.type = 'button';
-            b.dataset.d = d;
+            const b = el('button', 'it-day' + (d === sel && mode === 'day' ? ' active' : '') + (i >= 5 ? ' it-we' : ''));
+            b.type = 'button'; b.dataset.d = d;
             b.appendChild(el('span', 'it-wd', wd[i] || ''));
             b.appendChild(el('span', 'it-dn', String(+d.slice(8, 10))));
             b.appendChild(el('span', 'it-mo', d.slice(5, 7) + '.' + d.slice(2, 4)));
             if (!have.has(d)) { b.disabled = true; b.title = T('it_no_day'); }
             else {
-                b.title = (T('itogi') + ' · ' + fmt(d));
+                b.title = T('itogi') + ' · ' + fmt(d);
                 if (d === sel) b.setAttribute('aria-current', 'date');
-                b.addEventListener('click', () => { sel = d; render(); const t = pane.querySelector('.it-main'); if (t && t.scrollIntoView && window.innerWidth > 640) pane.scrollTop = 0; });
+                b.addEventListener('click', () => { openDay(d, mode === 'results' ? '' : hl); });
             }
-            li.appendChild(b);
-            list.appendChild(li);
+            li.appendChild(b); list.appendChild(li);
         }
         aside.appendChild(list);
         return aside;
     }
+    function openDay(d, highlight) {
+        sel = d; weekStart = monday(d); mode = 'day'; hl = highlight || '';
+        render(); if (!hl) pane.scrollTop = 0;
+    }
+
+    function renderResults(main) {
+        const cc = countryCode();
+        const data = searchCache[cc];
+        main.appendChild(el('h2', 'it-title', T('it_results')));
+        if (!data || data === 'loading') { main.appendChild(el('p', 'wn-empty', T('wn_loading'))); return; }
+        if (data === 'error') { main.appendChild(el('p', 'wn-empty', T('it_error'))); delete searchCache[cc]; return; }
+        const regs = parseQuery(q);
+        const hits = data.filter(x => x.d >= from && x.d <= to && regs.every(r => { r.lastIndex = 0; return r.test(x.n); }));
+        main.appendChild(el('p', 'it-count', hits.length ? T('it_found', { n: String(hits.length), from: fmt(from), to: fmt(to) }) : T('it_nothing', { from: fmt(from), to: fmt(to) })));
+        const ul = el('ol', 'it-results');
+        hits.slice(0, limit).forEach(x => {
+            const rs = ranges(x.n, regs);
+            const li = el('li', 'it-res');
+            const a = el('button', 'it-res-btn'); a.type = 'button'; a.dataset.d = x.d;
+            a.appendChild(el('span', 'it-res-date', fmt(x.d)));
+            const snip = el('span', 'it-res-snip');
+            const c0 = rs.length ? rs[0][0] : 0;
+            let s0 = Math.max(0, c0 - 80); const s1 = Math.min(x.t.length, c0 + 170);
+            const ls = x.t.lastIndexOf('\n', c0); if (ls >= s0) s0 = ls + 1;
+            if (s0 > 0) snip.appendChild(document.createTextNode('… '));
+            let off = s0;   // line by line, so the ' · ' separators do not shift the highlight offsets
+            x.t.slice(s0, s1).split('\n').forEach((line, i) => { if (i) snip.appendChild(document.createTextNode(' · ')); appendMarked(snip, line, rs, off); off += line.length + 1; });
+            if (s1 < x.t.length) snip.appendChild(document.createTextNode(' …'));
+            a.appendChild(snip);
+            a.appendChild(el('span', 'it-res-n', T('it_matches', { n: String(rs.length) })));
+            a.addEventListener('click', () => openDay(x.d, q));
+            li.appendChild(a); ul.appendChild(li);
+        });
+        if (hits.length) main.appendChild(ul);
+        if (hits.length > limit) {
+            const more = el('button', 'it-more', T('it_more', { n: String(Math.min(PAGE, hits.length - limit)) })); more.type = 'button';
+            more.addEventListener('click', () => { limit += PAGE; render(); });
+            main.appendChild(more);
+        }
+    }
+
     function render() {
+        labelBar();
         const co = countryObj();
         const cname = co ? dpglI18n.pick(co.names) : '';
         pane.setAttribute('aria-label', T('itogi'));
-        pane.textContent = '';
         const wrap = el('div', 'it-wrap');
-        if (!idx) {
-            wrap.appendChild(el('p', 'wn-empty', idxFailed ? T('it_error') : T('wn_loading')));
-            pane.appendChild(wrap); return;
-        }
+        pane.replaceChild(wrap, body); body = wrap;
+        if (!idx) { bar.hidden = true; wrap.appendChild(el('p', 'wn-empty', idxFailed ? T('it_error') : T('wn_loading'))); return; }
         const c = info();
         if (!c || !c.days || !c.days.length) {
+            bar.hidden = true;
             const main = el('div', 'it-main');
             main.appendChild(el('h2', 'it-title', T('itogi')));
             main.appendChild(el('p', 'wn-empty', T('it_none', { country: cname })));
-            wrap.appendChild(main); pane.appendChild(wrap); return;
+            wrap.appendChild(main); return;
         }
+        bar.hidden = false;
         if (!sel || !weekStart) pickDefault();
         const main = el('div', 'it-main');
-        main.appendChild(el('h2', 'it-title', T('itogi') + ' · ' + fmt(sel)));
-        const key = countryCode() + '/' + sel;
-        const doc = dayCache[key];
-        if (!doc || doc === 'loading') {
-            main.appendChild(el('p', 'wn-empty', T('wn_loading')));
-            loadDay(countryCode(), sel);
-        } else if (doc === 'error') {
-            main.appendChild(el('p', 'wn-empty', T('it_error')));
-            delete dayCache[key];
-        } else {
-            const meta = el('p', 'it-meta');
-            if (doc.period) meta.appendChild(el('span', null, T('it_period') + ': ' + doc.period));
-            if (doc.focus) meta.appendChild(el('span', null, T('it_focus') + ': ' + doc.focus));
-            if (meta.children.length) main.appendChild(meta);
-            if (dpglI18n.lang !== 'ru') main.appendChild(el('p', 'it-lang', T('it_lang_note')));
-            const body = el('div', 'it-body');
-            body.innerHTML = doc.html;    // built and escaped by build_itogi.py (links: http/https only)
-            body.querySelectorAll('a[href]').forEach(a => { if (!/^https?:\/\//i.test(a.getAttribute('href'))) a.removeAttribute('href'); else { a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
-            main.appendChild(body);
+        if (mode === 'results') renderResults(main);
+        else {
+            const head = el('div', 'it-head');
+            head.appendChild(el('h2', 'it-title', T('itogi') + ' · ' + fmt(sel)));
+            if (hl && q) { const back = el('button', 'it-back', T('it_back')); back.type = 'button'; back.addEventListener('click', () => { mode = 'results'; render(); }); head.appendChild(back); }
+            main.appendChild(head);
+            const key = countryCode() + '/' + sel;
+            const doc = dayCache[key];
+            if (!doc || doc === 'loading') { main.appendChild(el('p', 'wn-empty', T('wn_loading'))); loadDay(countryCode(), sel); }
+            else if (doc === 'error') { main.appendChild(el('p', 'wn-empty', T('it_error'))); delete dayCache[key]; }
+            else {
+                const meta = el('p', 'it-meta');
+                if (doc.period) meta.appendChild(el('span', null, T('it_period') + ': ' + doc.period));
+                if (doc.focus) meta.appendChild(el('span', null, T('it_focus') + ': ' + doc.focus));
+                if (meta.children.length) main.appendChild(meta);
+                if (T('it_lang_note')) main.appendChild(el('p', 'it-lang', T('it_lang_note')));
+                const bd = el('div', 'it-body');
+                bd.innerHTML = doc.html;    // built and escaped by the generator (links: http/https only)
+                bd.querySelectorAll('a[href]').forEach(a => { if (!/^https?:\/\//i.test(a.getAttribute('href'))) a.removeAttribute('href'); else { a.target = '_blank'; a.rel = 'noopener noreferrer'; } });
+                main.appendChild(bd);
+                if (hl) { const m = highlightIn(bd, hl); if (m) setTimeout(() => { try { m.scrollIntoView({ block: 'center' }); } catch (e) {} }, 30); }
+            }
         }
         wrap.appendChild(main);
         wrap.appendChild(renderCalendar(c));
-        pane.appendChild(wrap);
     }
     function open(evt) {
         openTab(evt && evt.currentTarget ? evt : { currentTarget: btn }, 'itogi');
-        if (idx) pickDefault();
+        if (idx) { pickDefault(); syncBar(); }
         render();
         pane.scrollTop = 0;
         if (!idx) loadIndex();
@@ -914,8 +1099,8 @@ try { (function initItogi() {
     btn.addEventListener('click', open);
     let wasOpen = false;
     document.addEventListener('change', e => { if (e.target && e.target.id === 'country-select') wasOpen = isOpen(); }, true);
-    document.addEventListener('dpgl-feeds-changed', () => { sel = null; weekStart = null; if (wasOpen) { wasOpen = false; open(null); } });
-    document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); });
+    document.addEventListener('dpgl-feeds-changed', () => { sel = null; weekStart = null; mode = 'day'; hl = ''; q = ''; input.value = ''; from = ''; to = ''; syncBar(); if (wasOpen) { wasOpen = false; open(null); } });
+    document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); else labelBar(); });
 })(); } catch (e) { if (window.console) console.warn('dpgl itogi init failed', e); }
 
 // Idle screensaver: dims screen and floats DPGL77 emblem while smoothly changing its size
