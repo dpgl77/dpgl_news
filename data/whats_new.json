@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T10:21:44+03:00",
+ "generated": "2026-12-13T10:26:18+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/KUWAIT.html",
+    "status": "new",
+    "date": "2026-12-13T10:26:18+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Кувейт"
+   },
    {
     "url": "news_letter/VVT/BMP-1TA-TURAN.html",
     "status": "updated",
@@ -315,14 +322,6 @@
     "section": "vpk",
     "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции",
     "commit": "b5b4aa0"
-   },
-   {
-    "url": "news_letter/VVT/SIPER.html",
-    "status": "updated",
-    "date": "2026-12-07T22:42:00+03:00",
-    "section": "vvt",
-    "title": "SİPER",
-    "commit": "eb480b9"
    }
   ],
   "az": [
@@ -613,6 +612,15 @@
     "section": "vts",
     "title": "ВТС Турции: Иордания",
     "commit": "8930cea"
+   }
+  ],
+  "kw": [
+   {
+    "url": "news_letter/VTS/KUWAIT.html",
+    "status": "new",
+    "date": "2026-12-13T10:26:18+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Кувейт"
    }
   ]
  }
