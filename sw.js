@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dpgl-news-v14';
+const CACHE_NAME = 'dpgl-news-v15';
 const SHELL = [
   './index.html',
   './style.css',
@@ -62,6 +62,8 @@ self.addEventListener('fetch', event => {
   if (url.pathname.endsWith('/sw.js')) return;
   // 12.12.2026: the analytics database is never cached by the SW (the page fetches it with cache: 'no-cache' -> ETag/304)
   if (url.pathname.endsWith('.sqlite') || url.pathname.includes('/analytics/data/')) return;
+  // 13.12.2026: «Что нового» list (data/whats_new.json) is always fetched from the network
+  if (url.pathname.endsWith('/data/whats_new.json')) return;
 
   if (!isAppShell(url)) {
     if (request.mode === 'navigate') {

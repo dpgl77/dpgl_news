@@ -513,8 +513,8 @@ const dpglCountries = (function initCountries() {
 
     function renderFeeds(country) {
         const prim = primaryOf(country);
-        Array.from(tabsNav.children).forEach(el => { if (el !== pill && el !== rank) el.remove(); });
-        area.textContent = '';
+        Array.from(tabsNav.children).forEach(el => { if (el !== pill && el !== rank && !el.hasAttribute('data-keep')) el.remove(); });
+        Array.from(area.children).forEach(el => { if (!el.hasAttribute('data-keep')) el.remove(); });   // «Что нового» pane stays
         main.textContent = pillLabel(country);
         main.dataset.feed = prim ? prim.id : EMPTY_ID;
         document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -665,6 +665,102 @@ const dpglLang = (function initLanguage() {
 })();
 window.dpglLang = dpglLang;
 window.dpglCountries = dpglCountries;
+
+// «Что нового» / What's New (13.12.2026, t363u): new and updated site materials of the selected country from
+// data/whats_new.json (written by turk_def/tools/update_whats_new.py on every publish: 1 file = 1 entry, max 40 per
+// country). The tab sits in the first row right after the country pill and drifts with the other tabs.
+try { (function initWhatsNew() {
+    const btn = document.getElementById('whats-new-tab');
+    const area = document.querySelector('.content-area');
+    if (!btn || !area) return;
+    const DATA_URL = 'data/whats_new.json';
+    let doc = null, loading = null, failed = false, filter = 'all';
+    let pane = document.getElementById('whats-new');
+    if (!pane) {
+        pane = document.createElement('div');
+        pane.id = 'whats-new';
+        pane.className = 'tab-content whats-new-pane';
+        pane.setAttribute('role', 'region');
+        pane.setAttribute('data-keep', '');
+        area.appendChild(pane);
+    }
+    const isOpen = () => pane.classList.contains('active');
+    const countryCode = () => (window.dpglCountries && dpglCountries.current) || 'tr';
+    const countryObj = () => { const d = window.dpglCountries && dpglCountries.data; return d ? d.countries.find(c => c.code === countryCode()) : null; };
+    function fmtDate(iso) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+    function load() {
+        if (doc || loading) return loading;
+        failed = false;
+        loading = fetch(DATA_URL, { cache: 'no-cache' })
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(d => { doc = d; })
+            .catch(() => { failed = true; })
+            .then(() => { loading = null; if (isOpen()) render(); });
+        return loading;
+    }
+    function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function render() {
+        pane.textContent = '';
+        pane.setAttribute('aria-label', T('whats_new'));
+        const c = countryObj();
+        const cname = c ? dpglI18n.pick(c.names) : '';
+        const wrap = el('div', 'wn-wrap');
+        const head = el('div', 'wn-head');
+        head.appendChild(el('h2', 'wn-title', T('whats_new') + (cname ? ' — ' + cname : '')));
+        const chips = el('div', 'wn-filter');
+        chips.setAttribute('role', 'group');
+        [['all', 'wn_all'], ['new', 'wn_new_pl'], ['updated', 'wn_upd_pl']].forEach(([v, k]) => {
+            const b = el('button', 'wn-chip' + (filter === v ? ' active' : ''), T(k));
+            b.type = 'button';
+            b.setAttribute('aria-pressed', filter === v ? 'true' : 'false');
+            b.addEventListener('click', () => { filter = v; render(); });
+            chips.appendChild(b);
+        });
+        head.appendChild(chips);
+        wrap.appendChild(head);
+        if (!doc) {
+            wrap.appendChild(el('p', 'wn-empty', failed ? T('wn_error') : T('wn_loading')));
+            pane.appendChild(wrap);
+            if (!failed) load();
+            return;
+        }
+        const all = (doc.countries && doc.countries[countryCode()]) || [];
+        const rows = all.filter(e => filter === 'all' || e.status === filter);
+        if (!rows.length) {
+            wrap.appendChild(el('p', 'wn-empty', all.length ? T('wn_none_filter') : T('wn_none', { country: cname })));
+        } else {
+            const ul = el('ul', 'wn-list');
+            rows.forEach(e => {
+                const li = el('li', 'wn-item');
+                const meta = el('span', 'wn-meta');
+                const d = el('time', 'wn-date', fmtDate(e.date));
+                d.setAttribute('datetime', e.date || '');
+                meta.appendChild(d);
+                meta.appendChild(el('span', 'wn-badge wn-' + (e.status === 'new' ? 'new' : 'upd'), T(e.status === 'new' ? 'wn_new' : 'wn_upd')));
+                meta.appendChild(el('span', 'wn-sec', T('wn_sec_' + (e.section || 'other'))));
+                li.appendChild(meta);
+                const a = el('a', 'wn-link', e.title || e.url);
+                a.href = encodeURI(e.url).replace(/#/g, '%23');
+                li.appendChild(a);
+                ul.appendChild(li);
+            });
+            wrap.appendChild(ul);
+            wrap.appendChild(el('p', 'wn-note', T('wn_note', { n: String((doc && doc.limit) || 40) })));
+        }
+        pane.appendChild(wrap);
+    }
+    function open(evt) {
+        openTab(evt && evt.currentTarget ? evt : { currentTarget: btn }, 'whats-new');
+        render();
+        if (!doc) load();
+    }
+    btn.addEventListener('click', open);
+    // another country: the feeds row is rebuilt (primary feed shown); if the list was open, keep it open for the new country
+    let wasOpen = false;
+    document.addEventListener('change', e => { if (e.target && e.target.id === 'country-select') wasOpen = isOpen(); }, true);
+    document.addEventListener('dpgl-feeds-changed', () => { if (wasOpen) { wasOpen = false; open(null); } });
+    document.addEventListener('dpgl-lang-changed', () => { if (isOpen()) render(); });
+})(); } catch (e) { if (window.console) console.warn('dpgl whats-new init failed', e); }
 
 // Idle screensaver: dims screen and floats DPGL77 emblem while smoothly changing its size
 try { (function initIdleScreensaver() {
