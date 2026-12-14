@@ -1,9 +1,65 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T21:10:19+03:00",
+ "generated": "2026-12-14T21:30:23+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/SIMSEK-1.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vvt",
+    "title": "ŞİMŞEK-1"
+   },
+   {
+    "url": "news_letter/VVT/ANKA.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vvt",
+    "title": "ANKA (ANKA-S)"
+   },
+   {
+    "url": "news_letter/VTS/INDONESIA.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Индонезия"
+   },
+   {
+    "url": "news_letter/SSBulten/2026-12-13 Еженедельный бюллетень SSBülten 07.12.2026-12.12.2026.html",
+    "status": "new",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "bulletins",
+    "title": "SSBülten: 7–12 декабря 2026 г."
+   },
+   {
+    "url": "news_letter/DefenceTurk/2026-12-14 Defence Turk - Главное за неделю.html",
+    "status": "new",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "bulletins",
+    "title": "Defence Turk: главное за неделю"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/ROKETSAN.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vpk",
+    "title": "ROKETSAN — ракетостроительная компания Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-14T21:30:23+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-14.html",
     "status": "new",
@@ -52,13 +108,6 @@
     "date": "2026-12-14T20:38:34+03:00",
     "section": "vpk",
     "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-14T20:38:34+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
    },
    {
     "url": "news_letter/COMPANIES/PALIGEN.html",
@@ -243,62 +292,6 @@
     "section": "vvt",
     "title": "AURA 200-G",
     "commit": "cb02af1"
-   },
-   {
-    "url": "news_letter/COMPANIES/BMC.html",
-    "status": "new",
-    "date": "2026-12-12T23:42:41+03:00",
-    "section": "vpk",
-    "title": "BMC — серийное производство танка ALTAY, бронемашины Kirpi, Vuran, Altuğ, Tulga и двигатели BMC Power",
-    "commit": "fb607db"
-   },
-   {
-    "url": "news_letter/VTS/UNITED_KINGDOM.html",
-    "status": "new",
-    "date": "2026-12-12T23:39:40+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Великобритания",
-    "commit": "652cec9"
-   },
-   {
-    "url": "news_letter/VVT/ANKA-3.html",
-    "status": "updated",
-    "date": "2026-12-12T23:37:38+03:00",
-    "section": "vvt",
-    "title": "ANKA-3",
-    "commit": "6987f32"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASISGUARD.html",
-    "status": "new",
-    "date": "2026-12-11T23:52:06+03:00",
-    "section": "vpk",
-    "title": "ASİSGUARD — вооружённые мультикоптеры SONGAR, электрооптика и электроника военных машин",
-    "commit": "7461fee"
-   },
-   {
-    "url": "news_letter/VTS/BRAZIL.html",
-    "status": "new",
-    "date": "2026-12-11T23:44:50+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Бразилия",
-    "commit": "7b98589"
-   },
-   {
-    "url": "news_letter/VVT/ALPAY-I.html",
-    "status": "updated",
-    "date": "2026-12-11T23:40:24+03:00",
-    "section": "vvt",
-    "title": "ALPAY-I",
-    "commit": "4a84993"
-   },
-   {
-    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-11.html",
-    "status": "new",
-    "date": "2026-12-11T22:11:48+03:00",
-    "section": "reviews",
-    "title": "Новости ВПК Турции — 11 декабря 2026",
-    "commit": "f968eb3"
    }
   ],
   "az": [
@@ -315,10 +308,9 @@
    {
     "url": "news_letter/VTS/INDONESIA.html",
     "status": "updated",
-    "date": "2026-12-04T12:18:51+03:00",
+    "date": "2026-12-14T21:30:23+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Индонезия",
-    "commit": "fa6b2da"
+    "title": "ВТС Турции: Индонезия"
    }
   ],
   "pk": [
