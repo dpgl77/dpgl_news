@@ -617,3 +617,29 @@ body.dark mark.it-hl { background: #8a6a2a; color: #fff; }
     .it-res-snip { grid-column: 1 / -1; }
 }
 @media print { .tab-btn.itogi-tab { display: none; } }
+
+/* «Первые лица» / Key officials (14.12.2026): one dropdown pill in the feed row; the native list sits invisibly over the pill */
+.tab-btn.persons-tab { position: relative; padding: 6px 0 6px 12px; cursor: pointer; white-space: nowrap; }
+.persons-label { display: inline-flex; align-items: center; }
+.persons-tab .country-tab-caret { padding: 0 10px 0 6px; }
+.persons-tab select.persons-select {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    opacity: 0; cursor: pointer; font: inherit; -webkit-appearance: none; appearance: none;
+}
+.persons-tab select.persons-select option { background: #fff; color: var(--ink); font-weight: 600; }
+.persons-tab:hover .country-tab-caret { color: #c69b4b; }
+.persons-tab.active .country-tab-caret { color: #e0bb72; }
+.persons-tab:focus-within { outline: 3px solid #0b4a8b; outline-offset: -3px; }
+body.dark .persons-tab .country-tab-caret { color: #c69b4b; }
+body.dark .persons-tab.active .country-tab-caret { color: #8a6a2a; }
+.person-card h2 { margin-bottom: 4px; }
+.person-card p { margin: 0 0 14px; color: var(--muted); }
+@media (max-width: 640px) { .tab-btn.persons-tab { padding: 5px 0 5px 10px; } .persons-tab .country-tab-caret { padding: 0 8px 0 5px; } }
+@media print { .persons-tab { display: none; } }
+
+/* partner with its own feed: «ВТС Турции: <страна>» above the feed, phones only (the feed row scrolls sideways there) */
+.country-vts-inline { display: none; }
+@media (max-width: 640px) {
+    .country-vts-inline { display: flex; justify-content: flex-end; padding: 6px 8px 0; }
+    .country-vts-inline a { text-decoration: none; }
+}

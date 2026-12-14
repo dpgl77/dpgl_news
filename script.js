@@ -120,6 +120,7 @@ function openTab(evt, tabId) {
         // a tab whose feed never finished loading gets another try when opened
         if (iframe.getAttribute('src') && iframe.getAttribute('data-loaded') !== '1') retryIframe(iframe);
     }
+    document.dispatchEvent(new CustomEvent('dpgl-tab-opened', { detail: { id: tabId } }));
 }
 
 // Initial load FIRST: nothing below may prevent the default tab and the timer from starting.
@@ -442,7 +443,7 @@ const dpglCountries = (function initCountries() {
 
     const pick = o => dpglI18n.pick(o);
     const byCode = code => data.countries.find(c => c.code === code) || null;
-    const primaryOf = c => c.feeds.find(f => f.primary) || c.feeds[0] || null;
+    const primaryOf = c => c.feeds.find(f => f.primary && f.group !== 'persons') || c.feeds.find(f => f.group !== 'persons') || null;
     const inMenu = c => c.status === 'active' || c.status === 'vts_partner' || c.feeds.length > 0 || (data.include_queued && c.status === 'queued');
     const EMPTY_ID = 'country-empty';
 
@@ -528,7 +529,7 @@ const dpglCountries = (function initCountries() {
             area.appendChild(pane);
             return;
         }
-        country.feeds.filter(f => f !== prim).forEach(f => {
+        country.feeds.filter(f => f !== prim && f.group !== 'persons').forEach(f => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'tab-btn';
@@ -548,8 +549,37 @@ const dpglCountries = (function initCountries() {
             pane.appendChild(frame);
             area.appendChild(pane);
         });
+        // phones: the feed row scrolls sideways, so the partner's «ВТС Турции: <страна>» link is repeated above its feed
+        if (countryVts && country.vts_url && country.code !== data.default) {
+            const pp = document.getElementById(prim.id);
+            if (pp) {
+                const bar = document.createElement('div');
+                bar.className = 'country-vts-inline';
+                const a = document.createElement('a');
+                a.className = 'tab-btn ranking-link';
+                a.href = country.vts_url;
+                a.textContent = T('ph_vts', { country: pick(country.names) });
+                bar.appendChild(a);
+                pp.insertBefore(bar, pp.firstChild);
+            }
+        }
         const first = area.querySelector('.tab-content.active iframe');
         if (first && first.getAttribute('src')) { first.dataset.tries = '0'; watchIframe(first); }
+    }
+
+    // partner country that has its own feed: its «ВТС Турции: <страна>» link (formerly on the placeholder card) is a button in the feed row
+    const countryVts = document.getElementById('country-vts-link');
+    function renderCountryVts(country) {
+        if (!countryVts) return;
+        const hasFeed = country.feeds.some(f => f.group !== 'persons');
+        if (hasFeed && country.vts_url && country.code !== data.default) {
+            countryVts.href = country.vts_url;
+            countryVts.textContent = T('ph_vts', { country: pick(country.names) });
+            countryVts.hidden = false;
+        } else {
+            countryVts.removeAttribute('href');
+            countryVts.hidden = true;
+        }
     }
 
     function renderRanking(country) {
@@ -563,6 +593,78 @@ const dpglCountries = (function initCountries() {
         }
     }
 
+    // «Первые лица» / Key officials: one dropdown in the feed row instead of per-person buttons. The list comes from
+    // persons.json (inlined by build_home.py as data.persons). A person with a feed opens that feed; without one a card
+    // with the name, the post and news-search links opens (no per-person feeds are created for other countries).
+    const personsTab = document.getElementById('persons-tab');
+    const personsSel = document.getElementById('persons-select');
+    const personsLabel = document.getElementById('persons-label');
+    const personsData = data.persons || {};
+    let personsPane = null;
+    function personsOf(country) { return personsData[country.code] || null; }
+    function newsQuery(p) { return encodeURIComponent('"' + (p.name.en || pick(p.name)) + '"'); }
+    function buildPersonCard(pane, p) {
+        pane.textContent = '';
+        const box = document.createElement('div');
+        box.className = 'country-empty person-card';
+        const h = document.createElement('h2'); h.textContent = pick(p.name);
+        const t = document.createElement('p'); t.textContent = pick(p.title);
+        const actions = document.createElement('div'); actions.className = 'country-empty-actions';
+        [['pc_google', 'https://news.google.com/search?q=' + newsQuery(p) + '&hl=' + dpglI18n.lang],
+         ['pc_yandex', 'https://yandex.ru/news/search?text=' + newsQuery(p)]].forEach(x => {
+            const a = document.createElement('a');
+            a.className = 'ph-link ph-link-main';
+            a.href = x[1]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            a.textContent = T(x[0]);
+            actions.appendChild(a);
+        });
+        box.appendChild(h); box.appendChild(t); box.appendChild(actions);
+        pane.appendChild(box);
+    }
+    function personPane(country, p) {
+        if (p.feed) return p.feed;
+        const id = 'pc-' + country.code + '-' + p.id;
+        let pane = document.getElementById(id);
+        if (!pane) {
+            pane = document.createElement('div');
+            pane.id = id;
+            pane.className = 'tab-content person-card-pane';
+            area.appendChild(pane);
+        }
+        buildPersonCard(pane, p);
+        return id;
+    }
+    function renderPersons(country, keep) {
+        if (!personsTab || !personsSel) return;
+        const pd = personsOf(country);
+        personsSel.textContent = '';
+        if (personsLabel) personsLabel.textContent = T('persons_label');
+        if (!pd || !(pd.items || []).length) { personsTab.hidden = true; personsTab.classList.remove('active'); personsPane = null; return; }
+        const add = (value, text, extra) => { const o = document.createElement('option'); o.value = value; o.textContent = text; if (extra) extra(o); personsSel.appendChild(o); };
+        add('', T('persons_label'), o => { o.disabled = true; o.hidden = true; });
+        pd.items.forEach(p => add(p.id, pick(p.name) + ' — ' + pick(p.title)));
+        if (pd.all) add('__all', T('persons_all'));
+        personsSel.setAttribute('aria-label', T('persons_aria'));
+        personsTab.setAttribute('aria-label', T('persons_aria'));
+        personsTab.hidden = false;
+        if (keep && Array.from(personsSel.options).some(o => o.value === keep)) personsSel.value = keep; else { personsSel.value = ''; personsPane = null; personsTab.classList.remove('active'); }
+    }
+    if (personsSel) {
+        personsSel.addEventListener('change', evt => {
+            const country = byCode(api.current), pd = country && personsOf(country), v = personsSel.value;
+            if (!pd || !v) return;
+            let id = null;
+            if (v === '__all') id = pd.all && pd.all.feed;
+            else { const p = pd.items.find(x => x.id === v); if (p) id = personPane(country, p); }
+            if (!id || !document.getElementById(id)) return;
+            personsPane = id;
+            openTab({ currentTarget: personsTab }, id);
+        });
+        document.addEventListener('dpgl-tab-opened', evt => {
+            if (personsPane && evt.detail && evt.detail.id !== personsPane) { personsPane = null; personsSel.value = ''; personsTab.classList.remove('active'); }
+        });
+    }
+
     api.setCountry = function (code, opts) {
         const country = byCode(code);
         if (!country) return false;
@@ -572,8 +674,10 @@ const dpglCountries = (function initCountries() {
         if (!Array.from(select.options).some(op => op.value === country.code)) renderMenu();
         select.value = country.code;
         renderRanking(country);
+        renderCountryVts(country);
         if (changed && !o.initial) {
             renderFeeds(country);
+            renderPersons(country);
             document.dispatchEvent(new CustomEvent('dpgl-feeds-changed', { detail: { country: country.code } }));
         }
         if (o.persist !== false) {
@@ -592,6 +696,13 @@ const dpglCountries = (function initCountries() {
         renderMenu();
         const country = byCode(api.current);
         if (!country) return;
+        const keepPerson = personsSel ? personsSel.value : '';
+        const cardWasOpen = personsPane && personsPane.indexOf('pc-') === 0;
+        renderPersons(country, keepPerson);
+        if (cardWasOpen) {
+            const pd = personsOf(country), p = pd && pd.items.find(x => x.id === keepPerson);
+            if (p) { const pane = document.getElementById(personsPane); if (pane) buildPersonCard(pane, p); }
+        }
         main.textContent = pillLabel(country);
         country.feeds.forEach(f => {
             const pane = document.getElementById(f.id);
@@ -600,6 +711,8 @@ const dpglCountries = (function initCountries() {
         });
         const empty = document.getElementById(EMPTY_ID);
         if (empty) buildPlaceholder(country, empty);
+        renderCountryVts(country);
+        document.querySelectorAll('.country-vts-inline a').forEach(a => { a.textContent = T('ph_vts', { country: pick(country.names) }); });
     };
     document.addEventListener('dpgl-lang-changed', api.relabel);
 
@@ -607,7 +720,9 @@ const dpglCountries = (function initCountries() {
 
     // the HTML already shows the default country; a ?c= link or the remembered choice switches after load
     api.current = data.default;
+    renderCountryVts(byCode(data.default));
     renderMenu();
+    renderPersons(byCode(data.default));
     let wanted = null;
     try { wanted = new URL(window.location.href).searchParams.get('c'); } catch (e) {}
     wanted = (wanted && byCode(wanted) && inMenu(byCode(wanted))) ? wanted : dpglStore.get('dpgl-country');
