@@ -56,5 +56,22 @@ body header.top .meta a{color:#fff}
 .to-top,a.totop,.site-nav,nav.crumb{display:none!important}
 @media (max-width:640px){.wrap>section:not([data-panel]){padding:16px 14px}}
 @media print{body header.top{position:static!important}}
+/* dpgl-toc v1 (14.12.2026): «Содержание» — только нумерованный список (1, 1.1, 1.1.1), без маркеров;
+   номер в первой строке, перенос — под текстом. Разметка: ol.toc-list > li.toc-lN > span.toc-n + span.toc-t */
+.toc ol.toc-list,.wrap .toc ol.toc-list,nav.toc ol.toc-list{list-style:none!important;margin:6px 0 0!important;padding:0!important;columns:auto!important;counter-reset:none}
+.toc ol.toc-list>li,.wrap .toc ol.toc-list>li,nav.toc ol.toc-list>li{list-style:none!important;display:flex!important;align-items:baseline;gap:.45em;margin:0 0 4px!important;padding-top:0;padding-bottom:0;padding-right:0;break-inside:avoid;text-indent:0}
+.toc ol.toc-list>li::marker{content:none!important}
+.toc ol.toc-list>li::before{content:none!important}
+.toc ol.toc-list>li.toc-l1{padding-left:0!important}
+.toc ol.toc-list>li.toc-l2{padding-left:1.6em!important}
+.toc ol.toc-list>li.toc-l3{padding-left:3.2em!important}
+.toc ol.toc-list>li.toc-l4{padding-left:4.8em!important}
+.toc ol.toc-list .toc-n{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:1.3em;color:inherit}
+.toc ol.toc-list>li.toc-l2 .toc-n{min-width:2.1em}
+.toc ol.toc-list>li.toc-l3 .toc-n{min-width:2.9em}
+.toc ol.toc-list .toc-t{flex:1 1 auto;min-width:0}
+.toc ol.toc-list .toc-t>a{display:inline!important;min-height:0!important;padding:0!important;line-height:inherit!important}
+@media (max-width:640px){.toc ol.toc-list,.wrap .toc ol.toc-list{columns:auto!important}}
+@media print{.toc ol.toc-list>li,nav.toc ol.toc-list>li{margin:0!important}.toc ol.toc-list .toc-t>a{min-height:0!important}}
 @media print{#dpgl-pdf-link{display:none!important}}
 sup.dpgl-ref{font-size:.75em;line-height:0;white-space:nowrap}.dpgl-ref-grp{white-space:nowrap}@media print{sup.dpgl-ref,.dpgl-ref-grp{white-space:nowrap;break-inside:avoid}}

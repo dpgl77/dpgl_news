@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T21:51:38+03:00",
+ "generated": "2026-12-14T23:39:02+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/DRONEDEF-GOKALP.html",
+    "status": "updated",
+    "date": "2026-12-14T23:39:02+03:00",
+    "section": "vvt",
+    "title": "DRONEDEF / GÖKALP"
+   },
    {
     "url": "news_letter/SAVUNMASANAYISI/Savunmasanayisi_novosti_2026-12-14.html",
     "status": "new",
@@ -283,14 +290,6 @@
     "section": "vpk",
     "title": "Dearsan — патрульные корабли Tuzla и OPV 76, ракетные катера для Катара, OPV типа HİSAR, минный корабль YMAG и безэкипажные катера SALVO и KAYRA",
     "commit": "c50802b"
-   },
-   {
-    "url": "news_letter/VTS/HUNGARY.html",
-    "status": "new",
-    "date": "2026-12-13T08:31:15+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Венгрия",
-    "commit": "fbeeba4"
    }
   ],
   "az": [
