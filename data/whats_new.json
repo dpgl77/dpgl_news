@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T23:48:55+03:00",
+ "generated": "2026-12-14T23:55:16+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/SAHA.html",
+    "status": "new",
+    "date": "2026-12-14T23:55:16+03:00",
+    "section": "vpk",
+    "title": "SAHA İstanbul — кластер оборонной, авиационной и космической промышленности"
+   },
    {
     "url": "news_letter/VTS/BURKINA_FASO.html",
     "status": "new",
@@ -279,14 +286,6 @@
     "section": "vts",
     "title": "ВТС Турции: Иордания",
     "commit": "8930cea"
-   },
-   {
-    "url": "news_letter/VVT/AKINCI.html",
-    "status": "updated",
-    "date": "2026-12-13T09:36:26+03:00",
-    "section": "vvt",
-    "title": "Bayraktar AKINCI",
-    "commit": "8040f7d"
    }
   ],
   "az": [
