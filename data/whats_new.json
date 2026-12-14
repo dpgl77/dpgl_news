@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T23:43:55+03:00",
+ "generated": "2026-12-14T23:48:55+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/BURKINA_FASO.html",
+    "status": "new",
+    "date": "2026-12-14T23:48:55+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Буркина-Фасо"
+   },
    {
     "url": "news_letter/VVT/EYEMINER.html",
     "status": "updated",
@@ -280,14 +287,6 @@
     "section": "vvt",
     "title": "Bayraktar AKINCI",
     "commit": "8040f7d"
-   },
-   {
-    "url": "news_letter/COMPANIES/FERGANI.html",
-    "status": "new",
-    "date": "2026-12-13T09:21:52+03:00",
-    "section": "vpk",
-    "title": "Fergani Space Technologies — малые спутники FGN/FRG, межорбитальный буксир FGN-TUG и группировка «Улугбек» компании С. Байрактара",
-    "commit": "f972b34"
    }
   ],
   "az": [
