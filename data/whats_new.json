@@ -1,9 +1,58 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-13T23:44:38+03:00",
+ "generated": "2026-12-14T20:38:34+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/NETA-300.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vvt",
+    "title": "STM NETA 300"
+   },
+   {
+    "url": "news_letter/VTS/VIETNAM.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Вьетнам"
+   },
+   {
+    "url": "news_letter/VTS/SAUDI_ARABIA.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Саудовская Аравия"
+   },
+   {
+    "url": "news_letter/VTS/EGYPT.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Египет"
+   },
+   {
+    "url": "news_letter/COMPANIES/REPKON.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vpk",
+    "title": "Repkon — станки металлоформовки, линии 155-мм боеприпасов «под ключ», завод в Мескит и американская структура Paligen"
+   },
+   {
+    "url": "news_letter/COMPANIES/HAVELSAN.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vpk",
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-14T20:38:34+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/COMPANIES/PALIGEN.html",
     "status": "new",
@@ -31,13 +80,6 @@
     "date": "2026-12-13T13:23:47+03:00",
     "section": "vvt",
     "title": "DENİZHAN-76"
-   },
-   {
-    "url": "news_letter/COMPANIES/REPKON.html",
-    "status": "new",
-    "date": "2026-12-13T13:09:19+03:00",
-    "section": "vpk",
-    "title": "Repkon — станки металлоформовки, линии 155-мм боеприпасов «под ключ», завод в Мескит и американская структура Paligen"
    },
    {
     "url": "news_letter/VTS/NORTH_MACEDONIA.html",
@@ -156,14 +198,6 @@
     "commit": "8040f7d"
    },
    {
-    "url": "news_letter/VTS/VIETNAM.html",
-    "status": "updated",
-    "date": "2026-12-13T09:32:06+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Вьетнам",
-    "commit": "fb2330f"
-   },
-   {
     "url": "news_letter/COMPANIES/FERGANI.html",
     "status": "new",
     "date": "2026-12-13T09:21:52+03:00",
@@ -266,46 +300,6 @@
     "section": "vvt",
     "title": "E-ZPT",
     "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/VTS/EGYPT.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Египет",
-    "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/VTS/AZERBAIJAN.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Азербайджан",
-    "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/VTS/ALBANIA.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Албания",
-    "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/COMPANIES/MKE.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vpk",
-    "title": "MKE — машиностроительная и химическая промышленность Турции",
-    "commit": "7d0a792"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş.",
-    "commit": "7d0a792"
    }
   ],
   "az": [
@@ -352,10 +346,9 @@
    {
     "url": "news_letter/VTS/SAUDI_ARABIA.html",
     "status": "updated",
-    "date": "2026-12-10T10:51:21+03:00",
+    "date": "2026-12-14T20:38:34+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Саудовская Аравия",
-    "commit": "3a51bce"
+    "title": "ВТС Турции: Саудовская Аравия"
    }
   ],
   "ae": [
@@ -412,10 +405,9 @@
    {
     "url": "news_letter/VTS/EGYPT.html",
     "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
+    "date": "2026-12-14T20:38:34+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Египет",
-    "commit": "7d0a792"
+    "title": "ВТС Турции: Египет"
    }
   ],
   "ng": [
@@ -581,10 +573,9 @@
    {
     "url": "news_letter/VTS/VIETNAM.html",
     "status": "updated",
-    "date": "2026-12-13T09:32:06+03:00",
+    "date": "2026-12-14T20:38:34+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Вьетнам",
-    "commit": "fb2330f"
+    "title": "ВТС Турции: Вьетнам"
    }
   ],
   "jo": [
