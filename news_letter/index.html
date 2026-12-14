@@ -67,7 +67,7 @@
 <script src="../assets/protect.js?v=1" data-dpgl="live"></script>
 <script src="../assets/site.js?v=1" defer data-dpgl="live"></script>
 <!--/dpgl-layout-->
-<script type="application/json" id="catalog-tabs">["Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE", "ROKETSAN", "SSBulten", "STM", "TEI"]</script>
+<script type="application/json" id="catalog-tabs">["Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE", "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI"]</script>
 <script>
 (function () {
   var ids = JSON.parse(document.getElementById("catalog-tabs").textContent);
@@ -87,6 +87,7 @@
   html[data-open="HAVELSAN"] [data-tab="HAVELSAN"],
   html[data-open="MKE"] [data-tab="MKE"],
   html[data-open="ROKETSAN"] [data-tab="ROKETSAN"],
+  html[data-open="SAVUNMASANAYISI"] [data-tab="SAVUNMASANAYISI"],
   html[data-open="SSBulten"] [data-tab="SSBulten"],
   html[data-open="STM"] [data-tab="STM"],
   html[data-open="TEI"] [data-tab="TEI"] {
@@ -102,6 +103,7 @@
   html[data-open="HAVELSAN"] [data-panel="HAVELSAN"],
   html[data-open="MKE"] [data-panel="MKE"],
   html[data-open="ROKETSAN"] [data-panel="ROKETSAN"],
+  html[data-open="SAVUNMASANAYISI"] [data-panel="SAVUNMASANAYISI"],
   html[data-open="SSBulten"] [data-panel="SSBulten"],
   html[data-open="STM"] [data-panel="STM"],
   html[data-open="TEI"] [data-panel="TEI"],
@@ -154,6 +156,7 @@
     <button type="button" id="tab-HAVELSAN" data-tab="HAVELSAN" role="tab" aria-controls="panel-HAVELSAN">HAVELSAN</button>
     <button type="button" id="tab-MKE" data-tab="MKE" role="tab" aria-controls="panel-MKE">MKE</button>
     <button type="button" id="tab-ROKETSAN" data-tab="ROKETSAN" role="tab" aria-controls="panel-ROKETSAN">ROKETSAN</button>
+    <button type="button" id="tab-SAVUNMASANAYISI" data-tab="SAVUNMASANAYISI" role="tab" aria-controls="panel-SAVUNMASANAYISI">SAVUNMASANAYISI</button>
     <button type="button" id="tab-SSBulten" data-tab="SSBulten" role="tab" aria-controls="panel-SSBulten">SSBulten</button>
     <button type="button" id="tab-STM" data-tab="STM" role="tab" aria-controls="panel-STM">STM</button>
     <button type="button" id="tab-TEI" data-tab="TEI" role="tab" aria-controls="panel-TEI">TEI</button>
@@ -329,6 +332,12 @@
     <a class="review" href="ROKETSAN/Roketsan_UMTAS_LUMTAS-GM_2026-12-02.html">
       <time datetime="2026-12-01">1 декабря 2026</time>
       <span class="name">Roketsan: противотанковые ракеты UMTAS, L-UMTAS и LUMTAS-GM — перевод публикации и справка</span>
+    </a>
+  </section>
+  <section id="panel-SAVUNMASANAYISI" data-panel="SAVUNMASANAYISI" role="tabpanel" aria-labelledby="tab-SAVUNMASANAYISI">
+    <a class="review" href="SAVUNMASANAYISI/Savunmasanayisi_novosti_2026-12-14.html">
+      <time datetime="2026-12-14">14 декабря 2026</time>
+      <span class="name">Savunma Sanayi Haberleri: стадии сотрудничества</span>
     </a>
   </section>
   <section id="panel-SSBulten" data-panel="SSBulten" role="tabpanel" aria-labelledby="tab-SSBulten">

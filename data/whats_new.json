@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T21:30:23+03:00",
+ "generated": "2026-12-14T21:51:38+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/SAVUNMASANAYISI/Savunmasanayisi_novosti_2026-12-14.html",
+    "status": "new",
+    "date": "2026-12-14T21:51:38+03:00",
+    "section": "bulletins",
+    "title": "Savunma Sanayi Haberleri: стадии сотрудничества"
+   },
    {
     "url": "news_letter/VVT/SIMSEK-1.html",
     "status": "updated",
@@ -284,14 +291,6 @@
     "section": "vts",
     "title": "ВТС Турции: Венгрия",
     "commit": "fbeeba4"
-   },
-   {
-    "url": "news_letter/VVT/AURA-200-G.html",
-    "status": "updated",
-    "date": "2026-12-13T08:18:18+03:00",
-    "section": "vvt",
-    "title": "AURA 200-G",
-    "commit": "cb02af1"
    }
   ],
   "az": [
