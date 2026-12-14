@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T23:41:42+03:00",
+ "generated": "2026-12-14T23:43:55+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/EYEMINER.html",
+    "status": "updated",
+    "date": "2026-12-14T23:43:55+03:00",
+    "section": "vvt",
+    "title": "EYEMINER"
+   },
    {
     "url": "news_letter/VVT/E-ZPT.html",
     "status": "updated",
@@ -281,14 +288,6 @@
     "section": "vpk",
     "title": "Fergani Space Technologies — малые спутники FGN/FRG, межорбитальный буксир FGN-TUG и группировка «Улугбек» компании С. Байрактара",
     "commit": "f972b34"
-   },
-   {
-    "url": "news_letter/VVT/BARKAN.html",
-    "status": "updated",
-    "date": "2026-12-13T08:56:07+03:00",
-    "section": "vvt",
-    "title": "BARKAN",
-    "commit": "eacaed7"
    }
   ],
   "az": [
