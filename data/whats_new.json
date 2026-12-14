@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T20:38:34+03:00",
+ "generated": "2026-12-14T21:10:19+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-14.html",
+    "status": "new",
+    "date": "2026-12-14T21:10:19+03:00",
+    "section": "reviews",
+    "title": "Новости ВПК Турции — 14 декабря 2026"
+   },
    {
     "url": "news_letter/VVT/NETA-300.html",
     "status": "updated",
@@ -292,14 +299,6 @@
     "section": "reviews",
     "title": "Новости ВПК Турции — 11 декабря 2026",
     "commit": "f968eb3"
-   },
-   {
-    "url": "news_letter/VVT/E-ZPT.html",
-    "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
-    "section": "vvt",
-    "title": "E-ZPT",
-    "commit": "7d0a792"
    }
   ],
   "az": [
