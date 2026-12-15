@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-15T20:33:51+03:00",
+ "generated": "2026-12-15T22:37:32+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-15.html",
+    "status": "new",
+    "date": "2026-12-15T22:37:32+03:00",
+    "section": "reviews",
+    "title": "Новости ВПК Турции — 15 декабря 2026"
+   },
    {
     "url": "news_letter/VVT/SIPER.html",
     "status": "updated",
@@ -277,14 +284,6 @@
     "section": "vvt",
     "title": "BMP-1TA TURAN",
     "commit": "7f7181d"
-   },
-   {
-    "url": "news_letter/COMPANIES/FNSS.html",
-    "status": "new",
-    "date": "2026-12-13T10:01:38+03:00",
-    "section": "vpk",
-    "title": "FNSS — гусеничные и колёсные бронемашины KAPLAN, PARS, ZAHA, ACV-15 и инженерная техника",
-    "commit": "1385bd7"
    }
   ],
   "az": [
