@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-15T23:43:54+03:00",
+ "generated": "2026-12-15T23:49:28+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/MILSOFT.html",
+    "status": "new",
+    "date": "2026-12-15T23:49:28+03:00",
+    "section": "vpk",
+    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных"
+   },
    {
     "url": "news_letter/VTS/MOROCCO.html",
     "status": "new",
@@ -276,13 +283,6 @@
     "date": "2026-12-13T11:19:59+03:00",
     "section": "vpk",
     "title": "Nurol Makina — колёсные бронемашины 4×4 Ejder Yalçın, NMS/Yörük и Gidrán группы Nurol Holding"
-   },
-   {
-    "url": "news_letter/VTS/LIBYA.html",
-    "status": "new",
-    "date": "2026-12-13T11:05:06+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Ливия"
    }
   ],
   "az": [
