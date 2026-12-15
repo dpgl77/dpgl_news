@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-14T23:55:16+03:00",
+ "generated": "2026-12-15T12:31:49+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-15T12:31:49+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/COMPANIES/SAHA.html",
     "status": "new",
@@ -213,13 +220,6 @@
     "date": "2026-12-13T11:50:15+03:00",
     "section": "vts",
     "title": "ВТС Турции: Оман"
-   },
-   {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-13T11:33:48+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС"
    },
    {
     "url": "news_letter/VVT/BULUT.html",
