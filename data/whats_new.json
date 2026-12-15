@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-15T22:37:32+03:00",
+ "generated": "2026-12-15T23:36:04+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/FIRTINA.html",
+    "status": "updated",
+    "date": "2026-12-15T23:36:04+03:00",
+    "section": "vvt",
+    "title": "Fırtına"
+   },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-15.html",
     "status": "new",
@@ -276,14 +283,6 @@
     "date": "2026-12-13T10:26:18+03:00",
     "section": "vts",
     "title": "ВТС Турции: Кувейт"
-   },
-   {
-    "url": "news_letter/VVT/BMP-1TA-TURAN.html",
-    "status": "updated",
-    "date": "2026-12-13T10:13:25+03:00",
-    "section": "vvt",
-    "title": "BMP-1TA TURAN",
-    "commit": "7f7181d"
    }
   ],
   "az": [
