@@ -1,9 +1,37 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-15T12:31:49+03:00",
+ "generated": "2026-12-15T20:33:51+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/SIPER.html",
+    "status": "updated",
+    "date": "2026-12-15T20:33:51+03:00",
+    "section": "vvt",
+    "title": "SİPER"
+   },
+   {
+    "url": "news_letter/VTS/EGYPT.html",
+    "status": "updated",
+    "date": "2026-12-15T20:33:51+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Египет"
+   },
+   {
+    "url": "news_letter/COMPANIES/ROKETSAN.html",
+    "status": "updated",
+    "date": "2026-12-15T20:33:51+03:00",
+    "section": "vpk",
+    "title": "ROKETSAN — ракетостроительная компания Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-15T20:33:51+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "analytics/",
     "status": "updated",
@@ -96,20 +124,6 @@
     "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
-    "url": "news_letter/COMPANIES/ROKETSAN.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vpk",
-    "title": "ROKETSAN — ракетостроительная компания Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
-   },
-   {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-14.html",
     "status": "new",
     "date": "2026-12-14T21:10:19+03:00",
@@ -136,13 +150,6 @@
     "date": "2026-12-14T20:38:34+03:00",
     "section": "vts",
     "title": "ВТС Турции: Саудовская Аравия"
-   },
-   {
-    "url": "news_letter/VTS/EGYPT.html",
-    "status": "updated",
-    "date": "2026-12-14T20:38:34+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Египет"
    },
    {
     "url": "news_letter/COMPANIES/REPKON.html",
@@ -278,14 +285,6 @@
     "section": "vpk",
     "title": "FNSS — гусеничные и колёсные бронемашины KAPLAN, PARS, ZAHA, ACV-15 и инженерная техника",
     "commit": "1385bd7"
-   },
-   {
-    "url": "news_letter/VTS/JORDAN.html",
-    "status": "new",
-    "date": "2026-12-13T09:47:21+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Иордания",
-    "commit": "8930cea"
    }
   ],
   "az": [
@@ -390,7 +389,7 @@
    {
     "url": "news_letter/VTS/EGYPT.html",
     "status": "updated",
-    "date": "2026-12-14T20:38:34+03:00",
+    "date": "2026-12-15T20:33:51+03:00",
     "section": "vts",
     "title": "ВТС Турции: Египет"
    }
