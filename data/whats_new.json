@@ -1,9 +1,30 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-15T23:49:28+03:00",
+ "generated": "2026-12-16T20:32:23+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/UNITED_KINGDOM.html",
+    "status": "updated",
+    "date": "2026-12-16T20:32:23+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Великобритания"
+   },
+   {
+    "url": "news_letter/VTS/QATAR.html",
+    "status": "updated",
+    "date": "2026-12-16T20:32:23+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Катар"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-16T20:32:23+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
    {
     "url": "news_letter/COMPANIES/MILSOFT.html",
     "status": "new",
@@ -159,13 +180,6 @@
     "title": "Defence Turk: главное за неделю"
    },
    {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
-   },
-   {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-14.html",
     "status": "new",
     "date": "2026-12-14T21:10:19+03:00",
@@ -269,20 +283,6 @@
     "date": "2026-12-13T11:50:15+03:00",
     "section": "vts",
     "title": "ВТС Турции: Оман"
-   },
-   {
-    "url": "news_letter/VVT/BULUT.html",
-    "status": "updated",
-    "date": "2026-12-13T11:32:30+03:00",
-    "section": "vvt",
-    "title": "BULUT"
-   },
-   {
-    "url": "news_letter/COMPANIES/NUROL.html",
-    "status": "new",
-    "date": "2026-12-13T11:19:59+03:00",
-    "section": "vpk",
-    "title": "Nurol Makina — колёсные бронемашины 4×4 Ejder Yalçın, NMS/Yörük и Gidrán группы Nurol Holding"
    }
   ],
   "az": [
@@ -318,10 +318,9 @@
    {
     "url": "news_letter/VTS/QATAR.html",
     "status": "updated",
-    "date": "2026-12-04T12:18:51+03:00",
+    "date": "2026-12-16T20:32:23+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Катар",
-    "commit": "fa6b2da"
+    "title": "ВТС Турции: Катар"
    }
   ],
   "sa": [
@@ -534,11 +533,10 @@
   "gb": [
    {
     "url": "news_letter/VTS/UNITED_KINGDOM.html",
-    "status": "new",
-    "date": "2026-12-12T23:39:40+03:00",
+    "status": "updated",
+    "date": "2026-12-16T20:32:23+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Великобритания",
-    "commit": "652cec9"
+    "title": "ВТС Турции: Великобритания"
    }
   ],
   "hu": [
