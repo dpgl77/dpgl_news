@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-16T20:44:55+03:00",
+ "generated": "2026-12-16T23:38:42+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/ATLASDEFENCE.html",
+    "status": "new",
+    "date": "2026-12-16T23:38:42+03:00",
+    "section": "vpk",
+    "title": "Atlas Defence — марокканская дочерняя компания Baykar"
+   },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-16.html",
     "status": "new",
@@ -276,13 +283,6 @@
     "date": "2026-12-13T12:08:31+03:00",
     "section": "vts",
     "title": "ВТС Турции: Румыния"
-   },
-   {
-    "url": "news_letter/COMPANIES/OTOKAR.html",
-    "status": "new",
-    "date": "2026-12-13T12:08:31+03:00",
-    "section": "vpk",
-    "title": "Otokar — колёсные и гусеничные бронемашины COBRA II, ARMA и TULPAR группы Koç"
    }
   ],
   "az": [
