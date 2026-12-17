@@ -30,6 +30,7 @@ import json
 import subprocess
 import time
 import uuid
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -115,11 +116,22 @@ def api(bot_token, method, payload=None, timeout=30):
         data = urllib.parse.urlencode(payload).encode("utf-8")
         headers["Content-Type"] = "application/x-www-form-urlencoded"
     request = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        body = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"{method}: HTTP {exc.code}: {_http_error_text(exc)}") from None
     if not body.get("ok"):
         raise RuntimeError(body.get("description") or method)
     return body["result"]
+
+
+def _http_error_text(exc):
+    """Telegram puts the reason (e.g. 'bot was blocked by the user') in the error body."""
+    try:
+        return json.loads(exc.read().decode("utf-8")).get("description") or exc.reason
+    except Exception:
+        return str(exc.reason)
 
 
 # ---------------------------------------------------------------- watermark
@@ -440,8 +452,11 @@ def send_document(bot_token, chat_id, pdf_path, caption, user=None, allow_unmark
         data=body,
         headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
     )
-    with urllib.request.urlopen(request, timeout=120) as response:
-        result = json.loads(response.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=120) as response:
+            result = json.loads(response.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"sendDocument: HTTP {exc.code}: {_http_error_text(exc)}") from None
     if not result.get("ok"):
         raise RuntimeError(result.get("description") or "sendDocument")
     return marked
@@ -1134,7 +1149,13 @@ def main():
             offset = max(offset, int(update["update_id"]) + 1)
             message = update.get("message")
             if message:
-                handle(bot_token, message)
+                # One bad message (user blocked the bot, lost rights, ...) must not
+                # stop the queue: log it and move on, the offset still advances.
+                try:
+                    handle(bot_token, message)
+                except Exception as exc:
+                    chat = (message.get("chat") or {}).get("id")
+                    print(f"gate: update {update.get('update_id')} (chat {chat}) skipped: {exc}")
         if updates:
             OFFSET_PATH.write_text(str(offset), encoding="utf-8")
         print(f"gate: updates {len(updates)}")
