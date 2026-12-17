@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-17T23:48:24+03:00",
+ "generated": "2026-12-17T23:53:49+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/BOSNIA_AND_HERZEGOVINA.html",
+    "status": "new",
+    "date": "2026-12-17T23:53:49+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Босния и Герцеговина"
+   },
    {
     "url": "news_letter/VVT/HURSAT-2.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-14T21:10:19+03:00",
     "section": "reviews",
     "title": "Новости ВПК Турции — 14 декабря 2026"
-   },
-   {
-    "url": "news_letter/VVT/NETA-300.html",
-    "status": "updated",
-    "date": "2026-12-14T20:38:34+03:00",
-    "section": "vvt",
-    "title": "STM NETA 300"
    }
   ],
   "az": [
