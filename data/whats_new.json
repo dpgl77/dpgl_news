@@ -1,9 +1,51 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-16T23:48:46+03:00",
+ "generated": "2026-12-17T20:33:33+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/HISAR-A.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vvt",
+    "title": "HİSAR-A"
+   },
+   {
+    "url": "news_letter/VTS/PAKISTAN.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Пакистан"
+   },
+   {
+    "url": "news_letter/VTS/KUWAIT.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Кувейт"
+   },
+   {
+    "url": "news_letter/VTS/EGYPT.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Египет"
+   },
+   {
+    "url": "news_letter/COMPANIES/MKE.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vpk",
+    "title": "MKE — машиностроительная и химическая промышленность Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/VTS/UZBEKISTAN.html",
     "status": "new",
@@ -17,13 +59,6 @@
     "date": "2026-12-16T23:46:00+03:00",
     "section": "vvt",
     "title": "HUNTER"
-   },
-   {
-    "url": "news_letter/VVT/HISAR-A.html",
-    "status": "updated",
-    "date": "2026-12-16T23:44:20+03:00",
-    "section": "vvt",
-    "title": "HİSAR-A"
    },
    {
     "url": "news_letter/VVT/GOKTURK.html",
@@ -117,25 +152,11 @@
     "title": "SİPER"
    },
    {
-    "url": "news_letter/VTS/EGYPT.html",
-    "status": "updated",
-    "date": "2026-12-15T20:33:51+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Египет"
-   },
-   {
     "url": "news_letter/COMPANIES/ROKETSAN.html",
     "status": "updated",
     "date": "2026-12-15T20:33:51+03:00",
     "section": "vpk",
     "title": "ROKETSAN — ракетостроительная компания Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-15T20:33:51+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
    },
    {
     "url": "analytics/",
@@ -262,27 +283,6 @@
     "date": "2026-12-14T20:38:34+03:00",
     "section": "vpk",
     "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/PALIGEN.html",
-    "status": "new",
-    "date": "2026-12-13T23:44:38+03:00",
-    "section": "vpk",
-    "title": "Paligen Technologies (бывш. Repkon USA) — тротил, взрывчатка IMX-104 и корпуса авиабомб"
-   },
-   {
-    "url": "news_letter/VTS/SENEGAL.html",
-    "status": "new",
-    "date": "2026-12-13T23:39:54+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Сенегал"
-   },
-   {
-    "url": "news_letter/VVT/DERINGOZ.html",
-    "status": "updated",
-    "date": "2026-12-13T23:36:25+03:00",
-    "section": "vvt",
-    "title": "DERİNGÖZ 100M/600"
    }
   ],
   "az": [
@@ -308,10 +308,9 @@
    {
     "url": "news_letter/VTS/PAKISTAN.html",
     "status": "updated",
-    "date": "2026-12-07T22:42:00+03:00",
+    "date": "2026-12-17T20:33:33+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Пакистан",
-    "commit": "eb480b9"
+    "title": "ВТС Турции: Пакистан"
    }
   ],
   "qa": [
@@ -386,7 +385,7 @@
    {
     "url": "news_letter/VTS/EGYPT.html",
     "status": "updated",
-    "date": "2026-12-15T20:33:51+03:00",
+    "date": "2026-12-17T20:33:33+03:00",
     "section": "vts",
     "title": "ВТС Турции: Египет"
    }
@@ -571,8 +570,8 @@
   "kw": [
    {
     "url": "news_letter/VTS/KUWAIT.html",
-    "status": "new",
-    "date": "2026-12-13T10:26:18+03:00",
+    "status": "updated",
+    "date": "2026-12-17T20:33:33+03:00",
     "section": "vts",
     "title": "ВТС Турции: Кувейт"
    }
