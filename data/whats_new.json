@@ -1,13 +1,13 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-17T23:46:26+03:00",
+ "generated": "2026-12-17T23:48:24+03:00",
  "countries": {
   "tr": [
    {
     "url": "news_letter/VVT/HURSAT-2.html",
     "status": "updated",
-    "date": "2026-12-17T23:46:26+03:00",
+    "date": "2026-12-17T23:48:24+03:00",
     "section": "vvt",
     "title": "HÜRSAT-2"
    },
