@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-17T23:53:49+03:00",
+ "generated": "2026-12-17T23:59:35+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/DONMEZOGLU.html",
+    "status": "new",
+    "date": "2026-12-17T23:59:35+03:00",
+    "section": "vpk",
+    "title": "Dönmezoğlu Bilişim (Beyond Technologies)"
+   },
    {
     "url": "news_letter/VTS/BOSNIA_AND_HERZEGOVINA.html",
     "status": "new",
@@ -276,13 +283,6 @@
     "date": "2026-12-14T21:30:23+03:00",
     "section": "bulletins",
     "title": "Defence Turk: главное за неделю"
-   },
-   {
-    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-14.html",
-    "status": "new",
-    "date": "2026-12-14T21:10:19+03:00",
-    "section": "reviews",
-    "title": "Новости ВПК Турции — 14 декабря 2026"
    }
   ],
   "az": [
