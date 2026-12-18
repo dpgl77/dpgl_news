@@ -582,6 +582,14 @@ const dpglCountries = (function initCountries() {
         }
     }
 
+
+    const countryEnc = document.getElementById('country-encyclopedia-link');
+    const ENCYCLOPEDIA_READY = { tr: 'news_letter/COUNTRIES/TR.html' };
+    function renderCountryEncyclopedia(country) {
+        if (!countryEnc) return;
+        countryEnc.href = ENCYCLOPEDIA_READY[country.code] || 'news_letter/COUNTRIES/index.html';
+    }
+
     function renderRanking(country) {
         if (!rank) return;
         if (country.ranking_url) {
@@ -675,6 +683,7 @@ const dpglCountries = (function initCountries() {
         select.value = country.code;
         renderRanking(country);
         renderCountryVts(country);
+        renderCountryEncyclopedia(country);
         if (changed && !o.initial) {
             renderFeeds(country);
             renderPersons(country);

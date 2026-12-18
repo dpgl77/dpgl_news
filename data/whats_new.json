@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-18T21:20:51+03:00",
+ "generated": "2026-12-18T21:30:06+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COUNTRIES/TR.html",
+    "status": "new",
+    "date": "2026-12-18T21:30:06+03:00",
+    "section": "bulletins",
+    "title": "Турция — энциклопедическая справка"
+   },
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-18T21:30:06+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-18.html",
     "status": "new",
@@ -243,13 +257,6 @@
     "title": "ROKETSAN — ракетостроительная компания Турции"
    },
    {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-15T12:31:49+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС"
-   },
-   {
     "url": "news_letter/COMPANIES/SAHA.html",
     "status": "new",
     "date": "2026-12-14T23:55:16+03:00",
@@ -276,13 +283,6 @@
     "date": "2026-12-14T23:41:42+03:00",
     "section": "vvt",
     "title": "E-ZPT"
-   },
-   {
-    "url": "news_letter/VVT/DRONEDEF-GOKALP.html",
-    "status": "updated",
-    "date": "2026-12-14T23:39:02+03:00",
-    "section": "vvt",
-    "title": "DRONEDEF / GÖKALP"
    }
   ],
   "az": [

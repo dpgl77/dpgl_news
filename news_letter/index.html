@@ -67,7 +67,7 @@
 <script src="../assets/protect.js?v=1" data-dpgl="live"></script>
 <script src="../assets/site.js?v=1" defer data-dpgl="live"></script>
 <!--/dpgl-layout-->
-<script type="application/json" id="catalog-tabs">["Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE", "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI"]</script>
+<script type="application/json" id="catalog-tabs">["Articles", "ASELSAN", "BAYKAR", "COUNTRIES", "DefenceTurk", "FNSS", "HAVELSAN", "MKE", "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI"]</script>
 <script>
 (function () {
   var ids = JSON.parse(document.getElementById("catalog-tabs").textContent);
@@ -82,6 +82,7 @@
   html[data-open="Articles"] [data-tab="Articles"],
   html[data-open="ASELSAN"] [data-tab="ASELSAN"],
   html[data-open="BAYKAR"] [data-tab="BAYKAR"],
+  html[data-open="COUNTRIES"] [data-tab="COUNTRIES"],
   html[data-open="DefenceTurk"] [data-tab="DefenceTurk"],
   html[data-open="FNSS"] [data-tab="FNSS"],
   html[data-open="HAVELSAN"] [data-tab="HAVELSAN"],
@@ -98,6 +99,7 @@
   html[data-open="Articles"] [data-panel="Articles"],
   html[data-open="ASELSAN"] [data-panel="ASELSAN"],
   html[data-open="BAYKAR"] [data-panel="BAYKAR"],
+  html[data-open="COUNTRIES"] [data-panel="COUNTRIES"],
   html[data-open="DefenceTurk"] [data-panel="DefenceTurk"],
   html[data-open="FNSS"] [data-panel="FNSS"],
   html[data-open="HAVELSAN"] [data-panel="HAVELSAN"],
@@ -151,6 +153,7 @@
     <button type="button" id="tab-Articles" data-tab="Articles" role="tab" aria-controls="panel-Articles">Articles</button>
     <button type="button" id="tab-ASELSAN" data-tab="ASELSAN" role="tab" aria-controls="panel-ASELSAN">ASELSAN</button>
     <button type="button" id="tab-BAYKAR" data-tab="BAYKAR" role="tab" aria-controls="panel-BAYKAR">BAYKAR</button>
+    <button type="button" id="tab-COUNTRIES" data-tab="COUNTRIES" role="tab" aria-controls="panel-COUNTRIES">COUNTRIES</button>
     <button type="button" id="tab-DefenceTurk" data-tab="DefenceTurk" role="tab" aria-controls="panel-DefenceTurk">DefenceTurk</button>
     <button type="button" id="tab-FNSS" data-tab="FNSS" role="tab" aria-controls="panel-FNSS">FNSS</button>
     <button type="button" id="tab-HAVELSAN" data-tab="HAVELSAN" role="tab" aria-controls="panel-HAVELSAN">HAVELSAN</button>
@@ -306,6 +309,16 @@
     <a class="review" href="BAYKAR/Baykar_novosti_2026-11-19.html">
       <time datetime="2026-11-19">19 ноября 2026</time>
       <span class="name">KIZILELMA принят на вооружение: история, ТТХ, производство, заказы и аналоги</span>
+    </a>
+  </section>
+  <section id="panel-COUNTRIES" data-panel="COUNTRIES" role="tabpanel" aria-labelledby="tab-COUNTRIES">
+    <a class="review" href="COUNTRIES/index.html">
+      <time datetime="2026-12-18">18 декабря 2026</time>
+      <span class="name">Энциклопедия стран — DPGL NEWS</span>
+    </a>
+    <a class="review" href="COUNTRIES/TR.html">
+      <time datetime="2026-12-18">18 декабря 2026</time>
+      <span class="name">Турция — энциклопедическая справка — DPGL NEWS</span>
     </a>
   </section>
   <section id="panel-DefenceTurk" data-panel="DefenceTurk" role="tabpanel" aria-labelledby="tab-DefenceTurk">
