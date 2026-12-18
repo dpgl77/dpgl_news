@@ -1,22 +1,71 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-17T23:59:35+03:00",
+ "generated": "2026-12-18T20:42:58+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB2.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB2"
+   },
+   {
+    "url": "news_letter/VTS/UNITED_KINGDOM.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Великобритания"
+   },
+   {
+    "url": "news_letter/VTS/BOSNIA_AND_HERZEGOVINA.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Босния и Герцеговина"
+   },
+   {
+    "url": "news_letter/COMPANIES/MILSOFT.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vpk",
+    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных"
+   },
+   {
+    "url": "news_letter/COMPANIES/HAVELSAN.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vpk",
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/FNSS.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vpk",
+    "title": "FNSS — гусеничные и колёсные бронемашины KAPLAN, PARS, ZAHA, ACV-15 и инженерная техника"
+   },
+   {
+    "url": "news_letter/COMPANIES/BAYKAR.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vpk",
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASFAT.html",
+    "status": "updated",
+    "date": "2026-12-18T20:42:58+03:00",
+    "section": "vpk",
+    "title": "ASFAT — компания Минобороны Турции по управлению военными заводами и верфями"
+   },
    {
     "url": "news_letter/COMPANIES/DONMEZOGLU.html",
     "status": "new",
     "date": "2026-12-17T23:59:35+03:00",
     "section": "vpk",
     "title": "Dönmezoğlu Bilişim (Beyond Technologies)"
-   },
-   {
-    "url": "news_letter/VTS/BOSNIA_AND_HERZEGOVINA.html",
-    "status": "new",
-    "date": "2026-12-17T23:53:49+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Босния и Герцеговина"
    },
    {
     "url": "news_letter/VVT/HURSAT-2.html",
@@ -124,13 +173,6 @@
     "title": "Новости ВПК Турции — 16 декабря 2026"
    },
    {
-    "url": "news_letter/VTS/UNITED_KINGDOM.html",
-    "status": "updated",
-    "date": "2026-12-16T20:32:23+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Великобритания"
-   },
-   {
     "url": "news_letter/VTS/QATAR.html",
     "status": "updated",
     "date": "2026-12-16T20:32:23+03:00",
@@ -143,13 +185,6 @@
     "date": "2026-12-16T20:32:23+03:00",
     "section": "vpk",
     "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
-   },
-   {
-    "url": "news_letter/COMPANIES/MILSOFT.html",
-    "status": "new",
-    "date": "2026-12-15T23:49:28+03:00",
-    "section": "vpk",
-    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных"
    },
    {
     "url": "news_letter/VTS/MOROCCO.html",
@@ -248,41 +283,6 @@
     "date": "2026-12-14T21:51:38+03:00",
     "section": "bulletins",
     "title": "Savunma Sanayi Haberleri: стадии сотрудничества"
-   },
-   {
-    "url": "news_letter/VVT/SIMSEK-1.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vvt",
-    "title": "ŞİMŞEK-1"
-   },
-   {
-    "url": "news_letter/VVT/ANKA.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vvt",
-    "title": "ANKA (ANKA-S)"
-   },
-   {
-    "url": "news_letter/VTS/INDONESIA.html",
-    "status": "updated",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Индонезия"
-   },
-   {
-    "url": "news_letter/SSBulten/2026-12-13 Еженедельный бюллетень SSBülten 07.12.2026-12.12.2026.html",
-    "status": "new",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "bulletins",
-    "title": "SSBülten: 7–12 декабря 2026 г."
-   },
-   {
-    "url": "news_letter/DefenceTurk/2026-12-14 Defence Turk - Главное за неделю.html",
-    "status": "new",
-    "date": "2026-12-14T21:30:23+03:00",
-    "section": "bulletins",
-    "title": "Defence Turk: главное за неделю"
    }
   ],
   "az": [
@@ -533,7 +533,7 @@
    {
     "url": "news_letter/VTS/UNITED_KINGDOM.html",
     "status": "updated",
-    "date": "2026-12-16T20:32:23+03:00",
+    "date": "2026-12-18T20:42:58+03:00",
     "section": "vts",
     "title": "ВТС Турции: Великобритания"
    }
