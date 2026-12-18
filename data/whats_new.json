@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-18T23:44:55+03:00",
+ "generated": "2026-12-18T23:46:54+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/TOLUN-P.html",
+    "status": "updated",
+    "date": "2026-12-18T23:46:54+03:00",
+    "section": "vvt",
+    "title": "TOLUN-P"
+   },
+   {
+    "url": "news_letter/VVT/MILGEM.html",
+    "status": "updated",
+    "date": "2026-12-18T23:46:54+03:00",
+    "section": "vvt",
+    "title": "MİLGEM"
+   },
    {
     "url": "news_letter/COMPANIES/FORTE.html",
     "status": "new",
@@ -269,20 +283,6 @@
     "date": "2026-12-15T23:36:04+03:00",
     "section": "vvt",
     "title": "Fırtına"
-   },
-   {
-    "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-15.html",
-    "status": "new",
-    "date": "2026-12-15T22:37:32+03:00",
-    "section": "reviews",
-    "title": "Новости ВПК Турции — 15 декабря 2026"
-   },
-   {
-    "url": "news_letter/VVT/SIPER.html",
-    "status": "updated",
-    "date": "2026-12-15T20:33:51+03:00",
-    "section": "vvt",
-    "title": "SİPER"
    }
   ],
   "az": [
