@@ -643,3 +643,15 @@ body.dark .persons-tab.active .country-tab-caret { color: #8a6a2a; }
     .country-vts-inline { display: flex; justify-content: flex-end; padding: 6px 8px 0; }
     .country-vts-inline a { text-decoration: none; }
 }
+
+/* 19.12.2026: «Новости ВПК» и «Что нового» поменялись местами вместе с цветом шрифта;
+   «Рейтинг источников» — тем же цветом, что и остальные кнопки первой строки */
+.tab-btn.feed-tab-link { border-color: #c69b4b; }
+.tabs-links .tab-btn.whats-new-tab { border-color: #e2c4c4; }
+.tabs-links .tab-btn.whats-new-tab:hover { border-color: var(--burgundy); background: #fbf3f3; }
+.tabs-links .tab-btn.whats-new-tab.active,
+.tabs-links .tab-btn.whats-new-tab.active:hover { background: var(--navy); border-color: #c69b4b; color: #fff; }
+body.dark .tabs-links .tab-btn.whats-new-tab { border-color: #5a2a2a; }
+body.dark .tabs-links .tab-btn.whats-new-tab:hover { background: #212529; }
+body.dark .tabs-links .tab-btn.whats-new-tab.active,
+body.dark .tabs-links .tab-btn.whats-new-tab.active:hover { background: #e9ecef; color: var(--navy); border-color: #e9ecef; }
