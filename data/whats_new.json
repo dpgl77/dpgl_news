@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-19T08:46:56+03:00",
+ "generated": "2026-12-19T15:17:51+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-19T15:17:51+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/COUNTRIES/TR.html",
     "status": "updated",
@@ -66,13 +73,6 @@
     "date": "2026-12-18T23:34:40+03:00",
     "section": "vvt",
     "title": "KAAN"
-   },
-   {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-18T21:30:06+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС"
    },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-18.html",
