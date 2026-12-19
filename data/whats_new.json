@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T00:07:08+03:00",
+ "generated": "2026-12-20T00:12:22+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/CROATIA.html",
+    "status": "new",
+    "date": "2026-12-20T00:12:22+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Хорватия"
+   },
    {
     "url": "news_letter/VVT/KN-12.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-16T20:44:55+03:00",
     "section": "reviews",
     "title": "Новости ВПК Турции — 16 декабря 2026"
-   },
-   {
-    "url": "news_letter/VTS/QATAR.html",
-    "status": "updated",
-    "date": "2026-12-16T20:32:23+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Катар"
    }
   ],
   "az": [
@@ -628,6 +628,15 @@
     "date": "2026-12-18T23:39:59+03:00",
     "section": "vts",
     "title": "ВТС Турции: Филиппины"
+   }
+  ],
+  "hr": [
+   {
+    "url": "news_letter/VTS/CROATIA.html",
+    "status": "new",
+    "date": "2026-12-20T00:12:22+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Хорватия"
    }
   ]
  }
