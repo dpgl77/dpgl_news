@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-18T23:46:54+03:00",
+ "generated": "2026-12-19T08:37:25+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "new",
+    "date": "2026-12-19T08:37:25+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
+   },
+   {
+    "url": "news_letter/COUNTRIES/TR.html",
+    "status": "updated",
+    "date": "2026-12-19T08:37:25+03:00",
+    "section": "bulletins",
+    "title": "Турция — энциклопедическая справка"
+   },
    {
     "url": "news_letter/VVT/TOLUN-P.html",
     "status": "updated",
@@ -52,13 +66,6 @@
     "date": "2026-12-18T23:34:40+03:00",
     "section": "vvt",
     "title": "KAAN"
-   },
-   {
-    "url": "news_letter/COUNTRIES/TR.html",
-    "status": "new",
-    "date": "2026-12-18T21:30:06+03:00",
-    "section": "bulletins",
-    "title": "Турция — энциклопедическая справка"
    },
    {
     "url": "analytics/",
@@ -276,13 +283,6 @@
     "date": "2026-12-15T23:38:28+03:00",
     "section": "vvt",
     "title": "FSGP"
-   },
-   {
-    "url": "news_letter/VVT/FIRTINA.html",
-    "status": "updated",
-    "date": "2026-12-15T23:36:04+03:00",
-    "section": "vvt",
-    "title": "Fırtına"
    }
   ],
   "az": [

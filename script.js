@@ -590,6 +590,20 @@ const dpglCountries = (function initCountries() {
         countryEnc.href = ENCYCLOPEDIA_READY[country.code] || 'news_letter/COUNTRIES/index.html';
     }
 
+    // «Силовой блок»: вход только со страницы страны; кнопка видна лишь для стран с готовой страницей
+    const countrySec = document.getElementById('country-security-link');
+    const SECURITY_READY = { tr: 'news_letter/SECURITY/TR.html' };
+    function renderCountrySecurity(country) {
+        if (!countrySec) return;
+        if (SECURITY_READY[country.code]) {
+            countrySec.href = SECURITY_READY[country.code];
+            countrySec.hidden = false;
+        } else {
+            countrySec.removeAttribute('href');
+            countrySec.hidden = true;
+        }
+    }
+
     function renderRanking(country) {
         if (!rank) return;
         if (country.ranking_url) {
@@ -684,6 +698,7 @@ const dpglCountries = (function initCountries() {
         renderRanking(country);
         renderCountryVts(country);
         renderCountryEncyclopedia(country);
+        renderCountrySecurity(country);
         if (changed && !o.initial) {
             renderFeeds(country);
             renderPersons(country);
