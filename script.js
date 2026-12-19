@@ -604,6 +604,36 @@ const dpglCountries = (function initCountries() {
         }
     }
 
+    // «Интересы» (19.12.2026): dropdown in the sections row next to «О стране» / «Силовой блок». Data per country
+    // (data.interests, from interests_nav.json via build_home.py): the overview page and every direction (#slug).
+    // A country without an interests page has no dropdown (same as «Силовой блок»).
+    const interestsTab = document.getElementById('interests-tab');
+    const interestsSel = document.getElementById('interests-select');
+    const interestsLabel = document.getElementById('interests-label');
+    const interestsData = data.interests || {};
+    function renderInterests(country) {
+        if (!interestsTab || !interestsSel) return;
+        const nd = country && interestsData[country.code];
+        if (interestsLabel) interestsLabel.textContent = T('interests_label');
+        interestsSel.textContent = '';
+        if (!nd || !nd.page || !(nd.items || []).length) { interestsTab.hidden = true; return; }
+        const add = (value, text, extra) => { const o = document.createElement('option'); o.value = value; o.textContent = text; if (extra) extra(o); interestsSel.appendChild(o); };
+        add('', T('interests_label'), o => { o.disabled = true; o.hidden = true; });
+        add(nd.page, T('interests_all'));
+        nd.items.forEach(it => add(it.href, pick(it.label)));
+        interestsSel.value = '';
+        interestsSel.setAttribute('aria-label', T('interests_aria'));
+        interestsTab.setAttribute('aria-label', T('interests_aria'));
+        interestsTab.hidden = false;
+    }
+    if (interestsSel) {
+        interestsSel.addEventListener('change', () => {
+            const v = interestsSel.value;
+            if (v) window.location.href = v;
+        });
+        window.addEventListener('pageshow', () => { interestsSel.value = ''; });
+    }
+
     function renderRanking(country) {
         if (!rank) return;
         if (country.ranking_url) {
@@ -699,6 +729,7 @@ const dpglCountries = (function initCountries() {
         renderCountryVts(country);
         renderCountryEncyclopedia(country);
         renderCountrySecurity(country);
+        renderInterests(country);
         if (changed && !o.initial) {
             renderFeeds(country);
             renderPersons(country);
@@ -723,6 +754,7 @@ const dpglCountries = (function initCountries() {
         const keepPerson = personsSel ? personsSel.value : '';
         const cardWasOpen = personsPane && personsPane.indexOf('pc-') === 0;
         renderPersons(country, keepPerson);
+        renderInterests(country);
         if (cardWasOpen) {
             const pd = personsOf(country), p = pd && pd.items.find(x => x.id === keepPerson);
             if (p) { const pane = document.getElementById(personsPane); if (pane) buildPersonCard(pane, p); }
@@ -747,6 +779,7 @@ const dpglCountries = (function initCountries() {
     renderCountryVts(byCode(data.default));
     renderMenu();
     renderPersons(byCode(data.default));
+    renderInterests(byCode(data.default));
     let wanted = null;
     try { wanted = new URL(window.location.href).searchParams.get('c'); } catch (e) {}
     wanted = (wanted && byCode(wanted) && inMenu(byCode(wanted))) ? wanted : dpglStore.get('dpgl-country');

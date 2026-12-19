@@ -637,6 +637,19 @@ body.dark .persons-tab.active .country-tab-caret { color: #8a6a2a; }
 @media (max-width: 640px) { .tab-btn.persons-tab { padding: 5px 0 5px 10px; } .persons-tab .country-tab-caret { padding: 0 8px 0 5px; } }
 @media print { .persons-tab { display: none; } }
 
+/* «Интересы» (19.12.2026): dropdown in the sections row, same look as «О стране» / «Силовой блок» (ranking-link) */
+.tab-btn.interests-tab { position: relative; padding: 6px 0 6px 12px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; }
+.interests-label { display: inline-flex; align-items: center; }
+.interests-tab .country-tab-caret { padding: 0 10px 0 6px; color: inherit; }
+.interests-tab select.interests-select {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0;
+    opacity: 0; cursor: pointer; font: inherit; -webkit-appearance: none; appearance: none;
+}
+.interests-tab select.interests-select option { background: #fff; color: var(--ink); font-weight: 600; }
+.interests-tab:focus-within { outline: 3px solid #0b4a8b; outline-offset: -3px; }
+@media (max-width: 640px) { .tabs-links .tab-btn.interests-tab { padding: 4px 0 4px 10px; } .interests-tab .country-tab-caret { padding: 0 8px 0 5px; } }
+@media print { .interests-tab { display: none; } }
+
 /* partner with its own feed: «ВТС Турции: <страна>» above the feed, phones only (the feed row scrolls sideways there) */
 .country-vts-inline { display: none; }
 @media (max-width: 640px) {
