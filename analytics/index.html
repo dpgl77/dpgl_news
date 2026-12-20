@@ -37,6 +37,10 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="app.css?v=4">
 <link rel="stylesheet" href="../assets/copy500.protect.css?v=1">
+<style id="refs-nav-style">
+.ref-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;white-space:nowrap;min-height:34px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.ref-btn:hover{border-color:var(--navy)}
+</style>
 </head>
 <body>
 <header class="top">
@@ -72,6 +76,10 @@
     <button class="tab-btn" role="tab" data-tab="compare" data-i18n="tab_cmp">Сравнение ВВТ по ТТХ <span class="badge" id="cmpCount">0</span></button>
     <button class="tab-btn" role="tab" data-tab="glossary" data-i18n="tab_gl">Справочник</button>
     <button class="tab-btn" role="tab" data-tab="platforms" data-i18n="tab_pl">Платформы</button>
+  </nav>
+
+  <nav class="tabs-nav refs-nav" aria-label="Справочники" style="margin-top:2px">
+    <a class="ref-btn" href="../news_letter/PERSONS/index.html">Персоналии</a>
   </nav>
 
   <div id="loading" class="loading" data-i18n="loading">Загрузка sql.js и базы данных…</div>

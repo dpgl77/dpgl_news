@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T10:11:39+03:00",
+ "generated": "2026-12-20T10:58:36+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/PERSONS/tr-erdogan.html",
+    "status": "new",
+    "date": "2026-12-20T10:58:36+03:00",
+    "section": "bulletins",
+    "title": "Реджеп Тайип Эрдоган — президент Турции"
+   },
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-20T10:58:36+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/COMPANIES/UOP.html",
     "status": "new",
@@ -229,13 +243,6 @@
     "title": "KARGU"
    },
    {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-19T15:17:51+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС"
-   },
-   {
     "url": "news_letter/COUNTRIES/TR.html",
     "status": "updated",
     "date": "2026-12-19T08:46:56+03:00",
@@ -276,13 +283,6 @@
     "date": "2026-12-18T23:37:32+03:00",
     "section": "vvt",
     "title": "KARETTA"
-   },
-   {
-    "url": "news_letter/VVT/KALKAN-DIHA.html",
-    "status": "updated",
-    "date": "2026-12-18T23:36:35+03:00",
-    "section": "vvt",
-    "title": "KALKAN DİHA"
    }
   ],
   "az": [
