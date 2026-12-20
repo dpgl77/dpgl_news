@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T09:31:42+03:00",
+ "generated": "2026-12-20T09:35:34+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/MILGEM.html",
+    "status": "updated",
+    "date": "2026-12-20T09:35:34+03:00",
+    "section": "vvt",
+    "title": "MİLGEM"
+   },
    {
     "url": "news_letter/COMPANIES/TEI.html",
     "status": "new",
@@ -171,13 +178,6 @@
     "date": "2026-12-18T23:46:54+03:00",
     "section": "vvt",
     "title": "TOLUN-P"
-   },
-   {
-    "url": "news_letter/VVT/MILGEM.html",
-    "status": "updated",
-    "date": "2026-12-18T23:46:54+03:00",
-    "section": "vvt",
-    "title": "MİLGEM"
    },
    {
     "url": "news_letter/COMPANIES/FORTE.html",
