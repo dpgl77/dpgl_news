@@ -28,10 +28,19 @@ byte-only changes (layout migration, styles, Metrika, protect, asset links)
 are accepted silently and the existing PDF is kept. Old self-contained pages
 work exactly as before.
 
+20.12.2026 (daily digest): new and updated REFERENCE pages (VVT, COMPANIES/VPK, VTS,
+COUNTRIES, SECURITY, INTERESTS, PERSONS, any other non-news folder, and «Аналитика»)
+are no longer posted one by one. They are buffered in catalog.json -> "digest" and
+posted as ONE consolidated message right after the morning news review («Итоги дня»,
+data/itogi) of a new day appears on the site; if no review appears, a fallback digest
+goes out at 10:00 UTC+3 when something is buffered. Updates of news reviews/bulletins
+also go into the digest; NEW news reviews/bulletins keep their immediate post.
+
 Dry run (writes nothing; only `git fetch` updates remote refs):
     python publish_catalog.py --dry-run
 """
 import base64
+import html
 import hashlib
 import json
 import os
@@ -43,7 +52,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import register_pdf
@@ -484,6 +493,554 @@ def build_pdfs():
     return built
 
 
+
+# ---------------------------------------------------------------- daily digest (20.12.2026)
+# Since 20.12.2026 all new and updated reference pages are NOT posted one by one.
+# They are buffered in catalog.json -> "digest" and sent to the channel as ONE
+# consolidated digest right after the morning news review («Итоги дня», ~07:30 UTC+3)
+# appears on the site. New news reviews / bulletins (Articles and the company
+# newsletter folders) keep their immediate «Новый материал» post.
+DIGEST_KEY = "digest"
+DIGEST_VERSION = 1
+# Reference sections: folder under news_letter/ -> digest heading, in display order.
+REFERENCE_SECTIONS = (
+    ("VVT", "ВВТ"),
+    ("COMPANIES", "ВПК"),
+    ("VTS", "ВТС"),
+    ("COUNTRIES", "О стране"),
+    ("SECURITY", "Силовой блок"),
+    ("INTERESTS", "Интересы"),
+    ("PERSONS", "Персоналии"),
+)
+ANALYTICS_SECTION = ("ANALYTICS", "Аналитика")
+NEWS_SECTION = ("NEWS", "Обзоры и бюллетени")
+# Folders with news reviews and company bulletins: a NEW page there is still posted at once.
+NEWS_FOLDERS = {
+    "Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE",
+    "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI",
+}
+SECTION_ORDER = [key for key, _ in REFERENCE_SECTIONS] + [ANALYTICS_SECTION[0], NEWS_SECTION[0]]
+SECTION_HEADING = dict(REFERENCE_SECTIONS + (ANALYTICS_SECTION, NEWS_SECTION))
+REFERENCE_FOLDERS = {key for key, _ in REFERENCE_SECTIONS}
+# Pages that are reference sections although they sit in a news-like place: none yet.
+DIGEST_TZ = timezone(timedelta(hours=3))  # Ankara / Istanbul, UTC+3
+# No morning review on a day (weekend / holiday / failure): the digest goes out once
+# at this time (UTC+3) if something is buffered; otherwise it waits for the next review.
+DIGEST_FALLBACK_HOUR = 10
+DIGEST_FALLBACK_MINUTE = 0
+DIGEST_CHAR_LIMIT = 3900  # Telegram allows 4096 (UTF-16 units); margin for the «часть i/n» labels
+ITOGI_INDEX = REPO / "data" / "itogi" / "index.json"
+WHATS_NEW = REPO / "data" / "whats_new.json"
+DIGEST_LOG = PRIVATE / "digest_log.jsonl"
+
+
+def digest_now(now=None):
+    """Current time in UTC+3 (naive local PC clocks are converted via the system zone)."""
+    if now is None:
+        return datetime.now(DIGEST_TZ)
+    if now.tzinfo is None:
+        return now.astimezone(DIGEST_TZ)
+    return now.astimezone(DIGEST_TZ)
+
+
+def is_reference_page(relative):
+    relative = str(relative).replace("\\", "/")
+    if relative.startswith("analytics/"):
+        return True
+    folder = register_pdf.section_name(relative)
+    return folder not in NEWS_FOLDERS
+
+
+def digest_section(relative):
+    relative = str(relative).replace("\\", "/")
+    if relative.startswith("analytics/"):
+        return ANALYTICS_SECTION[0]
+    folder = register_pdf.section_name(relative)
+    if folder in REFERENCE_FOLDERS:
+        return folder
+    if folder in NEWS_FOLDERS:
+        return NEWS_SECTION[0]
+    return folder or NEWS_SECTION[0]
+
+
+def digest_heading(section):
+    return SECTION_HEADING.get(section, section)
+
+
+def site_page_url(relative):
+    relative = str(relative).replace("\\", "/")
+    if relative.startswith("analytics/"):
+        quoted = "/".join(urllib.parse.quote(part) for part in relative.split("/"))
+        return SITE_URL + quoted
+    return register_pdf.page_url(relative)
+
+
+def clean_title(title, relative=""):
+    text = html.unescape(str(title or "")).strip()
+    text = re.sub(r"\s*[—–|-]\s*DPGL NEWS\s*$", "", text).strip()
+    text = re.sub(r"\s+", " ", text)
+    if len(text) > 110:
+        text = text[:107].rstrip() + "…"
+    return text or Path(str(relative)).stem
+
+
+def _read_json(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def latest_review_day():
+    """Latest day of the morning news review («Итоги дня») published on the site, or None."""
+    data = _read_json(ITOGI_INDEX)
+    days = []
+    if isinstance(data, dict):
+        for info in (data.get("countries") or {}).values():
+            if not isinstance(info, dict):
+                continue
+            if info.get("latest"):
+                days.append(str(info["latest"]))
+            for day in info.get("days") or []:
+                if isinstance(day, dict) and day.get("d"):
+                    days.append(str(day["d"]))
+    folder = REPO / "data" / "itogi"
+    if folder.is_dir():
+        for path in folder.glob("*/*.json"):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", path.stem):
+                days.append(path.stem)
+    days = [d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
+    return max(days) if days else None
+
+
+def analytics_whats_new():
+    """(date, status, title) of the «Аналитика» entry in data/whats_new.json, or None."""
+    data = _read_json(WHATS_NEW)
+    if not isinstance(data, dict):
+        return None
+    best = None
+    for items in (data.get("countries") or {}).values():
+        if not isinstance(items, list):
+            continue
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            url = str(item.get("url") or "")
+            if url.rstrip("/") != "analytics" and not url.startswith("analytics/"):
+                continue
+            date = str(item.get("date") or "")
+            if best is None or date > best[0]:
+                best = (date, str(item.get("status") or "updated"), str(item.get("title") or "Аналитика"))
+    return best
+
+
+def _digest_state(state):
+    digest = state.get(DIGEST_KEY)
+    return digest if isinstance(digest, dict) else None
+
+
+def _save_state_atomic(state):
+    PRIVATE.mkdir(parents=True, exist_ok=True)
+    temp = STATE_PATH.with_suffix(".json.tmp")
+    temp.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(temp, STATE_PATH)
+
+
+def _record_title(relative, record):
+    title = (record or {}).get("title")
+    if not title:
+        try:
+            title = register_pdf.parse_title((ROOT / relative).read_text(encoding="utf-8"), ROOT / relative)
+        except OSError:
+            title = Path(relative).stem
+    return clean_title(title, relative)
+
+
+def buffer_digest_item(digest, relative, kind, title, now, sha=None):
+    """Add or merge one page in the pending digest (one entry per page)."""
+    pending = digest.setdefault("pending", {})
+    stamp = now.strftime("%Y-%m-%d %H:%M")
+    item = pending.get(relative)
+    if item is None:
+        pending[relative] = {
+            "kind": kind,
+            "title": title,
+            "section": digest_section(relative),
+            "first_seen": stamp,
+            "last_seen": stamp,
+            "sha": sha,
+        }
+        return "added"
+    # A page created in this window stays «новая» even if it was edited afterwards.
+    if item.get("kind") != "new":
+        item["kind"] = kind
+    item["title"] = title or item.get("title")
+    item["last_seen"] = stamp
+    if sha:
+        item["sha"] = sha
+    return "merged"
+
+
+def whats_new_new_urls():
+    """URLs that data/whats_new.json currently lists with status «new»."""
+    data = _read_json(WHATS_NEW)
+    urls = set()
+    if isinstance(data, dict):
+        for items in (data.get("countries") or {}).values():
+            if isinstance(items, list):
+                for item in items:
+                    if isinstance(item, dict) and item.get("status") == "new" and item.get("url"):
+                        urls.add(str(item["url"]))
+    return urls
+
+
+def digest_migrate(now=None):
+    """First run of this version: create the digest state from the existing catalog.json.
+
+    Nothing already announced is queued again:
+      * pages with telegram_posted = true are known pages (their updates are detected as before);
+      * reference pages still waiting for their «Новый материал» post (telegram_posted = false)
+        were never announced -> they go into the digest as «новая»;
+      * updates already waiting for an «Обновлено» post (update_pending_sha) -> digest as «обновлена»;
+      * the current morning review day and the current «Аналитика» entry are remembered,
+        so the digest is not sent on the migration run itself.
+    Old keys of catalog.json are kept unchanged.
+    """
+    now = digest_now(now)
+    state = register_pdf.load_state()
+    if _digest_state(state) is not None:
+        return False
+    files = state.setdefault("files", {})
+    digest = {
+        "version": DIGEST_VERSION,
+        "migrated_at": now.strftime("%Y-%m-%d %H:%M"),
+        "last_review_day": latest_review_day(),
+        "last_digest_at": None,
+        "last_digest_day": None,
+        "last_trigger": None,
+        "analytics_seen": (analytics_whats_new() or (None,))[0],
+        "pending": {},
+        "sending": None,
+    }
+    carried_new, carried_upd, baselined = [], [], []
+    fresh_new = whats_new_new_urls()
+    # Reference pages that exist on the site but have no record yet (no PDF built, e.g. a
+    # section the Gate never registered) are old pages: accept them silently.
+    tracked = tracked_html()
+    for folder in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        if folder.name in SKIP_DIRS or folder.name.startswith(".") or folder.name in NEWS_FOLDERS:
+            continue
+        for path in sorted(folder.glob("*.html")):
+            relative = path.relative_to(ROOT).as_posix()
+            if register_pdf.is_index(relative) or relative in files:
+                continue
+            if tracked and f"news_letter/{relative}" not in tracked:
+                continue
+            if f"news_letter/{relative}" in fresh_new:
+                continue  # a new page still waiting for its PDF: register()/scan will buffer it
+            try:
+                raw = path.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            iso, label = register_pdf.parse_date(raw, path)
+            files[relative] = {
+                "title": register_pdf.parse_title(raw, path), "date": iso, "date_label": label,
+                "folder": folder.name, "token": register_pdf.token_for(relative),
+                "telegram_posted": True, "content_sha": register_pdf.content_fingerprint(raw),
+            }
+            baselined.append(relative)
+    for relative, record in files.items():
+        if not isinstance(record, dict) or register_pdf.is_index(relative):
+            continue
+        if not record.get("telegram_posted") and is_reference_page(relative) and (ROOT / relative).is_file():
+            buffer_digest_item(digest, relative, "new", _record_title(relative, record), now)
+            record["telegram_posted"] = True
+            carried_new.append(relative)
+        sha = record.get("update_pending_sha")
+        if sha and record.get("telegram_posted"):
+            buffer_digest_item(digest, relative, "updated", _record_title(relative, record), now, sha)
+            record.pop("update_pending_sha", None)
+            record["content_sha"] = sha
+            carried_upd.append(relative)
+    digest["baselined_at_migration"] = len(baselined)
+    state[DIGEST_KEY] = digest
+    _save_state_atomic(state)
+    print(f"digest: state migrated (review day {digest['last_review_day']}); "
+          f"carried over {len(carried_new)} unannounced reference page(s), {len(carried_upd)} waiting update(s); "
+          f"{len(baselined)} existing reference page(s) without a record accepted silently")
+    return True
+
+
+def digest_scan_new_references(now=None):
+    """Reference pages that are on the site (tracked in git) but have no record yet.
+
+    register() only sees pages whose PDF is already built; sections without a PDF
+    (or pages waiting for the PDF queue) are picked up here, so every new reference
+    page is buffered once. Pages that already have a record are left to register().
+    """
+    now = digest_now(now)
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    if digest is None:
+        return []
+    files = state.setdefault("files", {})
+    tracked = tracked_html()
+    added = []
+    for folder in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        if folder.name in SKIP_DIRS or folder.name.startswith(".") or folder.name in NEWS_FOLDERS:
+            continue
+        for path in sorted(folder.glob("*.html")):
+            relative = path.relative_to(ROOT).as_posix()
+            if register_pdf.is_index(relative) or relative in files:
+                continue
+            if tracked and f"news_letter/{relative}" not in tracked:
+                continue
+            try:
+                raw = path.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            iso, label = register_pdf.parse_date(raw, path)
+            record = {
+                "title": register_pdf.parse_title(raw, path),
+                "date": iso,
+                "date_label": label,
+                "folder": folder.name,
+                "token": register_pdf.token_for(relative),
+                "telegram_posted": True,  # announced through the digest, never as a separate post
+                "content_sha": register_pdf.content_fingerprint(raw),
+                "digest_new_at": now.strftime("%Y-%m-%d %H:%M"),
+            }
+            files[relative] = record
+            buffer_digest_item(digest, relative, "new", clean_title(record["title"], relative), now)
+            added.append(relative)
+    if added:
+        _save_state_atomic(state)
+        for relative in added:
+            print(f"digest: new reference buffered: {relative}")
+    return added
+
+
+def digest_scan_analytics(now=None):
+    """«Аналитика» / «Платформы» updates are recorded by the site in data/whats_new.json."""
+    now = digest_now(now)
+    entry = analytics_whats_new()
+    if not entry:
+        return False
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    if digest is None:
+        return False
+    date, status, title = entry
+    seen = digest.get("analytics_seen")
+    if seen is not None and date <= seen:
+        return False
+    digest["analytics_seen"] = date
+    kind = "new" if status == "new" else "updated"
+    buffer_digest_item(digest, "analytics/", kind, clean_title(title or "Аналитика"), now)
+    _save_state_atomic(state)
+    print("digest: analytics update buffered")
+    return True
+
+
+def _drop_missing(digest):
+    pending = digest.get("pending", {})
+    gone = [rel for rel in pending if not rel.startswith("analytics/") and not (ROOT / rel).is_file()]
+    for rel in gone:
+        pending.pop(rel, None)
+    return gone
+
+
+def digest_lines(digest):
+    pending = digest.get("pending", {})
+    groups = {}
+    for relative, item in pending.items():
+        groups.setdefault(item.get("section") or digest_section(relative), []).append((relative, item))
+    order = SECTION_ORDER + sorted(s for s in groups if s not in SECTION_ORDER)
+    lines = []
+    for section in order:
+        items = groups.get(section)
+        if not items:
+            continue
+        items.sort(key=lambda pair: (pair[1].get("kind") != "new", pair[1].get("first_seen") or "", pair[0]))
+        lines.append(f"<b>{html.escape(digest_heading(section))} ({len(items)})</b>")
+        for relative, item in items:
+            mark = "новая" if item.get("kind") == "new" else "обновлена"
+            title = html.escape(clean_title(item.get("title"), relative))
+            link = site_page_url(relative)
+            if not link.startswith(SITE_URL):
+                link = SITE_URL + str(relative).lstrip("/")
+            url = html.escape(link, quote=True)
+            lines.append(f"• <a href=\"{url}\">{title}</a> — {mark}")
+        lines.append("")
+    return lines
+
+
+def _period_label(digest, now):
+    start = digest.get("last_digest_at") or digest.get("migrated_at")
+    end = now.strftime("%d.%m.%Y %H:%M")
+    if start:
+        try:
+            start_label = datetime.strptime(start, "%Y-%m-%d %H:%M").strftime("%d.%m.%Y %H:%M")
+            return f"с {start_label} по {end}"
+        except ValueError:
+            pass
+    return f"по {end}"
+
+
+def build_digest_messages(digest, now=None, limit=DIGEST_CHAR_LIMIT):
+    """The consolidated digest, split into several messages only if it exceeds the limit."""
+    now = digest_now(now)
+    pending = digest.get("pending", {})
+    if not pending:
+        return []
+    new_count = sum(1 for item in pending.values() if item.get("kind") == "new")
+    upd_count = len(pending) - new_count
+    header = (
+        f"\U0001F5C2 <b>Справки и обновления за сутки.</b>\n"
+        f"Всего страниц: {len(pending)} · новых: {new_count} · обновлено: {upd_count}"
+    )
+    lines = digest_lines(digest)
+    while lines and lines[-1] == "":
+        lines.pop()
+    chunks, current = [], header
+    for line in lines:
+        candidate = current + "\n" + line if current else line
+        if len(candidate) > limit and current:
+            chunks.append(current.rstrip())
+            current = line
+        else:
+            current = candidate
+    if current.strip():
+        chunks.append(current.rstrip())
+    if len(chunks) > 1:
+        total = len(chunks)
+        chunks = [
+            (chunk if i == 0 else f"\U0001F5C2 <b>Справки и обновления за сутки.</b> (продолжение, часть {i + 1}/{total})\n" + chunk)
+            for i, chunk in enumerate(chunks)
+        ]
+        chunks[0] = chunks[0] + f"\n\n(часть 1/{total})"
+    return chunks
+
+
+def _digest_log(entry):
+    try:
+        PRIVATE.mkdir(parents=True, exist_ok=True)
+        with DIGEST_LOG.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except OSError:
+        pass
+
+
+def _finish_sending(state, digest, now):
+    sending = digest.get("sending") or {}
+    pending = digest.setdefault("pending", {})
+    files = state.setdefault("files", {})
+    for relative, snap in (sending.get("items") or {}).items():
+        item = pending.get(relative)
+        # keep the page if it changed again while the digest was being sent
+        if item is not None and item.get("last_seen") == snap.get("last_seen") and item.get("sha") == snap.get("sha"):
+            pending.pop(relative, None)
+        sha = snap.get("sha")
+        record = files.get(relative)
+        if sha and isinstance(record, dict) and record.get("update_pending_sha") == sha:
+            record.pop("update_pending_sha", None)
+            record["content_sha"] = sha
+    digest["last_digest_at"] = sending.get("started_at") or now.strftime("%Y-%m-%d %H:%M")
+    digest["last_digest_day"] = sending.get("day")
+    digest["last_trigger"] = sending.get("reason")
+    digest["sending"] = None
+    _digest_log({"at": now.strftime("%Y-%m-%d %H:%M"), "reason": sending.get("reason"),
+                 "day": sending.get("day"), "pages": len(sending.get("items") or {}),
+                 "messages": len(sending.get("messages") or [])})
+
+
+def _deliver_sending(state, digest, bot_token, now, dry_run=False):
+    sending = digest.get("sending") or {}
+    messages = sending.get("messages") or []
+    sent = int(sending.get("sent") or 0)
+    if dry_run or not bot_token:
+        for text in messages[sent:]:
+            print("digest (dry run, not sent):\n" + text)
+        return False
+    while sent < len(messages):
+        if not send_channel(bot_token, messages[sent]):
+            print(f"digest: message {sent + 1}/{len(messages)} not sent, will retry next run")
+            return False
+        sent += 1
+        sending["sent"] = sent
+        _save_state_atomic(state)
+    _finish_sending(state, digest, now)
+    _save_state_atomic(state)
+    print(f"digest: sent {len(messages)} message(s), {len(sending.get('items') or {})} page(s), "
+          f"trigger {sending.get('reason')}")
+    return True
+
+
+def run_digest(bot_token, now=None, dry_run=False):
+    """Send the one consolidated digest when it is due. Returns a short status string."""
+    now = digest_now(now)
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    if digest is None:
+        return "no state"
+    if digest.get("sending"):
+        # an earlier digest was only partly delivered: finish it first
+        _deliver_sending(state, digest, bot_token, now, dry_run)
+        return "resumed"
+    gone = _drop_missing(digest)
+    if gone:
+        _save_state_atomic(state)
+    today = now.strftime("%Y-%m-%d")
+    latest = latest_review_day()
+    last_review = digest.get("last_review_day")
+    reason = None
+    if latest and (last_review is None or latest > last_review):
+        reason = "review"
+    elif (
+        (now.hour, now.minute) >= (DIGEST_FALLBACK_HOUR, DIGEST_FALLBACK_MINUTE)
+        and digest.get("last_digest_day") != today
+        and (latest is None or latest < today)
+    ):
+        reason = "fallback"
+    if reason is None:
+        pending = len(digest.get("pending", {}))
+        return f"waiting ({pending} buffered)"
+    if reason == "review":
+        digest["last_review_day"] = latest
+        if digest.get("last_digest_day") == today and digest.get("last_trigger") == "fallback":
+            _save_state_atomic(state)
+            print("digest: morning review came after today's fallback digest; buffered pages wait for the next digest")
+            return "review: already sent by fallback today"
+    pending = digest.get("pending", {})
+    if not pending:
+        if reason == "fallback":
+            digest["last_digest_day"] = today
+        _save_state_atomic(state)
+        print(f"digest: {reason} trigger, nothing buffered, no message")
+        return f"{reason}: empty"
+    messages = build_digest_messages(digest, now)
+    digest["sending"] = {
+        "messages": messages,
+        "sent": 0,
+        "items": {rel: dict(item) for rel, item in pending.items()},
+        "reason": reason,
+        "day": today,
+        "review_day": latest,
+        "started_at": now.strftime("%Y-%m-%d %H:%M"),
+    }
+    if dry_run:
+        _deliver_sending(state, digest, bot_token, now, dry_run=True)
+        digest["sending"] = None
+        return f"{reason}: dry run"
+    _save_state_atomic(state)
+    ok = _deliver_sending(state, digest, bot_token, now)
+    return f"{reason}: {'sent' if ok else 'pending send'}"
+
+
+SITE_URL = register_pdf.SITE_URL
+STATE_PATH = register_pdf.STATE_PATH
+
+
 # ---------------------------------------------------------------- channel
 def send_channel(bot_token, text):
     payload = urllib.parse.urlencode({
@@ -526,10 +1083,25 @@ def announce_new(bot_token):
     # updated pages are handled by announce_updates().
     pending = register_pdf.register(False, announce_catalogs=ANNOUNCE_CATALOG_UPDATES) or []
     posted = []
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    buffered = []
     for item in pending:
+        relative = item["relative"]
+        if digest is not None and is_reference_page(relative):
+            # 20.12.2026: reference pages wait for the morning digest
+            record = state.setdefault("files", {}).get(relative, {})
+            buffer_digest_item(digest, relative, "new", _record_title(relative, record), digest_now())
+            record["telegram_posted"] = True
+            buffered.append(relative)
+            continue
         if send_channel(bot_token, item["text"]):
             register_pdf.mark_posted(item["token"])
             posted.append(item["relative"])
+    if buffered:
+        _save_state_atomic(state)
+        for relative in buffered:
+            print(f"digest: new reference buffered: {relative}")
     return posted
 
 
@@ -607,6 +1179,23 @@ def announce_updates(bot_token):
 
     The pending marker is cleared only after Telegram accepted the post, so a restart
     neither loses nor repeats it; a failed send is retried on the next run."""
+    state = register_pdf.load_state()
+    if _digest_state(state) is not None:
+        # 20.12.2026: every «Обновлено» goes into the morning digest instead of a separate post.
+        digest = state[DIGEST_KEY]
+        items = register_pdf.pending_updates(ready=ready_for_update_post(), limit=10**6)
+        now = digest_now()
+        for item in items:
+            relative = item["relative"]
+            record = state.get("files", {}).get(relative, {})
+            buffer_digest_item(digest, relative, "updated", _record_title(relative, record), now, item["sha"])
+            if record.get("update_pending_sha") == item["sha"]:
+                record.pop("update_pending_sha", None)
+            record["content_sha"] = item["sha"]
+            print(f"digest: update buffered: {relative}")
+        if items:
+            _save_state_atomic(state)
+        return []
     items = register_pdf.pending_updates(ready=ready_for_update_post(), limit=MAX_UPDATES_PER_RUN)
     posted = []
     for item in items:
@@ -627,14 +1216,28 @@ def seed_baseline():
     return result
 
 
-def publish_new(bot_token):
+def publish_new(bot_token, now=None):
     synced = sync_repo()
     seed_baseline()
+    try:
+        digest_migrate(now)  # after the baseline, so existing catalog pages are never queued as new
+    except Exception as exc:
+        print(f"digest: migration failed: {exc}")
     detect_updates(bot_token)
     built = build_pdfs()
     posted = announce_new(bot_token) if bot_token else []
     updated = announce_updates(bot_token) if bot_token else []
-    print(f"catalog: synced {synced}, pdf {len(built)}, posted {len(posted)}, updated {len(updated)}")
+    status = ""
+    try:
+        digest_scan_new_references(now)
+        digest_scan_analytics(now)
+        status = run_digest(bot_token, now)
+    except Exception as exc:
+        status = f"error: {exc}"
+    state = register_pdf.load_state()
+    buffered = len((_digest_state(state) or {}).get("pending", {}))
+    print(f"catalog: synced {synced}, pdf {len(built)}, posted {len(posted)}, updated {len(updated)}, "
+          f"digest buffered {buffered}, digest {status}")
 
 
 def dry_run():
