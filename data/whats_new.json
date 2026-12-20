@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T08:04:54+03:00",
+ "generated": "2026-12-20T08:19:38+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VTS/CZECHIA.html",
+    "status": "new",
+    "date": "2026-12-20T08:19:38+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Чехия"
+   },
    {
     "url": "news_letter/VVT/KNT-76.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-16T23:46:00+03:00",
     "section": "vvt",
     "title": "HUNTER"
-   },
-   {
-    "url": "news_letter/VVT/GOKTURK.html",
-    "status": "updated",
-    "date": "2026-12-16T23:42:19+03:00",
-    "section": "vvt",
-    "title": "GÖKTÜRK"
    }
   ],
   "az": [
@@ -637,6 +637,15 @@
     "date": "2026-12-20T00:12:22+03:00",
     "section": "vts",
     "title": "ВТС Турции: Хорватия"
+   }
+  ],
+  "cz": [
+   {
+    "url": "news_letter/VTS/CZECHIA.html",
+    "status": "new",
+    "date": "2026-12-20T08:19:38+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Чехия"
    }
   ]
  }
