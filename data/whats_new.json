@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T11:02:51+03:00",
+ "generated": "2026-12-20T11:12:24+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/PERSONS/tr-guler.html",
+    "status": "new",
+    "date": "2026-12-20T11:12:24+03:00",
+    "section": "bulletins",
+    "title": "Яшар Гюлер — министр национальной обороны Турции"
+   },
    {
     "url": "news_letter/PERSONS/tr-fidan.html",
     "status": "new",
@@ -276,13 +283,6 @@
     "date": "2026-12-18T23:46:54+03:00",
     "section": "vvt",
     "title": "TOLUN-P"
-   },
-   {
-    "url": "news_letter/COMPANIES/FORTE.html",
-    "status": "new",
-    "date": "2026-12-18T23:44:55+03:00",
-    "section": "vpk",
-    "title": "Forte Bilgi İletişim — публичная ИТ- и оборонная группа"
    }
   ],
   "az": [
