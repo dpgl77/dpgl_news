@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T09:23:59+03:00",
+ "generated": "2026-12-20T09:25:49+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/MERCAN-100.html",
+    "status": "updated",
+    "date": "2026-12-20T09:25:49+03:00",
+    "section": "vvt",
+    "title": "MERCAN 100"
+   },
    {
     "url": "news_letter/COMPANIES/STM.html",
     "status": "new",
@@ -276,13 +283,6 @@
     "date": "2026-12-17T23:43:45+03:00",
     "section": "vvt",
     "title": "HÜRSAT-1"
-   },
-   {
-    "url": "news_letter/VVT/HURKUS.html",
-    "status": "updated",
-    "date": "2026-12-17T23:40:56+03:00",
-    "section": "vvt",
-    "title": "HÜRKUŞ"
    }
   ],
   "az": [
