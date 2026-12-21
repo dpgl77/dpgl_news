@@ -1,26 +1,26 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-21T18:45:41Z",
- "generated_ank": "21.12.2026 21:45",
+ "generated_at": "2026-12-21T20:37:40Z",
+ "generated_ank": "21.12.2026 23:37",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 14,
+ "runs_total": 15,
  "last_run": {
-  "id": 14,
-  "started_ank": "21.12.2026 21:43",
-  "finished_ank": "21.12.2026 21:45",
+  "id": 15,
+  "started_ank": "21.12.2026 23:34",
+  "finished_ank": "21.12.2026 23:37",
   "runner": "box",
-  "bp_ok": 6,
-  "bp_fail": 0,
+  "bp_ok": 0,
+  "bp_fail": 6,
   "tg_ok": 30,
   "tg_fail": 0,
   "rss_ok": 34,
   "rss_fail": 0,
   "sites_ok": 1,
   "sites_fail": 0,
-  "new_items": 40
+  "new_items": 2
  },
  "runs": [
   {
@@ -120,6 +120,13 @@
    "new_items": 40,
    "ok": 71,
    "fail": 0
+  },
+  {
+   "id": 15,
+   "started_ank": "21.12.2026 23:34",
+   "new_items": 2,
+   "ok": 65,
+   "fail": 6
   }
  ],
  "by_stream": {
@@ -128,12 +135,12 @@
    "relevant": 574
   },
   "telegram": {
-   "items": 32,
+   "items": 33,
    "relevant": 26
   },
   "rss": {
-   "items": 230,
-   "relevant": 147
+   "items": 231,
+   "relevant": 148
   },
   "sites": {
    "items": 24,
@@ -175,7 +182,7 @@
     "relevant": 329
    },
    "telegram": {
-    "items": 27,
+    "items": 28,
     "relevant": 22
    },
    "rss": {
@@ -203,8 +210,8 @@
     "relevant": 3
    },
    "rss": {
-    "items": 63,
-    "relevant": 37
+    "items": 64,
+    "relevant": 38
    },
    "sites": {
     "items": 0,
@@ -266,66 +273,66 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 889,
+ "telegram_posts_seen": 972,
  "sources_last_run": [
   {
    "stream": "bp",
    "source_id": "gn_bayraktaroglu_tr",
-   "status": 200,
-   "items_n": 1,
+   "status": 503,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
+   "error": "HTTP 503",
    "name": "Байрактароглу — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_erdogan_ru",
-   "status": 200,
-   "items_n": 52,
-   "new_n": 7,
-   "matched_n": 31,
-   "error": null,
+   "status": 503,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": "HTTP 503",
    "name": "Эрдоган — Google News (ru)"
   },
   {
    "stream": "bp",
    "source_id": "gn_erdogan_tr",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 21,
-   "matched_n": 99,
-   "error": null,
+   "status": 503,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": "HTTP 503",
    "name": "Эрдоган — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_fidan_tr",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 5,
-   "matched_n": 92,
-   "error": null,
+   "status": 503,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": "HTTP 503",
    "name": "Фидан — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_guler_tr",
-   "status": 200,
-   "items_n": 47,
-   "new_n": 2,
-   "matched_n": 43,
-   "error": null,
+   "status": 503,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": "HTTP 503",
    "name": "Гюлер — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_kalin_tr",
-   "status": 200,
-   "items_n": 5,
+   "status": 503,
+   "items_n": 0,
    "new_n": 0,
-   "matched_n": 5,
-   "error": null,
+   "matched_n": 0,
+   "error": "HTTP 503",
    "name": "Калын — Google News (tr)"
   },
   {
@@ -333,7 +340,7 @@
    "source_id": "aa_en_live",
    "status": 200,
    "items_n": 30,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 1,
    "error": null,
    "name": "Anadolu (EN live)"
@@ -353,7 +360,7 @@
    "source_id": "aa_tr_guncel",
    "status": 200,
    "items_n": 30,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 2,
    "error": null,
    "name": "Anadolu (güncel)"
@@ -374,7 +381,7 @@
    "status": 200,
    "items_n": 50,
    "new_n": 0,
-   "matched_n": 3,
+   "matched_n": 2,
    "error": null,
    "name": "Aydınlık"
   },
@@ -384,7 +391,7 @@
    "status": 200,
    "items_n": 35,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "CNN Türk"
   },
@@ -404,7 +411,7 @@
    "status": 200,
    "items_n": 100,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "Cumhuriyet"
   },
@@ -412,7 +419,7 @@
    "stream": "rss",
    "source_id": "dailysabah_defense",
    "status": 200,
-   "items_n": 44,
+   "items_n": 43,
    "new_n": 0,
    "matched_n": 2,
    "error": null,
@@ -422,7 +429,7 @@
    "stream": "rss",
    "source_id": "dailysabah_home",
    "status": 200,
-   "items_n": 44,
+   "items_n": 43,
    "new_n": 0,
    "matched_n": 2,
    "error": null,
@@ -442,7 +449,7 @@
    "stream": "rss",
    "source_id": "dailysabah_turkey",
    "status": 200,
-   "items_n": 44,
+   "items_n": 43,
    "new_n": 0,
    "matched_n": 2,
    "error": null,
@@ -473,7 +480,7 @@
    "source_id": "haberler",
    "status": 200,
    "items_n": 250,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 10,
    "error": null,
    "name": "Haberler.com (son dakika)"
@@ -514,7 +521,7 @@
    "status": 200,
    "items_n": 72,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "Hürriyet (anasayfa)"
   },
@@ -544,7 +551,7 @@
    "status": 200,
    "items_n": 20,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "Milliyet (gündem)"
   },
@@ -594,7 +601,7 @@
    "status": 200,
    "items_n": 10,
    "new_n": 0,
-   "matched_n": 3,
+   "matched_n": 2,
    "error": null,
    "name": "Sabah (anasayfa)"
   },
@@ -604,7 +611,7 @@
    "status": 200,
    "items_n": 10,
    "new_n": 0,
-   "matched_n": 5,
+   "matched_n": 4,
    "error": null,
    "name": "Sabah (gündem)"
   },
@@ -683,7 +690,7 @@
    "source_id": "tg_az_front",
    "status": 200,
    "items_n": 20,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 1,
    "error": null,
    "name": "AZfront"
@@ -702,7 +709,7 @@
    "stream": "telegram",
    "source_id": "tg_boris_rozhin",
    "status": 200,
-   "items_n": 6,
+   "items_n": 8,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -762,9 +769,9 @@
    "stream": "telegram",
    "source_id": "tg_gundemedairhs",
    "status": 200,
-   "items_n": 17,
+   "items_n": 19,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 0,
    "error": null,
    "name": "gdh"
   },
@@ -802,7 +809,7 @@
    "stream": "telegram",
    "source_id": "tg_milinfolive",
    "status": 200,
-   "items_n": 6,
+   "items_n": 7,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -812,8 +819,8 @@
    "stream": "telegram",
    "source_id": "tg_minval_az",
    "status": 200,
-   "items_n": 18,
-   "new_n": 0,
+   "items_n": 20,
+   "new_n": 1,
    "matched_n": 2,
    "error": null,
    "name": "Minval — LIVE"
@@ -832,7 +839,7 @@
    "stream": "telegram",
    "source_id": "tg_oleg_blokhin",
    "status": 200,
-   "items_n": 14,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -852,7 +859,7 @@
    "stream": "telegram",
    "source_id": "tg_rterdogan",
    "status": 200,
-   "items_n": 12,
+   "items_n": 13,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -872,7 +879,7 @@
    "stream": "telegram",
    "source_id": "tg_rybar",
    "status": 200,
-   "items_n": 19,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -892,8 +899,8 @@
    "stream": "telegram",
    "source_id": "tg_svezhesti",
    "status": 200,
-   "items_n": 11,
-   "new_n": 1,
+   "items_n": 12,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "СВЕЖЕСТИ"
@@ -973,7 +980,7 @@
    "source_id": "tg_yenisafak_ru",
    "status": 200,
    "items_n": 20,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 2,
    "error": null,
    "name": "Yeni Şafak на русском"
@@ -1033,44 +1040,44 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 225,
-    "records_rel": 164,
-    "rel_share": 0.729,
-    "outlets": 70,
-    "shared": 109,
-    "unique": 27,
-    "stories_rel": 136
+    "records": 252,
+    "records_rel": 188,
+    "rel_share": 0.746,
+    "outlets": 80,
+    "shared": 116,
+    "unique": 37,
+    "stories_rel": 153
    },
    "loop2": {
-    "records": 554,
-    "records_rel": 436,
-    "rel_share": 0.787,
+    "records": 556,
+    "records_rel": 437,
+    "rel_share": 0.786,
     "outlets": 192,
-    "shared": 109,
-    "unique": 194,
-    "stories_rel": 303
+    "shared": 116,
+    "unique": 189,
+    "stories_rel": 305
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 194,
-     "records_rel": 150,
-     "rel_share": 0.773,
-     "stories_rel": 124,
-     "outlets": 56,
-     "shared": 97,
-     "unique": 27
+     "records": 217,
+     "records_rel": 170,
+     "rel_share": 0.783,
+     "stories_rel": 139,
+     "outlets": 67,
+     "shared": 104,
+     "unique": 35
     },
     "loop2": {
-     "records": 508,
+     "records": 509,
      "records_rel": 398,
-     "rel_share": 0.783,
-     "stories_rel": 272,
+     "rel_share": 0.782,
+     "stories_rel": 274,
      "outlets": 166,
-     "shared": 97,
-     "unique": 175
+     "shared": 104,
+     "unique": 170
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -1078,20 +1085,20 @@
    {
     "person": "fidan",
     "loop1": {
-     "records": 14,
-     "records_rel": 6,
-     "rel_share": 0.429,
+     "records": 16,
+     "records_rel": 8,
+     "rel_share": 0.5,
      "stories_rel": 5,
-     "outlets": 10,
+     "outlets": 12,
      "shared": 5,
      "unique": 0
     },
     "loop2": {
-     "records": 31,
-     "records_rel": 25,
-     "rel_share": 0.806,
+     "records": 32,
+     "records_rel": 26,
+     "rel_share": 0.812,
      "stories_rel": 21,
-     "outlets": 26,
+     "outlets": 27,
      "shared": 5,
      "unique": 16
     },
@@ -1101,13 +1108,13 @@
    {
     "person": "guler",
     "loop1": {
-     "records": 8,
-     "records_rel": 4,
-     "rel_share": 0.5,
-     "stories_rel": 3,
-     "outlets": 8,
+     "records": 10,
+     "records_rel": 6,
+     "rel_share": 0.6,
+     "stories_rel": 5,
+     "outlets": 9,
      "shared": 3,
-     "unique": 0
+     "unique": 2
     },
     "loop2": {
      "records": 11,
@@ -1168,8 +1175,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "21.12.2026 21:43",
-  "auto_last_ank": "21.12.2026 21:45",
+  "inoreader_last_ank": "21.12.2026 23:33",
+  "auto_last_ank": "21.12.2026 23:37",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1261,6 +1268,17 @@
     "unique": 0
    },
    {
+    "source_id": "aa_tr_guncel",
+    "name": "Anadolu (güncel)",
+    "type": "rss",
+    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+    "records": 9,
+    "records_rel": 7,
+    "rel_share": 0.778,
+    "stories_rel": 7,
+    "unique": 0
+   },
+   {
     "source_id": "sabah_gundem",
     "name": "Sabah (gündem)",
     "type": "rss",
@@ -1269,17 +1287,6 @@
     "records_rel": 7,
     "rel_share": 0.875,
     "stories_rel": 7,
-    "unique": 0
-   },
-   {
-    "source_id": "aa_tr_guncel",
-    "name": "Anadolu (güncel)",
-    "type": "rss",
-    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
-    "records": 8,
-    "records_rel": 6,
-    "rel_share": 0.75,
-    "stories_rel": 6,
     "unique": 0
    },
    {
@@ -1426,21 +1433,21 @@
     "unique": 2
    },
    {
-    "source_id": "tg_cnnturkcomtr",
-    "name": "CNN TÜRK",
-    "type": "telegram",
-    "url": "https://t.me/cnnturkcomtr",
-    "records": 2,
-    "records_rel": 2,
-    "rel_share": 1.0,
-    "stories_rel": 2,
-    "unique": 2
-   },
-   {
     "source_id": "tg_minval_az",
     "name": "Minval — LIVE",
     "type": "telegram",
     "url": "https://t.me/minval_az",
+    "records": 3,
+    "records_rel": 2,
+    "rel_share": 0.667,
+    "stories_rel": 2,
+    "unique": 2
+   },
+   {
+    "source_id": "tg_cnnturkcomtr",
+    "name": "CNN TÜRK",
+    "type": "telegram",
+    "url": "https://t.me/cnnturkcomtr",
     "records": 2,
     "records_rel": 2,
     "rel_share": 1.0,
@@ -2420,6 +2427,17 @@
      "seen_ank": "21.12.2026 20:43",
      "relevant": true,
      "url": "https://www.cnnturk.com/ekonomi/cumhurbaskani-erdogandan-evlenecek-ciftlere-mujde-evlilik-kredisinde-tutarlar-yukseliyor-3510264"
+    },
+    {
+     "id": 994,
+     "title": "Доброй ночи, это «Minval Politika»! Вот о чем мы писали 21 декабря. 🟦 К чему готовит Алиев армию после победы в Карабахе? 🟦 35 лет Алма-Атинской декларации, о которой в Ереване пре…",
+     "text": "Доброй ночи, это «Minval Politika»! Вот о чем мы писали 21 декабря. 🟦 К чему готовит Алиев армию после победы в Карабахе? 🟦 35 лет Алма-Атинской декларации, о которой в Ереване предпочитали не вспоминать . 🟦 Строительство дороги к Зангезурскому коридору почти завершено . 🟦 Азербайджанский шахматист стал победителем Grand Master Chess Cup 2026. 🟦 Генпрокуратура распространила заявление о Бахтияре Дали . 🟦 «Наши бомбы чистые»: Багаи ответил на обвинение Израиля об использовании Ираном «грязной бомбы». 🟦 Эмин Агаларов переизбран главой Азербайджано-российского делового совета. 🟦 Глава Службы внешней разведки России Нарышки заявил о «самоуничтожении» республик бывшего СССР. 🟦 Представитель КСИР Сардар Мохеби заявил, что Иран намерен в ближайшее время прорвать морскую блокаду. 🟦 Бывшего премьер-министра Сербии Милоша Вучевича задержали по делу о коррупции. 🟦 Захарова обрушилась на Ереван и заговорила о русофобах. 🟦 Хикмет Гаджиев и посол Ирана Моджтаба Демирчилу обсудили текущее состояние двусторонних отношений. 🟦 В Китае выявили случаи заражения опасным коронавирусом MERS. 🟦 Россия отправила Мерцу «доказательства» неонацизма в Украине. 🟦 Эрдоган назвал историческим шагом подписание декларации по TRIPP. 🟦 Азербайджан и Британия подписали план военного сотрудничества на 2027 год. Текст дня : Ереван хотел знать, что стало с церковью в Баку? Теперь там показывают, что армяне сделали с Карабахом. @minval_az",
+     "outlet": "Minval — LIVE",
+     "stream": "tg",
+     "published_ank": "21.12.2026 22:59",
+     "seen_ank": "21.12.2026 23:34",
+     "relevant": false,
+     "url": "https://t.me/minval_az/174708"
     },
     {
      "id": 852,
@@ -3665,17 +3683,6 @@
      "url": "https://x.com/iletisim/status/2134985715331043388"
     },
     {
-     "id": 661,
-     "title": "Cumhurbaşkanı Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında konuştu. 📌 \"Son 2 anayasamız doğrudan darbelerin ürünü olarak varoluşsal krizle …",
-     "text": "Cumhurbaşkanı Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında konuştu. 📌 \"Son 2 anayasamız doğrudan darbelerin ürünü olarak varoluşsal krizle mefluç doğmuş, anayasal gelişim çizgimizin kırılmasına yol açmıştır. Millet iradesinin üstüne ölü toprağı serpilmiştir. Anayasa itibar, demokrasi kan kaybetmiştir.\" 📌 \"Darbe dönemlerinin ürünü olan anayasalar yenilikçi hükümler içerseler dahi hukuku ve demokrasiyi koruyacak ahlaki özden, toplumsal meşruiyetten yoksun kalmıştır.\" “1982 Anayasası’nı özünde var olan ayıplardan kurtarmak için önemli mesafeler katettik” 📌 \"Yapılan onca değişikliğe rağmen mevcut anayasamız, darbecilerin satır aralarına ince ince işledikleri vesayetçi ruhu halen taşımaktadır.\" 📌 \"Cumhurla Cumhuriyet arasında örülen duvarları ortadan kaldırma, devlet-millet kaynaşmasını sağlama, demokratik oligarşiyi geriletme noktasında son derece cesur, kararlı adımlar attık.\" 📌 “Vesayet heveslerini kamçılayan arızaların dönemsel müdahalelerle yok edilmesi mümkün değildir.” 📌 “Yeni ve sivil bir anayasa bu tortulardan ebeden kurtulmak, üstümüzdeki ölü toprağını süpürüp atmak demektir.” “Yıllardır şunu söylüyoruz; darbe anayasasından ilanihaye kurtulmak Türk demokrasisi açısından bir rüştünü ispat sınavıdır” 📌 \"Türkiye'nin demokratik meşruiyeti güçlü kurumlar için demokratik karakteri güçlü yeni bir anayasaya ihtiyacı vardır.\" “Yeni anayasa milletin yazdığı, parametrelerini bizzat milletin belirlediği bir metin olmalı” 📌 \"Hukuk düzenimizin ",
-     "outlet": "TRT Haber",
-     "stream": "tg",
-     "published_ank": "21.12.2026 15:11",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": true,
-     "url": "https://t.me/trthaberdijital/70256"
-    },
-    {
      "id": 552,
      "title": "Beştepe Gündemi: Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar. https://t.co/tyQnch56gE",
      "text": "Beştepe Gündemi: Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar. https://t.co/tyQnch56gE",
@@ -3934,6 +3941,17 @@
      "seen_ank": "21.12.2026 21:43",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU0EzWEhyanFtV0oyWTJUZEFxZ1V2eGhlb0NrXzdMRjVCeHJEd2R2OXJjY0xRS0JQQ0l5UVdTbnBlYmlQV1pkZW1WSjR2c3pEQUE4R0Joa3dNd01Dam1XVG1sZ3M3cDk1aHNvMGxELUNTUW9OR3BRVmJjOTNVRTNudHlvT1RSVG9HQTdzZFc5U2NYX0dIYWtwam1XemVUbnJnZWhkdEROSlYwVGV5dGNfM2RNa1VxdGM?oc=5"
+    },
+    {
+     "id": 995,
+     "title": "Bakan Fidan, 17. Büyükelçiler Konferansı çerçevesinde bölgesel ve tematik oturumlara katıldı",
+     "text": "Dışişleri Bakanı Hakan Fidan, Antalya'da düzenlenen 17. Büyükelçiler Konferansı'nın 3. gününde bölgesel ve tematik oturumlara iştirak etti.",
+     "outlet": "Anadolu (güncel)",
+     "stream": "rss",
+     "published_ank": "21.12.2026 20:46",
+     "seen_ank": "21.12.2026 23:34",
+     "relevant": true,
+     "url": "https://www.aa.com.tr/tr/gundem/bakan-fidan-17-buyukelciler-konferansi-cercevesinde-bolgesel-ve-tematik-oturumlara-katildi/4166428"
     },
     {
      "id": 993,
@@ -5003,17 +5021,6 @@
      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWVI0RUI1eDMxM09hXzV5Mi1NTnFUUFVFQy1pSm1zRWpWZjgyS3NBT1pQdWpUX3ZwNENxek5zcnl3aVZzdlVIVHptaHYzd0pqdkxzb1U4aGx5X2tsZjMwTWs4dVBOMlFjZDlHbXMtb2s0WWxQbUw2ZGpBZlFWMU5SZ3kyNTliMEticDJWVXFIN0h5QQ?oc=5"
     },
     {
-     "id": 827,
-     "title": "Bakan Fidan 17. Büyükelçiler Konferansı’ndan seslendi: Gazze'de akan kan durmalı",
-     "text": "",
-     "outlet": "Yeni Akit Gazetesi",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:24",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSkhCMEdaOFFMQVYyY1M5YjFsb2lqSFoxV0kzZnpyalo4MlhUWjUzRjk2a1hISUR4VjByYThjUVVINkY2WGVEZDV6aVA0LVB4T3I1UXJjb0xQQlR0WmcydUFjOEI2ZGIzS0xBZUtUeTZrWE5oTkliVUo4WVRoNGJxMVUwYmdCMDdxM3F2ZDZR0gGDAUFVX3lxTE40UUtEblV3OEFPdklZbGNXeDE0NHkyOXc5M1h1Zk1PemtTZXNTckowV3o1MzhLSDI5Szg4ZlpuOUI0b2VUTzJIQ3lhM3N2NDEyOS1OQ25ZRVJxVmhmSWlMWGNzRy0zSndFMmZyajI4Y0JJbnRCQ3FKYlVQUVh5NGxFSFVJ?oc=5"
-    },
-    {
      "id": 375,
      "title": "Ukraine war, Iran talks, Gaza discussed at R4 and E4 meetings: Fidan",
      "text": "Türkiye’s Foreign Minister Hakan Fidan said the Ukraine war, negotiations with Iran, and developments in Gaza were discussed during meetings of the Regional Four (R4) and European Four (E4) foreign ministers in Berlin.",
@@ -5111,17 +5118,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "http://www.mfa.gov.tr/no_-250_-sayin-bakanimizin-almanya-yi-ziyareti-hk.en.mfa"
-    },
-    {
-     "id": 364,
-     "title": "Turkish FM to host regional, European powers for Berlin talks",
-     "text": "Foreign Minister Hakan Fidan is set to lead a series of high-level diplomatic meetings in Berlin on Friday, bringing together regional and European counterparts under the R4 and R4...",
-     "outlet": "Daily Sabah (politics)",
-     "stream": "rss",
-     "published_ank": "18.12.2026 10:17",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": false,
-     "url": "https://www.dailysabah.com/politics/diplomacy/turkish-fm-to-host-regional-european-powers-for-berlin-talks"
     },
     {
      "id": 344,
