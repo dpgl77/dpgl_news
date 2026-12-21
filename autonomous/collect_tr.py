@@ -26,6 +26,7 @@ LEADERS_DB = Path("/workspace/turk_def/leaders_collector/leaders.sqlite")  # Ino
 ANK = dt.timezone(dt.timedelta(hours=3))
 UA = "Mozilla/5.0 (compatible; DPGL-autonomous-collector/1.0; +https://dpgl77.github.io/dpgl_news/tr/sources.html)"
 PAUSE_GN, PAUSE_TG, PAUSE_RSS = 1.5, 1.0, 0.7
+TEXT_MAX = 1500   # зафиксированный текст записи (сниппет/пост) — до 1500 знаков (21.12.2026)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY, started_at TEXT, finished_at TEXT, runner TEXT,
   bp_ok INTEGER, bp_fail INTEGER, tg_ok INTEGER, tg_fail INTEGER, rss_ok INTEGER, rss_fail INTEGER, sites_ok INTEGER, sites_fail INTEGER,
@@ -135,7 +136,7 @@ def parse_feed(body, gn=False):
         if not link:
             le = it.find(A + "link")
             link = le.get("href", "") if le is not None else ""
-        desc = strip_tags(tx("description", A + "summary", "{http://purl.org/rss/1.0/modules/content/}encoded"))[:500]
+        desc = strip_tags(tx("description", A + "summary", "{http://purl.org/rss/1.0/modules/content/}encoded"))[:TEXT_MAX]
         pub = parse_date(tx("pubDate", "published", A + "published", A + "updated", "{http://purl.org/dc/elements/1.1/}date"))
         src = it.find("source")
         sname = (src.text or "").strip() if src is not None and src.text else ""
@@ -193,12 +194,29 @@ def gn_url(query, lang):
     loc = {"tr": ("tr", "TR", "TR:tr"), "ru": ("ru", "RU", "RU:ru"), "en": ("en-US", "US", "US:en")}.get(lang, ("tr", "TR", "TR:tr"))
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": query, "hl": loc[0], "gl": loc[1], "ceid": loc[2]})
 
+def site_article(u):
+    """Текст новости с сайта ведомства (tccb.gov.tr: блок #divContentArea) и дата публикации — фиксируются в items.snippet."""
+    status, body, err = http_get(u, timeout=25, retries=2)
+    if status != 200:
+        return "", None
+    s = body.decode("utf-8", "replace")
+    m = re.search(r'<div id="divContentArea">(.*?)(?:<p id="blog-browse-all-posts"|<div id="icons_bottom_area_print_share")', s, re.S)
+    txt = strip_tags(m.group(1)) if m else ""
+    pub = None
+    d = re.search(r'<div id="news-detail">.*?<h6>\s*(\d{2})\.(\d{2})\.(\d{4})\s*</h6>', s, re.S)
+    if d:
+        try:
+            pub = dt.datetime(int(d.group(3)), int(d.group(2)), int(d.group(1)), 0, 0, tzinfo=ANK)
+        except ValueError:
+            pub = None
+    return txt[:TEXT_MAX], pub
+
 def add_item(c, stream, person, it, source_id, source_name, run_id, seen, relevant):
     cu = canon_url(it["url"])
     try:
         c.execute("""INSERT INTO items (stream, person, source_id, source_name, url, canon_url, title, snippet, outlet, domain, published_at, first_seen_at, first_run_id, relevant, nt_hash)
                      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                  (stream, person, source_id, source_name, it["url"], cu, it["title"][:400], (it.get("snippet") or "")[:500], it.get("outlet"), it.get("dom"),
+                  (stream, person, source_id, source_name, it["url"], cu, it["title"][:400], (it.get("snippet") or "")[:TEXT_MAX], it.get("outlet"), it.get("dom"),
                    iso(it.get("pub")), seen, run_id, int(bool(relevant)), nt_hash(it["title"])))
         return 1
     except sqlite3.IntegrityError:
@@ -277,7 +295,7 @@ def collect(config_path, runner):
                             title = text[:180] + ("…" if len(text) > 180 else "")
                             rel = is_relevant(t["id"], text[:400], rx)
                             mt += rel
-                            new += add_item(c, "telegram", t["id"], {"url": p["url"], "title": title or "(без текста)", "snippet": text[:500], "pub": p["pub"],
+                            new += add_item(c, "telegram", t["id"], {"url": p["url"], "title": title or "(без текста)", "snippet": text[:TEXT_MAX], "pub": p["pub"],
                                                                      "outlet": ch.get("name") or handle, "dom": "t.me/" + handle},
                                             ch.get("id") or handle, ch.get("name") or handle, run_id, seen, rel)
                     c.execute("INSERT OR IGNORE INTO tg_posts (post, channel, url, published_at, text, first_seen_at, matched) VALUES (?,?,?,?,?,?,?)",
@@ -342,9 +360,21 @@ def collect(config_path, runner):
                         persons_hit.append(pd)
                     for pid in persons_hit:
                         mt += 1
-                        new += add_item(c, "sites", pid, {"url": u, "title": tt, "snippet": "", "pub": None, "outlet": host(s["url"]), "dom": host(s["url"])},
+                        known = c.execute("SELECT id FROM items WHERE stream='sites' AND person=? AND canon_url=?", (pid, canon_url(u))).fetchone()
+                        if known is not None:
+                            continue
+                        body_txt, body_pub = site_article(u)
+                        time.sleep(PAUSE_RSS)
+                        new += add_item(c, "sites", pid, {"url": u, "title": tt, "snippet": body_txt, "pub": body_pub, "outlet": host(s["url"]), "dom": host(s["url"])},
                                         s["id"], s.get("name"), run_id, seen, True)
                 st["sites"][0] += 1
+                # дозаполнить зафиксированный текст у записей сайта, где его ещё нет (в т.ч. собранных ранее)
+                for row in c.execute("SELECT id, url FROM items WHERE stream='sites' AND (snippet IS NULL OR snippet='')").fetchall():
+                    body_txt, body_pub = site_article(row["url"])
+                    if body_txt:
+                        c.execute("UPDATE items SET snippet=?, published_at=COALESCE(published_at, ?) WHERE id=?", (body_txt, iso(body_pub), row["id"]))
+                    time.sleep(PAUSE_RSS)
+                c.commit()
             else:
                 st["sites"][1] += 1
             new_total += new; matched_total += mt
@@ -426,6 +456,58 @@ def rating_block(cfg, d_from, d_to):
     except Exception as e:
         return {"available": False, "error": str(e)[:160]}
 
+STREAM_OUT = {"bp": "bp", "rss": "rss", "telegram": "tg", "x": "x", "sites": "site"}
+
+def person_feeds_block(c, cfg, since, limit=100):
+    """Лента сборщика по каждой отслеживаемой персоне: до 100 последних записей с зафиксированным текстом."""
+    tg_text = {}
+    try:
+        for r in c.execute("SELECT url, text FROM tg_posts"):
+            tg_text[r["url"]] = r["text"] or ""
+    except sqlite3.Error:
+        pass
+    x_text = {}
+    try:
+        for r in c.execute("SELECT url, text FROM x_posts"):
+            x_text[r["url"]] = r["text"] or ""
+    except sqlite3.Error:
+        pass
+    out = {}
+    for t in cfg.get("track", []):
+        pid = t["id"]
+        q = ("SELECT id, stream, title, snippet, outlet, domain, url, published_at, first_seen_at, relevant FROM items WHERE person=? AND first_seen_at >= ? ")
+        order = "ORDER BY COALESCE(published_at, first_seen_at) DESC, id DESC "
+        rows = c.execute(q + order + "LIMIT ?", (pid, since, limit)).fetchall()
+        # чтобы фильтр по типу источника не был пустым: до 20 последних записей каждого потока, если их нет в общей сотне
+        have = {r["id"] for r in rows}
+        extra = []
+        for st in ("bp", "rss", "telegram", "x", "sites"):
+            for r in c.execute(q + "AND stream=? " + order + "LIMIT 20", (pid, since, st)).fetchall():
+                if r["id"] not in have:
+                    have.add(r["id"]); extra.append(r)
+        rows = sorted(list(rows) + extra, key=lambda r: (r["published_at"] or r["first_seen_at"] or "", r["id"]), reverse=True)
+        feed = []
+        for r in rows:
+            txt = r["snippet"] or ""
+            if r["stream"] == "telegram" and len(tg_text.get(r["url"], "")) > len(txt):
+                txt = tg_text[r["url"]]
+            if r["stream"] == "x" and len(x_text.get(r["url"], "")) > len(txt):
+                txt = x_text[r["url"]]
+            txt = strip_tags(txt)[:TEXT_MAX] if txt else ""
+            title = strip_tags(r["title"] or "")
+            if r["stream"] == "bp" and txt and norm(txt).startswith(norm(title)[:60]):
+                # у Google News в описании только заголовок и название издания — отдельного текста нет
+                rest = txt[len(title):].strip(" -–—|") if txt.startswith(title) else ""
+                if not rest or norm(rest) == norm(r["outlet"] or "") or len(rest) < 40:
+                    txt = ""
+            feed.append({"id": r["id"], "title": title, "text": txt, "outlet": r["outlet"] or r["domain"] or "",
+                         "stream": STREAM_OUT.get(r["stream"], r["stream"]),
+                         "published_ank": ank(parse_date(r["published_at"])) if r["published_at"] else None,
+                         "seen_ank": ank(parse_date(r["first_seen_at"])), "relevant": bool(r["relevant"]), "url": r["url"]})
+        out[pid] = {"name_ru": t.get("name_ru", pid), "name_en": t.get("name_en", pid), "enabled": t.get("enabled", True),
+                    "items": feed}
+    return out
+
 def write_stats(c, cfg, stats_path):
     trial = cfg.get("parallel_trial", {})
     d_from = trial.get("from", "2026-12-21")
@@ -457,7 +539,7 @@ def write_stats(c, cfg, stats_path):
         p["checked_ank"] = ank(parse_date(p["checked_at"]))
     gen = now_utc()
     out = {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_at": iso(gen), "generated_ank": ank(gen),
         "trial": {"from": d_from, "to": trial.get("to", "2026-12-28")},
         "runs_total": len(runs),
@@ -475,6 +557,7 @@ def write_stats(c, cfg, stats_path):
         "site_probes": probes,
         "comparison": comparison_block(cfg, d_from, trial.get("to", "2026-12-28")),
         "source_rating": rating_block(cfg, d_from, trial.get("to", "2026-12-28")),
+        "person_feeds": person_feeds_block(c, cfg, since),
     }
     if not out["comparison"].get("available") and Path(stats_path).exists():
         # на GitHub Actions базы Inoreader нет: сохраняем последнее сравнение, записанное на боксе

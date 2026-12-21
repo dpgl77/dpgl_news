@@ -117,6 +117,43 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
   table.tbl td.num,table.tbl th.num{position:static}
   .hide-m{display:none}
 }
+/* Лента сборщика по персонам (21.12.2026) */
+.feed-dd{position:relative;display:inline-block}
+.feed-dd>button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.feed-dd>button[aria-expanded="true"],.feed-dd.on>button{background:var(--navy);color:#fff;border-color:var(--navy)}
+.feed-menu{position:absolute;left:0;top:calc(100% + 4px);z-index:60;min-width:240px;max-width:calc(100vw - 28px);background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:6px}
+.feed-menu[hidden]{display:none}
+.feed-menu button{display:block;width:100%;text-align:left;border:0;background:#fff;color:var(--ink);border-radius:6px;padding:8px 10px;font:inherit;cursor:pointer}
+.feed-menu button:hover,.feed-menu button:focus{background:#eef2f8}
+.feed-menu button.cur{font-weight:700;color:var(--navy)}
+.feed-menu .small{display:block;padding:6px 10px}
+.feed-menu .role{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.feed-filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:8px 0 10px}
+.feed-filters .grp{display:flex;flex-wrap:wrap;gap:6px}
+.feed-filters button{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:4px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.feed-filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.feed-list{list-style:none;margin:0;padding:0}
+.feed-list li{border-bottom:1px solid #dde3ec;padding:8px 4px;cursor:pointer}
+.feed-list li:nth-child(odd){background:#f1f4f9}
+.feed-list li:hover{background:#e8edf6}
+.feed-list .ft{font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.feed-list .fm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.badge{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;font-weight:700;background:#e6ecf5;color:var(--navy)}
+.badge.s-tg{background:#e3f1fb;color:#0b5c8a}.badge.s-x{background:#ececec;color:#111}.badge.s-rss{background:#fdf0dc;color:#8a5300}.badge.s-site{background:#f6e7e7;color:#8b0000}
+.feed-list .has-text{color:#1b7a3a;font-weight:600}
+.feed-list .no-text{color:#8a6d00}
+.feed-list .fm a{color:var(--navy)}
+.rel-mark{color:#1b7a3a;font-weight:700}
+#news-modal{border:0;border-radius:12px;padding:0;max-width:720px;width:calc(100vw - 24px);max-height:calc(100vh - 40px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+#news-modal::backdrop{background:rgba(11,31,58,.45)}
+#news-modal .nm-in{padding:16px 18px;overflow:auto;max-height:calc(100vh - 40px);box-sizing:border-box;position:relative}
+#news-modal h3{margin:0 36px 8px 0;color:var(--navy);font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+#news-modal .nm-close{position:absolute;right:10px;top:8px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 8px}
+#news-modal .nm-meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+#news-modal .nm-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;margin:0 0 12px}
+#news-modal .nm-text.none{color:var(--muted);font-style:italic}
+#news-modal .nm-actions{display:flex;justify-content:flex-end;gap:8px}
+#news-modal .nm-actions a.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:6px 12px;font-weight:600;text-decoration:none}
 table.cmp th{white-space:normal}
 @media (max-width:640px){table.cmp{font-size:12px}table.cmp th,table.cmp td{padding:4px 4px}table.cmp td.loop{white-space:normal;min-width:70px}table.cmp td.grp{max-width:64px}}
 </style>
@@ -150,6 +187,10 @@ table.cmp th{white-space:normal}
     <button type="button" role="tab" data-tab="x" aria-selected="false"><span data-t="tab_x">X</span><span class="cnt" id="cnt-x"></span></button>
     <button type="button" role="tab" data-tab="track" aria-selected="false"><span data-t="tab_track">Отслеживать</span><span class="cnt" id="cnt-track"></span></button>
     <button type="button" role="tab" data-tab="stats" aria-selected="false"><span data-t="tab_stats">Параллельный сбор: статистика</span></button>
+    <div class="feed-dd" id="feed-dd">
+      <button type="button" id="feed-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="feed-menu"><span data-t="feed_dd">Лента сборщика ▾</span></button>
+      <div class="feed-menu" id="feed-menu" role="menu" hidden></div>
+    </div>
   </nav>
 
   <p class="tab-note" id="tab-note"></p>
@@ -179,7 +220,31 @@ table.cmp th{white-space:normal}
     <details class="src"><summary data-t="src_status">Состояние источников в последнем проходе</summary>
       <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="src-tbl"><thead></thead><tbody></tbody></table></div></details>
   </section>
+
+  <section class="card" id="feed-card" hidden>
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--navy)" id="feed-title"></h2>
+    <p class="hint" id="feed-meta"></p>
+    <div class="feed-filters">
+      <div class="grp" role="group" id="feed-rel">
+        <button type="button" data-rel="1" aria-pressed="true" data-t="feed_rel">Только по делу</button>
+        <button type="button" data-rel="0" aria-pressed="false" data-t="feed_all">Все записи</button>
+      </div>
+      <div class="grp" role="group" id="feed-streams"></div>
+    </div>
+    <ul class="feed-list" id="feed-list"></ul>
+    <p class="hint" data-t="feed_note">Записи автономного сборщика (Контур 2) по выбранному лицу: прямые поиски Google News, RSS, Telegram, X и сайт Президента. Нажмите на запись — откроется зафиксированный при сборе текст. Время — Анкара (UTC+3).</p>
+  </section>
 </main>
+
+<dialog id="news-modal" aria-labelledby="nm-title">
+  <div class="nm-in">
+    <button type="button" class="nm-close" id="nm-close" aria-label="Закрыть">×</button>
+    <h3 id="nm-title"></h3>
+    <div class="nm-meta" id="nm-meta"></div>
+    <p class="nm-text" id="nm-text"></p>
+    <div class="nm-actions"><a class="btn" id="nm-link" href="#" target="_blank" rel="noopener noreferrer" data-t="nm_open">Открыть оригинал</a></div>
+  </div>
+</dialog>
 
 <dialog id="dlg"><form method="dialog" id="dlg-form"><h3 id="dlg-title"></h3><div id="dlg-fields"></div>
   <div class="row"><button type="button" class="btn" id="dlg-cancel" data-t="cancel">Отмена</button><button type="submit" class="btn primary" data-t="save">Сохранить</button></div></form></dialog>
@@ -208,7 +273,11 @@ table.cmp th{white-space:normal}
       state_local:'есть правки в этом браузере', state_base:'базовый список', add_title:'Новая запись', edit_title:'Изменить запись',
       stats_title:'Сравнение контуров: Контур 1 (Inoreader) и Контур 2 (автономный сборщик)', rating_title:'Рейтинг полезности источников', rating_note:'Все источники Контура 2: сайты, RSS (включая прямые поиски Google News), Telegram и X. «Записей» — собранные записи источника (для X — все посты аккаунта за период); «Сюжетов по делу» — сюжеты об отслеживаемых лицах, где источник дал запись по делу; «%» — доля записей по делу; «Уникальных сюжетов» — сюжеты по делу, которые среди источников Контура 2 дал только этот источник. Сортировка — по числу сюжетов по делу, затем по уникальным сюжетам.', r_all:'Все', r_sites:'Сайты', r_rss:'RSS', r_telegram:'Telegram', r_x:'X', r_type:'Тип', group:'Группа', g_leader:'Первые лица', g_ministry:'Ведомства', g_vpk:'ВПК', g_other:'Другое', x_handle:'Аккаунт', src_status:'Состояние источников в последнем проходе',
       k_runs:'проходов сборщика', k_last:'последний проход (Анкара)', k_bp:'BP · Google News напрямую', k_tg:'Telegram', k_rss:'RSS', k_sites:'Сайт Президента', k_inoa:'Inoreader A · метки', k_inob:'Inoreader B · Google News',
-      records:'записей', rel:'по делу', stream:'Поток', time:'Время', source:'Источник', headline:'Заголовок', status:'Статус', items:'Записей', variant:'Вариант', no_stats:'Статистика пока не собрана.', load_err:'Не удалось загрузить данные.', period:'Период'},
+      records:'записей', rel:'по делу', stream:'Поток', time:'Время', source:'Источник', headline:'Заголовок', status:'Статус', items:'Записей', variant:'Вариант', no_stats:'Статистика пока не собрана.', load_err:'Не удалось загрузить данные.', period:'Период',
+      feed_dd:'Лента сборщика ▾', feed_title:'Лента сборщика', feed_rel:'Только по делу', feed_all:'Все записи', feed_note:'Записи автономного сборщика (Контур 2) по выбранному лицу: прямые поиски Google News, RSS, Telegram, X и сайт Президента. Нажмите на запись — откроется зафиксированный при сборе текст. Время — Анкара (UTC+3).',
+      fs_all:'Все', fs_bp:'Google News', fs_rss:'RSS', fs_tg:'Telegram', fs_x:'X', fs_site:'Сайт',
+      feed_has_text:'есть сохранённый текст', feed_no_text:'только заголовок', feed_orig:'оригинал', feed_pub:'опубликовано', feed_seen:'замечено сборщиком', feed_empty:'Записей по выбранному фильтру нет.', feed_none_persons:'Нет включённых лиц во вкладке «Отслеживать».', feed_count:'показано',
+      nm_open:'Открыть оригинал', nm_no_text:'В ленте был только заголовок — отдельный текст записи при сборе не сохранился.', nm_close:'Закрыть', note_feed:'Лента новостей, собранных автономным сборщиком по выбранному лицу.'},
     en: {title:'Sources — Turkey', back:'← Back', published:'Publication date',
       lead:'Sources read by the trial autonomous collector, and the “Track” list that defines “Key officials” on the Turkey page. Inoreader on the site works as before; parallel collection statistics are in the “Statistics” tab.',
       sch1:'Loop 1 — Inoreader (on the site, unchanged)', sch1a:'Inoreader tags per official (variant A) and the Google News folder in Inoreader (variant B).', sch1b:'Feeds open from the “Key officials” list on the home page.',
@@ -224,7 +293,11 @@ table.cmp th{white-space:normal}
       state_local:'edited in this browser', state_base:'default list', add_title:'New entry', edit_title:'Edit entry',
       stats_title:'Loop comparison: Loop 1 (Inoreader) and Loop 2 (autonomous collector)', rating_title:'Source usefulness rating', rating_note:'All Loop 2 sources: websites, RSS (including direct Google News searches), Telegram and X. “Items” are the collected records of the source (for X — all posts of the account in the period); “Relevant stories” are stories about tracked officials where the source provided a relevant record; “%” is the share of relevant records; “Unique stories” are relevant stories provided only by this source among Loop 2 sources. Sorted by relevant stories, then by unique stories.', r_all:'All', r_sites:'Websites', r_rss:'RSS', r_telegram:'Telegram', r_x:'X', r_type:'Type', group:'Group', g_leader:'Key officials', g_ministry:'Ministries', g_vpk:'Defence industry', g_other:'Other', x_handle:'Account', src_status:'Source status in the last run',
       k_runs:'collector runs', k_last:'last run (Ankara)', k_bp:'BP · Google News direct', k_tg:'Telegram', k_rss:'RSS', k_sites:'Presidential website', k_inoa:'Inoreader A · tags', k_inob:'Inoreader B · Google News',
-      records:'items', rel:'relevant', stream:'Stream', time:'Time', source:'Source', headline:'Headline', status:'Status', items:'Items', variant:'Variant', no_stats:'No statistics collected yet.', load_err:'Could not load data.', period:'Period'}
+      records:'items', rel:'relevant', stream:'Stream', time:'Time', source:'Source', headline:'Headline', status:'Status', items:'Items', variant:'Variant', no_stats:'No statistics collected yet.', load_err:'Could not load data.', period:'Period',
+      feed_dd:'Collector feed ▾', feed_title:'Collector feed', feed_rel:'Relevant only', feed_all:'All items', feed_note:'Items collected by the autonomous collector (Loop 2) for the selected official: direct Google News searches, RSS, Telegram, X and the Presidential website. Click an item to see the text captured at collection time. Time — Ankara (UTC+3).',
+      fs_all:'All', fs_bp:'Google News', fs_rss:'RSS', fs_tg:'Telegram', fs_x:'X', fs_site:'Website',
+      feed_has_text:'saved text available', feed_no_text:'headline only', feed_orig:'original', feed_pub:'published', feed_seen:'seen by collector', feed_empty:'No items match the selected filter.', feed_none_persons:'No enabled officials in the “Track” tab.', feed_count:'shown',
+      nm_open:'Open original', nm_no_text:'The feed contained only the headline — no separate text was saved for this item.', nm_close:'Close', note_feed:'News collected by the autonomous collector for the selected official.'},
   };
   var lang = 'ru';
   try { var q = new URL(location.href).searchParams.get('lang'); lang = q || localStorage.getItem('dpgl-lang') || 'ru'; } catch (e) {}
@@ -269,11 +342,14 @@ table.cmp th{white-space:normal}
       $('cnt-' + k).textContent = '(' + on + '/' + arr.length + ')';
     });
     $('state-lbl').textContent = localDirty ? t('state_local') : t('state_base');
-    var isStats = tab === 'stats';
-    $('edit-card').hidden = isStats; $('stats-card').hidden = !isStats;
-    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
+    buildFeedMenu();
+    var isStats = tab === 'stats', isFeed = tab === 'feed';
+    $('edit-card').hidden = isStats || isFeed; $('stats-card').hidden = !isStats; $('feed-card').hidden = !isFeed;
+    document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
+    $('feed-dd').classList.toggle('on', tab === 'feed');
     $('tab-note').textContent = t('note_' + tab);
     if (isStats) { renderStats(); return; }
+    if (isFeed) { renderFeed(); return; }
     $('track-note').hidden = tab !== 'track';
     var f = ($('filter').value || '').trim().toLowerCase();
     var cols = FIELDS[tab], rows = cfg[tab] || [];
@@ -361,7 +437,7 @@ table.cmp th{white-space:normal}
   });
   $('add-btn').addEventListener('click', function () { openDlg(-1); });
   $('filter').addEventListener('input', render);
-  document.querySelectorAll('.tabs button').forEach(function (b) {
+  document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) {
     b.addEventListener('click', function () { tab = b.getAttribute('data-tab'); try { history.replaceState(null, '', '#' + tab); } catch (e) {} render(); });
   });
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -451,12 +527,96 @@ table.cmp th{white-space:normal}
     $('src-tbl').tBodies[0].innerHTML = rows.join('');
   }
 
+
+  // ---------- лента сборщика по персонам ----------
+  var feedPerson = null, feedRelOnly = true, feedStream = 'all', feedShown = [];
+  var FEED_STREAMS = ['all', 'bp', 'rss', 'tg', 'x', 'site'];
+  function activePersons() {
+    return ((cfg && cfg.track) || []).filter(function (x) { return x.enabled !== false; });
+  }
+  function personName(p) {
+    var x = ((cfg && cfg.track) || []).filter(function (y) { return y.id === p; })[0] || {};
+    var f = stats && stats.person_feeds && stats.person_feeds[p];
+    return lang === 'en' ? (x.name_en || (f && f.name_en) || x.name_ru || p) : (x.name_ru || (f && f.name_ru) || p);
+  }
+  function buildFeedMenu() {
+    var ps = activePersons();
+    $('feed-menu').innerHTML = ps.length ? ps.map(function (p) {
+      var role = lang === 'en' ? (p.role_en || p.role_ru || '') : (p.role_ru || '');
+      return '<button type="button" role="menuitem" data-fp="' + esc(p.id) + '" class="' + (tab === 'feed' && feedPerson === p.id ? 'cur' : '') + '">' + esc(personName(p.id)) +
+        (role ? '<span class="role">' + esc(role) + '</span>' : '') + '</button>';
+    }).join('') : '<span class="small">' + t('feed_none_persons') + '</span>';
+  }
+  function closeFeedMenu() { $('feed-menu').hidden = true; $('feed-dd-btn').setAttribute('aria-expanded', 'false'); }
+  $('feed-dd-btn').addEventListener('click', function (ev) {
+    ev.stopPropagation();
+    var open = $('feed-menu').hidden;
+    buildFeedMenu();
+    $('feed-menu').hidden = !open;
+    $('feed-dd-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  $('feed-menu').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-fp]'); if (!b) return;
+    feedPerson = b.getAttribute('data-fp'); tab = 'feed'; closeFeedMenu();
+    try { history.replaceState(null, '', '#feed=' + encodeURIComponent(feedPerson)); } catch (e) {}
+    render();
+  });
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('#feed-dd')) closeFeedMenu(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeFeedMenu(); });
+
+  function renderFeed() {
+    var ps = activePersons();
+    if (!feedPerson || !ps.some(function (p) { return p.id === feedPerson; })) feedPerson = ps.length ? ps[0].id : feedPerson;
+    $('feed-title').textContent = t('feed_title') + (feedPerson ? ' — ' + personName(feedPerson) : '');
+    $('feed-rel').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-rel') === '1') === feedRelOnly ? 'true' : 'false'); });
+    $('feed-streams').innerHTML = FEED_STREAMS.map(function (k) { return '<button type="button" data-fs="' + k + '" aria-pressed="' + (feedStream === k ? 'true' : 'false') + '">' + t('fs_' + k) + '</button>'; }).join('');
+    if (!stats) { $('feed-meta').textContent = stats === false ? t('load_err') : '…'; $('feed-list').innerHTML = ''; return; }
+    var pf = (stats.person_feeds || {})[feedPerson];
+    var items = (pf && pf.items) || [];
+    feedShown = items.filter(function (x) { return (!feedRelOnly || x.relevant) && (feedStream === 'all' || x.stream === feedStream); });
+    $('feed-meta').textContent = t('cmp_updated') + ': ' + (stats.generated_ank || '') + ' · ' + t('feed_count') + ': ' + feedShown.length + ' / ' + items.length;
+    $('feed-list').innerHTML = feedShown.length ? feedShown.map(function (x, i) {
+      var has = !!(x.text && x.text.trim());
+      return '<li data-fi="' + i + '" tabindex="0"><div class="ft">' + esc(x.title) + (x.relevant ? ' <span class="rel-mark" title="' + esc(t('rel')) + '">✓</span>' : '') + '</div>' +
+        '<div class="fm"><span class="badge s-' + esc(x.stream) + '">' + esc(t('fs_' + x.stream)) + '</span><span>' + esc(x.outlet || '') + '</span>' +
+        '<span>' + esc(x.published_ank || x.seen_ank || '') + '</span>' +
+        '<span class="' + (has ? 'has-text' : 'no-text') + '">' + (has ? '📄 ' : '') + esc(has ? t('feed_has_text') : t('feed_no_text')) + '</span>' +
+        (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" data-ext="1">' + esc(t('feed_orig')) + ' ↗</a>' : '') + '</div></li>';
+    }).join('') : '<li class="small" style="cursor:default">' + t('feed_empty') + '</li>';
+  }
+  $('feed-rel').addEventListener('click', function (ev) { var b = ev.target.closest('[data-rel]'); if (!b) return; feedRelOnly = b.getAttribute('data-rel') === '1'; renderFeed(); });
+  $('feed-streams').addEventListener('click', function (ev) { var b = ev.target.closest('[data-fs]'); if (!b) return; feedStream = b.getAttribute('data-fs'); renderFeed(); });
+  function openNews(i) {
+    var x = feedShown[i]; if (!x) return;
+    $('nm-title').textContent = x.title || '';
+    $('nm-meta').innerHTML = '<span class="badge s-' + esc(x.stream) + '">' + esc(t('fs_' + x.stream)) + '</span><span>' + esc(x.outlet || '') + '</span>' +
+      (x.published_ank ? '<span>' + esc(t('feed_pub')) + ': ' + esc(x.published_ank) + '</span>' : '') +
+      (x.seen_ank ? '<span>' + esc(t('feed_seen')) + ': ' + esc(x.seen_ank) + '</span>' : '');
+    var has = !!(x.text && x.text.trim());
+    $('nm-text').textContent = has ? x.text : t('nm_no_text');
+    $('nm-text').classList.toggle('none', !has);
+    if (x.url) { $('nm-link').href = x.url; $('nm-link').style.display = ''; } else { $('nm-link').style.display = 'none'; }
+    $('nm-close').setAttribute('aria-label', t('nm_close'));
+    $('news-modal').showModal();
+  }
+  $('feed-list').addEventListener('click', function (ev) {
+    if (ev.target.closest('a[data-ext]')) return;
+    var li = ev.target.closest('li[data-fi]'); if (li) openNews(+li.getAttribute('data-fi'));
+  });
+  $('feed-list').addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' && ev.key !== ' ') return;
+    var li = ev.target.closest('li[data-fi]'); if (li) { ev.preventDefault(); openNews(+li.getAttribute('data-fi')); }
+  });
+  $('nm-close').addEventListener('click', function () { $('news-modal').close(); });
+  $('news-modal').addEventListener('click', function (ev) { if (ev.target === $('news-modal')) $('news-modal').close(); });
+
   function loadStats() {
     return fetch(STATS_URL + '?t=' + Date.now(), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (j) { stats = j; if (tab === 'stats') renderStats(); }).catch(function () { stats = false; if (tab === 'stats') renderStats(); });
+      .then(function (j) { stats = j; if (tab === 'stats') renderStats(); if (tab === 'feed') renderFeed(); }).catch(function () { stats = false; if (tab === 'stats') renderStats(); if (tab === 'feed') renderFeed(); });
   }
   var h0 = (location.hash || '').replace('#', '');
   if (TABS.indexOf(h0) >= 0 || h0 === 'stats') tab = h0;
+  if (h0.indexOf('feed=') === 0) { tab = 'feed'; feedPerson = decodeURIComponent(h0.slice(5)); }
   applyLang();
   fetch(BASE_URL, {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (j) {
     base = j; var o = readLocal(); cfg = fillMissing(o || clone(base)); localDirty = !!o; render();
