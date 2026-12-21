@@ -1,26 +1,26 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-21T17:32:39Z",
- "generated_ank": "21.12.2026 20:32",
+ "generated_at": "2026-12-21T17:46:16Z",
+ "generated_ank": "21.12.2026 20:46",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 12,
+ "runs_total": 13,
  "last_run": {
-  "id": 12,
-  "started_ank": "21.12.2026 20:32",
-  "finished_ank": "21.12.2026 20:32",
-  "runner": "x-import",
-  "bp_ok": null,
-  "bp_fail": null,
-  "tg_ok": null,
-  "tg_fail": null,
-  "rss_ok": null,
-  "rss_fail": null,
-  "sites_ok": null,
-  "sites_fail": null,
-  "new_items": 0
+  "id": 13,
+  "started_ank": "21.12.2026 20:43",
+  "finished_ank": "21.12.2026 20:46",
+  "runner": "box",
+  "bp_ok": 6,
+  "bp_fail": 0,
+  "tg_ok": 30,
+  "tg_fail": 0,
+  "rss_ok": 34,
+  "rss_fail": 0,
+  "sites_ok": 1,
+  "sites_fail": 0,
+  "new_items": 73
  },
  "runs": [
   {
@@ -106,20 +106,27 @@
    "new_items": 0,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 13,
+   "started_ank": "21.12.2026 20:43",
+   "new_items": 73,
+   "ok": 71,
+   "fail": 0
   }
  ],
  "by_stream": {
   "bp": {
-   "items": 599,
-   "relevant": 488
+   "items": 660,
+   "relevant": 544
   },
   "telegram": {
-   "items": 23,
-   "relevant": 18
+   "items": 29,
+   "relevant": 24
   },
   "rss": {
-   "items": 222,
-   "relevant": 139
+   "items": 228,
+   "relevant": 145
   },
   "sites": {
    "items": 24,
@@ -157,16 +164,16 @@
   },
   "erdogan": {
    "bp": {
-    "items": 360,
-    "relevant": 261
+    "items": 407,
+    "relevant": 304
    },
    "telegram": {
-    "items": 18,
-    "relevant": 14
+    "items": 24,
+    "relevant": 20
    },
    "rss": {
-    "items": 153,
-    "relevant": 101
+    "items": 159,
+    "relevant": 107
    },
    "sites": {
     "items": 24,
@@ -181,8 +188,8 @@
   },
   "fidan": {
    "bp": {
-    "items": 142,
-    "relevant": 135
+    "items": 154,
+    "relevant": 146
    },
    "telegram": {
     "items": 4,
@@ -205,8 +212,8 @@
   },
   "guler": {
    "bp": {
-    "items": 91,
-    "relevant": 87
+    "items": 93,
+    "relevant": 89
    },
    "telegram": {
     "items": 1,
@@ -252,367 +259,717 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 795,
+ "telegram_posts_seen": 837,
  "sources_last_run": [
   {
-   "stream": "x",
-   "source_id": "x__cevdetyilmaz",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x__cevdetyilmaz"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_altinaysavunma",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_altinaysavunma"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_aresshipyard",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_aresshipyard"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_aselsan",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_aselsan"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_baykartech",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_baykartech"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_bmcsavunma",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_bmcsavunma"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_canikarms",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_canikarms"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_dearsanshipyard",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_dearsanshipyard"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_emniyetgm",
+   "stream": "bp",
+   "source_id": "gn_bayraktaroglu_tr",
    "status": 200,
    "items_n": 1,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_emniyetgm"
+   "name": "Байрактароглу — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_fnss_savunma",
+   "stream": "bp",
+   "source_id": "gn_erdogan_ru",
    "status": 200,
-   "items_n": 0,
+   "items_n": 53,
+   "new_n": 9,
+   "matched_n": 28,
+   "error": null,
+   "name": "Эрдоган — Google News (ru)"
+  },
+  {
+   "stream": "bp",
+   "source_id": "gn_erdogan_tr",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 38,
+   "matched_n": 100,
+   "error": null,
+   "name": "Эрдоган — Google News (tr)"
+  },
+  {
+   "stream": "bp",
+   "source_id": "gn_fidan_tr",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 12,
+   "matched_n": 93,
+   "error": null,
+   "name": "Фидан — Google News (tr)"
+  },
+  {
+   "stream": "bp",
+   "source_id": "gn_guler_tr",
+   "status": 200,
+   "items_n": 56,
+   "new_n": 2,
+   "matched_n": 52,
+   "error": null,
+   "name": "Гюлер — Google News (tr)"
+  },
+  {
+   "stream": "bp",
+   "source_id": "gn_kalin_tr",
+   "status": 200,
+   "items_n": 5,
+   "new_n": 0,
+   "matched_n": 5,
+   "error": null,
+   "name": "Калын — Google News (tr)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "aa_en_live",
+   "status": 200,
+   "items_n": 30,
+   "new_n": 1,
+   "matched_n": 1,
+   "error": null,
+   "name": "Anadolu (EN live)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "aa_tr_dunya",
+   "status": 200,
+   "items_n": 30,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_fnss_savunma"
+   "name": "Anadolu (dünya)"
   },
   {
-   "stream": "x",
-   "source_id": "x_hakanfidan",
+   "stream": "rss",
+   "source_id": "aa_tr_guncel",
    "status": 200,
-   "items_n": 0,
+   "items_n": 30,
+   "new_n": 1,
+   "matched_n": 2,
+   "error": null,
+   "name": "Anadolu (güncel)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "aa_tr_politika",
+   "status": 200,
+   "items_n": 30,
+   "new_n": 0,
+   "matched_n": 7,
+   "error": null,
+   "name": "Anadolu (politika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "aydinlik",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 1,
+   "matched_n": 3,
+   "error": null,
+   "name": "Aydınlık"
+  },
+  {
+   "stream": "rss",
+   "source_id": "cnnturk_all",
+   "status": 200,
+   "items_n": 35,
+   "new_n": 1,
+   "matched_n": 2,
+   "error": null,
+   "name": "CNN Türk"
+  },
+  {
+   "stream": "rss",
+   "source_id": "cnnturk_turkiye",
+   "status": 200,
+   "items_n": 35,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "CNN Türk (Türkiye)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "cumhuriyet",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Cumhuriyet"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_defense",
+   "status": 200,
+   "items_n": 45,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Daily Sabah (defense)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_home",
+   "status": 200,
+   "items_n": 45,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Daily Sabah (homepage)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_politics",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 5,
+   "error": null,
+   "name": "Daily Sabah (politics)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_turkey",
+   "status": 200,
+   "items_n": 45,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Daily Sabah (turkey)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "defenceturk",
+   "status": 200,
+   "items_n": 10,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_hakanfidan"
+   "name": "Defence Turk"
   },
   {
-   "stream": "x",
-   "source_id": "x_havelsan",
+   "stream": "rss",
+   "source_id": "haber7",
    "status": 200,
-   "items_n": 0,
+   "items_n": 95,
+   "new_n": 0,
+   "matched_n": 6,
+   "error": null,
+   "name": "Haber7.com (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "haberler",
+   "status": 200,
+   "items_n": 250,
+   "new_n": 0,
+   "matched_n": 11,
+   "error": null,
+   "name": "Haberler.com (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "haberturk",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Habertürk"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hdn_news",
+   "status": 200,
+   "items_n": 64,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "Hürriyet Daily News"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hdn_turkey",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 9,
+   "error": null,
+   "name": "Hürriyet Daily News (turkey)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hurriyet_ana",
+   "status": 200,
+   "items_n": 72,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Hürriyet (anasayfa)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hurriyet_gundem",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 10,
+   "error": null,
+   "name": "Hürriyet (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "mfa_en",
+   "status": 200,
+   "items_n": 200,
+   "new_n": 0,
+   "matched_n": 30,
+   "error": null,
+   "name": "МИД Турции (пресс-релизы, EN)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "milliyet_gundem",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Milliyet (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "milliyet_siyaset",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Milliyet (siyaset)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "ntv_gundem",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "NTV (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "ntv_son",
+   "status": 200,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_havelsan"
+   "name": "NTV (son dakika)"
   },
   {
-   "stream": "x",
-   "source_id": "x_iletisim",
+   "stream": "rss",
+   "source_id": "ntv_turkiye",
    "status": 200,
-   "items_n": 1,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "NTV (Türkiye)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "sabah_ana",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Sabah (anasayfa)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "sabah_gundem",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 1,
+   "matched_n": 5,
+   "error": null,
+   "name": "Sabah (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "savunmasanayist",
+   "status": 200,
+   "items_n": 10,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_iletisim"
+   "name": "SavunmaSanayiST"
   },
   {
-   "stream": "x",
-   "source_id": "x_jandarma",
+   "stream": "rss",
+   "source_id": "ssbulten",
    "status": 200,
-   "items_n": 1,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "SSBülten"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trt_manset",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 4,
+   "error": null,
+   "name": "TRT Haber (manşet)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trt_son",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 1,
+   "matched_n": 4,
+   "error": null,
+   "name": "TRT Haber (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trtworld",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "TRT World"
+  },
+  {
+   "stream": "rss",
+   "source_id": "turkiyegazetesi",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "Türkiye Gazetesi"
+  },
+  {
+   "stream": "sites",
+   "source_id": "tccb",
+   "status": 200,
+   "items_n": 18,
+   "new_n": 0,
+   "matched_n": 18,
+   "error": null,
+   "name": "Администрация Президента (tccb.gov.tr)"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_az_front",
+   "status": 200,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_jandarma"
+   "name": "AZfront"
   },
   {
-   "stream": "x",
-   "source_id": "x_meteksansavunma",
+   "stream": "telegram",
+   "source_id": "tg_bmpd_cast",
    "status": 200,
-   "items_n": 0,
+   "items_n": 15,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_meteksansavunma"
+   "name": "bmpd"
   },
   {
-   "stream": "x",
-   "source_id": "x_mkegovtr",
+   "stream": "telegram",
+   "source_id": "tg_boris_rozhin",
    "status": 200,
-   "items_n": 1,
+   "items_n": 9,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_mkegovtr"
+   "name": "Colonelcassad"
   },
   {
-   "stream": "x",
-   "source_id": "x_msb_asfat",
+   "stream": "telegram",
+   "source_id": "tg_caliber_az_official",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_msb_asfat"
+   "name": "Caliber"
   },
   {
-   "stream": "x",
-   "source_id": "x_nurolmakina",
+   "stream": "telegram",
+   "source_id": "tg_caucastower",
    "status": 200,
-   "items_n": 0,
+   "items_n": 12,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_nurolmakina"
+   "name": "БАШНЯ"
   },
   {
-   "stream": "x",
-   "source_id": "x_otokaras",
+   "stream": "telegram",
+   "source_id": "tg_cnnturkcomtr",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "CNN TÜRK"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_crystal_book",
+   "status": 200,
+   "items_n": 7,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_otokaras"
+   "name": "КРИСТАЛЛ РОСТА"
   },
   {
-   "stream": "x",
-   "source_id": "x_roketsan",
+   "stream": "telegram",
+   "source_id": "tg_dntreadonme",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "DTM"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_gundemedairhs",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 3,
+   "matched_n": 7,
+   "error": null,
+   "name": "gdh"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_intellinews_russian",
+   "status": 200,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_roketsan"
+   "name": "ИнтеллиНьюз - Израиль и Ближний Восток. Все о безопасности"
   },
   {
-   "stream": "x",
-   "source_id": "x_rterdogan",
+   "stream": "telegram",
+   "source_id": "tg_levant24",
    "status": 200,
-   "items_n": 2,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_rterdogan"
+   "name": "Levant24"
   },
   {
-   "stream": "x",
-   "source_id": "x_sahilguvkom",
+   "stream": "telegram",
+   "source_id": "tg_libya_morning",
    "status": 200,
-   "items_n": 0,
+   "items_n": 15,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sahilguvkom"
+   "name": "Ливийское утро"
   },
   {
-   "stream": "x",
-   "source_id": "x_sarsilmazsilah",
+   "stream": "telegram",
+   "source_id": "tg_milinfolive",
    "status": 200,
-   "items_n": 0,
+   "items_n": 5,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sarsilmazsilah"
+   "name": "Военный Осведомитель"
   },
   {
-   "stream": "x",
-   "source_id": "x_savunmasanayii",
+   "stream": "telegram",
+   "source_id": "tg_minval_az",
    "status": 200,
-   "items_n": 0,
+   "items_n": 18,
+   "new_n": 2,
+   "matched_n": 2,
+   "error": null,
+   "name": "Minval — LIVE"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_npasyria",
+   "status": 200,
+   "items_n": 8,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_savunmasanayii"
+   "name": "North Press Agency English"
   },
   {
-   "stream": "x",
-   "source_id": "x_sdtsavunma",
+   "stream": "telegram",
+   "source_id": "tg_oleg_blokhin",
    "status": 200,
-   "items_n": 0,
+   "items_n": 13,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sdtsavunma"
+   "name": "Oleg Blokhin"
   },
   {
-   "stream": "x",
-   "source_id": "x_skydaggerdrones",
+   "stream": "telegram",
+   "source_id": "tg_parstodayrussian",
    "status": 200,
-   "items_n": 0,
+   "items_n": 18,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_skydaggerdrones"
+   "name": "ParsToday Russian 🇮🇷"
   },
   {
-   "stream": "x",
-   "source_id": "x_stmdefence",
+   "stream": "telegram",
+   "source_id": "tg_rterdogan",
    "status": 200,
-   "items_n": 0,
+   "items_n": 11,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_stmdefence"
+   "name": "Recep Tayyip Erdoğan"
   },
   {
-   "stream": "x",
-   "source_id": "x_tbmmresmi",
+   "stream": "telegram",
+   "source_id": "tg_russian_turkiye",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Главные новости Турции"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_rybar",
+   "status": 200,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tbmmresmi"
+   "name": "Рыбарь"
   },
   {
-   "stream": "x",
-   "source_id": "x_tc_disisleri",
+   "stream": "telegram",
+   "source_id": "tg_rybar_mena",
    "status": 200,
-   "items_n": 1,
+   "items_n": 10,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tc_disisleri"
+   "name": "ОРИЕНТАРЬ"
   },
   {
-   "stream": "x",
-   "source_id": "x_tc_icisleri",
+   "stream": "telegram",
+   "source_id": "tg_svezhesti",
    "status": 200,
-   "items_n": 0,
+   "items_n": 11,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tc_icisleri"
+   "name": "СВЕЖЕСТИ"
   },
   {
-   "stream": "x",
-   "source_id": "x_tcsavunma",
+   "stream": "telegram",
+   "source_id": "tg_the_wrong_side",
    "status": 200,
-   "items_n": 0,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tcsavunma"
+   "name": "ИЗНАНКА"
   },
   {
-   "stream": "x",
-   "source_id": "x_tei_tusas",
+   "stream": "telegram",
+   "source_id": "tg_theatervd",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tei_tusas"
+   "name": "Театр Военных Действий | ТВД"
   },
   {
-   "stream": "x",
-   "source_id": "x_trpresidency",
+   "stream": "telegram",
+   "source_id": "tg_trthaberdijital",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
+   "new_n": 1,
+   "matched_n": 4,
+   "error": null,
+   "name": "TRT Haber"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_turkicstates",
+   "status": 200,
+   "items_n": 12,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_trpresidency"
+   "name": "Türk Devletleri Teşkilatı-Organization of Turkic States"
   },
   {
-   "stream": "x",
-   "source_id": "x_tskgnkur",
+   "stream": "telegram",
+   "source_id": "tg_ummatodayru",
    "status": 200,
-   "items_n": 0,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tskgnkur"
+   "name": "Umma Today | Иран | Палестина"
   },
   {
-   "stream": "x",
-   "source_id": "x_tubitakbilgem",
+   "stream": "telegram",
+   "source_id": "tg_voiceof_syria",
    "status": 200,
-   "items_n": 0,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tubitakbilgem"
+   "name": "Голос Сирии | Сирия"
   },
   {
-   "stream": "x",
-   "source_id": "x_tusas_tr",
+   "stream": "telegram",
+   "source_id": "tg_wamnews_ar",
    "status": 200,
-   "items_n": 0,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tusas_tr"
+   "name": "وكالة أنباء الإمارات \"وام\""
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_yenisafak_ru",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "Yeni Şafak на русском"
   }
  ],
  "site_probes": [
@@ -669,44 +1026,44 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 159,
-    "records_rel": 103,
-    "rel_share": 0.648,
-    "outlets": 57,
-    "shared": 67,
-    "unique": 17,
-    "stories_rel": 84
+    "records": 199,
+    "records_rel": 141,
+    "rel_share": 0.709,
+    "outlets": 61,
+    "shared": 95,
+    "unique": 23,
+    "stories_rel": 118
    },
    "loop2": {
-    "records": 458,
-    "records_rel": 349,
-    "rel_share": 0.762,
-    "outlets": 163,
-    "shared": 67,
-    "unique": 181,
-    "stories_rel": 248
+    "records": 516,
+    "records_rel": 404,
+    "rel_share": 0.783,
+    "outlets": 173,
+    "shared": 95,
+    "unique": 189,
+    "stories_rel": 284
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 130,
-     "records_rel": 89,
-     "rel_share": 0.685,
-     "stories_rel": 72,
-     "outlets": 43,
-     "shared": 55,
-     "unique": 17
+     "records": 170,
+     "records_rel": 127,
+     "rel_share": 0.747,
+     "stories_rel": 106,
+     "outlets": 47,
+     "shared": 83,
+     "unique": 23
     },
     "loop2": {
-     "records": 418,
-     "records_rel": 315,
-     "rel_share": 0.754,
-     "stories_rel": 219,
-     "outlets": 142,
-     "shared": 55,
-     "unique": 164
+     "records": 476,
+     "records_rel": 370,
+     "rel_share": 0.777,
+     "stories_rel": 255,
+     "outlets": 152,
+     "shared": 83,
+     "unique": 172
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -804,8 +1161,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "21.12.2026 19:43",
-  "auto_last_ank": "21.12.2026 20:32",
+  "inoreader_last_ank": "21.12.2026 20:43",
+  "auto_last_ank": "21.12.2026 20:46",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -823,22 +1180,22 @@
     "name": "Эрдоган — Google News (tr)",
     "type": "rss",
     "url": "https://news.google.com/rss/search?q=%22Erdo%C4%9Fan%22+-futbol+-Galatasaray+-Fenerbah%C3%A7e+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
-    "records": 227,
-    "records_rel": 201,
-    "rel_share": 0.885,
-    "stories_rel": 150,
-    "unique": 126
+    "records": 265,
+    "records_rel": 239,
+    "rel_share": 0.902,
+    "stories_rel": 176,
+    "unique": 146
    },
    {
     "source_id": "gn_erdogan_ru",
     "name": "Эрдоган — Google News (ru)",
     "type": "rss",
     "url": "https://news.google.com/rss/search?q=%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD+OR+%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD%D0%B0+OR+%22%D0%A0%D0%B5%D0%B4%D0%B6%D0%B5%D0%BF+%D0%A2%D0%B0%D0%B9%D0%B8%D0%BF+%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD%22+when%3A2d&hl=ru&gl=RU&ceid=RU%3Aru",
-    "records": 57,
-    "records_rel": 17,
-    "rel_share": 0.298,
-    "stories_rel": 17,
-    "unique": 17
+    "records": 65,
+    "records_rel": 22,
+    "rel_share": 0.338,
+    "stories_rel": 22,
+    "unique": 22
    },
    {
     "source_id": "haberler",
@@ -849,7 +1206,7 @@
     "records_rel": 18,
     "rel_share": 0.72,
     "stories_rel": 17,
-    "unique": 12
+    "unique": 11
    },
    {
     "source_id": "gn_fidan_tr",
@@ -875,6 +1232,17 @@
     "unique": 10
    },
    {
+    "source_id": "tg_gundemedairhs",
+    "name": "gdh",
+    "type": "telegram",
+    "url": "https://t.me/gundemedairhs",
+    "records": 8,
+    "records_rel": 8,
+    "rel_share": 1.0,
+    "stories_rel": 8,
+    "unique": 6
+   },
+   {
     "source_id": "haber7",
     "name": "Haber7.com (son dakika)",
     "type": "rss",
@@ -883,16 +1251,27 @@
     "records_rel": 7,
     "rel_share": 0.7,
     "stories_rel": 7,
-    "unique": 2
+    "unique": 1
    },
    {
     "source_id": "sabah_gundem",
     "name": "Sabah (gündem)",
     "type": "rss",
     "url": "https://www.sabah.com.tr/rss/gundem.xml",
-    "records": 7,
+    "records": 8,
+    "records_rel": 7,
+    "rel_share": 0.875,
+    "stories_rel": 7,
+    "unique": 0
+   },
+   {
+    "source_id": "aa_tr_guncel",
+    "name": "Anadolu (güncel)",
+    "type": "rss",
+    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+    "records": 8,
     "records_rel": 6,
-    "rel_share": 0.857,
+    "rel_share": 0.75,
     "stories_rel": 6,
     "unique": 0
    },
@@ -908,17 +1287,6 @@
     "unique": 4
    },
    {
-    "source_id": "tg_gundemedairhs",
-    "name": "gdh",
-    "type": "telegram",
-    "url": "https://t.me/gundemedairhs",
-    "records": 5,
-    "records_rel": 5,
-    "rel_share": 1.0,
-    "stories_rel": 5,
-    "unique": 4
-   },
-   {
     "source_id": "hurriyet_gundem",
     "name": "Hürriyet (gündem)",
     "type": "rss",
@@ -930,21 +1298,10 @@
     "unique": 3
    },
    {
-    "source_id": "cumhuriyet",
-    "name": "Cumhuriyet",
+    "source_id": "trt_son",
+    "name": "TRT Haber (son dakika)",
     "type": "rss",
-    "url": "https://www.cumhuriyet.com.tr/rss",
-    "records": 5,
-    "records_rel": 5,
-    "rel_share": 1.0,
-    "stories_rel": 5,
-    "unique": 1
-   },
-   {
-    "source_id": "aa_tr_guncel",
-    "name": "Anadolu (güncel)",
-    "type": "rss",
-    "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+    "url": "https://www.trthaber.com/sondakika.rss",
     "records": 7,
     "records_rel": 5,
     "rel_share": 0.714,
@@ -963,6 +1320,17 @@
     "unique": 0
    },
    {
+    "source_id": "cumhuriyet",
+    "name": "Cumhuriyet",
+    "type": "rss",
+    "url": "https://www.cumhuriyet.com.tr/rss",
+    "records": 5,
+    "records_rel": 5,
+    "rel_share": 1.0,
+    "stories_rel": 5,
+    "unique": 0
+   },
+   {
     "source_id": "gn_kalin_tr",
     "name": "Калын — Google News (tr)",
     "type": "rss",
@@ -974,15 +1342,15 @@
     "unique": 4
    },
    {
-    "source_id": "trt_son",
-    "name": "TRT Haber (son dakika)",
-    "type": "rss",
-    "url": "https://www.trthaber.com/sondakika.rss",
+    "source_id": "tg_trthaberdijital",
+    "name": "TRT Haber",
+    "type": "telegram",
+    "url": "https://t.me/trthaberdijital",
     "records": 6,
     "records_rel": 4,
     "rel_share": 0.667,
     "stories_rel": 4,
-    "unique": 0
+    "unique": 3
    },
    {
     "source_id": "cnnturk_turkiye",
@@ -996,6 +1364,17 @@
     "unique": 3
    },
    {
+    "source_id": "aydinlik",
+    "name": "Aydınlık",
+    "type": "rss",
+    "url": "https://www.aydinlik.com.tr/tum-haberler.rss",
+    "records": 3,
+    "records_rel": 3,
+    "rel_share": 1.0,
+    "stories_rel": 3,
+    "unique": 3
+   },
+   {
     "source_id": "tg_russian_turkiye",
     "name": "Главные новости Турции",
     "type": "telegram",
@@ -1005,17 +1384,6 @@
     "rel_share": 1.0,
     "stories_rel": 3,
     "unique": 3
-   },
-   {
-    "source_id": "tg_trthaberdijital",
-    "name": "TRT Haber",
-    "type": "telegram",
-    "url": "https://t.me/trthaberdijital",
-    "records": 5,
-    "records_rel": 3,
-    "rel_share": 0.6,
-    "stories_rel": 3,
-    "unique": 2
    },
    {
     "source_id": "tccb",
@@ -1051,17 +1419,6 @@
     "unique": 2
    },
    {
-    "source_id": "aydinlik",
-    "name": "Aydınlık",
-    "type": "rss",
-    "url": "https://www.aydinlik.com.tr/tum-haberler.rss",
-    "records": 2,
-    "records_rel": 2,
-    "rel_share": 1.0,
-    "stories_rel": 2,
-    "unique": 2
-   },
-   {
     "source_id": "tg_cnnturkcomtr",
     "name": "CNN TÜRK",
     "type": "telegram",
@@ -1071,6 +1428,28 @@
     "rel_share": 1.0,
     "stories_rel": 2,
     "unique": 2
+   },
+   {
+    "source_id": "tg_minval_az",
+    "name": "Minval — LIVE",
+    "type": "telegram",
+    "url": "https://t.me/minval_az",
+    "records": 2,
+    "records_rel": 2,
+    "rel_share": 1.0,
+    "stories_rel": 2,
+    "unique": 2
+   },
+   {
+    "source_id": "cnnturk_all",
+    "name": "CNN Türk",
+    "type": "rss",
+    "url": "https://www.cnnturk.com/feed/rss/all/news",
+    "records": 5,
+    "records_rel": 2,
+    "rel_share": 0.4,
+    "stories_rel": 2,
+    "unique": 1
    },
    {
     "source_id": "haberturk",
@@ -1107,13 +1486,13 @@
     "unique": 1
    },
    {
-    "source_id": "cnnturk_all",
-    "name": "CNN Türk",
+    "source_id": "aa_en_live",
+    "name": "Anadolu (EN live)",
     "type": "rss",
-    "url": "https://www.cnnturk.com/feed/rss/all/news",
-    "records": 4,
+    "url": "https://www.aa.com.tr/en/rss/default?cat=live",
+    "records": 1,
     "records_rel": 1,
-    "rel_share": 0.25,
+    "rel_share": 1.0,
     "stories_rel": 1,
     "unique": 1
    },
@@ -1434,17 +1813,6 @@
     "unique": 0
    },
    {
-    "source_id": "aa_en_live",
-    "name": "Anadolu (EN live)",
-    "type": "rss",
-    "url": "https://www.aa.com.tr/en/rss/default?cat=live",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "aa_tr_politika",
     "name": "Anadolu (politika)",
     "type": "rss",
@@ -1666,17 +2034,6 @@
     "name": "Milliyet (siyaset)",
     "type": "rss",
     "url": "https://www.milliyet.com.tr/rss/rssnew/siyasetrss.xml",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "tg_minval_az",
-    "name": "Minval — LIVE",
-    "type": "telegram",
-    "url": "https://t.me/minval_az",
     "records": 0,
     "records_rel": 0,
     "rel_share": null,
@@ -2047,6 +2404,17 @@
    "enabled": true,
    "items": [
     {
+     "id": 951,
+     "title": "Cumhurbaşkanı Erdoğan'dan evlenecek çiftlere müjde: Evlilik kredisinde tutarlar yükseliyor",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Aile ve Gençlik Fonu kapsamında genç çiftlere verilen faizsiz evlilik kredisinde yeni düzenlemeye gidileceğini açıkladı. Ocak ayından itibaren 18-25 yaş arasındaki gençlere sağlanan kredi 300 bin liraya, 26-29 yaş arasındaki gençlere verilen kredi ise 250 bin liraya yükseltilecek.",
+     "outlet": "CNN Türk",
+     "stream": "rss",
+     "published_ank": "21.12.2026 23:16",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://www.cnnturk.com/ekonomi/cumhurbaskani-erdogandan-evlenecek-ciftlere-mujde-evlilik-kredisinde-tutarlar-yukseliyor-3510264"
+    },
+    {
      "id": 852,
      "title": "Son dakika haberi: Kabine Toplantısı sona erdi! Cumhurbaşkanı Erdoğan'dan önemli açıklamalar",
      "text": "Son dakika haberine göre; Cumhurbaşkanı Erdoğan, Cumhurbaşkanlığı Külliyesi'nde Kabine Toplantısı'nın ardından açıklamalarda bulunuyor.",
@@ -2056,6 +2424,182 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://www.cnnturk.com/video/turkiye/son-dakika-haberi-kabine-toplantisi-sona-erdi-cumhurbaskani-erdogan-aciklama-yapacak-3510255"
+    },
+    {
+     "id": 949,
+     "title": "Excluding Türkiye from 'Made in Europe' policy would cause problems for EU: President Erdogan",
+     "text": "Turkish president calls proposed exclusion 'clearly a political decision,' vows to defend Ankara's Customs Union rights, industrial interests",
+     "outlet": "Anadolu (EN live)",
+     "stream": "rss",
+     "published_ank": "21.12.2026 20:35",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://www.aa.com.tr/en/turkiye/excluding-turkiye-from-made-in-europe-policy-would-cause-problems-for-eu-president-erdogan/4166418"
+    },
+    {
+     "id": 915,
+     "title": "Başkan Erdoğan'dan gençlere müjde: Yeni zamlı rakamlar açıklandı! İşte desteğin detayları ve başvuru şartları...",
+     "text": "",
+     "outlet": "Sabah",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:34",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOMkEzaHQ2N0NfaEdkalAxTkpNemYySy1nOVM1d2JfR2JIUTR4OGdNNzREWlVSVERKdFZhRjlQT18tc2tYdDh1WWlGeFlBS2p3cFRuVVRlckpPakYwNV92N2RkRmFlYTg5bUIyMlFIYm81TVpFckJ1UXlLOEp6N1p1YVl1ckZ5WWllTmpTSWFsUTdSbTdVSEQ4UkpHUVBMNnhlYURkdFp1SWlXR2ZwWHVWTjZDWExncENNcUlWM0wzNWwyaHBWRDNCbmV3RnZCYnNib0lLZVJSWUZaUGs1UWtUZm0zNNIB5gFBVV95cUxQOWpoUmtCcldSZThSYWxiSUNQaG5sbElaaFBVekpjU2lTTUdnNkdxcWNZM3BKMnRaT3llWUFuN3BNYkhvdkJrUWZLV19MdnYyOG9TcEg2aElVbVgzRWpVQV9sN0M2Z1JJbHJNc1JvYTlPYkdsRXAyblpEcnJBaTFDNTJycXFsNU1RTU5Pb1NKUTF1QzF5S3hQU0dxSGxJMEd3eG93YkhER3hKSk5QbkllbzV6WGdNT19SVEM5VTN4VVhLYjkwNnZUQ0pUeGIxRnF0LTE3UEM0UjVmdW1Oa0dkeXZubTI2dw?oc=5"
+    },
+    {
+     "id": 952,
+     "title": "Başkan Erdoğan'dan gençlere müjde: Yeni zamlı rakamlar açıklandı! İşte desteğin detayları ve başvuru şartları...",
+     "text": "Kabine Toplantısı sonrası önemli açıklamalarda bulunan Başkan Recep Tayyip Erdoğan, faizsiz evlilik kredisi ile ilgili önemli açıklamalarda bulundu. . Destek miktarlarının artırıldığını açıklayan Başkan... Devamı için tıklayınız",
+     "outlet": "Sabah (gündem)",
+     "stream": "rss",
+     "published_ank": "21.12.2026 20:34",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://www.sabah.com.tr/gundem/2026/12/21/baskan-erdogandan-genclere-mujde-yeni-zamli-rakamlar-aciklandi-iste-destegin-detaylari-ve-basvuru-sartlari"
+    },
+    {
+     "id": 904,
+     "title": "Evlilik kredisi desteğinde artış! Gençlere Başkan Erdoğan’dan müjde...",
+     "text": "",
+     "outlet": "Yeni Asır",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:29",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNV1pudFFEZkRDTGxnODlmNzd4S0VfZl9oM0Q2cFlOaWZsZWtPa2NoOW5ZcXZvTmRWS3d3ay1QeUxqWHhWT2RIN1MtcTBhRm12Sm5ub3JDSHRaY1YwOHVDMldscF9CV054T1Q1WFlWcTJsSjktTGFrMVd4dVZhd0tYQldvbUVvdHBUS21xNVdXZE9pdzhsVjYwbWZrT3k3TWZRTnlqb1dDdFNaSmlIQ2g5eA?oc=5"
+    },
+    {
+     "id": 893,
+     "title": "Cumhurbaşkanı Erdoğan: ‘AB’nin Made in Europe düzenlemesi siyasidir’",
+     "text": "",
+     "outlet": "İlke TV",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:27",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQdVotWmI3ektrVV9BSmE2cG9tU3ZCdURWSGxpcElPcXpqQW5ybXc2NW5fN2RkbTZXLWEyOVNWLVVtaU90ZUlhamtaQzc2WXdHVmtjVEJKYlBQWXJfN0VRRE9HTWtRVUM3dDlHRnIxaXFPWlZweFhQNXAyNFpCSXRGNVBVTjRHMzNQ?oc=5"
+    },
+    {
+     "id": 919,
+     "title": "Президент Эрдоган: Турция усиливает свои позиции в мировой политике",
+     "text": "",
+     "outlet": "Anadolu Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:26",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi5ARBVV95cUxONFdJdzRsMW5ScnpjdnJSTVc0cGJ3eGNKZFBlaVg0QzhrWWwxLWp1bklEcl8wSFJsMkpWc3d2ckpnSlJhMU1ER3M1b3RJLXktN0ZldVF6ZHJfV2M3eFhHNGcwQzNEVVMtR2ZRODRZV2lKaWRMeVBHMWJXWFNGVXZQdFRFUmZtYlBPNXhxZUMxRWh0OHpnQUN4QmN3OW5laWhmemcwWkFBWmhSb0d4UWN6X183RGNBYlFzd19iLWxoSk16MzBoMlFGVEZfYW90MUlPWDdQUGNDLVJDMnh2NDZBRHNWSGlGT1R1cThhN0ZCYm9hZVFpOEc4TkRCcmpDNU02TTVJV2lsUTJEdVpjQVk3OGh2MnZPdjh5b0d1WmJsX0FxcmlyUERXMnZDNFh5ekZHVXVpaGJIRUxlRHVOeklTSHJodEp3Q1FTLXdsb0VQa3VueGpyeTREOHN6aFhha3hVUENEc1N4UmEzaHROT18ydWdZMU5PeGxwY2p6OEdfVU82MENZOTJTS3Badi1hbXc3cVpiY3ozNHFhODR5Rjh2QUZTMFhVSDhaTmtUODNFLUtWTUtFb2RXV0FHT2E4cmxwRjh2SFpOS1puc0RRUDdjQmhldWFmRExvdW54VS02SGNKT0ZtSm81bUs0VGhSV094OUg1WXUtYVo4bDRkTzRPRUdXeV9MOGdTYi1DRTNacnFHSWYteW5OOFZfejVtemVuSDVhSDhhTjcwVHlteGpPd2VHSE01ZjhWOWpFRlFGZzIwYTFDQ1JwckVHN1p0Q1lucEVRY2pBZ20waF9qVEN5X2ZKQU4?oc=5"
+    },
+    {
+     "id": 921,
+     "title": "Эрдоган: Турция становится игроком «совершенно другой лиги» в мировой политике",
+     "text": "",
+     "outlet": "NEWS.am",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:26",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE44OVQ3elpzQVltVUR6NkJCci1aMlpBQ2xmcFpjNUp4Yks5UV9WR0doRzc2SW9WekFDYXYyYno2cUY2NU1LOEE?oc=5"
+    },
+    {
+     "id": 906,
+     "title": "Erdoğan'dan 'Made in EU' tepkisi: Kendimizi yeni rota çizeriz",
+     "text": "",
+     "outlet": "Artı Gerçek",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:26",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQVHA4ZFNiem1uS1FPQ0NZWEF3UG83NTd5MkpkZUIwUXJaNzV2SF9tSGwzLWpMSUJudTlkSk1mR2E3dG45TGdfWl9tdmdydEhDMUN1cnVObUNfTU9Ha1VwZ292VzFybzJjZHl2OVliajZiZkJlNGt2T2RDbWxwdF81aHpnMUl3Sjg4Y1VCUERFTjVhTFBCMDVQWm95VlRPUQ?oc=5"
+    },
+    {
+     "id": 908,
+     "title": "Kabine sonrası Cumhurbaşkanı Erdoğan'dan açıklama",
+     "text": "",
+     "outlet": "Odatv",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:25",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcFBIUlQ3dUhXNm1xM3lTcXFRLU1CbGxuclFobndFOWFORnVPN3JjLWV0Q2Z4Q2UxNzAwbk1MQjBSQ3NiZGUybWRwNXprY3dodTlyVkk2VGpLVmpOb2ZsalQ0RzFhS3U3bmRfSVVIU0o1WjlPWE9hQ1UxY1BieURCM2l3eWY2OTg3eEcxalc3SkM?oc=5"
+    },
+    {
+     "id": 881,
+     "title": "Erdoğan'dan Made in Europe çıkışı: Sanayimizin menfaatini korumakta tereddüt etmeyiz",
+     "text": "",
+     "outlet": "BBC",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:25",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1PVlFTNUNtcGFiUlBaOGdKNGpFZmxnRGlkRkxHVWlVOTQ3Y1ZMZHZtX3pyamVldGhISGhOR1VzZDJib3VRVFlPbTRIZmlhS2VlMU5yZ3BhT18xSFlpWmfSAWNBVV95cUxNdDRUekRUTjBtd2lzcWhrOXBpVUtEVW5DbFppYXBCNnA3Q1R6d1ZpSWhnRTFQX0NRbnh1emRqZlJYOVZFQTVQc2Y5ZHhia0JDSlV4UHo2R3lXcjk3X3BTV3h3clE?oc=5"
+    },
+    {
+     "id": 953,
+     "title": "Cumhurbaşkanı Erdoğan: 'Made in Europe düzenlemesi siyasidir'",
+     "text": "Cumhurbaşkanı Erdoğan, Bakanlar Kurulu toplantısında yaptığı açıklamada, Avrupa Birliği'nin \"Made in Europe\" düzenlemesine tepki gösterdi. Erdoğan, Türkiye'nin haklarını ve sanayisini korumak için gerekli adımları atmaktan çekinmeyeceklerini belirterek, \"Kendimize yeni rota çizeriz\" dedi.",
+     "outlet": "Aydınlık",
+     "stream": "rss",
+     "published_ank": "21.12.2026 20:22",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://www.aydinlik.com.tr/haber/cumhurbaskani-erdogan-made-in-europe-duzenlemesi-siyasidir-604673"
+    },
+    {
+     "id": 902,
+     "title": "Cumhurbaşkanı Erdoğan: “Türkiye, Türkiye’den çok daha büyüktür”",
+     "text": "",
+     "outlet": "EHA Medya",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:21",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNcWpRTmE5b3Nvc2pQU0ZSeEFyZ2dianpqY2xQREpaX0NLaklZUVlPNDI1Z3ZxVFBDVWtDeEZJUW9IdmRQNnRZbXlZSXotd2tpZDJhczNfWEJick9UN2Z2NDhEQVJ4VDV5My1SdzRtVzNxY0JjSjVqWEVFV3FBdlJmSGVaYmpoRDRrUDZYOTVvajItZw?oc=5"
+    },
+    {
+     "id": 898,
+     "title": "Faizsiz evlilik kredisi ne kadar oldu? Cumhurbaşkanı Erdoğan yeni tutarları açıkladı",
+     "text": "",
+     "outlet": "NTV Haber",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:20",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONG4zMU5wTDFLR2M1QURoNlc1bS1LY2ZkUUJTcWV2RXRPZm12VFM3N3J0M25GZG53Y0Z6QXdpQ3pfVUNYQno5NEVnQ2pYcWVQaExFYkphaUlGS3UtejVRVVNhdEFOMmJKUmhXU1ZqTzYwRlBZczZKc3pxNmVOSkJWdTFHQ3c2cjBKb2F4TGpjUk9qcUdyZ0xxMFAyVWJTY0d1NDFsdHFlMEswWkRQUHJfR0hlRUwtLThqZjk2SHhfSQ?oc=5"
+    },
+    {
+     "id": 882,
+     "title": "Cumhurbaşkanımız Recep Tayyip Erdoğan, Kabine Toplantısı'nın ardından açıklamalarda bulundu",
+     "text": "",
+     "outlet": "AK PARTİ",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:19",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQT2NKSlB0eGs0Qk55RmZzWGxNdHRfbHp4cEN4R2hmNzV3TEtsUXRVanFNa1J0M0duQ2dwNVpGQ09uQlJjdENkdUlpN0dpVG1FSVltaU9HMjhERF9yMTh0dzkyby1na1liNXhCZEJVbXViVEI1TzBaTi1keXgtYTFrVHJaX2lxeWZucDJvTWFEX1RocGlzaVoxZ0kyckh6YlVfa2JWQkFNSk56YjFaREQyMDl1WFNIaWdHUU1LSm1mN2I2N3huc0YzdjR5T0lHdTN5ZktMQW9XTmU1MV9TNFFhckMzbUlxZ0JTaE11ZHlqbjhaT0E?oc=5"
+    },
+    {
+     "id": 917,
+     "title": "Evleneceklere 300 bin TL destek verilecek. Erdoğan açıkladı. Evlilik kredisi başvurusu nasıl yapılır?",
+     "text": "",
+     "outlet": "Nefes Gazetesi",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:18",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOaGRIQTRGUDJVS210ZVRjSkdkTzFIUTZUSF9CNF9yd2lVaE5JNjdZa0JZczhZczF1ZzZNNlMyVUNjSnZ4ek1pME53N0Q5bWRIdTFoS0FsMU1QY0xYUnRSM0FQVWdKNjE2OTl3QnpQdmRMeV9Gd040aWZ4OUhHdDA1RFpTZmpxa0FSdHJ1SjNvTFNTR0U4NVItbHJRbVBkMTU0ckwtX1RlYzFDZ08xOVNZb2pwT29wbmtreGtfVGc3dzFnMlhlVjFObjZR?oc=5"
+    },
+    {
+     "id": 899,
+     "title": "Cumhurbaşkanı Erdoğan'dan evlenecek çiftlere müjde: Evlilik kredisinde tutarlar yükseliyor",
+     "text": "",
+     "outlet": "CNN Türk",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:16",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNc2NNaHZPQmxLRXdtelBfVDJXdVNnWGtLSmU4XzRhdHdDWjdUM0tIbXFrdlpad0FxNnA4WW9uNDNOcEJaVE9PZVhGMHpncnZOZmNXSDlTTUtpZ0pOV3pZWmszdGFkbDJlR0pST1hOMjZFb3phbm1xTGxMZzBYalZSLUpvbkNYUEVSZlh2Q0x1Ty1TYzNhajJieXdaLVdoejg5OFFFUi15ZTFZSUR2MEFPMkpiNUY4bnZDbGhudzhlQ1R0RVZxcUU0?oc=5"
     },
     {
      "id": 871,
@@ -2069,6 +2613,83 @@
      "url": "https://www.trtworld.com/article/cfa6db9af58a"
     },
     {
+     "id": 916,
+     "title": "Başkan Erdoğan'dan önemli açıklamalar! videosunu izle | Son Dakika Haberleri",
+     "text": "",
+     "outlet": "Sabah",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:14",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOcERLWF9zWjJuSFdSNC1Nendfd190VHQ4QXpEalF1VUdUdUt3TVU4aHRhRTZvUHZnMUE0UTVTa1h2dXpuMVBKT1M1ZXNtRDRYeDhhcGFsdlJEc1E2ODZmcUtFWWRlYkNJajJhN2ZCNG9XME50WWcyWHB0OWNkUVlqdFdnRkJOdlpXUXhrVdIBjwFBVV95cUxOcVNMd1EyUUhKeHl6YTNDWFJMRUsycTJwOTVLRzlIaEZFWnp2M3hUcHJVZm03Nmx3TnNPSG1rUmYweE1oM05VQldNTkZrcUZlTmZkZkQwZ09kb3lpQVRNN0dTVVhDaHducEJna1E2MGIwVkVENEM3WGVJYjY1TTl4eFNXNDZFdloxNkF3YW1Daw?oc=5"
+    },
+    {
+     "id": 887,
+     "title": "Erdoğan'dan Kabine sonrası açıklama: Akademisyenden gazetecilere, tüm muhalefet hedefindeydi",
+     "text": "",
+     "outlet": "BirGün Gazetesi",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:12",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPYy1uS0RfWXVmNlBoMXFhRUhuMEJ4a1FLOWs0QU5PVm1XWUhaQWtJUkN1NHlOenpTVjhseUZOTHJWUHBmM2NGSjBqRm82YzkycWtqUlFYZTZrLUtCRVRXUUpGWUJoUjFJVnQ0a2dBTGtGRjJXSk5LeHhHSmNFOGVzVndrZnk3cGEtR0JDNzl4ZG10TndmQ3U0ak9UckU4SGRvY0dUZDVXOTlKOEI2bmNxVFJfUW9DRE1sbW5ybHB1eGVRZGE4?oc=5"
+    },
+    {
+     "id": 903,
+     "title": "Başkan Erdoğan’dan AB’nin Made in EU hesabına uyarı! Ankara’nın mesajı net: Kendi rotamızı çizeriz",
+     "text": "",
+     "outlet": "Takvim",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:04",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBSVXdZaGVXNG00UWJFbVgyandZanBpemppcG44ZWIwTk9sNnpMTlRPejhQUVNVTkQ4b3ZCUG0tSTdfMmZVaUVZdkI2WWFJSU1nQ2lUZXZKcmtEblpqejk3VEVEUEtxYXhZQlNESnAybTFHeV9PeXMxR3A3RQ?oc=5"
+    },
+    {
+     "id": 909,
+     "title": "Cumhurbaşkanı Erdoğan: \"Sayın Trump’ın ikinci döneminde bu minvalde ciddi mesafe kat ettik. F-35’ler konusunda da kendisi son derece müspet bir yaklaşım içerisinde\"",
+     "text": "",
+     "outlet": "İhlas Haber Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:02",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNVVN0Rl9MSWVvczVHbG5MTTdkcFhfRnU4Z2FZY3hac3pBeUlwUXp0R2IweGZiaGZ6eEFnZUZCaHh6MWVmTXZxdk5iRlNSaEZPTEgyLUozcEZXc2c0ZHZvTkxhdm44ZmE1c0hpQmxVYVdTNjVCV1hwamluYzVjMEw1VkExeTJGeWdHV09JbUNTcURXWWpKeUVhTHJSUnVmd3I3bzNmcDZhWXNqVGlneURMWGszQk9zMzZMMVkyc0l4Mk92c09uM1dmNGpXN1lqR3l5ZkhRZGtPMnhvMEJGQnlsN2Z0dTdQdThEaVBtc0VNT2RRbUlDakVjV2JOUGVaRTZ6?oc=5"
+    },
+    {
+     "id": 907,
+     "title": "Cumhurbaşkanı Erdoğan: \"(Made in EU) Tasarının mevcut hâliyle yasalaşması hâlinde Türkiye de mukabelede bulunmak zorunda kalacak\"",
+     "text": "",
+     "outlet": "İhlas Haber Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:02",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQSll5eHNDa0RVOUZLWUl3QXBhaXBxSGlsWi1BaVRtTzBDeHJQU2w3bGFwUXhqOVVGRVZzVk9yNmpXOHpBV1R5SGlWVTlubW9wTUYxWFZ5cWg2cXFHZjFLOXZzUTlEUXlnelhsdmxpV2JFUzdtMHZScEZsalluUGt3VkFZV2hQTHFhYXdwcVJCUllSQjlWMmZLcmNvY2Y2dkhaSE51M3hPaVNuNm15WC15VlhFcnRKWkNjUU9jUWRtUGg3QjBuTzU3UmtNa01XRDliNEdWaTdMZUZ6WVhpR05XMVZ3SmxVYmdTX3BXZTNmUHZrZzFzc1pvU3BGdw?oc=5"
+    },
+    {
+     "id": 946,
+     "title": "Cumhurbaşkanı Erdoğan: Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz, faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar liralık bir katkıyla dünya …",
+     "text": "Cumhurbaşkanı Erdoğan: Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz, faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar liralık bir katkıyla dünya evine giren 130 bin genç çiftimize destek olduk. Şimdi burada yeni bir güncellemeye gidiyoruz. 18-25 arası için hali hazırda 250 bin lira olan kredi miktarını Ocak ayından itibaren 300 bin liraya, 26-29 yaş arası için 200 bin lira olan tutarı ise 250 bin liraya yükseltiyoruz.",
+     "outlet": "gdh",
+     "stream": "tg",
+     "published_ank": "21.12.2026 20:00",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/gundemedairhs/255733"
+    },
+    {
+     "id": 897,
+     "title": "Erdoğan'dan AB'ye 'Made in EU' tepkisi",
+     "text": "",
+     "outlet": "Son Kale İzmir",
+     "stream": "bp",
+     "published_ank": "21.12.2026 20:00",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPRWFUOTh0UEZwSzJXTTY5WnlDcW5MRGRWZmJWTHVBdXdZdkdDcnhIY19ya2JMZnpMOHRsSWZIaHppcjFlLXRjbjhzM1c2Y0VJdERvZFgySkZoSXFKN0tTWTU4YlVPNTJ3Y29mVVR1dWN6M1pUa3YtSURJdE43c3dlUDBsZ3g?oc=5"
+    },
+    {
      "id": 873,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: “Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar li…",
      "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: “Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar liralık bir katkıyla dünya evine giren 130.000 genç çiftimize destek olduk. Şimdi burada yeni bir https://t.co/kl76umfZKl",
@@ -2078,6 +2699,28 @@
      "seen_ank": "21.12.2026 20:31",
      "relevant": true,
      "url": "https://x.com/iletisim/status/2135057595702423619"
+    },
+    {
+     "id": 947,
+     "title": "Cumhurbaşkanı Erdoğan: \"Türkiye, Türkiye’den çok daha büyük bir ülke\" 📌 \"Türkiye artık ufku kendi topraklarıyla sınırlı bir ülke değildir. Katıldığımız her uluslararası toplantıda …",
+     "text": "Cumhurbaşkanı Erdoğan: \"Türkiye, Türkiye’den çok daha büyük bir ülke\" 📌 \"Türkiye artık ufku kendi topraklarıyla sınırlı bir ülke değildir. Katıldığımız her uluslararası toplantıda bu gerçeği yeniden görüyoruz.\" 📌 \"Karşısında kim olursa olsun birileri gibi eğilip bükülen, 5 dakika görüşme için başkalarına yalvaran ezik bir tavır içinde asla olmadık. Türk milletinin saygınlığına yaraşır biçimde temsil vazifemizi yerine getirmeye gayret ettik.\" \"Türkiye'yi dışlayan bir yaklaşımı kabul edemeyiz\" 📌 \"(Made in Europe) Yanlışta ısrar edilirse Gümrük Birliği'nden kaynaklanan haklarımızı ve sanayimizin menfaatlerini koruma noktasında en küçük bir tereddüt göstermeyiz.\" 📌 \"(Made in Europe) Nasıl savunma sanayii alanında engelleri yeni atılımların sıçrama tahtası haline dönüştürdüysek; burada da kendimize yeni bir rota çizer, çok daha güçlü bir şekilde evelallah yolumuza devam ederiz.\" “Sayın Trump ile örnek bir diyalogumuz var” 📌 \"F-35'ler konusunda kendisi son derece müspet bir yaklaşım içerisinde. Biz de bu meseleyi artık geride bırakalım istiyoruz.\" “Türkiye artık dünyada farklı bir ligin oyuncusu haline geliyor\" 📌 \"Diplomasi deyince aklına hala taviz ve teslimiyet gelenler kabullenmese de; dirayetli, sabırlı ve akıllı bir yönetimle Türkiye küresel siyasetteki ağırlığını günden güne artırıyor.\" “Muhalefet Türkiye’nin ulaştığı seviyenin farkında değil” 📌 \"Rakibimiz ya da dostumuz olsun tüm ülkeler Türkiye'nin ulusal çıkarlarını savunma noktasında neler yapabileceğini gayet iyi biliyor",
+     "outlet": "TRT Haber",
+     "stream": "tg",
+     "published_ank": "21.12.2026 19:58",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/trthaberdijital/70264"
+    },
+    {
+     "id": 912,
+     "title": "Cumhurbaşkanı Erdoğan'dan 'Made in EU' çıkışı. Tasarı geçerse Türkiye karşılık verecek",
+     "text": "",
+     "outlet": "Nefes Gazetesi",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:58",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQnk1VW4yTmtSOF9UZndlVi1ydmpwbXpLOGZOY1A5WmhDZElwZW11dVh1NEZuaGhwcjFjMVpqWkdXMkpCMTRITF9fVTl3dDVHQkwtM29OdjNoUk1WVno4M2g4Nk1vWE9TTUoxV191dmEyNmVlNXVkOHhHeldkMHFENTJhZ010aThlR3hGWFNMSzlDQ2FvMlU4MDRsYUdUb2JuaWgzcmRCS0hwb2EtemFhbmd6aGk?oc=5"
     },
     {
      "id": 680,
@@ -2091,6 +2734,50 @@
      "url": "https://www.cnnturk.com/turkiye/son-dakika-kabine-toplantisi-basladi-3510204"
     },
     {
+     "id": 922,
+     "title": "Хорошая новость от президента Эрдогана для молодых пар, собирающихся пожениться!",
+     "text": "",
+     "outlet": "Haberler",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:55",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1MLWl3UGZXZWtsbVRlUXVrU0Fua1J2SkxOelFMSmROZ3lpRGZMRk45VkVJbm1KYlhUaFloTFl4R3V3eDNzVHYwY0s2OFBfU0xXbnpleFoxUQ?oc=5"
+    },
+    {
+     "id": 945,
+     "title": "Cumhurbaşkanı Erdoğan: Bugün ister rakibimiz, ister dostumuz olsun tüm ülkeler Türkiye'nin ulusal çıkarlarını savunma noktasında neler yapabileceğini gayet iyi bilmektedir. Bunun i…",
+     "text": "Cumhurbaşkanı Erdoğan: Bugün ister rakibimiz, ister dostumuz olsun tüm ülkeler Türkiye'nin ulusal çıkarlarını savunma noktasında neler yapabileceğini gayet iyi bilmektedir. Bunun idrakinde olmayan sadece ülkemizdeki bir kısım muhalefettir. Ne dünyanın gidişatından haberdarlar, ne de Türkiye'nin ulaştığı seviyenin farkındalar. Kendilerine paralel bir evren kurmuşlar, onun dışına çıkma, dış politikada alışılmış ezberlerini bozma cesareti göstermiyorlar.",
+     "outlet": "gdh",
+     "stream": "tg",
+     "published_ank": "21.12.2026 19:55",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/gundemedairhs/255732"
+    },
+    {
+     "id": 895,
+     "title": "Erdoğan'dan Made in EU taslağına tepki: Yanlışta ısrar edilirse hakkımızı korumakta tereddüt göstermeyiz",
+     "text": "",
+     "outlet": "Gazete Oksijen",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:55",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbjFYWUtkT2JWUEVzTTY0QkZpZEVoUElwY0pGMHpHYUczYkxSNUhESUN4WWd2cFdUMnNnQ0ZWdUdaaEJ2eGFlN3JWYjYzaDdRVTRzYkJxOHdJYVhvbmtWaWQxaldScEJIZG00QUh2SFJnOUI3UmpjYm44ZWQ4X05BNkRZR0VjN2RpRkpBMkFoNDl5UjFVU1NBQUNPQ01tUHRSWmtHYzNSazNsWENteGl4N2dUNHJOZ0tVQi1sVTZQYkVubWRXbjBXaFNpYW4tS1JrYjAtNEd1c2RwdzA?oc=5"
+    },
+    {
+     "id": 891,
+     "title": "Faizsiz evlilik kredisi artırıldı! Cumhurbaşkanı Erdoğan yeni tutarları açıkladı",
+     "text": "",
+     "outlet": "Ekonomim",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:55",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcVB2UmRxVnE4X0lfRG9DeEFzb2pMa2ZuZmUwdjdWQU02c0Y0VFl0NU1VLUJfc3VuZThYZlYzM2JfUTVXaGl1ZGEzVE9XbGlKNl9QOWJkWlk3aHVHczhsUWJRZEU0V0ZVeGRjY3pEUXF6SHNvVlNfbW9FaElEZ1E4WC1zWU5ERURrYVd1cFRidnY2S0RMZnRjc3M5bGhfYTNtaTZTOHVORW1SeG1MV2NhSzNzSktPbjFyVTNFRWdzdXhubnM?oc=5"
+    },
+    {
      "id": 681,
      "title": "DETAY | TÜRKİYE GİZLİ SİLAHINI MI TEST EDECEK? Karadeniz’de 5 kritik gün!",
      "text": "Türkiye’nin Karadeniz’de dikkat çeken bir test hazırlığı gündemde. İğneada’dan Samsun açıklarına uzanan yaklaşık 700 kilometrelik hat için NOTAM yayımlandı. Atışlı faaliyetlerin 23-24 Aralık ile 27-29 Aralık tarihleri arasında, beş farklı günde yapılması planlanıyor. Söz konusu hareketlilik, Cumhurbaşkanı Erdoğan’ın son Kabine toplantısının ardından yaptığı değerlendirmeleri yeniden gündeme getirdi. Erdoğan, savunma sanayii şirketlerinin henüz kamuoyuyla paylaşılamayan son derece özel alanlarda",
@@ -2100,6 +2787,39 @@
      "seen_ank": "21.12.2026 17:00",
      "relevant": false,
      "url": "https://www.cnnturk.com/video/turkiye/detay-turkiye-gizli-silahini-mi-test-edecek-karadenizde-5-kritik-gun-3510148"
+    },
+    {
+     "id": 943,
+     "title": "Эрдоган заявил о значительном прогрессе в переговорах с Трампом по поставкам F-35 Президент Турции Реджеп Тайип Эрдоган сообщил, что Анкара и Вашингтон добились существенного прогр…",
+     "text": "Эрдоган заявил о значительном прогрессе в переговорах с Трампом по поставкам F-35 Президент Турции Реджеп Тайип Эрдоган сообщил, что Анкара и Вашингтон добились существенного прогресса в обсуждении вопроса о F-35. По его словам, Дональд Трамп занимает весьма позитивную позицию по этому вопросу. «Мы хотим наконец оставить эту проблему позади», — заявил Эрдоган. @minval_az",
+     "outlet": "Minval — LIVE",
+     "stream": "tg",
+     "published_ank": "21.12.2026 19:54",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/minval_az/174696"
+    },
+    {
+     "id": 889,
+     "title": "President Erdoğan warns of retaliation if Türkiye excluded from ‘made in Europe’ rules",
+     "text": "",
+     "outlet": "A News",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:52",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOSUFFVDY3Mkd6c09KaURnTjBuSFcwWDdhZWhYZmZvdnppaG0wUTJJUFlBQjBBRElXOTJueVk5SllSSUZBenhZVHJNRV94YnlNcmJTeHRMUWV3UXR2Y0FGRGxQUTFsS0xEZ3cwYzRQaFJzdXVtbno4WXdsY0tPd1g3OFdYbnRIbVFUcDRCOUQ4cjRUUmx3THNldEVVeTNWRzFRRGt4ZUVpbDhxWVpQRC13TnJmVnBOUGV6LWZjLWJsY1ZCR3dS0gHKAUFVX3lxTE5ENXpJTHRndmR2dXRQbTBDN2xRMXg3LWZ4SU04bjJaRnF2VWJ0SHhMLVdqRW5oa0ZaZWVDWFF6MW5UWW5VSVQ4aFRJUngyU1l6SVFEbzlhb0ZRcmtMeFp3dHBSdzBuWFBJVzNwbmFZaEZMdUMtSm16T2pnVmR1UV9oM251UllsSE1pdWRsSVpqMFBwRjRPWHFfOHVDVUQtbWozalRDTDBCRm52ZjJDbTdwQmY5TFZST3B0N1VTeWIyQmZGRzdnQnA0NEE?oc=5"
+    },
+    {
+     "id": 900,
+     "title": "Erdoğan AB'yi 'aklıselime' çağırdı: Made in EU ekonomik değil siyasi bir tasarruf",
+     "text": "",
+     "outlet": "Diken",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:51",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOZjRVclo5X1ZsM2hmMHhLZ2NBd1JDSm80ZDZ5Vlpaa0VOcGtLQzZBMGxRYWZiZVJjaXJPUC0tSVJ2YnpPa2t4RmpjWGlnZllDWjA3SGJqaFM2VWpwVGVobHVFbW11MWc4WmJxeV9iZkd0ZDhmSnEzWEdCRWw4MDJ5cnViUER6SXFpMXc3SFZZQmJEUjA1WkdZMllIaVJ1NGRlQXNhMElB?oc=5"
     },
     {
      "id": 874,
@@ -2113,6 +2833,50 @@
      "url": "https://x.com/iletisim/status/2135055533992288364"
     },
     {
+     "id": 885,
+     "title": "Cumhurbaşkanı Erdoğan: Türkiye, küresel siyasetteki ağırlığını artırıyor",
+     "text": "",
+     "outlet": "Anadolu Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:50",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPSHNOREpJU2dzTVZHT2ZWT2c2X0JybXVXX0RNcWtlcHRmY2hVcWRGYTFhdEFxX0UzVTVHQkJ4LXZNSGVkMXZpenU5aTZ5NHhqTV9ZZmFsd1Zldk5hTXdRMDg0YzIzeGJJY0p5SDJNTmU2UlVvbEsyeURZek5EZG9iNnZ3NEpYbngtQU9ZSDlDTG9yaTdKTnNNVHlBckhRNFhlOGtoUF9CNlowdw?oc=5"
+    },
+    {
+     "id": 944,
+     "title": "Cumhurbaşkanı Erdoğan: Bir ülkenin kendine olan güveni öncelikle dış politikasından anlaşılır. Dış politikanın yegane amacı milli menfaatlerin korunmasıdır. Onun için batılı ülkele…",
+     "text": "Cumhurbaşkanı Erdoğan: Bir ülkenin kendine olan güveni öncelikle dış politikasından anlaşılır. Dış politikanın yegane amacı milli menfaatlerin korunmasıdır. Onun için batılı ülkelerden aferin alayım diye dış politika yapılmaz. Başkalarının eteğine yapışarak dış politikada mevzi kazanılmaz. Kendi ülkesini yabancılara şikayet ederek uluslararası siyasette itibar sahibi olunmaz. Dış politikada başarılı olmak istiyorsanız önce kendinize güveneceksiniz, özgüven sahibi olacaksınız.",
+     "outlet": "gdh",
+     "stream": "tg",
+     "published_ank": "21.12.2026 19:50",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/gundemedairhs/255730"
+    },
+    {
+     "id": 926,
+     "title": "В Турции призвали готовить новое поколение для захвата Иерусалима",
+     "text": "",
+     "outlet": "Cursorinfo",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:50",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": false,
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOWtUNm9YVExDSXQ0SzBITUJnMmtCdUl0SHl4NEFZWFE2ZUJwdWNtVlA0NFNGMldtVlMwMlRWUUE4LV9uQmNmMTkwdWI5cVYzN0R2eU1vSWhBa1YwZjNBcEVSUkZfdDIwcGJsZzBCcEE2TjlydnhQSGppemhWd29tR2Y1TWpnZ1N3ei00SzE3bXYwRlBPVGdkTVY3LWVMZWFWMUFYYnJkeVJ5cG_SAasBQVVfeXFMUDlrVDZvWFRMQ0l0NEswSE1CZzJrQnVJdEh5eDRBWVhRNmVCcHVjbVZQNDRTRjJXbVZTMDJUVlFBOC1fbkJjZjE5MHViOXFWMzdEdnlNb0loQWtWMGYzQXBFUlJGX3QyMHBibGcwQnBBNk45cnZ4UEhqaXpoVndvbUdmNU1qZ2dTd3otNEsxN212MEZQT1RnZE1WNy1lTGVhVjFBWGJyZHlSeXBv?oc=5"
+    },
+    {
+     "id": 910,
+     "title": "Cumhurbaşkanı Erdoğan'dan evlenecek gençlere müjde",
+     "text": "",
+     "outlet": "Haber 7",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:50",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPREQ3ZFVCSXAxTHBSYU1NWlozSnJvM2h0ZWF0UU5JU1NaV1FSV0NxSlpTRGxzMDVKcjFpVEFNRDNSakpjNWpfUS1tdExPRmZBc1ZKUnRSZUJZZXFnSVpvd1RkX2NCamtqOVpNSDJwTk41TUpxbnpuanFKTm9jTHFwWE1pSWxSM05Ob240UlluWDBOVDRmaHFQQXZjaF9JaXPSAaIBQVVfeXFMTVdIcC04ODBHLW5oNjBBQ0xlaUFiYVVWOVp4WUZFSGUzSE9WSzEycVBqTWx1TzdNRDhwU1V2ZjhYLTE2bnVEM3dZT2ZxVHB4R2VIWGtRdWtIZlBXMERDMHBoZWg1YzhhbmlmMHZkdmZIc1ViNnM3bENWREZtUkVZVE5VOHZ6TS0yRllRRzd6Q1RneEtVNWJWYlk3OFZVdWFKT1Vn?oc=5"
+    },
+    {
      "id": 869,
      "title": "Cumhurbaşkanı Erdoğan'dan evlenecek gençlere müjde",
      "text": "Cumhurbaşkanı Erdoğan: 18-25 yaş arası için hâlihazırda 250 bin lira olan kredi miktarını ocak ayından itibaren 300 bin liraya, 26-29 yaş arası için 200 bin lira olan tutarı ise 250 bin liraya yükseltiyoruz.",
@@ -2122,6 +2886,17 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://ekonomi.haber7.com/ekonomi/haber/3686872-cumhurbaskani-erdogandan-evlenecek-genclere-mujde"
+    },
+    {
+     "id": 918,
+     "title": "Cumhurbaşkanı Erdoğan açıkladı: Kabine toplantısında görüşülen konular ve alınan kararlar",
+     "text": "",
+     "outlet": "Haber Ankara",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:49",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVUt6MGFlTVZxalA2QjJ1UFhrQlFSUFU4bDBUZHV4SXd6MGJxU1BJamtDMWlGNXptbUpwc2Nody1ybzFtc3ZYV0RaNGl2YWtFaENod3V5UWpZVVBpaTl3SFpHTEhvMThGcHhNdE15WC00NFRkaGFnMFRKRkhnNFlTNm9ubV9BclJlX0JxSUFmRzFPSl9qNGZMbzIzZzNKejVLd3F4QVJ6RWVfem9xaFRnT1BDSG1DcHBFZHVQTnhyVTg1aTAzX3dZMXlCMzQ?oc=5"
     },
     {
      "id": 875,
@@ -2135,6 +2910,17 @@
      "url": "https://x.com/iletisim/status/2135054921808720048"
     },
     {
+     "id": 913,
+     "title": "Cumhurbaşkanı Erdoğan duyurdu! Evlilik kredisinde rakam artıyor",
+     "text": "",
+     "outlet": "Haber Dairesi",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:48",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSEdRaWhCQVc2QmdXek0wbXJqM1dWSUM2eVBqZ1VXMTBPS3M1cDI3Zmdad25KRnR3U0lFVERDR1lVWHJ1UVU2dHdrNTRnU1VqNlhIYWVtcDFWay1makRLSGpkTnRtWGNDdXlkSHhCc05xUmhoZXZGQUVCQy0zVGs5ZENyWGlSVWdCYXQ5bGRzTE44ZDJ1SEpmRGdRX1pwcUZYMXRVRQ?oc=5"
+    },
+    {
      "id": 858,
      "title": "Cumhurbaşkanı Erdoğan'dan evlenecek genç çiftlere müjde",
      "text": "Kabine sonrası konuşan Cumhurbaşkanı Erdoğan, evlenecek genç çiftlere müjdeyi verdi. Erdoğan, \"Aile ve Gençlik Fonu kapsamında, 18-25 arası için halihazırda 250 bin lira olan kredi miktarını ocak ayından itibaren 300 bin liraya, 26 29 yaş arası için 200 bin lira olan miktarı 250 bin liraya yükseltiyoruz.\" dedi.",
@@ -2146,6 +2932,28 @@
      "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogandan-evlenecek-genc-ciftlere-20547872-haberi/"
     },
     {
+     "id": 901,
+     "title": "Erdoğan, Trump’ın F-35 konusundaki yaklaşımının olumlu olduğunu açıkladı",
+     "text": "",
+     "outlet": "gdh dijital",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:47",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUTlMLUoxZXdJd0luMGtfTEtlSDZHQS1SZThTZGVFc3Y5ZXpmelY2QVdhdzh6Y2U1SnlZWVpmMjhucTF0S3VSeHB6WFdfdDhTRW9nbDItVXlndDkzaEJIaGxMakdIZmtvd3FDMjdlRU5jXzhjNmluY29vSFhRbDZKbk1iLXhTM1ZHRGFOSDVwLUlTbHpGRGJPWjJ6OUptMHlrd2hwQkZCWlgxUGdSSWpnMGVn?oc=5"
+    },
+    {
+     "id": 923,
+     "title": "После заседания кабинета предупреждение президента Эрдогана Европе по поводу «Made in EU»",
+     "text": "",
+     "outlet": "Haberler",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:46",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1WYzlxb3pQX3BSWjBvQ25iblBKMzdoQmQtN09SWkhCZ3F2TER2d2tsb2pxRW5MNk5xVzBxcF9NZmp1SmZTRUR1Y04yMXBkLTRqX05XMHdjZw?oc=5"
+    },
+    {
      "id": 854,
      "title": "Cumhurbaşkanı Erdoğan, kabine toplantısı sonrası açıklamalarda bulunuyor",
      "text": "Cumhurbaşkanı Erdoğan, kabine toplantısı sonrası açıklamalarda bulunuyor.",
@@ -2155,6 +2963,28 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://www.ntv.com.tr/turkiye/cumhurbaskani-erdogan-kabine-toplantisi-sonrasi-aciklamalarda-bulunuyor-1756603"
+    },
+    {
+     "id": 920,
+     "title": "Эрдоган: Если Европа будет упорствовать в своей ошибке, мы выберем для себя новый путь",
+     "text": "",
+     "outlet": "Apa.az",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:45",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUnU1Zzd6Mmg0aDdyXzRRYUZ0T3hrX2ZOdjJaZUpvVk14c0p5c3NIbjFnRVVJUWlSTkQ3em9Ja3hkRE5vY2ljWTJZS1BYZUZNeFF6SXJ6T21ySmpBYW8zcTliLWJLZi1RM0xqV2pTLTdmYnpqN1JPVUNhYjZrV1ZwUkR3TUVQaHAzX29tMTVuZF9yY3VwYzZJY0YyQWlLLTJNRVdLWDh2YlZSU0Q2U3lob1lLZDM?oc=5"
+    },
+    {
+     "id": 942,
+     "title": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный…",
+     "text": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный мир и процветание» (TRIPP) стало ещё одним историческим шагом на пути реализации стратегического транспортного маршрута. По его словам, проект позволит соединить Азербайджан с Нахичеванью через территорию Армении, а затем обеспечить выход на Турцию и Европу. В церемонии подписания участвовал также президент США Дональд Трамп. @minval_az",
+     "outlet": "Minval — LIVE",
+     "stream": "tg",
+     "published_ank": "21.12.2026 19:44",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://t.me/minval_az/174695"
     },
     {
      "id": 859,
@@ -2188,6 +3018,17 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://t.me/gundemedairhs/255728"
+    },
+    {
+     "id": 894,
+     "title": "Cumhurbaşkanı Erdoğan'dan Made in EU taslağına tepki: \"Hakkımızı korumakta tereddüt göstermeyiz\"",
+     "text": "",
+     "outlet": "CNBC-e",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:42",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRVhYLW1nNGRMTHJBTUZETktYTUhhZ0NidkN3TW9rZndiVTFxUk80djBnckRwVnQ0ZUZqTjF5MFN0YzZHVjhaNHUzc21UNi1CVnVvWkI0SHpDV2FycFFkWmJnVmJfR0YxTjFRcWc4aG1RRGw3NjVmT1lqVGs4NVppc1JhR1NOVkl6bkVYQkRjbWJ6XzE5TFZpUU55SlhkNjZJSm54TDEzTXN5NjQ0cEhldUY3S3c3N2tKblNRMTYwUU5SM3g3U1lGWlJB?oc=5"
     },
     {
      "id": 792,
@@ -2243,6 +3084,17 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeGhvcFZJY1hTZGZWZ1B3VXo2UXd5T1BYdUlkeG9rVTFicm1wdFkzTXYxbEVfZmNHSGZ6Z2dPaXNIQzVjRTRDVGpNa29INkpqS1h5VVBXaGQtTDZqb2thc21rSzUyNkE3QXRra1UtRm0yRXo4ZnJId0lYOWlsQXFaVHFYNng?oc=5"
+    },
+    {
+     "id": 890,
+     "title": "Son Dakika... Erdoğan'dan 'Made in Europe' çıkışı: 'Yanlışta ısrar edilirse...'",
+     "text": "",
+     "outlet": "Cumhuriyet",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:40",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS0RZVFFyNlYtcmdQV1NUMGNhejA4OXZyR25yb19qUnZlSTRVS1JoNTVRdGxiYzlPOUl3RVNJdDRlQmdfOG8tMGdpWUV1SWVtUmJjX1BYTHN5Uzg5QnV3SWFvZnpadVBxcTNxeVc3MWk4UG9XRzBka0FCZkRwS2tmSVlEbkEzSnlPYVZSeTRmd1VmdC1BNWFBNUtNWnRLSXdyRmJYbXltNldFVDF5cjNZcWVuMzY?oc=5"
     },
     {
      "id": 856,
@@ -2333,6 +3185,17 @@
      "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-hem-tedarik-zincirlerini-20547834-haberi/"
     },
     {
+     "id": 892,
+     "title": "Erdoğan: Türkiye'yi dışlayan bir yaklaşımı kabul etmeyiz",
+     "text": "",
+     "outlet": "Bloomberght",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:33",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOTFNHblJfWm92aGROWkI2SDd2VkRDMlNmV1VqejhJTkVtTHNscUV0VmV5MzgxZFFLU2g2cEtHUVdLUERPdGxVRndDeWpPVF9WU2ZHQVNVUUtPMEJqajc2YXlyWktlRjJaeGd6cEFyZVRXT1M3MGlfdXdNb01Dd2dUSDBVZ3c3ZjJ3UWxtOWhEb3F1MHdLY1E?oc=5"
+    },
+    {
      "id": 782,
      "title": "Erdoğan'dan yılın son Kabine Toplantısı sonrası açıklamalar",
      "text": "",
@@ -2386,6 +3249,17 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-yillardir-serbest-ticaretin-20547824-haberi/"
+    },
+    {
+     "id": 911,
+     "title": "Yılın son Kabine toplantısı sona erdi: Erdoğan açıklamalarda bulunuyor",
+     "text": "",
+     "outlet": "Gazete Pencere",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:29",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQ09DTWhhSjNVa1dpYllfSkt5cHVkbngtOUgzWVdhN2pFR0VDbEFKcVltMDE4X2E0OUduc1NOcFlGNV9YaXF0UVNrSzhpQlRtV28wVF9YaDhia0JmX1ByMmhsUmtOazFEZmtNRV91V0hqVzdMM0tPSzFZT3ZuYlhkS3hPbm5Rcm5iZHNXbXoteG11WjdpTm9Kb2NLR1d2NGN1a1huXzIyamxzZ3o5bWQyb2dpekc?oc=5"
     },
     {
      "id": 876,
@@ -2487,6 +3361,17 @@
      "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOSC1xMm1FVVpJYXFZVW52bUtwTGYyZFlGNWlKNnhXZzN6bldjMWxWTGc1TGc4aVBxZnRYc2VYUkVZTF83bEVUeWJVeURnVzJwbXFNNlBUc25iek80OVM3eUFLb1AzY1JvMG9fMFl6NUlrZGx6RGIxNzlOUFh3VkdtZ245ZjF0dmpReVV3NjU1TlBFMXJ3QmEtYTM2Vm1SUWFpV2xtTk84amxtZzYtT2hDLThmMTU1VzRiTXRDTzRfUE5Tdl95MXA1RTR2Y1JEMVdQdkhBUXdvaGhrQm5WLXJWNWtlWk52ekhGcXJPNlhhVGREbmZkUXBiRmJyTkhUek1VcWY0OHF3?oc=5"
     },
     {
+     "id": 886,
+     "title": "Cumhurbaşkanı Erdoğan'dan önemli açıklamalar (CANLI)",
+     "text": "",
+     "outlet": "DHA | Demirören Haber Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:23",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQd1dxU2xiVTNwYlF3b0FjY1BOZ0w4eTlRYVNhNHdEbnZoRndEd3FqWGRKTy05UjhPWkJUMHNIdjhucjlUaWwwVElrQ1dGZTdMNV9udGl5RHRCOG94RG1zaEV5cHk4SXhsUTQxZXh3RFZtM25PbnBaYUxTR3c2Yk94RlRrbFg4VGh5QUdLVkNmRFBnMW8?oc=5"
+    },
+    {
      "id": 783,
      "title": "Cumhurbaşkanı Erdoğan, kabine toplantısı sonrası açıklamalarda bulunuyor",
      "text": "",
@@ -2496,6 +3381,17 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPa0pjY0lZQjRLTG1jVENOTGNyTlQ5WnZpX1ozQVB6eWZ1QkZlVUJEbVNIbjNwdWVfWDlIZHV0R04wNUg5dFhJR2Q0X00zM2lLSmw2ZktoYWQzZm44UjZtSDFycEhyU2JwSmZFcXR6UFh0VTZKdG8zTzYzVnE4aEtKRFMwdi0xMklCYUMtelJqV1FBNTEzQ0tfSWFRb0FGX0c4YlQxMjIzWkdYUlMwUlNV0gG0AUFVX3lxTFBQUGVOWEtoWmV1MWZkZld1WFBVakpiTlpIcGVGQWdZdlJRd3FOU25JajZRV0hMdlZuMlFDUDlKVjQ3cjlKR3FEU2sxb1NhZXZQeFhHX2F0MlItV0k3ZnRnWDRacEt5c2VjWXEya3JKR3hpenBReEdNV0FUcXQ1bG5UMHNhaGo1RDFMU0pOTWVZcFhZQmY2OTVrUjgzaWg2WElBZ1IzLThCTkR6VDNIQ2FCSS1uUg?oc=5"
+    },
+    {
+     "id": 884,
+     "title": "Cumhurbaşkanı Erdoğan'dan önemli açıklamalar",
+     "text": "",
+     "outlet": "DHA | Demirören Haber Ajansı",
+     "stream": "bp",
+     "published_ank": "21.12.2026 19:23",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNnhVTlhRdk02YjdtXzgyV1E4MHVwR09ON1hYbXd5QVhNa3ktX2RfM3dXaERYMHk3ZzBweExuMW5Takt0Mi1KUG5vRlN1cHROMWRyY0ZLTnNwNXFZbmdDTWlYaHhZd1hDVEVEN2FmWVJLZjA0cUhDUWt6SWVrclhjRDNMN2sza0tmSTUw?oc=5"
     },
     {
      "id": 787,
@@ -2586,81 +3482,26 @@
      "url": "https://www.sabah.com.tr/gundem/2026/12/21/son-dakika-baskan-erdogandan-kabine-toplantisi-sonrasi-onemli-aciklamalar"
     },
     {
-     "id": 848,
-     "title": "Cumhurbaşkanı Erdoğan konuşuyor",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Kabine toplantısının ardından açıklamalarda bulunuyor.",
+     "id": 950,
+     "title": "Cumhurbaşkanı Erdoğan: Yanlışta ısrar edilirse kendimize yeni bir rota çizeriz",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Made in Europe konusuyla ilgili, \"Yanlışta ısrar edilirse kendimize yeni bir rota çizeriz, haklarımızı ve sanayimizin menfaatlerini koruma noktasında en küçük bir tereddüt göstermeyiz\" açıklamasını yaptı.",
      "outlet": "TRT Haber (son dakika)",
      "stream": "rss",
      "published_ank": "21.12.2026 19:20",
-     "seen_ank": "21.12.2026 19:43",
+     "seen_ank": "21.12.2026 20:43",
      "relevant": true,
-     "url": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-konusuyor-967360.html"
+     "url": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-yanlista-israr-edilirse-kendimize-yeni-bir-rota-cizeriz-967360.html"
     },
     {
-     "id": 776,
-     "title": "Cumhurbaşkanı Erdoğan konuşuyor",
+     "id": 888,
+     "title": "Cumhurbaşkanı Erdoğan: Yanlışta ısrar edilirse kendimize yeni bir rota çizeriz",
      "text": "",
      "outlet": "TRT Haber",
      "stream": "bp",
      "published_ank": "21.12.2026 19:20",
-     "seen_ank": "21.12.2026 19:43",
+     "seen_ank": "21.12.2026 20:43",
      "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObVNJZHBLV2d6cXcyN2NtbjhSellpbk1Xa0UwdDhXeUJ0R3MzY3p6aFFJeEJFNGh4Uk9Sc3NWSjAwY0Z6UTgydGJ5SkxxMjlkcXBOeTJOdGllNjVZVUNqei1Ia09VTjNHRWcwSGNKX0tiMnp2SVo2bXdlbHF6Qy1lSndtMmpTVUt1?oc=5"
-    },
-    {
-     "id": 805,
-     "title": "Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in teğmen kızı Elif Nur Halisdemir ve damadını kabul etti",
-     "text": "",
-     "outlet": "Nefes Gazetesi",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:18",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPWUtRN1ppTVNiX0h2QjRnNTFqdHJZVjBLd0JzV04xay0waFhNSTM0UllmWkEwd0M0dEl0OEdpZklIb0EyTHJiVWw2MzlGY2cxSS1uN2lyQkdtZmI4U3dMdDdrRW1EaEdiVGVJb3hqUFNhN2hTcjJ0Q0pOUGN0Z1dXX0t0Nk5MUmtldE9NNFloSVRsUDRqSEE4X1VUaWFpUHAtLUgxT1ZXRHNFRjJHTWxjcUZCeFRzX0FpMFlYX29VeW5kNFJJbUdMMQ?oc=5"
-    },
-    {
-     "id": 813,
-     "title": "Эрдоган заявил о необходимости принятия новой конституции Турции",
-     "text": "",
-     "outlet": "Вестник Кавказа",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:09",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQ1RjZmtucDZ3dUlKNUx6U25TOHJFUWhPT2tzZHdnVVpfLTAyUUVLVVFUaHFwaFg1VFl6NWlzME0wSkVBVzk1SkMwMDRWVmZic3NUNGswcFU5elZJaUxOTXZlZ3VURWNjOVJQbkE5ZHFYbkRjaXVjQURDdjBuS1J1Vnl4TllDSnd0VVdKSS1CVko0Y016X1p1Q2g5cFJLZWPSAUpBVV95cUxPZmNKOVZVSmNqUjVkV2x0Q09lYUZEb2NyY0FQdkhObmFCLWVLZHJpcm9rak95MUV0dDFrbmVkb2hGa2Q3bTFGa2hXQQ?oc=5"
-    },
-    {
-     "id": 785,
-     "title": "Erdoğan'dan Kabine sonrası açıklama: \"Türkiye artık ufku ve gündemi kendi topraklarıyla sınırlı bir ülke değildir\"",
-     "text": "",
-     "outlet": "BirGün Gazetesi",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:08",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQYUxuZUQ2bHhBa0NnNkZaSHBzMTVuaXVydFI0TGdQaTBQUDZuLUNqcXlwRVl1WXc1NE52LVdBMUsycFJGX1QwMmtHVnZTb09UZVB4QThWU3ZLYmFDVDBLd3FoQVJUVTFSV3lpVVp0bDM0NnE4RXg1SWgxRElkMl90NlU3ZHVqSWNOQks4MlE3Q1d0ZThyY2QyVzM0SXpsNWcxNmFEb2NUZUNLY2c5MXBsdkFqOGVySlNJQTYwbGRpZGpLSjFETzk1S3RNeURPbkJabDFmaTM5Yjc5SURUUHBwSw?oc=5"
-    },
-    {
-     "id": 870,
-     "title": "Cumhurbaşkanı Erdoğan'dan AB'ye 'Made in EU' tepkisi: Karşılık vermek zorunda kalacağız",
-     "text": "Cumhurbaşkanı Erdoğan, \"Avrupa'nın Türkiye'yi dışlayan bir yaklaşım içinde olmaları bizim kabul edeceğimiz bir durum değildir. Tasarının mevcut hâliyle yasalaşması hâlinde Türkiye de mukabelede bulunmak zorunda kalacak\" dedi.",
-     "outlet": "Haber7.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 18:59",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://www.haber7.com/guncel/haber/3686854-cumhurbaskani-erdogandan-abye-made-in-eu-tepkisi-karsilik-vermek-zorunda-kalacagiz"
-    },
-    {
-     "id": 784,
-     "title": "Yılın son Kabine Toplantısı sona erdi: Erdoğan açıklama yapacak",
-     "text": "",
-     "outlet": "Haber 7",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:59",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRUJHVkhqNUtsOEU3a19zNXphX0NUNVJMclFiNmRSS2xxWndOUl9zNGZhVnZZRVc1VnY5SnlxMGlwUVJ4eU9MZXVDY2trcExoSGI4blBYd29oZmRWTlNyRG1XUHIya2I0amdDY3hJa1k1UWprR2VGZkVwUW11UjZKZ2tibXY0UTR5UVZhUVR3UTVpSUFzUUNZeUtvcXBwUXQzMmlOalhrWlZRUdIBsgFBVV95cUxNVnppRUV1NXlWN2w1Z0Y1Qy01VXlqYWtXSGFEb3dOUi1WWVNMWURKcjgxOHJpRG1mRTJlLUtmYkNNWEtvUWEwMXd4TVU4S0lUODRNQmc0bmdSTHNzRDVTYWEyX3FTWE5tRW9GcUZ3SkxPOHZwYmZ5eVEwMVlNaEVGTWd3THZtamhxTHZKZ2JkRXdPT09xYVhfc0E1XzM5bUVoYTRsNEV3akJ3aGFzZEJxaTd3?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZzVzejl5SldRaklGOTZQNHpacVQ1QWZ4UXBBVTByS1lkTno5dXktbFN3bHZiLW5wQmIyRElKX1lCVGZ5SEdtU0Y0YThYOXJpXzE1VDJ3Mlp5bHpNclB1bTVJX1ctc0w0NHNHTFkwUlZibm1PMlR0Qmkyd0k1T2p0Q2E2bzdfY29QaUxURnI2OEI5WFBSQXFpeVZRM1NtOXpwT25MZDYwdXJQRXMzcGZfZV8zQVR6Y1JkSDdBVFAzZ250VExWNFE?oc=5"
     },
     {
      "id": 877,
@@ -2672,149 +3513,6 @@
      "seen_ank": "21.12.2026 20:31",
      "relevant": true,
      "url": "https://x.com/iletisim/status/2135041910431682819"
-    },
-    {
-     "id": 799,
-     "title": "Son dakika haberi: Kabine Toplantısı sona erdi! Cumhurbaşkanı Erdoğan açıklama yapacak",
-     "text": "",
-     "outlet": "CNN Türk",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:57",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNS01ieWVyQVZNZ1pDM0hhWjlUaldPUVdubXVJeGI2ZHRKQ0hhbGFxcEl5cGUtTjlDTkRDMGtBY1F4Wkw0NEhuOVhpRGx2WGRwNGpVclZzTkR3LXF5VHJENURxa1NudktYNnlwS29zekcwWnZxNUJpYzdNVi1CdUItVV9DNnNyU3NkMXV2d0VBRW96c0F2N21haHp1aUM3bGFuX0RhWTBvRUR3bHZ2RGk4YUl1bWNDeDRmaFNRczF1MlhIamRJd2Z4amZn?oc=5"
-    },
-    {
-     "id": 793,
-     "title": "Cumhurbaşkanı Erdoğan'dan Kabine sonrası açıklama",
-     "text": "",
-     "outlet": "T24",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:49",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPWXFwbURQOGNsTEtRUVoxa0pHQlU3VHNQX292eS1FNTJTX3haTXRmTkZNdkxJdWQ4b2M0MEN1Q2ZYU0owNkFycEJtOGR2UjhuVUhZNjdxT1JSRmhTanc5WjRxeUh4OTJIb084Z0dvSERBdHhqY0pYRnc0UnlKMzljdXFiOVplakU0MWZMTw?oc=5"
-    },
-    {
-     "id": 682,
-     "title": "SON DAKİKA! Cumhurbaşkanı Erdoğan: \"Türkiye darbe anayasasından kurtulmalı\"",
-     "text": "Son dakika haberine göre; Cumhurbaşkanı Recep Tayyip Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında açıklamalarda bulundu. \"Son iki anayasa darbelerin ürünü\" diyen Erdoğan \"Türkiye darbe anayasasından kurtulmalı\" dedi.",
-     "outlet": "CNN Türk (Türkiye)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 18:42",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": true,
-     "url": "https://www.cnnturk.com/turkiye/son-dakika-cumhurbaskani-erdogandan-aciklamalar-3510099"
-    },
-    {
-     "id": 814,
-     "title": "Эрдоган сказал, какой должна быть новая конституция Турции",
-     "text": "",
-     "outlet": "Бакинский рабочий",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:29",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeGZWc1NaMHJIMVprM3cySGoxZVpPU0ZKTzJxYlN3ZDd2UE0ybkV2c1p0OUU4Z3JWUjVVY2tWbjNfXzViZXFqbWQxNHk3WlpoWnRsakVrbnlKaTNSYkg3bkJ1MDA2MnlpR1lCZ3ZOVmZNYi1fdDl1R0dzdUNlVC1ZUDRhN1B0QWc2Unp0N0FJMHlIOFE?oc=5"
-    },
-    {
-     "id": 801,
-     "title": "Cumhurbaşkanı Erdoğan, 15 Temmuz gecesindeki direnişi hatırlattı: Bekir Bozdağ’ı andı",
-     "text": "",
-     "outlet": "Ajans Urfa",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:21",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxORWthOVY4dl9adGU2ZzM3V2VkTWVQU3NLLWc5QzJJTFozMTVTZXlPMXBwMFJrS1RuMFNXR2tVZDdoYm53dmhCSHZWQ1dVSVVOMkNuQjBzRTNYOU93WU5KdFBYYkl5cGxGcnN6bzNiYnQ0R1BqTEFROVhJVUZYODdJZERSdkRKb3RoRVZPdE9lSHJyZFduOUxuUjFFVHNGams3bmpLZFZqVm9qRm9LeVhJZUdtX3Q5emYtOTN5U2dvNEnSAcYBQVVfeXFMUEdXa1JvRmhtUWpKY3VRaFVqTzlJM1ZjV25QY19nWnNObXRjT0tWOXVVeGVFYkRnV2UyazZ4UkhGSEIwUTFGVkwxMGdIQ3pZb3FMUnVhbWxiQ3BaZjJSZmhMZ010X0dJT1lKaXhtUVM5MVFuYTdPWGJ2MkxXY1dwLUstUjF4R0ZWaEpUcFRTRGRZS0h4dmlNNHhiRnNiVkxHVlhYa3BUZnd1TGRrU2VpLWxOYjlDQkswcnhQQnVoRkxnN1J5WEFR?oc=5"
-    },
-    {
-     "id": 802,
-     "title": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı ve damadıyla görüştü",
-     "text": "",
-     "outlet": "EHA Medya",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:20",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOSmR4NnppVU0yX0VTX2lNbzBUYms4Z2dBckIzVmVzcDhWWEFDQjRRSFpGNnNYaXhsMXBrcmdrdjhzaXJNeUJMTUc4NkVjRGstSTlYWnBRTldsdGU5anVNRUFXUUhQOW9sQUphell6a3lYLTU2UmQ3aG5janNiVXQwQjV6eXRyYUNTSkg0VWxrdmVwS0VYLURFdHo4OGJJYzh4T0FWOXA4c09FTl9SS3JPdWhR?oc=5"
-    },
-    {
-     "id": 821,
-     "title": "Джонатан Поллард призвал израильское руководство нанести превентивный удар по Турции",
-     "text": "",
-     "outlet": "NEWSru.co.il",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:16",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5XWFVOdUlpMUdhYmJ1VWxOUUg2UjV1Y1BXNjFBbktRQ0dUeHRDeW1HNjRwWE1RVTNleFlfa0pWVEdTOWhLdjJQbDhsN2dNMnc1d0lpSDQwVUEzLW9OSVlwaXB3M19BQ1lpb2c?oc=5"
-    },
-    {
-     "id": 683,
-     "title": "KABİNE TOPLANTISI NE ZAMAN, SAAT KAÇTA? 21 Aralık Yılın Son Kabine Kararları: Asgari Ücret, Emekli Maaşı…",
-     "text": "Cumhurbaşkanlığı Kabine Toplantısı için gözler Beştepe’ye çevrildi. Cumhurbaşkanı Erdoğan başkanlığında bugün bir araya gelecek olan Kabine, 2026 yılının son toplantısını gerçekleştirecek. Ekonomiden dış politikaya kadar birçok önemli konunun ele alınacağı toplantıda, milyonlarca çalışan ve emeklinin yakından takip ettiği ücret düzenlemeleri değerlendirilecek. Yeni yıl öncesinde maaş artışlarına ilişkin gelişmelerin görüşülmesi beklenirken, bölgesel ve uluslararası gündemdeki son durum da masaya",
-     "outlet": "CNN Türk (Türkiye)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 18:15",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": false,
-     "url": "https://www.cnnturk.com/turkiye/kabine-toplantisi-ne-zaman-saat-kacta-21-aralik-yilin-son-kabine-kararlari-asgari-ucret-emekli-maasi-3510031"
-    },
-    {
-     "id": 816,
-     "title": "На востоке Турции зафиксировали очередное землетрясение магнитудой 5,4",
-     "text": "",
-     "outlet": "Вестник Кавказа",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:06",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObVNuMkItazNHbTh2bkc2UWdPY01lYzdkcGlJS3hxLXRBb2FnRm9fWndVQUhKMHVpcDA1Y1NyLWRndDNTenpSYzN2VGRLdTJWcWRieGJ4b1JJU2Y4cDBsemEwdUpxX3J5RjZ4SVpYNm1SaWVOelpMQU52cWZTQ1pUNFhZZlhrZzhiSDREUHQzN1AyaV9wNHJWQzUtOW1vRW1WdE0zUldSVmZIamvSAUpBVV95cUxOajA3WnlwQXVUMDlnaUZ1elRNMDlkeFlvWDFKTUQtMk9fenR5ZG9MSm9lUnpadml3Sm45aGhsdWxrYVZOa2gzYVVjZw?oc=5"
-    },
-    {
-     "id": 823,
-     "title": "Управление полиции на водном транспорте",
-     "text": "",
-     "outlet": "Baku.ws",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:05",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB5SGxKWU8xX3hNWWFEOXBqSlJCZV9FdVJQTXlNbTkxclltZlFHaElhX2FFZXpmY3dsOVlVNEdvX0tSaG4tUk1fZEk4S095bW5Lem5XM05WT2Q4cDZuS2RVNTdNdnRmM1pGMVExYWhtbw?oc=5"
-    },
-    {
-     "id": 867,
-     "title": "Kabine toplantısı bitti mi, 21 Aralık Pazartesi kabine toplantısı kararları neler?",
-     "text": "Cumhurbaşkanlığı Kabinesi, 2026 yılının son toplantısı için Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında Cumhurbaşkanlığı Külliyesi'nde bir araya geldi. Asgari ücret ve emekli maaşı zamlarının gündemde olduğu toplantı öncesinde vatandaşlar, \"Kabine toplantısı bitti mi?\" ve \"Kabine toplantısı kararları neler?\" sorularının yanıtını araştırıyor.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 18:02",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://www.haberler.com/haber/kabine-toplantisi-bitti-mi-21-aralik-pazartesi-20547648-haberi/"
-    },
-    {
-     "id": 806,
-     "title": "Cumhurbaşkanı Erdoğan ile Tansu Çiller böyle selamlaştı",
-     "text": "",
-     "outlet": "Ege Saati",
-     "stream": "bp",
-     "published_ank": "21.12.2026 18:02",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbmRwZTItWTBPSGJMSWlWbXp4NVc0U2pnX3ZXWjJuUFlJWHRuZmVXTXJmM0xWR05uOEg5MjU5YkR0el9IcUdmT3pvcktnTFhoNUttTW1RQlRIZDFFdGh3a2VIWFBLS1lRVVF4ZVd0eVpQeTVwWGlYeU1aMnQ3cDYwR2dEaFJGUm1ERFBV?oc=5"
-    },
-    {
-     "id": 820,
-     "title": "Началось заседание кабинета министров, к которому прикованы взгляды и внимание миллионов! На повестке дня два критических вопроса.",
-     "text": "",
-     "outlet": "Haberler",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:56",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1WZjhienpUOEVEbDRfMm9MT2NPR3QxdWo4X0FVVVVXc0ExdXFKLUpKeWtxWVFESWgya2tqUTloUExab2ZpQ0VIX1BVTkxIVkwxWWxGbEwzdw?oc=5"
     },
     {
      "id": 840,
@@ -2839,61 +3537,6 @@
      "url": "https://t.me/russian_turkiye/39866"
     },
     {
-     "id": 781,
-     "title": "Presidential Cabinet convenes under the chairmanship of President Erdoğan 21-12-2026 17:00:00",
-     "text": "",
-     "outlet": "AK PARTİ",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:52",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPQkRaWmQ5ZHlrVUVnSHNyVUdoc2lUNjYtbm5CbUh2T1ZKb0VCR214N21kNmdGMl9WaHdjZTlhdjdIb3lBRDRmckZGYmpEcTBjV2p3YUJtbGo3cXlkOTFrUjIwMFl2RUFxQUduNUNmVlhmZ2JXRE00QkNYcGp0RHBvYUJtYTJHY3didk5hSHBQcFJ2S3hMa0Q0ZE5OSlFkOVdlRHBFX1M1OTI1MlczME9oUEh4V0JiTmJRTjd6Tk9tZi1mMHFxeWFqRA?oc=5"
-    },
-    {
-     "id": 797,
-     "title": "Özdemir Araştırma'nın en can alıcı anket açıklandı. Erdoğan mı Özel mi? Sonucu son oy atan kişi belirledi.",
-     "text": "",
-     "outlet": "Nefes Gazetesi",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:51",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxONU5FbWJ0RTFEUnJHOTZULW5uV1FzQ1Q1ZzBIQ3BiMnBod3BwYzhmQlFNUk1ORTFnRDBpdl81SnNDOEc1MnBVNVpPR3R4WS1pV1dOZW9mcm03NzdlZXBpNV81QTRkVGhpRTg4Uy1BS0FXTTVrVEtWaF9zQ09qbzhCMWs1MWxmeGRRMDQxRF9zczVnd2hxRFhYUGRsb2xMM3R1VnA3YTl6UURmOXA4UmxwcW4wenlyZ2JsSFJTbnZXSHg2WWZoNnkxMF9hY0lrWVU?oc=5"
-    },
-    {
-     "id": 786,
-     "title": "Erdoğan ve Kurtulmuş’tan peş peşe yeni Anayasa açıklaması",
-     "text": "",
-     "outlet": "Yurtsever",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:46",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQQmVuc1kxSTZjc3FvTXhzd1pGUEpSdFh0dThYNDFSbzdaTW9iVWNsVUNUaG1jUTVmclpWOFFJNXRvSzB4SXZ2enFnTWk5cDg0cTFHLVRXTjFvNGgtTnJhMlZOMGtkeEJLcUcxdHZLdEc0NzNUWTlGZjJ4anpnQkZZUERhSnVpZnQ2bXdqX2dWekU0ZlNLWFZvbWpB0gGfAUFVX3lxTE5NNUQwajI1dUF4aHRHVnNBaG9FYW1GUTJ5OVZRSlI4QWc3V2daSVdFZW1fQTBqME9JY2toY2d3eVQxckhEZDhscGlVMzdUQVE3OFNWZzlsMTZseWhYUGVXdnc1QXlOTUMxVkRmSGV2dnJ0a0pQQlExbW90Uk0xS2hucVk3Tk03eUNwUVRkSk1RSktxcVc1dWk0NmVaMFF3aw?oc=5"
-    },
-    {
-     "id": 818,
-     "title": "ANAMA отчиталось о разминировании более 700 га освобожденных территорий за неделю",
-     "text": "",
-     "outlet": "Вестник Кавказа",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:44",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPaUU3SFE5ZWFaNkt6YjdHVDZkNDhiajFIVndxWTk5d1RXM1V6SjdBOEFqRkxOWkpVQk9MWWRndzU0djd2b2o5NGt4bTZPZFhUMXNSU0JaVzQ4UkpfSF9tQ0l1QW1mSEs1Yk1oNUVNaXlSUnVIcDR5MzYtOHZRMDdfZ3JzMHRURU50MVdJaU15Q04ybFF6VnhvdHlUVFVtMTJJTXdXaDlIdzNTZTFZc0l3aWFqdUXSAUpBVV95cUxQbDdFSGRnbFNRYXRGVXlmdGhMNTh4TFhMWExVcWNLUDhVVHdfYWwwaS1RZEFUc2o1Z0tEcFZCVkdtUGgtdUx2bkJKZw?oc=5"
-    },
-    {
-     "id": 868,
-     "title": "Milyonların gözünü kulağını çevirdiği Kabine toplantısı sona erdi! Masada 2 kritik konu var",
-     "text": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanı Recep Tayyip Erdoğan’ın başkanlığında Cumhurbaşkanlığı Külliyesinde toplandı. Kabine'nin 2027 yılında geçerli olacak asgari ücretin belirlenmesine yönelik çalışmalar ile emekli maaşlarına yapılması planlanan artışlar ele alındı.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:40",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": false,
-     "url": "https://www.haberler.com/guncel/kabine-toplandi-masada-milyonlari-ilgilendiren-20547596-haberi/"
-    },
-    {
      "id": 878,
      "title": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın başkanlığında Cumhurbaşkanlığı Külliyesi’nde toplandı. https://t.co/oHZU5rJicq",
      "text": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın başkanlığında Cumhurbaşkanlığı Külliyesi’nde toplandı. https://t.co/oHZU5rJicq",
@@ -2916,39 +3559,6 @@
      "url": "https://x.com/iletisim/status/2135021311365902839"
     },
     {
-     "id": 767,
-     "title": "Cumhurbaşkanı Erdoğan, Ömer Halisdemir’in kızı ve damadını kabul etti",
-     "text": "",
-     "outlet": "Haberton",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:34",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbkliN2pYMm1odFBDeDhCTUFCSkV5V3RXcVU4a3BGNHBlWGU1QWoxTkVMSmhMZ2VNN3lUeDRpdUw3QzlxRUhteXRnb3VCcGFDSmxHc2NyQjNsTzIyelBGSXNnWS1TbjAzam5vTEM4UDRQUUl3UTNpZXlSVFRUSlNLeFdPLTVlWnU0cEdEN1otcEEyYnM?oc=5"
-    },
-    {
-     "id": 803,
-     "title": "Cumhurbaşkanı Erdoğan, Ömer Halisdemir'in kızı ve damadını kabul etti",
-     "text": "",
-     "outlet": "Haber 7",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:33",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORUJoRThFWWVsZ3ZZbkhxRmp2bURKMWxpMWlTREJFZDZXTWF3Q05Qc1g3cHVOQUthVTU1ZE5BMVZzWDJuTGNHOWNIVWo1QWU5YkhlT1d0U2ZtVTM4YVU5SlZQb1FuUlBQby1pUnVreTVTQm5ud0Q5S2dVRGpTZU1MWGU3R3ZiM3c2TzZnUF9aNXV0d0NHVDlNc3ZIc1JDMFFrVzBIbVNYQ2tLcHlNdjBMNkd30gG6AUFVX3lxTE96RTR2NlpzdDBPUmY3TDZSUUM3TFl2dFEzbTdELWUyOC1Pcmd0ZkFodzVQZkpzLWNPeFJRek52VFNBOFgxQ2VmWkZSVlZudUJPNmJxRFhGMzRQcDNBQ1pUM0tGUlJyYzNxZFVVbmFZS21YLWYyaFlPeUZ0YTdCa1FWNTV1Umw0cjlOM01LdVY2dTJpVkV4OHgyZENieFpHSG5KbG5rVExXN0JiemI4dHdSdFhxQ0ZlMk5pdw?oc=5"
-    },
-    {
-     "id": 775,
-     "title": "Cumhurbaşkanı Erdoğan, Ömer Halisdemir'in kızı ve damadını kabul etti",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabul etti.",
-     "outlet": "Haber7.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:33",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": true,
-     "url": "https://www.haber7.com/siyaset/haber/3686843-cumhurbaskani-erdogan-omer-halisdemirin-kizi-ve-damadini-kabul-etti"
-    },
-    {
      "id": 880,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, veda ziyaretinde bulunan eski Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya'yı Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/4…",
      "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, veda ziyaretinde bulunan eski Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya'yı Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/42zQWx5aaf",
@@ -2960,50 +3570,6 @@
      "url": "https://x.com/iletisim/status/2135020698917617933"
     },
     {
-     "id": 765,
-     "title": "Cumhurbaşkanlığı Kabinesi, Cumhurbaşkanımız Erdoğan başkanlığında toplandı 21-12-2026 17:00:00",
-     "text": "",
-     "outlet": "AK PARTİ",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:32",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQNm9lX0NzRDFaY2JJME5WOUU5bUdGU3VoYTBEejBSVVZhUlQ4VjlUYnY1aWFIc1cyU0RobmxwYmV4V0JEczN5MU92bjg3YUlGc1VTVjFMSjJOMjlLTWw5NGRiMDBVbHZvZkF4WG1rR1JzWmVCU2ZLYUtxaWVYWWNVa2djOU1INjlVUnV6MVlLVFFFdWd3YU5kZXU1ZGUwaDE2UklFUllHeWhvZ0kzWW1wWXZ0OENXcVBFTWhyWEhTX1hHZHdWWHZIMUtWZ3RXQWIwRWNORg?oc=5"
-    },
-    {
-     "id": 770,
-     "title": "Президент Эрдоган принял дочь и зятя Омера Халисдемира.",
-     "text": "",
-     "outlet": "Haberler",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:31",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFAtUjlHRzlCSUV2SVVpMktUbVJYU1RpY3h2WTJGY2p4TFV4Ylg4WVhyQlhtOWlNWTZMX2ZuczJwdkxScGhob1lINEJoaWtaLU5ETkR5VVc5SQ?oc=5"
-    },
-    {
-     "id": 774,
-     "title": "Ömer Halisdemir'in kızı ve damadını kabul etti",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, 15 Temmuz darbe girişiminde şehit olan Ömer Halisdemir’in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol’u Cumhurbaşkanlığı Külliyesi’nde kabul etti",
-     "outlet": "Habertürk",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:28",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": false,
-     "url": "https://www.haberturk.com/gundem/cumhurbaskani-erdogan-15-temmuz-sehidi-omer-halisdemir-in-kizi-ve-damadini-kabul-etti-3936719"
-    },
-    {
-     "id": 771,
-     "title": "«Удар уже должен был состояться»: Нетаниягу атаковал Айзенкота",
-     "text": "",
-     "outlet": "Cursorinfo",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:25",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxON1ZqR1pya0pkSE92dnlGMmZDQUVCNWdQcDR4T25wOEw4eDFJaVM0UEFlSjctQmxpY01KQmt6Y2oxd0tkM0VOZmJ6amg2YXFJaGxVaFlEb3RGUWU0bUxfanV5dk12aTE0aWpGUW1uS3UyYURYM1QyRk5hYzJ2elV3aEFFM19VZG9HR3BmSXFmVXlOZ1BOeGlQX0Q3UnBwZjd3dHNzd19pV3HSAagBQVVfeXFMTjdWakdacmtKZEhPdnZ5RjJmQ0FFQjVnUHA0eE9ucDhMOHgxSWlTNFBBZUo3LUJsaWNNSkJremNqMXdLZDNFTmZiempoNmFxSWhsVWhZRG90RlFlNG1MX2p1eXZNdmkxNGlqRlFtbkt1MmFEWDNUMkZOYWMydnpVd2hBRTNfVWRvR0dwZklxZlV5TmdQTnhpUF9EN1JwcGY3d3Rzc3dfaVdx?oc=5"
-    },
-    {
      "id": 761,
      "title": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabul etti.",
      "text": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabul etti.",
@@ -3013,138 +3579,6 @@
      "seen_ank": "21.12.2026 17:31",
      "relevant": true,
      "url": "https://t.me/gundemedairhs/255694"
-    },
-    {
-     "id": 763,
-     "title": "Başkan Erdoğan, Ömer Halis Demir'in kızı ve damadını kabul etti",
-     "text": "Başkan Recep Tayyip Erdoğan, Ömer Halis Demir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabu etti. Devamı için tıklayınız",
-     "outlet": "Sabah (gündem)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:24",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://www.sabah.com.tr/gundem/2026/12/21/baskan-erdogan-omer-halis-demirin-kizi-ve-damadini-kabul-etti"
-    },
-    {
-     "id": 748,
-     "title": "Başkan Erdoğan, Ömer Halis Demir'in kızı ve damadını kabul etti",
-     "text": "",
-     "outlet": "Sabah",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:24",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObHQtZGNRMmhNZzNBM3NTalRBN0wzdUFrYTNDRUluMUI0Z1YtczU1bHh6N2RicjU5a0xlMHdmRkh5bk5ybUEyN19TZGlZM3BqUVcya2FhQUdTcHNDTTJ2S3VQWlFJalVIUDMzU0FxTlVISC0tcWhubDVfVWlZVmxsUEJURmg5dVpwVlNSdk52MnN2T3hUV2ZlOWhoZFh6QmtiQks5cGNwY9IBqgFBVV95cUxNVTZPZlhOV2dHSjVVYl9ubmR5TGZjY2syMXhHa1VENnZEel81Y0lxUTZwLU1BcXVTU2Z1a1VjVlEtanpZUlNYazZ4Nlp6NmZRQXJuWGFfeElPZXhGV05RVnhHblV3OGNNbzhGOXlBRzQ4QUtCdnR5YjlpZ2RHNlhSbXMxQ3lUZEhrcmtPNjVLYVBhRWppZVJNNWVteXU0ZWxLRDYzSWhhNXVjZw?oc=5"
-    },
-    {
-     "id": 736,
-     "title": "Cumhurbaşkanımız Recep Tayyip Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında konuşma yaptı 21-12-2026 15:00:00",
-     "text": "",
-     "outlet": "AK PARTİ",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:22",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxOaERMc2MwMjBnNnY3V1pib0N5UHVtMGNPVG9iVXdKRmFXdFRxSXMtTURkNWItQnY1MVBZWnNJWkowbzNvTXRTYkh3Ni16aVRCRWY2dTZjU3VXWjZTMk9sbEljNmNTZjR3Q2dRTHlGRFpxOXVzdWxBc1lmRVhtc2RTYVROZTc5V3ExX1VkZlplWFpPd19wc25tN3huR0xId3RlUThYR2NSNlN5ZnBUbEhIaW53UlJQLVFUVkFmRWZJNWliRVB6eGNaMDh5N2EwYzdzUndfbjN0cmw1NE1xX3FBMmNfUHlFeUR3NnVWbV9rZ1h5bFMza3hZMmVpakVXTFJrRjA0ZGhPVk03M1pSX3RkOXN4NVFGSjVU?oc=5"
-    },
-    {
-     "id": 737,
-     "title": "Cumhurbaşkanımız Recep Tayyip Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında konuştu 21-12-2026 15:30:00",
-     "text": "",
-     "outlet": "AK PARTİ",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:22",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPVVRUS1gtSDRPU211Y1RpZk1iNVBaOGE1UkdaUWZXT3Y2RUE3V09oUVVvbW92Zk1RWlVna29EV3FURjdjaGdUUmZOYWtmOEtsTTNxS3JSNnZDUFBCTnJ3eWhSeWFTcy1ac3hZeWxJOHBQUWRGQUJCWTN6TThPcU5Lb0pxZWlncDFTU0J6ZVdtRVJnSEVReHU0bnByOWdPaUhjekkxbVc1UFZweEpkTmhtV0E4YVdvT2FBM05ZMXM3Zm5MREFrUjRXLS12OGF5YWV5bXFjZUhUUlljZEg3VWZycG90dkRabXZpRmFoNDcySExQY3BGdTZZNnlWRGVwVXM5bmYxemFCVXZCN09Ia3JpLVBidHZzZlZi?oc=5"
-    },
-    {
-     "id": 764,
-     "title": "Cumhurbaşkanı Erdoğan, Ömer Halisdemir'in kızı ve damadını ağırladı",
-     "text": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u Cumhurbaşkanlığı Külliyesi'nde kabul etti.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:20",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-omer-halisdemirin-kizi-ve-20547506-haberi/"
-    },
-    {
-     "id": 751,
-     "title": "Cumhurbaşkanı Erdoğan, Ömer Halisdemir'in kızı ve damadını ağırladı",
-     "text": "",
-     "outlet": "Son Dakika",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:20",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVGRNb0JXdHhLc0p6dE85Tl9fcHRnVjk3X2VWM3Y3UEFQMVRyRDYwUU9TRWhKdE5CeGUtLUlDSDNONWlEZzR1R1k0YV9PTnBZbnU1YS1FS2tTMzdZY04tNnNWT19IVVVHenR1bkQxTm85b0FtejBiU2E1TTFHOUpXYl9CdHNQZHJDdVNuU0FkUDBiQjNxYlFXblFGQ0fSAZgBQVVfeXFMT1NZZk1Ec3NqRmUxcm56aF9mZ0Q3dkVuMk9IM3hpeEtTZlMzX0lrdDRZaXFjdlp5QnVfVDZ0QnJfcUpIWWJMUVVGcEgtLXplUnZLcDFPY25ZdGJlbHBCd1NHZ0VoUzY1YXdjdVJaVXdYUW5WdG1nbFBwcUdsSUdoanFxNV9pdWczM2NmNndUVDhHSW9iZXJsekY?oc=5"
-    },
-    {
-     "id": 749,
-     "title": "Erdoğan: Yeni anayasa milletin yazdığı bir metin olmalıdır",
-     "text": "",
-     "outlet": "Ege Saati",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:20",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdVBNMk5jb1JXWFFvcnhONFQ5bDFyS0sxajhDR1hvUDhFbFZtTGFPLXBkYTdSQnI0SGFuNzlYT0E4eUpXazBxZnpWdHhpTHVaRzNTN2NhRE5sN1FodUhHTXZxa1BGa3V0NHJ5VUZFek90QklNYzNXYWozWDk3aXRwc00yOXJjenM1b2FGMVVudmM?oc=5"
-    },
-    {
-     "id": 742,
-     "title": "Erdoğan: Yeni anayasa sürecin koşulu değil",
-     "text": "",
-     "outlet": "Kurdistan24",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:20",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQcjMtYWVkME5leW5mY2pQY3pTUWo3WS1tMHJuenFtTXUtWUxaVXFJcWgzYWdKSFluaXFwTEZJQWZ1LU1QaXMxVGozNDdzN3FaZlRmT01JN0lMR0JBaXczb1dGcF80Q0ZoWXY4WGVzSlk5aXdSOGdRV1FtOFNaOW83SDBmanJfeW9tQXZwMnhfQjNiaFdRSWlISGRvdFRfMWdBeWFXSVhCd18?oc=5"
-    },
-    {
-     "id": 740,
-     "title": "Cumhurbaşkanımız Erdoğan, \"Milli Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı\" programında konuştu",
-     "text": "",
-     "outlet": "AK PARTİ",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:17",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPVnJGX0p5NTc3RklPdlp0cTlTekVEbHB2V3pnQ2tqTy1mQnhvN0lrZENyUUpTZlJlTF9sbFBfWTRrVTl5Zm9sZkdXTmRxSDZZcWoxLV94MmJXaUNXQVR1cWpvR1VZOEhPYmZ0SkNxQTE1TW14SEZfN01nR2dzcG5Fbkd0TmlrVEh3cEhqT1hDaHR5MHh2dC0zdFEtbS1VcmlyM1EyVG9VR1F0MVo1Vm9ZQWJpYi1QZldOYjJTcjgyWko5SWZOUlA4YXBNTGtJUC1HT3lNZ1FHX2FfWVBuUXp5SlRoNlRWbDM5R0FFMlE4UWthSm5USFF2Yi1MRnZ1Wll0WDFzYjJn?oc=5"
-    },
-    {
-     "id": 733,
-     "title": "Cumhurbaşkanlığı Kabinesi toplandı",
-     "text": "CUMHURBAŞKANLIĞI Kabinesi, Cumhurbaşkanı Recep Tayyip Erdoğan başkanlığında toplandı.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:16",
-     "seen_ank": "21.12.2026 17:17",
-     "relevant": false,
-     "url": "https://www.haberler.com/politika/cumhurbaskanligi-kabinesi-toplandi-20547491-haberi/"
-    },
-    {
-     "id": 734,
-     "title": "Cumhurbaşkanı Erdoğan: Yeni anayasa milletin yazdığı bir metin olmalıdır",
-     "text": "Programda konuşan TBMM Başkanı Numan Kurtulmuş ise, 150 yılda 5 anayasa yapıldığını belirterek, \"Bunlardan ilki, Sultan Abdülaziz'in tahttan indirilmesine vesile olan darbedir.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 17:16",
-     "seen_ank": "21.12.2026 17:17",
-     "relevant": true,
-     "url": "https://www.haberler.com/politika/cumhurbaskani-erdogan-yeni-anayasa-milletin-20547489-haberi/"
-    },
-    {
-     "id": 753,
-     "title": "Robert Ellis: Tekerlek yerinden çıktı, Erdoğan ekonominin kontrolünü kaybediyor",
-     "text": "",
-     "outlet": "Para Analiz",
-     "stream": "bp",
-     "published_ank": "21.12.2026 17:15",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZmM4OGR1UXdpS0pkZVlwMmV5V25TQ2dUWmlkYVpBdHJuRWVpdFU3bmx6ZDFSQnlTUTJYdDlyTFB5aW9pTUVwd3Jna3RxaWxQT01kTlpSeGRvX21jTHRUd1BoamV3a3VscEphc0tfaThhR1dXSjVZY0JycHpfZHcwSEtfVlRmRTA5SU5KMnUzNEgzRVNEM19PV29zd01KeUYzb3BhaE9lYURlcmRnTXlfYmk5SQ?oc=5"
     },
     {
      "id": 662,
@@ -3257,28 +3691,6 @@
      "url": "https://t.me/trthaberdijital/70254"
     },
     {
-     "id": 341,
-     "title": "İstanbul yeni yıla Gazze için uyanacak! Bilal Erdoğan: 1 Ocak sabahı herkesi Galata Köprüsü'ne bekliyoruz https://www.cnnturk.com/video/turkiye/istanbul-yeni-yila-gazze-icin-uyanac…",
-     "text": "İstanbul yeni yıla Gazze için uyanacak! Bilal Erdoğan: 1 Ocak sabahı herkesi Galata Köprüsü'ne bekliyoruz https://www.cnnturk.com/video/turkiye/istanbul-yeni-yila-gazze-icin-uyanacak-bilal-erdogan-1-ocak-sabahi-herkesi-galata-koprusune-bekliyoruz-3509988?utm_source=whatsapp&utm_medium=post",
-     "outlet": "CNN TÜRK",
-     "stream": "tg",
-     "published_ank": "21.12.2026 12:08",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://t.me/cnnturkcomtr/16877"
-    },
-    {
-     "id": 342,
-     "title": "🇹🇷 🇵🇸 1 Ocak sabahı binlerce kişi Filistin için Galata Köprüsü’nde buluşacak. TÜGVA Yüksek İstişare Kurulu Üyesi Necmeddin Bilal Erdoğan: 📌 \"1 Ocak'ta bütün dünyaya Türkiye'nin bu …",
-     "text": "🇹🇷 🇵🇸 1 Ocak sabahı binlerce kişi Filistin için Galata Köprüsü’nde buluşacak. TÜGVA Yüksek İstişare Kurulu Üyesi Necmeddin Bilal Erdoğan: 📌 \"1 Ocak'ta bütün dünyaya Türkiye'nin bu konudaki liderliğini, insanlık ittifakını genişletmek için gayret ettiğini göstereceğiz.\" 📌 \"(Gazze'deki İsrail soykırımı) Yerinden delillerin dünyayla paylaşılmasına Türkiye medyası öncülük etti. Özellikle Anadolu Ajansımızın ve TRT’mizin çalışmalarını, Filistin ile ilgili duruşlarını söylemeden geçemeyeceğiz.\"",
-     "outlet": "TRT Haber",
-     "stream": "tg",
-     "published_ank": "21.12.2026 11:29",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": false,
-     "url": "https://t.me/trthaberdijital/70251"
-    },
-    {
      "id": 872,
      "title": "“Türkiye, küresel siyasetteki ağırlığını artırıyor”",
      "text": "Cumhurbaşkanı Erdoğan, Cumhurbaşkanlığı Kabinesi Toplantısı’nın ardından yaptığı açıklamada, “Miami'de bir kere daha yakinen gördük ki Türkiye artık hızla farklı bir ligin oyuncusu hâline geliyor. Diplomasi deyince akıllarına sadece taviz ve teslimiyet gelenler hâlen bu gerçeği kabullenmeseler de dirayetli, sabırlı, akıllı bir liderlik ve yönetimle Türkiye, küresel siyasetteki ağırlığını günden güne daha da artırıyor” dedi. Cumhurbaşkanı Recep Tayyip Erdoğan, Cumhurbaşkanlığı Külliyesinde gerçekleştirilen Cumhurbaşkanlığı Kabinesi Toplantısı’nın ardından basın açıklaması yaptı. Toplantıda ele alınan konulara ilişkin açıklamalarda bulunan Cumhurbaşkanı Erdoğan, şunları söyledi: “Miami'de bir kere daha yakinen gördük ki Türkiye artık hızla farklı bir ligin oyuncusu hâline geliyor. Diplomasi deyince akıllarına sadece taviz ve teslimiyet gelenler hâlen bu gerçeği kabullenmeseler de dirayetli, sabırlı, akıllı bir liderlik ve yönetimle Türkiye, küresel siyasetteki ağırlığını günden güne daha da artırıyor. Tabii burada şunu da üzülerek ifade etmek durumundayım. Değerli arkadaşlar, bir ülkenin kendine olan güveni öncelikle dış politikasından anlaşılır. Dış politikanın yegâne amacı millî menfaatlerin korunmasıdır.”",
@@ -3378,17 +3790,6 @@
      "url": "https://www.tccb.gov.tr/haberler/410/168369/cumhurbaskani-erdogan-birlesik-krallik-basbakani-burnham-ile-gorustu"
     },
     {
-     "id": 345,
-     "title": "🇹🇷 🇰🇿 В партии Эрдогана взялись за экранизацию «общей тюркской истории» ▪️ 14 декабря в Минкультуры Казахстана рассказали о переговорах главы ведомства Армана Кырыкбаева с заместит…",
-     "text": "🇹🇷 🇰🇿 В партии Эрдогана взялись за экранизацию «общей тюркской истории» ▪️ 14 декабря в Минкультуры Казахстана рассказали о переговорах главы ведомства Армана Кырыкбаева с заместителем председателя правящей в Турции Партии справедливости и развития Кюршадом Зорлу . ▪️ Стороны обсудили перспективы совместного производства художественных фильмов, посвященных общей истории, культурному наследию тюркских народов и современных отношениях двух стран. Съемки предполагается проводить на территории обеих республик. ▪️ Причем пока в Астане осторожно рассуждают о такой возможности, Зорлу уже отрапортовал о достижении договоренностей по разработке совместных фильмов и сериалов, предложив со временем распространить эту практику и на другие государства. ▪️ По словам функционера, через общие кинопроекты предполагается доносить до будущих поколений не только общую историю, но и сведения о происходящих сегодня событиях . 🐍 Здесь надо сказать о том, насколько глубоко в прошлое готовы заглянуть турецкие и казахские киноделы в поисках общих предков или тем. В ноябре 2021 года на полях первого кинофестиваля тюркского мира « Коркыт Ата » представители « Казахфильма » и турецкой стороны обсуждали создание исторического сериала по мотивам казахстанской картины « Томирис ». Речь идет о жившей в VI веке до нашей эры царице массагетов, которых принято относить к ираноязычным народам. В том же году турецкий продюсер Эмре Конук предложил тогдашнему министру информации Казахстана Аиде Балаевой снять фильм",
-     "outlet": "DTM",
-     "stream": "tg",
-     "published_ank": "15.12.2026 13:54",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://t.me/dntreadonme/2807"
-    },
-    {
      "id": 489,
      "title": "Cumhurbaşkanı Erdoğan, Ford Motor Company Başkanı ve Üst Yöneticisi Farley’i kabul etti",
      "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Amerika Birleşik Devletleri’nin (ABD) ev sahipliğinde düzenlenen G20 Liderler Zirvesi’ne katılmak üzere bulunduğu Miami kentinde, Ford Motor Company Başkanı ve Üst Yöneticisi (CEO) Jim Farley ve beraberindeki heyeti kabul etti. Kabulde, Dışişleri Bakanı Hakan Fidan ile Hazine ve Maliye Bakanı Mehmet Şimşek de hazır bulundu.",
@@ -3475,17 +3876,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://www.tccb.gov.tr/haberler/410/168313/cumhurbaskani-erdogan-bjk-baskani-adali-yi-kabul-etti"
-    },
-    {
-     "id": 343,
-     "title": "🇹🇷 Пока в Анкаре рассуждают о единстве тюркского мира, в американском Hudson Institute решили разобраться, насколько представления турок об этом единстве совпадают с интересами их …",
-     "text": "🇹🇷 Пока в Анкаре рассуждают о единстве тюркского мира, в американском Hudson Institute решили разобраться, насколько представления турок об этом единстве совпадают с интересами их многочисленных «братьев». ▪️ Старший научный сотрудник института Кен Мориясу опубликовал объемный материал об израильском факторе в отношениях стран Организации тюркских государств (ОТГ). Причем подготовлен он для азербайджанского журнала Baku Dialogues . ▪️ Особое внимание американский аналитик уделил октябрьскому саммиту СВМДА (Совещание по взаимодействию и мерам доверия в Азии) в Баку. ▪️ Когда слово взял президент Израиля Ицхак Герцог , глава турецкого МИД Хакан Фидан демонстративно покинул зал. Ни один из представителей центральноазиатских стран не последовал его примеру. Президент Казахстана Касым-Жомарт Токаев провел с Герцогом отдельную встречу. ▪️ К слову, со ссылкой на казахстанский источник Мориясу сообщает, что в середине декабря, «примерно во время саммита G20 » в Майами, Астана намерена « провести церемонию официального оформления своего присоединения к соглашениям Авраама ». По версии аналитика, Казахстан рассчитывает таким образом заручиться поддержкой американских законодателей в вопросе отмены действия поправки Джексона — Вэника в отношении республики. ▪️ Как утверждает Мориясу, на саммите в Майами Астана также планирует объявить об участии Казахстана в проекте « Маршрут Трампа » (TRIPP) и готовности казахстанских компаний строить железные дороги на юге Армении. ▪️ Отдельно автор р",
-     "outlet": "DTM",
-     "stream": "tg",
-     "published_ank": "02.12.2026 19:04",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": false,
-     "url": "https://t.me/dntreadonme/2794"
     },
     {
      "id": 492,
@@ -4056,6 +4446,17 @@
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPd0poSHJrWS1LOGQ4Q2VDeV9DQ1RVZFk4QzVSOXZDUWhSbGhUZGw5SXdTM1FRNE9obmNCNmdwZkZfTGdSMGlmQ2M2OGNkcVFfR2pLWF9VSDY5Y1RMaTR0Uld5U2Y2dmpSS1RlaVh3OVZ3TngzVmdYbk9PeEhlclotNTU1YkN0UkpyRnNXUjNPSnJYZEE5cDEwRWZJMTdFOW5kWjd5Vm9FZGxXcFMwQm0yS3NDVHB3LTUzRE1WYm01Snh2Qll6clVOQWEtdFlwOGRU?oc=5"
     },
     {
+     "id": 929,
+     "title": "Bakan Fidan: Mekke Savunma İttifakı Bölgesel İstikrar İçin Son Derece Önemli",
+     "text": "",
+     "outlet": "Haber Olsun",
+     "stream": "bp",
+     "published_ank": "20.12.2026 16:29",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNOUZPVTBuX21OLUhKVFhZZ0hub05LM2Y0Q0ZJQnY1WWl4ODMtRHk2WUhISTdjNzZlMEludHZrNUJlaXpTZDNnZkFjM1J2NjZ3LUE0Vk9XT0lwVldQd2RTRXFLbUVFeHN1VUtKam53UFVkb091ckdKSDZTRFNXU2tmSG9pV3FESUFBOEtyeWlvVjBrRzVkeUhabUQ1Y2JBb0l2?oc=5"
+    },
+    {
      "id": 754,
      "title": "Hakan Fidan'dan AB'ye jeostratejik kırılma uyarısı",
      "text": "",
@@ -4133,6 +4534,17 @@
      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWDR4cnZRX3hzUXJCUnpVb0pXNXZwTFVKdEZjOEpYZV9fZjVLb2Z5OXVXdnFZQmlzMnI3UHMtd0I3R2VRczZOcHBHbkk3M2pGSEhyd3JVWFBfeXhWWmpMT3lsYjVEd2NWcFp1bmFBMHhXR2dwQzMyRlk3bjFxTU12TGNNUDBZU0FvNFpUdUJUb3Q5WDI0OFlDNzRRaFY?oc=5"
     },
     {
+     "id": 928,
+     "title": "Bakan Fidan: Mekke Savunma İttifakı Orta Doğu'da bir ilk",
+     "text": "",
+     "outlet": "İş'te Mersin",
+     "stream": "bp",
+     "published_ank": "20.12.2026 15:50",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQenpJRmFoc042YVB1MHZpYS00YnNEUGYxdGxNcnFDYWE3cGVjbzR2dFczVHd1SDY5aTZhN1pzR0ZxclRaZUxQY0dWTWQ4eE5qSU53bVlEeXlNTFl0ZnF5M09OcTdDTW5hWFNPUmZaR0h1Q3hhcmFmek1JU3BVTktoeFRXbTFFWXhqUXVONHlGMFlRVWxlNXZKZHg5M3fSAaIBQVVfeXFMT2NTWF9lNkN4bVZLQnN0MDd4dzI0aTdKdTV2YW52aDVjQnRhaEZMV2V1YW9yTnNvRWhJZ3FHaXBtN1c5VGZhQmthWTc3THhiMWFHTWI3cmltVVc5VklvMTNibGdpZWxSSWtLUGdvMTFwUzU2dXlock81TlNSN3ByRFhRdmhOUnZieXRqR2xqc09CVk1RcldwMXowZXdvQjNKUGpB?oc=5"
+    },
+    {
      "id": 194,
      "title": "NewsPaper",
      "text": "",
@@ -4166,6 +4578,17 @@
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxONE1qTzRkSUVwWmxfczBKeklVdWhEa3A5VVVJX1pBVVVLeHBEcHVjQ1lUS2pTMlJHTWdkeWducFdWVFJ1aVRJRWVjUGs3VVdXUzVVRU1qdzUxT3lRbGQ5T0ozM1MtdWFOa0doa1Q0c1pTTi1CWEJUZEt2bTh6UF9zOVVvaTlZdVhTaTJWRDRNQ0k2eDZCdjgyOHdsc3M2Zw?oc=5"
     },
     {
+     "id": 939,
+     "title": "Dışişleri Bakanı Fidan 17. Büyükelçiler Konferansı'nda konuştu: Bölgesel sahiplenme mesajı",
+     "text": "",
+     "outlet": "Yeni Birlik",
+     "stream": "bp",
+     "published_ank": "20.12.2026 15:29",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOY08zQ09GNFJPODVXM0NESmdNQms1anFZWktOODRxTTV4MG45eHgta1JUTzhScWFCSVZXSUxSWG1aSUJFOUp0dVo5TUVtdUprSTktV1dSOXd3enhpUVJOdzQ4SWJsVV9fUDN2ZWZuMHhlSUFDbklhUEdHWW1KQWZyNENNZk5KaUZTUGxtdkZNMV81Q0Y2QVN2d3JmQ0xnamoxTUlnUzBHa1UtcUtlMERYeG9HNF9rMG1Ib3JIUkF0UlllMHB1OHNRZ25hMA?oc=5"
+    },
+    {
      "id": 178,
      "title": "Bakan Fidan: \"Mekke Savunma İttifakı son derece önemli\"",
      "text": "",
@@ -4175,6 +4598,17 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZldRS0w4cktMSjQ5MHVPSUMyYllmWDB3dndYOVVmN2U1MHE3WXBXaEp2Smc0clFnZGZlOHk0WGlMTnR5TV9HWmhNelN2UmJ5UlVUQlFwZEZjWGNfUFJYQXdSaTlONndmUDZRZEl3dVdjdTJocVlRYmpkdlEtUEQ0RlpjRG9RMENvdlE?oc=5"
+    },
+    {
+     "id": 932,
+     "title": "Hakan Fidan’dan Mekke Savunma İttifakı açıklaması",
+     "text": "",
+     "outlet": "Elips Haber",
+     "stream": "bp",
+     "published_ank": "20.12.2026 15:25",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPLU5wRF9WM0tWamdsZ1h1S1JnWGNSY09GaUUwVDFUY25nYTJ6ZnFmTEZmR1dOeXktaGMxOHFnWnMxRDJlUUhzZERWUkxDTXhhUVN0RkRMd0ktM0E3enJPSERRVGxmUUx0dTZTbWJrTllYYUd6ZE03YTJoc2RDQkg3Zw?oc=5"
     },
     {
      "id": 198,
@@ -4287,6 +4721,17 @@
      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOWE1DV21LOUE0RDFMemxKaEpMTjRMTGsxS3lTNWNvNlhtZHRFZktfX1BjV2ZFb1QxUGxib1JHZWFjQVY1SUxIZnU4NWFocFRLQmRHdmhmVkhxdW0tSDFaT05pZjJ2MjZGYl9Zdk9HajFtVXVpR3JRSEhpRnM4b2hoV3o0TDR5RGpEMldsXzZ3dERGOGZlWjJxSW5PX2tPd9IBowFBVV95cUxOcDJ4MzdtVE54YXRHQkxnb25ZQXIwQmJDWlNuQjBTU3dVRVBTUUxXQkJrNHQyQXBwa2dieUdlaXFXaVJjb3BYX0NDbl9RVWdWVlZ6RkVrRTM4ejJTcDBab0FpaGRJWEoyUUFRUFA4ekNwVVRpTGtfNEY4bTVicUR5Q0piaWZKdFBESkVHSXNyQ0Rua04tMUFvTHg3SFJpajNZdDY0?oc=5"
     },
     {
+     "id": 931,
+     "title": "Bakan Fidan’dan Mekke İttifakı ve R4 açıklaması: Hedef kolektif güvenlik",
+     "text": "",
+     "outlet": "Referans Türk",
+     "stream": "bp",
+     "published_ank": "20.12.2026 14:24",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQeXNQM1p2X0tXbno3UUh0LVY2YzMxREhlZVMwenhwc2JoTVFYY0UwZ1dGcm15S2J5dFJYUjRJUGNFNFE3ZWl0TDB0NmJ5a3FVR0ZfaW5SbS1KTUQ5MHJIdmZFOUJwUzNFcUk2Nl9zTEp6V0tBV2NLaElnd3JNRWN6bktFZmc0QkpLT1Z1dXk2c3VhMTBZSzlwdU1QQ1JMWl8wRktyRnVGbktpRFhRYkxtNDdjYUxQS2FI0gG-AUFVX3lxTE4yMnBSbG03djhQRGhRalkxQ3ZFdWlOSDZIVmxBMHppMWRBZk5EdHlLU1NSTTc5Tm1LODhWZ2h6Sm5tSHZ1MjJ3MXlobTdrLUdjcHhiamk3U2FXWXZlZV85ckZiRnpiMHNZdUlCbGYtejVwMGJBWno4V0loOF95TlRpak4tUG84OE9YQVl4Z0xsdTE3ZHV3amN3SjZFU0tRcjB4cm1XcFRSd0xncWNqMjV1ejBOZ0RCYW1QeGUyUkE?oc=5"
+    },
+    {
      "id": 837,
      "title": "Bakan Fidan'dan Gazze ve Batı Şeria için çağrı",
      "text": "",
@@ -4296,6 +4741,28 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNUWRCeGt3anFLaFJtZ0Q5b05LczBIWF9CcWVjVjdZMHc2R1RsU0RrNEtYUEgySGF0V0NJYkJSREJpQVNfdXpFZ2hxem1XWEVNcEZIUmUyLVJDMFB5NTE0ZDVPWE5lSndmOU9LQTF3S1BFX0Y5YlJjS1lkQllMLW5KQlNSVk5WRlRqNkFrcWdCVWo?oc=5"
+    },
+    {
+     "id": 936,
+     "title": "Bakan Fidan: Yakın çevremizden küresel ölçüye yayılan bir alanda ortak refah alanları oluşturmak temel…",
+     "text": "",
+     "outlet": "Halk Seçiyor",
+     "stream": "bp",
+     "published_ank": "20.12.2026 14:10",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcmN5WkFLMzJ6b1p2MlRfLWgxUXBrTEU2OXVqVGM0SURIV0VrcjhmaTZYZGxEeEtIWGFaVXRzZVdYSzZGNXd1Z29IN0I3a0xEZExlanZCNnZ4bzFPVklCSm9iV3ViZWF3RV94NkoycHA0cl9Xc1RhNHJzNlVZa2h5aXFuMTRPemg5NG0tanowOWpNRHQ2ZWdXbW9UUUF6ZExZcVIyUDZISkc2dU54THNXTERwRTNLMEpGZFRGVEY2Q3F4THkyTm9JdU1uVUthRlN6YlZPcA?oc=5"
+    },
+    {
+     "id": 934,
+     "title": "Bakan Fidan'dan dünyaya Gazze ve Batı Şeria mesajı: 'Akan kan durmalı'",
+     "text": "",
+     "outlet": "Türkgün",
+     "stream": "bp",
+     "published_ank": "20.12.2026 13:59",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTGFKcDVwWTh6NnY2TmJfbGxFUnpIdXdjbjhmWmNfblFiTUJPbDNMZ042Y1dnS0lLOGZOaUlYY1doV195LWNMS2VkRlBCRGVleUM1MXZncTBHNTQzb0NQbHpUMFN5RFZNSFNTVzdfV3Ytc2dZNENTdGhfamVzUU5Yb0VWaUFxNXplN1Q5SzJRTkQxUUZzTzlOTXB5MFg5Ti10QmpaYWxBR3k?oc=5"
     },
     {
      "id": 649,
@@ -4309,6 +4776,17 @@
      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxObXhtV0pLUmY3Y0xUbE9JQW9FTm9GbldVZTREcVc2WUtfUzhsMVFpdmJFd191UHRxa2pMMGhoREJJd2I2U0c2TzJvTEhRZHlIekpHVVNGYkpFLTdRV3gyNS1lZ1M1UnVCMHBIX1JsREktbGk1NnhXRDRkMndkcHZLOVhUMDFCREV1ZE9rQTNHbTFoOXlUQUFRaWV3RTc3eWJpdUNYOEhiZmFWRDFmeFdpYQ?oc=5"
     },
     {
+     "id": 937,
+     "title": "Bakan Fidan'dan küresel düzen mesajı: Artık dünyada düzen kuran hegemon güç yok",
+     "text": "",
+     "outlet": "Haberet",
+     "stream": "bp",
+     "published_ank": "20.12.2026 13:43",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQXB5T2FtZXU2N3BHN19YcjVOV25WMW5nUFo0dFVFdnJ1TE5sNkJTalhNdVE1dWZZN1VISW9JU0R0THkteTlpSGQtaFZVS2hYclVINVlQcEpRZTU4N0dJWnV1TmVBb05BYk9MN2FMcE5pVmNrX1hWbEJLV1kydE5DQ2NkUC1zVmJkQXhCVDd5MGdJeUhSWHZlMFU1Vnd5cUlQQVVNVXhzdWE3SFZ3VmNuLUJ6WDdEUQ?oc=5"
+    },
+    {
      "id": 193,
      "title": "Bakan Fidan'dan \"yeni düzen\" vurgusu! \"Mekke Paktı Orta Doğu'da bir ilk\"",
      "text": "",
@@ -4318,6 +4796,17 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWTlHRVZ5WWtwa2t2MFpiV1lPNWpic244aFZ1SkUybGtMdzFPdGpyV0xGMlFtVExsM2RRZjZpYnVwa3ZteW5SdVo5RkJBRXBtRXhRX0JoU2pCUnZvczRFclh2SnZYWFd4U1VNSHhoZnJrTzkyNkF3RFVWb3FQMXJncV9mOUxJbE5vS2ZpYXJ1R0lzUWktaVZPeg?oc=5"
+    },
+    {
+     "id": 938,
+     "title": "Bakan Fidan'dan dünayaya çağrı: Kalıcı barışın yolu Filistin Devleti'nden geçiyor",
+     "text": "",
+     "outlet": "TRHaber",
+     "stream": "bp",
+     "published_ank": "20.12.2026 13:35",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPNzA2ZnlpaUtwU0RhTlNWaFBMaGxudWVHckV6aGpCU0tZZ01uX1Q1M1RYMFNDbWczMWV4RkpjSzJxeFNsTzNrbEd6ejN3WXBJcWpab2tCMFBSdjlySERZMlNIN3cxZ1dXMFlYLVhqcklyeGpzWlpyMHN2alI5OHpPVGl5ZGF5bjlpeW5LTEFyYXhEZzJNNm5FU3JZeVFDbmE5M0Q4ZkU4c2I5WTJ1Sk5fd3Z2VW16R1ptdmQtTW9mZ2k1SUNS?oc=5"
     },
     {
      "id": 728,
@@ -4406,6 +4895,17 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPV2ljbFlKakJQWWQ5cWVOUmxoc0ZETUU5RzE1Yll1cFEzMXMzTG42bE05a1hNeHo3RDZSUUJvYUdSenc0YWlVTkwyOUNvc2ZnemRUeUE2N2xyU0V3VjhWTjNXQXplRlp1OWpIOUpwRGFxTlNOQUFkNi11blptX3FjVFU2TDVzRnRTSmhyaDR4djFTNDVqQUE5VjBIaVIxdnJuM2dheEhlR0xsTlJFT2lN?oc=5"
+    },
+    {
+     "id": 933,
+     "title": "Hakan Fidan'dan Büyükelçiler Konferansı'nda kritik mesajlar: Çok büyük bir atılım yapacağız",
+     "text": "",
+     "outlet": "Türkinform",
+     "stream": "bp",
+     "published_ank": "20.12.2026 12:40",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNHg4QVlyaFE1dFlxZ3NJV0pDUU1uVGpZVFhjX2lYYjNQM3BETjlaS2NyWWk5U2h6WjNoc0QtcDhSQTY4QjgzVGpDQXNnSXJGNlNJRDlQZ0l5V0REOGc0NWpmaExuenpKUDV3MnJobUhnNDFZR3ZWUk0wZEh2YnBiak5mR0N0YnBiWkFvaFlka0lsM1NmMnNwYWppcktLRHUzdWJCbjJZZlFGMWJ6NnB4VjFMLUk?oc=5"
     },
     {
      "id": 211,
@@ -4518,94 +5018,6 @@
      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQXRIS1Q5ZTllTmIwMGFrRmNJZ1hOeUdHclNna1h1ckhpZndXNEl2Q0ZGakt5ekFkNTB4aVVfXzlJak9GY21ldUo5ZmdFTS1haWtPeEljMUdDZEM0SmswTFI1WkRNVDk5ZDV0V2VkSmFIRWdERVNoTkdoWmtEcmJkTWJpQ0Q?oc=5"
     },
     {
-     "id": 772,
-     "title": "Bakan Fidan'dan tüm dünyaya çağrı: \"Kalıcı barışın yolu Filistin Devleti'nden geçiyor\"",
-     "text": "",
-     "outlet": "TGRT Haber",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:11",
-     "seen_ank": "21.12.2026 17:39",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPZ0JrcXNCSnlJSTVWRkVWbFNockxXOWY5VWFMX2hKN3hRX3UwbzVZNFFhcDNSRlhfdEk4dEJGVmM2UGhtRGRZbldUS195Q2lUclZLaERlLXNhMFlCT3lHTWI4WXZzeV90MFJxMi0zanZJZjBXZXBSdzFoTDMtQXRWbUNETDA?oc=5"
-    },
-    {
-     "id": 655,
-     "title": "\"Çatışmayı değil iş birliğini merkeze alıyoruz\" Dışişleri Bakanı Fidan: Dış politikamızın 4 sacayağı bulunuyor",
-     "text": "",
-     "outlet": "Yirmidort.tv",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:11",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVnZNdUxKSXA2QnloOHlnSlpIcTdmdW9vTFFDWWx3Y2RlTllXQlJ4TVJZNS1iV3U1a3cxUC1lZVhuOFpGNUxNUGdHdEdOR1hVU1RiVlV4NW5ZVHdYLXZlNklqSkJoTHhuUTV6RktMUGRPcmVPU2J2UldyNkJtdnl1M1ZCN0tWb1ZBV1AydG9iOEJRMC1RMEFmZDRzcU0wa25pdFRHbXVsaGdHbEppY2g3dlR1NGxtV0VJV25yNEFrQm5wY0NLOWNFdg?oc=5"
-    },
-    {
-     "id": 653,
-     "title": "Dışişleri Bakanı Fidan: Dünya genelinde çatışmaların arttığı bir dönemdeyiz",
-     "text": "",
-     "outlet": "Yirmidort.tv",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:11",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPeFFwblFzTU93ekhWZExkZi1SMlYzYWJSNVFUOXoyZ0dxRjNzYmdiaUFseGNpOUxWSEdnNVlheWhEazNyaVhQcGRUazYyeG5PdUF1UnZxMHpqcnRVTjBOcEFXZ3BRTzJ0QjAyNjVIVGlTY1ZwZWlRYWtkM0w1TFVxM29qYnBBZVBkbGt3ZzFOd0plRkJjM3BuTTRERDhVS3dHZmVoWndHM0xidlFRRXRHMWM4VQ?oc=5"
-    },
-    {
-     "id": 756,
-     "title": "#CANLI - Dışişleri Bakanı Hakan Fidan açıklama yapıyor – Canlı Yayın",
-     "text": "",
-     "outlet": "Ajans04",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:10",
-     "seen_ank": "21.12.2026 17:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQUVRvYVgxOWlFSFlZNjM2UWt6Zy1LdHlWN09rZVd6RFU0QVM2LUFOQ0lfTVFNX0dZSHE0QXVJMEo0QU5IVEd0RmI1NVF1bE1xVTZVYjNoSGlZaF9EZWRFdXpKcHhDZmxKVlNEbGJBTHhYaVVzb1Vfb0N4eWhEa0FpamNVUXJLbHpad3pFdFNWaVM?oc=5"
-    },
-    {
-     "id": 199,
-     "title": "Bakan Fidan'dan Mekke İttifakı hakkında açıklama: Bölgede bir ilk!",
-     "text": "",
-     "outlet": "Haber 7",
-     "stream": "bp",
-     "published_ank": "20.12.2026 12:09",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPXzJENEVEMEk2bzhfQWo3cE9VamtfQ203bGdGSGVDVTV4ZWtJZjVsUkFYNk5WZm1iT2tHclh5aUFmcGpXSjg0Zi1nWDRqQkpuSVdTVE5ZVmlqRXVRRERENzk4S3ZpUzJjcllGWk1TLThOTUZuR3RjSDZlc2dFUkV6YnBxeGJ3UVRFYVJjejBCOXhOUWlOSWd6a3YyTTh1dm9rbnZHUzgySk8xZnVvLVRudDhtTdIBswFBVV95cUxPXzJENEVEMEk2bzhfQWo3cE9VamtfQ203bGdGSGVDVTV4ZWtJZjVsUkFYNk5WZm1iT2tHclh5aUFmcGpXSjg0Zi1nWDRqQkpuSVdTVE5ZVmlqRXVRRERENzk4S3ZpUzJjcllGWk1TLThOTUZuR3RjSDZlc2dFUkV6YnBxeGJ3UVRFYVJjejBCOXhOUWlOSWd6a3YyTTh1dm9rbnZHUzgySk8xZnVvLVRudDhtTQ?oc=5"
-    },
-    {
-     "id": 234,
-     "title": "Hakan Fidan’dan Avrupa’ya Türkiye uyarısı: Made in Europe gerilimi",
-     "text": "",
-     "outlet": "anaakim.com",
-     "stream": "bp",
-     "published_ank": "20.12.2026 11:13",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPSTZQblIyempzXzBpTWNBYy01Z2N4VE1fN0RINGRFbU1rWjVhbzRWWjNjQW1NLTFDMW1zYXhoejh5azBqT2NnWW5iMUtVVjZSRDJtbTFJVElac0pCMTl3WkNaZ0tfLXotYnEwbDE1UmpZRnB5bzZIb3lLcTAzWVlkRFg0OGgzdHNTLW1kbFFNbGtHcXRzS2VHSWI3Z9IBoAFBVV95cUxPZzF2TnJoNGhuSkFpSDJwY3N4cjdHVlc4TnRQM2lBX3F5WVEzbndFQUZiMVBYekJ5RkpUd0E0VVkwRDN4TzVhZHRMaDR0TXlSV3NoX0tDWmtHbG5fa1haUVRhdzJzVjAyZTdRN3lUZzJBRmV1MDRhMmNTdWpBUW9mdU5jVTBQWEszM29DUTExc1lRdERPWVdsdnVmajA1NXA1?oc=5"
-    },
-    {
-     "id": 225,
-     "title": "\"Made in Europe\" duvarına Ankara freni! AB’ye rest: Bizi dışlarsanız kırılma olur",
-     "text": "",
-     "outlet": "SuperHaber",
-     "stream": "bp",
-     "published_ank": "20.12.2026 11:07",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": false,
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOaDdqeGxacEwtaTBsTG1jYTE5WHNNYmZ6YVR1WDZPbkh2cG9TcHlGTHFFOGFzRXdDR1Q4Z2FlRklYcThwLXN3SHo5QUFBbERJelJrMTZkc0ZLLW8yeUdRX2p0aGVxOHA2anhJUHBtUkxNREp1MEcxTXpqaFgxR0s4cDVXYTF1WkV3cHNqU3Y2VmRhUnpxSzF5NmtqVDhGcjJoeUV0S1Z1R2ktd1U?oc=5"
-    },
-    {
-     "id": 836,
-     "title": "Dışişleri Bakanı Hakan Fidan 17. Büyükelçiler Konferansı'nda katılımcılara hitap etti",
-     "text": "",
-     "outlet": "Enerji FM 100.5",
-     "stream": "bp",
-     "published_ank": "20.12.2026 10:15",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZkQ1eUVaeDdmXzFCaGRzX1NpVDVDeWNhRXFuOEZPUDA4aXZ5ck5UUjVqWlV4T2htSDhtMmdvMEM2RHBVcm5XdWg0bFBkWDQxc0lOZUdtX1R3YnRaS3RqQ3NlTTNxZjdLbUxYSG9XNFdOLWNZNmMxYWlhSkJ3ZFpZSDF6T3gteXBnV1R2MzVDMFJpM0RqU05mbThSWkJxRWJTUkF6bVJoamNLZ1d1anJyT0VvNTJYd1FsbWdj?oc=5"
-    },
-    {
      "id": 375,
      "title": "Ukraine war, Iran talks, Gaza discussed at R4 and E4 meetings: Fidan",
      "text": "Türkiye’s Foreign Minister Hakan Fidan said the Ukraine war, negotiations with Iran, and developments in Gaza were discussed during meetings of the Regional Four (R4) and European Four (E4) foreign ministers in Berlin.",
@@ -4615,17 +5027,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": false,
      "url": "https://www.hurriyetdailynews.com/ukraine-war-iran-talks-gaza-discussed-at-r4-and-e4-meetings-fidan-230772"
-    },
-    {
-     "id": 834,
-     "title": "Dışişleri Bakanı Hakan Fidan, 17. Büyükelçiler Konferansına katıldı",
-     "text": "",
-     "outlet": "Enerji FM 100.5",
-     "stream": "bp",
-     "published_ank": "20.12.2026 10:06",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNenR3Wll2NVpyeGVBeUhSeWNlekVqM2NObS1Qc0tJQUNndmFvLVlUOXVOblRnTkZrYlVzUDVVcE94WDZNZHJoSUotX0JuZFVyYjVseGNYWGUtZVY5LTdad0szRlBCUm52djdReVVxcEtSU0J1MmJNdG5KYXdaSlZZc0YzRmRMWXZ1T3ZQWkFieUJMdXJxVlJVM0xNUndzT0U0YktB?oc=5"
     },
     {
      "id": 480,
@@ -5394,6 +5795,17 @@
      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb0pjaWIxaWNkTFV2ZThxNUJvMHg4NGhrUXVsN1pCaEM5ZVJhRFpXb0ZDRjA1RG9DcWlwbE1kazRaYU1UbGlXbFVJcjZmUlR0WTgzZkRoeUdySHpqTVl5Wm5Hc1BvMHhFdU16b0pnRjdycE9uZ01lQU5CNGZaQk9NaXpCT3JjTXNjcGlsRjh3MTFoRXlOUkNkYmFsLU9oRDh5T0x4T1NhcFdHaTdOX1RVaHd4WQ?oc=5"
     },
     {
+     "id": 940,
+     "title": "Milli Savunma Bakanı Güler, Erzincan'da ziyaretlerde bulundu",
+     "text": "",
+     "outlet": "Habername.com",
+     "stream": "bp",
+     "published_ank": "19.12.2026 21:04",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPVmNFcjR2ZEFKalNjS3BTT1diajA0QzhneU9URUlrNXdyeTlybzRKRXd4Y0RnTVdfUlJpRjJCLVI2SHFVZ3lndWpCcDQ2b1lKX1gwWlRQYmpDWG0wbEtTc09DYXZBTmotVm40SU12NEpaM08xNVlJd2xQaE9RYWxNWU1rVGJKUVhMLTBqQXE4azhSTGwtbTA3dTY0Rkh2X2w3b0Qw0gGzAUFVX3lxTE95VmtJb1BMYmNwS25scFByWVp1NUZEekxxS3pSREVoRWxKbm45VVZ4OHpaZW03MjNvQ2tFRk90QzlfZWs5Tk1NS2pnQnpTZExBS0tObFlnaW94MHRXQUp4c3UwSjA1c1ZSc0xwVE85VHd1YWRvY2FNMHJIVWhLRGFWRFI4NEVYbTFKLWV3V0dJX2hvLWFMMXJqX3k5bE1MWkZ3YVAycm1LNFk4QnQ2cFhjNG8w?oc=5"
+    },
+    {
      "id": 436,
      "title": "S-400 devri sona eriyor, SİPER seri üretime hazırlanıyor",
      "text": "Milli Savunma Bakanı Yaşar Güler, S-400 sisteminin elden çıkarılacağını ve SİPER'in üretimine bağlı bir takvim olduğunu açıkladı. Aynı zamanda ROKETSAN'ın TAYFUN ve SİPER-2 çalışmaları ile TUSAŞ'ın Kahramanmaraş tesisi gibi yatırımlar sektörün genişlemesini işaret ediyor.",
@@ -5414,6 +5826,17 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBSem9SVlpkMy1LX0JQekExaVprZl9aenUyc1BpdG1LaUpmMllvSWNSUDVaaTB3Q2h4am54XzVweUhuZHItbDVTSWtxeWlDY2pDYlhUR1hhbDdraFZWakMwbGhSTlA0RWZqeTkzWQ?oc=5"
+    },
+    {
+     "id": 941,
+     "title": "Milli Savunma Bakanı Güler Erzincan’da",
+     "text": "",
+     "outlet": "Akdenizmanset",
+     "stream": "bp",
+     "published_ank": "19.12.2026 20:47",
+     "seen_ank": "21.12.2026 20:43",
+     "relevant": true,
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1xblhaaXVtU05GVE5hVG1IN3c3ck1wbVhNcnpvaEFmem5wOHNNcnZuVE9mWlQ2blVnNzNWdFNZQmVfamNqZXNIOTVmS2U3RE5BeUtOdGE1ZEh6QjZ0U1VLZU8tS0NZR21INnZfUnE5TUVVdUxQbk8yMjNB?oc=5"
     },
     {
      "id": 323,
