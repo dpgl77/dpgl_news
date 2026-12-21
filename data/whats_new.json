@@ -1,9 +1,51 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-21T20:58:36+03:00",
+ "generated": "2026-12-21T21:11:18+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/SSBulten/2026-12-20 Еженедельный бюллетень SSBülten 14.12.2026-19.12.2026.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "bulletins",
+    "title": "SSBülten: 14–19 декабря 2026 г."
+   },
+   {
+    "url": "news_letter/MKE/MKE_newsletter_5_ru.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "bulletins",
+    "title": "MKE Newsletter №5"
+   },
+   {
+    "url": "news_letter/DefenceTurk/2026-12-21 Defence Turk - Главное за неделю.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "bulletins",
+    "title": "Defence Turk: главное за неделю"
+   },
+   {
+    "url": "news_letter/Articles/TOLUN-F_SADAK-4T_chetvernoy_zalp_ru.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "reviews",
+    "title": "ASELSAN TOLUN F: четвёрной залповый пуск с подвески SADAK 4T"
+   },
+   {
+    "url": "news_letter/Articles/DELTAV_F1_gibridnaya_raketa_ru.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "reviews",
+    "title": "DELTAV F1: гибридная ракета тактического баллистического класса"
+   },
+   {
+    "url": "news_letter/Articles/ASELSAN_Dergi_124_Cipten_Takim_Uyduya_ru.html",
+    "status": "new",
+    "date": "2026-12-21T21:11:18+03:00",
+    "section": "reviews",
+    "title": "ASELSAN Dergi №124 «Çipten Takım Uyduya»: GÖKBAĞI и космические технологии"
+   },
    {
     "url": "news_letter/Articles/VPK_Turcii_novosti_2026-12-21.html",
     "status": "new",
@@ -241,48 +283,6 @@
     "date": "2026-12-20T09:23:59+03:00",
     "section": "vpk",
     "title": "STM — военно-морской инжиниринг и тактические БПЛА"
-   },
-   {
-    "url": "news_letter/VTS/SOUTH_AFRICA.html",
-    "status": "new",
-    "date": "2026-12-20T09:18:50+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: ЮАР"
-   },
-   {
-    "url": "news_letter/VVT/MAM-15.html",
-    "status": "updated",
-    "date": "2026-12-20T09:14:52+03:00",
-    "section": "vvt",
-    "title": "MAM-15"
-   },
-   {
-    "url": "news_letter/COMPANIES/SKYDAGGER.html",
-    "status": "new",
-    "date": "2026-12-20T09:11:25+03:00",
-    "section": "vpk",
-    "title": "SKYDAGGER — FPV-дроны-камикадзе и перехватчики"
-   },
-   {
-    "url": "news_letter/VTS/ESTONIA.html",
-    "status": "new",
-    "date": "2026-12-20T09:07:17+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Эстония"
-   },
-   {
-    "url": "news_letter/VVT/MALAMAN.html",
-    "status": "updated",
-    "date": "2026-12-20T09:02:56+03:00",
-    "section": "vvt",
-    "title": "MALAMAN"
-   },
-   {
-    "url": "news_letter/VVT/KORKUT.html",
-    "status": "updated",
-    "date": "2026-12-20T08:55:19+03:00",
-    "section": "vvt",
-    "title": "KORKUT"
    }
   ],
   "az": [
