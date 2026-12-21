@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-21T23:54:50+03:00",
+ "generated": "2026-12-21T23:56:15+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-21T23:56:15+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
    {
     "url": "news_letter/VVT/KAAN.html",
     "status": "updated",
@@ -129,13 +136,6 @@
     "date": "2026-12-21T20:42:15+03:00",
     "section": "vpk",
     "title": "УОП — Управление оборонной промышленности Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-21T20:42:15+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/COMPANIES/HAVELSAN.html",
