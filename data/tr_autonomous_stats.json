@@ -1,26 +1,26 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-21T10:07:09Z",
- "generated_ank": "21.12.2026 13:07",
+ "generated_at": "2026-12-21T10:14:11Z",
+ "generated_ank": "21.12.2026 13:14",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 2,
+ "runs_total": 3,
  "last_run": {
-  "id": 2,
-  "started_ank": "21.12.2026 13:05",
-  "finished_ank": "21.12.2026 13:07",
+  "id": 3,
+  "started_ank": "21.12.2026 13:12",
+  "finished_ank": "21.12.2026 13:14",
   "runner": "box",
-  "bp_ok": 6,
-  "bp_fail": 0,
+  "bp_ok": 5,
+  "bp_fail": 1,
   "tg_ok": 30,
   "tg_fail": 0,
   "rss_ok": 34,
   "rss_fail": 0,
   "sites_ok": 1,
   "sites_fail": 0,
-  "new_items": 13
+  "new_items": 5
  },
  "runs": [
   {
@@ -36,15 +36,22 @@
    "new_items": 13,
    "ok": 71,
    "fail": 0
+  },
+  {
+   "id": 3,
+   "started_ank": "21.12.2026 13:12",
+   "new_items": 5,
+   "ok": 70,
+   "fail": 1
   }
  ],
  "by_stream": {
   "bp": {
-   "items": 348,
-   "relevant": 275
+   "items": 352,
+   "relevant": 276
   },
   "telegram": {
-   "items": 9,
+   "items": 10,
    "relevant": 6
   },
   "rss": {
@@ -79,11 +86,11 @@
   },
   "erdogan": {
    "bp": {
-    "items": 160,
+    "items": 162,
     "relevant": 97
    },
    "telegram": {
-    "items": 4,
+    "items": 5,
     "relevant": 2
    },
    "rss": {
@@ -99,7 +106,7 @@
   },
   "fidan": {
    "bp": {
-    "items": 103,
+    "items": 104,
     "relevant": 98
    },
    "telegram": {
@@ -139,8 +146,8 @@
   },
   "kalin": {
    "bp": {
-    "items": 3,
-    "relevant": 3
+    "items": 4,
+    "relevant": 4
    },
    "telegram": {
     "items": 0,
@@ -158,7 +165,7 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 490,
+ "telegram_posts_seen": 495,
  "sources_last_run": [
   {
    "stream": "bp",
@@ -174,8 +181,8 @@
    "stream": "bp",
    "source_id": "gn_erdogan_ru",
    "status": 200,
-   "items_n": 53,
-   "new_n": 1,
+   "items_n": 52,
+   "new_n": 0,
    "matched_n": 13,
    "error": null,
    "name": "Эрдоган — Google News (ru)"
@@ -185,7 +192,7 @@
    "source_id": "gn_erdogan_tr",
    "status": 200,
    "items_n": 100,
-   "new_n": 4,
+   "new_n": 2,
    "matched_n": 82,
    "error": null,
    "name": "Эрдоган — Google News (tr)"
@@ -195,28 +202,28 @@
    "source_id": "gn_fidan_tr",
    "status": 200,
    "items_n": 100,
-   "new_n": 3,
-   "matched_n": 95,
+   "new_n": 1,
+   "matched_n": 94,
    "error": null,
    "name": "Фидан — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_guler_tr",
-   "status": 200,
-   "items_n": 76,
-   "new_n": 2,
-   "matched_n": 72,
-   "error": null,
+   "status": 429,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": "HTTP 429",
    "name": "Гюлер — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_kalin_tr",
    "status": 200,
-   "items_n": 3,
-   "new_n": 2,
-   "matched_n": 3,
+   "items_n": 4,
+   "new_n": 1,
+   "matched_n": 4,
    "error": null,
    "name": "Калын — Google News (tr)"
   },
@@ -355,7 +362,7 @@
    "source_id": "haber7",
    "status": 200,
    "items_n": 96,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "Haber7.com (son dakika)"
@@ -404,7 +411,7 @@
    "stream": "rss",
    "source_id": "hurriyet_ana",
    "status": 200,
-   "items_n": 70,
+   "items_n": 72,
    "new_n": 0,
    "matched_n": 1,
    "error": null,
@@ -784,7 +791,7 @@
    "stream": "telegram",
    "source_id": "tg_svezhesti",
    "status": 200,
-   "items_n": 17,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -815,7 +822,7 @@
    "source_id": "tg_trthaberdijital",
    "status": 200,
    "items_n": 20,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "TRT Haber"
@@ -928,6 +935,54 @@
    "person": "kalin",
    "person_ru": "Ибрахим Калын",
    "source": "Google News: Ибрахим Калын",
+   "title": "İbrahim Kalın’ın fikri - Kamil Tekin Sürek",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1MYTk5WEtUY2pMQWxaTXduVDc0R1F6b3hZSkQ0aVA3dHBONUNmaXdDMXRxZ1RtRjQ1WWtRbUxJYnpaN0plX1o5Sjg0UW9XbVRaTV9JWmYwLVJyanc1LXlHSTZMNkhwSE5TeDk0?oc=5",
+   "outlet": "Evrensel",
+   "published_ank": "21.12.2026 13:10",
+   "seen_ank": "21.12.2026 13:12",
+   "relevant": true
+  },
+  {
+   "stream": "bp",
+   "person": "fidan",
+   "person_ru": "Хакан Фидан",
+   "source": "Google News: Хакан Фидан",
+   "title": "Fidan: Mekke İttifakı yeni üyelerle derinleşecek",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPODB3MUpKbjNMekRNMEVBQng1R1lhdFlGVTMwc3RVRXhZWFBOZW1zQU5VS1N4dWpRaWI0dkUyTUUxOUl3eWRaMy1aRzd2VEJyUEMtY2RVNDNZSmxIOVh4TnRvblpTN0M2UmZCSUF2d25NWjU0OWYtdlVITF9YUkdTRGp4djEzUQ?oc=5",
+   "outlet": "Haber Aero",
+   "published_ank": "21.12.2026 13:06",
+   "seen_ank": "21.12.2026 13:12",
+   "relevant": false
+  },
+  {
+   "stream": "bp",
+   "person": "erdogan",
+   "person_ru": "Реджеп Тайип Эрдоган",
+   "source": "Google News: Реджеп Тайип Эрдоган",
+   "title": "İnsanlık İttifakı yeniden Galata'da bir araya gelecek! Bilal Erdoğan'dan önemli çağrı",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPcWZIdXhUXzZWRG1jUzhKWjIzT0hQZHNRVlpRRFIzSWF5MVM1QkVEVDU0Z19oRFpHRE5QeXhlX0xOcnd6UlJXZERTNzFqRzlFR0tRdzk0U3JJWFI3cjRzY0Z2T3lXSzFhVmp5ZWR0R2JMcmFsSmRxZ05jM1NrVUduWTBSZmdJbEl1WXRjUjdLUllFTEdiYnRESWlVcm83MndPenN0MzRSOUEyV0NGM1gycHFtSGROY19IaGNJbm4yNlFQSUQ4ekHSAc4BQVVfeXFMTTNJMWRmTU4yT2xXSFo2cW5RcVo2ZndsRWVMMzNoUlNFcEpGNHl5Vkx3aktCajRpY1R6eEZSLUpCMjhWRTVJLU9ZWTZTcmljVVpuSERQWU51UkdXLVI2X3Z0ZjQ0MkVCaEVZYTkxTUlHczFLWjV5MkpxZXpodzJMWUJ3M2M4VjlPVGYwZVEyZEkyZXB2NVR4eUp1bmIzWWRsQmVZTVZWa3F6bXNEOTNOcF8zRlpfcVpJdUtRYk4xT2ZEM29CVWZOX2ZDa241Mmc?oc=5",
+   "outlet": "Haber 7",
+   "published_ank": "21.12.2026 13:00",
+   "seen_ank": "21.12.2026 13:12",
+   "relevant": false
+  },
+  {
+   "stream": "bp",
+   "person": "erdogan",
+   "person_ru": "Реджеп Тайип Эрдоган",
+   "source": "Google News: Реджеп Тайип Эрдоган",
+   "title": "İstanbul yeni yıla Gazze için uyanacak! Bilal Erdoğan: 1 Ocak'ta herkesi Galata Köprüsü'ne bekliyoruz",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPTm5ZRV9CdFRhdWNmT3hJVkVxY0FXYWNzdHBuQTd3Y0UxQmw2aWdGUElTNFpHTmI3V0pDTEMzUFdvc1ZTTHlSWFFhTWswaFdoUGtYWEtpNnNQVGE0d09pZ0YzZHhIS2xsSFFuVGhUM05fbnA2MUc1Y0JPeVFuS2hYTExoWll1WDBiRDVSbDNFY0lscVZVU3hXX0F3WFVSVXRBTjluZEFudUx1TkNBTFBLaW8wUDZfd0pfeklrcXhCck1NMktGQXJmWTgyWWtfSTFOeW5iTWhpYw?oc=5",
+   "outlet": "Milliyet",
+   "published_ank": "21.12.2026 11:41",
+   "seen_ank": "21.12.2026 13:12",
+   "relevant": false
+  },
+  {
+   "stream": "bp",
+   "person": "kalin",
+   "person_ru": "Ибрахим Калын",
+   "source": "Google News: Ибрахим Калын",
    "title": "İbrahim Kalın’dan ‘Sinan Oğan’ açıklaması: Cumhur İttifakı’na yakın…",
    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSW1oSVQ3UzB1a0ZmcE1QZl9TU2JHTFpHUVJUd1VZY1JCVnpmSUlzWXpaRDlIbmIwUXNhci1Tb3hRVGFKQXljN1UzbnR2T01RRVNRbUpCbGxPbnFyRUhOZF9kdlZITXE1TjhMZHZtX05XY3NVWUxtSzBGNEp6Q05hbWs2MG84Q3hDc1BYWEswalJYVURf?oc=5",
    "outlet": "Turkish Post Haber",
@@ -996,51 +1051,15 @@
    "relevant": true
   },
   {
-   "stream": "bp",
-   "person": "fidan",
-   "person_ru": "Хакан Фидан",
-   "source": "Google News: Хакан Фидан",
-   "title": "Hakan Fidan, Büyükelçiler Konferansı kapsamında oturumlara katıldı",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVjdnd1BjVWI5NDc3WUlzbDYzbU1IeVJYaWU4QUpxRTNtSDFnNVRYSHJoYkVnNVBwVEdhOEtwbGNOTVhiTUwtWm9lWjdxX2p1bVlwUmtXczVWbUgxMHcxOTBCNENhRUtoRDYwV0xVQkJVaWtwQ2duc2R3V0doMnB3ckF3eGpyMVVJcFJuSmVnUVZMOFRDTEdqMQ?oc=5",
-   "outlet": "GazeteKalem",
-   "published_ank": "20.12.2026 21:56",
-   "seen_ank": "21.12.2026 13:05",
-   "relevant": true
-  },
-  {
-   "stream": "bp",
+   "stream": "telegram",
    "person": "erdogan",
    "person_ru": "Реджеп Тайип Эрдоган",
-   "source": "Google News: Реджеп Тайип Эрдоган",
-   "title": "Al Jazeera: Зангезурский коридор делает Азербайджан центром мировой торговли",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSl9KVV9iLWhzeWhwQkdwZWo2enFpbXRjVnRyVG9OWFNBeG9uUG00QVJEVGRpRUVKRGZ0WkRuVS1XZ2ktLUhXVmNWZ1pfb2liMGNRcVJob2ZZX1pLeEpMUy05cjlwOGhROXplek9fR3M0WTdBSVlXS1REeTdvRkZqNFpoZFlFcUtWVjVRMDlLRXd5TzhVS1FJYVA4VXJXbjZtckozM0pnQXFIVjk1d2l5LUs2eTd6d1BzbFNBMzNZYkN6Zw?oc=5",
-   "outlet": "Yeni Müsavat - Onlayn ictimai-siyasi qəzet",
-   "published_ank": "21.12.2026 10:07",
-   "seen_ank": "21.12.2026 13:05",
-   "relevant": false
-  },
-  {
-   "stream": "bp",
-   "person": "erdogan",
-   "person_ru": "Реджеп Тайип Эрдоган",
-   "source": "Google News: Реджеп Тайип Эрдоган",
-   "title": "Cumhurbaşkanı Erdoğan'dan şehit Mehmet Emin Topuz'un ailesine başsağlığı mesajı",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQakFPS1MzenVPN1RUaFNHM2xWakR3Z0t1ZFhZelU3eTNVcGxTWHZSZmNFNGRxSXBuV05CM3RoOWp5U0pWcW9UekEwM3NDSy1fY04xTkV2X0t1SDFrWU1UaWNweTd5QWNjSTlURVFBQTlHajZvb0tXRkRhSERpQjAxY2ZZUnRUcV9xd01oek1CalA3VDUxQWhuakQ3RXlNMDA1ZTZnZi1lN3VHVjVnOVpJdmp0RzNpck14bGtRLQ?oc=5",
-   "outlet": "Dünya Gazetesi",
-   "published_ank": "20.12.2026 19:12",
-   "seen_ank": "21.12.2026 13:05",
-   "relevant": true
-  },
-  {
-   "stream": "bp",
-   "person": "erdogan",
-   "person_ru": "Реджеп Тайип Эрдоган",
-   "source": "Google News: Реджеп Тайип Эрдоган",
-   "title": "GAZİANTEP'TE BİLAL ERDOĞAN'IN KATILIMIYLA DÜNYA BİSİKLET GÜNÜ ETKİNLİĞİ",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVUhNMGJmTnZ3YUljbWRTZC0wdmdkVjh2ajhvb0VRdHBoaGZaRzhsMUtkR2hTTWJWQVpEcXRZcV9UaE5fYzJjbE9ueGxTQjhPeTdfREwzNXpMUkpMbWppRjlVOW1oNmVRcUtOV2pHUEJQaVVFSFdaNG9McHUxSU1Sc3FxN2lSZ29QZlVkYUl0M2JEc2JEMldCWTExOFliRzlVY2pJemZUUlRlYWhQeV9N?oc=5",
-   "outlet": "Gaziantep Büyükşehir Belediyesi",
-   "published_ank": "21.12.2026 02:44",
-   "seen_ank": "21.12.2026 13:05",
+   "source": "TRT Haber",
+   "title": "🇹🇷 🇵🇸 1 Ocak sabahı binlerce kişi Filistin için Galata Köprüsü’nde buluşacak. TÜGVA Yüksek İstişare Kurulu Üyesi Necmeddin Bilal Erdoğan: 📌 \"1 Ocak'ta bütün dünyaya Türkiye'nin bu …",
+   "url": "https://t.me/trthaberdijital/70254",
+   "outlet": "TRT Haber",
+   "published_ank": "21.12.2026 13:09",
+   "seen_ank": "21.12.2026 13:12",
    "relevant": false
   },
   {
@@ -1266,18 +1285,6 @@
    "source": "Администрация Президента (tccb.gov.tr)",
    "title": "Cumhurbaşkanı Erdoğan, BJK Başkanı Adalı'yı kabul etti",
    "url": "https://www.tccb.gov.tr/haberler/410/168313/cumhurbaskani-erdogan-bjk-baskani-adali-yi-kabul-etti",
-   "outlet": "tccb.gov.tr",
-   "published_ank": null,
-   "seen_ank": "21.12.2026 12:55",
-   "relevant": true
-  },
-  {
-   "stream": "sites",
-   "person": "erdogan",
-   "person_ru": "Реджеп Тайип Эрдоган",
-   "source": "Администрация Президента (tccb.gov.tr)",
-   "title": "Cumhurbaşkanı Erdoğan, Ford Motor Company Başkanı ve Üst Yöneticisi Farley’i kabul etti",
-   "url": "https://www.tccb.gov.tr/haberler/410/168342/cumhurbaskani-erdogan-ford-motor-company-baskani-ve-ust-yoneticisi-farley-i-kabul-etti",
    "outlet": "tccb.gov.tr",
    "published_ank": null,
    "seen_ank": "21.12.2026 12:55",
