@@ -67,47 +67,22 @@
 <script src="../assets/protect.js?v=1" data-dpgl="live"></script>
 <script src="../assets/site.js?v=1" defer data-dpgl="live"></script>
 <!--/dpgl-layout-->
-<script type="application/json" id="catalog-tabs">["Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE", "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI"]</script>
-<script>
-(function () {
-  var ids = JSON.parse(document.getElementById("catalog-tabs").textContent);
-  var h = decodeURIComponent((location.hash || "").replace(/^#/, ""));
-  if (ids.indexOf(h) === -1) h = ids[0] || "";
-  if (h) document.documentElement.setAttribute("data-open", h);
-})();
-</script>
 <style>
 /* catalog-css */
-  [data-panel] { display: none; }
-  html[data-open="Articles"] [data-tab="Articles"],
-  html[data-open="ASELSAN"] [data-tab="ASELSAN"],
-  html[data-open="BAYKAR"] [data-tab="BAYKAR"],
-  html[data-open="DefenceTurk"] [data-tab="DefenceTurk"],
-  html[data-open="FNSS"] [data-tab="FNSS"],
-  html[data-open="HAVELSAN"] [data-tab="HAVELSAN"],
-  html[data-open="MKE"] [data-tab="MKE"],
-  html[data-open="ROKETSAN"] [data-tab="ROKETSAN"],
-  html[data-open="SAVUNMASANAYISI"] [data-tab="SAVUNMASANAYISI"],
-  html[data-open="SSBulten"] [data-tab="SSBulten"],
-  html[data-open="STM"] [data-tab="STM"],
-  html[data-open="TEI"] [data-tab="TEI"] {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: #fff;
+  /* 21.12.2026 (t484u): единый список бюллетеней и обзоров без вкладок */
+  .wrap > .news-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  html[data-open="Articles"] [data-panel="Articles"],
-  html[data-open="ASELSAN"] [data-panel="ASELSAN"],
-  html[data-open="BAYKAR"] [data-panel="BAYKAR"],
-  html[data-open="DefenceTurk"] [data-panel="DefenceTurk"],
-  html[data-open="FNSS"] [data-panel="FNSS"],
-  html[data-open="HAVELSAN"] [data-panel="HAVELSAN"],
-  html[data-open="MKE"] [data-panel="MKE"],
-  html[data-open="ROKETSAN"] [data-panel="ROKETSAN"],
-  html[data-open="SAVUNMASANAYISI"] [data-panel="SAVUNMASANAYISI"],
-  html[data-open="SSBulten"] [data-panel="SSBulten"],
-  html[data-open="STM"] [data-panel="STM"],
-  html[data-open="TEI"] [data-panel="TEI"],
-  html:not([data-open]) [data-panel="Articles"] { display: block; }
+  .review .src {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 0.4em;
+  }
   .review .pdf-dl {
     color: var(--muted);
     font-size: 13px;
@@ -116,18 +91,8 @@
     white-space: nowrap;
     margin-left: 0.4em;
   }
-  .tabs button[aria-selected="true"] {
-    border-color: #c69b4b;
-    box-shadow: inset 0 -2px 0 #c69b4b;
-  }
   /* /catalog-css */
 </style>
-<noscript>
-<style>
-  [data-panel] { display: block !important; margin-top: 22px; }
-  .tabs { display: none; }
-</style>
-</noscript>
 <style id="dpgl-print-tables">
 @page{size:A4 portrait}
 @page dpgl-wide{size:A4 landscape}
@@ -175,22 +140,11 @@ table sup.dpgl-ref{white-space:nowrap}
   </div>
 </header><!--/dpgl:header-->
 <div class="wrap">
-  <div class="tabs" role="tablist" aria-label="Папки обзоров">
-    <button type="button" id="tab-Articles" data-tab="Articles" role="tab" aria-controls="panel-Articles">Articles</button>
-    <button type="button" id="tab-ASELSAN" data-tab="ASELSAN" role="tab" aria-controls="panel-ASELSAN">ASELSAN</button>
-    <button type="button" id="tab-BAYKAR" data-tab="BAYKAR" role="tab" aria-controls="panel-BAYKAR">BAYKAR</button>
-    <button type="button" id="tab-DefenceTurk" data-tab="DefenceTurk" role="tab" aria-controls="panel-DefenceTurk">DefenceTurk</button>
-    <button type="button" id="tab-FNSS" data-tab="FNSS" role="tab" aria-controls="panel-FNSS">FNSS</button>
-    <button type="button" id="tab-HAVELSAN" data-tab="HAVELSAN" role="tab" aria-controls="panel-HAVELSAN">HAVELSAN</button>
-    <button type="button" id="tab-MKE" data-tab="MKE" role="tab" aria-controls="panel-MKE">MKE</button>
-    <button type="button" id="tab-ROKETSAN" data-tab="ROKETSAN" role="tab" aria-controls="panel-ROKETSAN">ROKETSAN</button>
-    <button type="button" id="tab-SAVUNMASANAYISI" data-tab="SAVUNMASANAYISI" role="tab" aria-controls="panel-SAVUNMASANAYISI">SAVUNMASANAYISI</button>
-    <button type="button" id="tab-SSBulten" data-tab="SSBulten" role="tab" aria-controls="panel-SSBulten">SSBulten</button>
-    <button type="button" id="tab-STM" data-tab="STM" role="tab" aria-controls="panel-STM">STM</button>
-    <button type="button" id="tab-TEI" data-tab="TEI" role="tab" aria-controls="panel-TEI">TEI</button>
-  </div>
-
-  <section id="panel-Articles" data-panel="Articles" role="tabpanel" aria-labelledby="tab-Articles">
+  <section class="news-list" id="news-list" aria-label="Бюллетени и обзоры">
+    <a class="review" href="DefenceTurk/2026-12-21 Defence Turk - Главное за неделю.html">
+      <time datetime="2026-12-21">21 декабря 2026</time>
+      <span class="name">Defence Turk: главное за неделю <span class="src">Defence Turk</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-21.html">
       <time datetime="2026-12-21">21 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
@@ -206,6 +160,14 @@ table sup.dpgl-ref{white-space:nowrap}
     <a class="review" href="Articles/ASELSAN_Dergi_124_Cipten_Takim_Uyduya_ru.html">
       <time datetime="2026-12-21">21 декабря 2026</time>
       <span class="name">ASELSAN Dergi №124 «Çipten Takım Uyduya»: GÖKBAĞI и космические технологии — обзор и справки</span>
+    </a>
+    <a class="review" href="SSBulten/2026-12-20 Еженедельный бюллетень SSBülten 14.12.2026-19.12.2026.html">
+      <time datetime="2026-12-19">19 декабря 2026</time>
+      <span class="name">Еженедельный бюллетень SSBülten, 14.12.2026 - 19.12.2026 <span class="src">SSBülten</span></span>
+    </a>
+    <a class="review" href="MKE/MKE_newsletter_5_ru.html">
+      <time datetime="2026-12-19">19 декабря 2026</time>
+      <span class="name">MKE Newsletter №5, декабрь 2026 <span class="src">MKE</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-18.html">
       <time datetime="2026-12-18">18 декабря 2026</time>
@@ -223,9 +185,21 @@ table sup.dpgl-ref{white-space:nowrap}
       <time datetime="2026-12-15">15 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
     </a>
+    <a class="review" href="SAVUNMASANAYISI/Savunmasanayisi_novosti_2026-12-14.html">
+      <time datetime="2026-12-14">14 декабря 2026</time>
+      <span class="name">Savunma Sanayi Haberleri: стадии сотрудничества <span class="src">SavunmaSanayii</span></span>
+    </a>
+    <a class="review" href="DefenceTurk/2026-12-14 Defence Turk - Главное за неделю.html">
+      <time datetime="2026-12-14">14 декабря 2026</time>
+      <span class="name">Defence Turk: главное за неделю <span class="src">Defence Turk</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-14.html">
       <time datetime="2026-12-14">14 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
+    </a>
+    <a class="review" href="SSBulten/2026-12-13 Еженедельный бюллетень SSBülten 07.12.2026-12.12.2026.html">
+      <time datetime="2026-12-12">12 декабря 2026</time>
+      <span class="name">Еженедельный бюллетень SSBülten, 07.12.2026 - 12.12.2026 <span class="src">SSBülten</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-11.html">
       <time datetime="2026-12-11">11 декабря 2026</time>
@@ -243,6 +217,10 @@ table sup.dpgl-ref{white-space:nowrap}
       <time datetime="2026-12-07">7 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
     </a>
+    <a class="review" href="SSBulten/2026-12-06 Еженедельный бюллетень SSBülten 30.11.2026-05.12.2026.html">
+      <time datetime="2026-12-05">5 декабря 2026</time>
+      <span class="name">Еженедельный бюллетень SSBülten, 30.11.2026 - 05.12.2026 <span class="src">SSBülten</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-05.html">
       <time datetime="2026-12-05">5 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
@@ -255,9 +233,37 @@ table sup.dpgl-ref{white-space:nowrap}
       <time datetime="2026-12-03">3 декабря 2026</time>
       <span class="name">Новости ВПК Турции <span class="pdf-dl">PDF 1</span></span>
     </a>
+    <a class="review" href="STM/STM_Portugaliya_korabli_snabzheniya_2026-12-02.html">
+      <time datetime="2026-12-02">2 декабря 2026</time>
+      <span class="name">STM: корабли снабжения для ВМС Португалии — перевод публикации и справка <span class="src">STM</span></span>
+    </a>
+    <a class="review" href="FNSS/FNSS_PARS_ALPHA_8x8_2026-12-02.html">
+      <time datetime="2026-12-02">2 декабря 2026</time>
+      <span class="name">FNSS: PARS ALPHA 8x8, серия «Çelik Süvariler» — перевод публикации и справка <span class="src">FNSS</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-12-02.html">
       <time datetime="2026-12-02">2 декабря 2026</time>
       <span class="name">Новости ВПК Турции</span>
+    </a>
+    <a class="review" href="ASELSAN/ASELSAN_KAUX_ASMAR_2026-12-02.html">
+      <time datetime="2026-12-02">2 декабря 2026</time>
+      <span class="name">ASELSAN и ASMAR: безэкипажный катер KAUX — перевод публикации и справка <span class="src">ASELSAN</span></span>
+    </a>
+    <a class="review" href="TEI/TEI_bulten_noyabr_2026_ru.html">
+      <time datetime="2026-12-01">1 декабря 2026</time>
+      <span class="name">TEI Bülten, ноябрь 2026 — перевод и справки <span class="src">TEI</span></span>
+    </a>
+    <a class="review" href="STM/STM_KUZGUN_2026-12-02.html">
+      <time datetime="2026-12-01">1 декабря 2026</time>
+      <span class="name">STM: барражирующий боеприпас KUZGUN — перевод публикации и справка <span class="src">STM</span></span>
+    </a>
+    <a class="review" href="ROKETSAN/Roketsan_UMTAS_LUMTAS-GM_2026-12-02.html">
+      <time datetime="2026-12-01">1 декабря 2026</time>
+      <span class="name">Roketsan: противотанковые ракеты UMTAS, L-UMTAS и LUMTAS-GM — перевод публикации и справка <span class="src">ROKETSAN</span></span>
+    </a>
+    <a class="review" href="ASELSAN/ASELSAN_newsletter_27_ru.html">
+      <time datetime="2026-12-01">1 декабря 2026</time>
+      <span class="name">ASELSAN Newsletter #27 — перевод и справки <span class="src">ASELSAN</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-30.html">
       <time datetime="2026-11-30">30 ноября 2026</time>
@@ -291,17 +297,37 @@ table sup.dpgl-ref{white-space:nowrap}
       <time datetime="2026-11-23">23 ноября 2026</time>
       <span class="name">Новости ВПК Турции</span>
     </a>
+    <a class="review" href="HAVELSAN/HAVELSAN_HURKUS_Gorev_Planlama_Yazilimi_ru.html">
+      <time datetime="2026-11-22">22 ноября 2026</time>
+      <span class="name">HAVELSAN: приёмка ПО планирования заданий для HÜRKUŞ — перевод и справки <span class="src">HAVELSAN</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-22.html">
       <time datetime="2026-11-22">22 ноября 2026</time>
       <span class="name">Новости ВПК Турции</span>
+    </a>
+    <a class="review" href="SSBulten/2026-11-22 Еженедельный бюллетень SSBülten 16.11.2026-21.11.2026.html">
+      <time datetime="2026-11-21">21 ноября 2026</time>
+      <span class="name">Еженедельный бюллетень SSBülten, 16.11.2026 - 21.11.2026 <span class="src">SSBülten</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-20.html">
       <time datetime="2026-11-20">20 ноября 2026</time>
       <span class="name">Новости ВПК Турции</span>
     </a>
+    <a class="review" href="BAYKAR/Baykar_novosti_2026-11-19.html">
+      <time datetime="2026-11-19">19 ноября 2026</time>
+      <span class="name">KIZILELMA принят на вооружение: история, ТТХ, производство, заказы и аналоги <span class="src">BAYKAR</span></span>
+    </a>
+    <a class="review" href="MKE/MKE_novosti_2026-11-19.html">
+      <time datetime="2026-11-18">18 ноября 2026</time>
+      <span class="name">MKE Newsletter №4 — перевод и справки <span class="src">MKE</span></span>
+    </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-17.html">
       <time datetime="2026-11-17">17 ноября 2026</time>
       <span class="name">Новости ВПК Турции</span>
+    </a>
+    <a class="review" href="DefenceTurk/2026-11-16 Defence Turk - Главное за неделю.html">
+      <time datetime="2026-11-16">16 ноября 2026</time>
+      <span class="name">Defence Turk — главное за неделю <span class="src">Defence Turk</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-16.html">
       <time datetime="2026-11-16">16 ноября 2026</time>
@@ -310,6 +336,10 @@ table sup.dpgl-ref{white-space:nowrap}
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-15.html">
       <time datetime="2026-11-15">15 ноября 2026</time>
       <span class="name">Новости ВПК Турции</span>
+    </a>
+    <a class="review" href="SSBulten/2026-11-15 Еженедельный бюллетень SSBülten 09.11.2026-14.11.2026.html">
+      <time datetime="2026-11-14">14 ноября 2026</time>
+      <span class="name">Еженедельный бюллетень SSBülten, 09.11.2026 - 14.11.2026 <span class="src">SSBülten</span></span>
     </a>
     <a class="review" href="Articles/VPK_Turcii_novosti_2026-11-14.html">
       <time datetime="2026-11-14">14 ноября 2026</time>
@@ -327,169 +357,34 @@ table sup.dpgl-ref{white-space:nowrap}
       <time datetime="2026-11-12">12 ноября 2026</time>
       <span class="name">AKINCI: залповый пуск TOLUN-P в условиях помех</span>
     </a>
+    <a class="review" href="HAVELSAN/HAVELSAN_Stay_Up_To_Date_ru.html">
+      <time datetime="2026-11-09">9 ноября 2026</time>
+      <span class="name">HAVELSAN | Stay Up To Date — перевод и справки <span class="src">HAVELSAN</span></span>
+    </a>
     <a class="review" href="Articles/HURSAT-2_ru.html">
       <time datetime="2026-11-05">5 ноября 2026</time>
       <span class="name">HÜRSAT-2: серийный спутник и отечественный запуск — перевод и справки</span>
     </a>
-  </section>
-  <section id="panel-ASELSAN" data-panel="ASELSAN" role="tabpanel" aria-labelledby="tab-ASELSAN">
-    <a class="review" href="ASELSAN/ASELSAN_KAUX_ASMAR_2026-12-02.html">
-      <time datetime="2026-12-02">2 декабря 2026</time>
-      <span class="name">ASELSAN и ASMAR: безэкипажный катер KAUX — перевод публикации и справка</span>
-    </a>
-    <a class="review" href="ASELSAN/ASELSAN_newsletter_27_ru.html">
-      <time datetime="2026-12-01">1 декабря 2026</time>
-      <span class="name">ASELSAN Newsletter #27 — перевод и справки</span>
-    </a>
-    <a class="review" href="ASELSAN/ASELSAN_newsletter_26_ru.html">
-      <time datetime="2026-11-02">2 ноября 2026</time>
-      <span class="name">ASELSAN Newsletter #26 — перевод и справки</span>
-    </a>
-  </section>
-  <section id="panel-BAYKAR" data-panel="BAYKAR" role="tabpanel" aria-labelledby="tab-BAYKAR">
-    <a class="review" href="BAYKAR/Baykar_novosti_2026-11-19.html">
-      <time datetime="2026-11-19">19 ноября 2026</time>
-      <span class="name">KIZILELMA принят на вооружение: история, ТТХ, производство, заказы и аналоги</span>
-    </a>
-  </section>
-  <section id="panel-DefenceTurk" data-panel="DefenceTurk" role="tabpanel" aria-labelledby="tab-DefenceTurk">
-    <a class="review" href="DefenceTurk/2026-12-21 Defence Turk - Главное за неделю.html">
-      <time datetime="2026-12-21">21 декабря 2026</time>
-      <span class="name">Defence Turk: главное за неделю</span>
-    </a>
-    <a class="review" href="DefenceTurk/2026-12-14 Defence Turk - Главное за неделю.html">
-      <time datetime="2026-12-14">14 декабря 2026</time>
-      <span class="name">Defence Turk: главное за неделю</span>
-    </a>
-    <a class="review" href="DefenceTurk/2026-11-16 Defence Turk - Главное за неделю.html">
-      <time datetime="2026-11-16">16 ноября 2026</time>
-      <span class="name">Defence Turk — главное за неделю</span>
-    </a>
-  </section>
-  <section id="panel-FNSS" data-panel="FNSS" role="tabpanel" aria-labelledby="tab-FNSS">
-    <a class="review" href="FNSS/FNSS_PARS_ALPHA_8x8_2026-12-02.html">
-      <time datetime="2026-12-02">2 декабря 2026</time>
-      <span class="name">FNSS: PARS ALPHA 8x8, серия «Çelik Süvariler» — перевод публикации и справка</span>
-    </a>
-  </section>
-  <section id="panel-HAVELSAN" data-panel="HAVELSAN" role="tabpanel" aria-labelledby="tab-HAVELSAN">
-    <a class="review" href="HAVELSAN/HAVELSAN_HURKUS_Gorev_Planlama_Yazilimi_ru.html">
-      <time datetime="2026-11-22">22 ноября 2026</time>
-      <span class="name">HAVELSAN: приёмка ПО планирования заданий для HÜRKUŞ — перевод и справки</span>
-    </a>
-    <a class="review" href="HAVELSAN/HAVELSAN_Stay_Up_To_Date_ru.html">
-      <time datetime="2026-11-09">9 ноября 2026</time>
-      <span class="name">HAVELSAN | Stay Up To Date — перевод и справки</span>
-    </a>
-  </section>
-  <section id="panel-MKE" data-panel="MKE" role="tabpanel" aria-labelledby="tab-MKE">
-    <a class="review" href="MKE/MKE_newsletter_5_ru.html">
-      <time datetime="2026-12-19">19 декабря 2026</time>
-      <span class="name">MKE Newsletter №5, декабрь 2026</span>
-    </a>
-    <a class="review" href="MKE/MKE_novosti_2026-11-19.html">
-      <time datetime="2026-11-18">18 ноября 2026</time>
-      <span class="name">MKE Newsletter №4 — перевод и справки</span>
-    </a>
     <a class="review" href="MKE/MKE_newsletter_3_ru.html">
       <time datetime="2026-11-03">3 ноября 2026</time>
-      <span class="name">MKE Newsletter №3 — перевод и справки</span>
-    </a>
-  </section>
-  <section id="panel-ROKETSAN" data-panel="ROKETSAN" role="tabpanel" aria-labelledby="tab-ROKETSAN">
-    <a class="review" href="ROKETSAN/Roketsan_UMTAS_LUMTAS-GM_2026-12-02.html">
-      <time datetime="2026-12-01">1 декабря 2026</time>
-      <span class="name">Roketsan: противотанковые ракеты UMTAS, L-UMTAS и LUMTAS-GM — перевод публикации и справка</span>
-    </a>
-  </section>
-  <section id="panel-SAVUNMASANAYISI" data-panel="SAVUNMASANAYISI" role="tabpanel" aria-labelledby="tab-SAVUNMASANAYISI">
-    <a class="review" href="SAVUNMASANAYISI/Savunmasanayisi_novosti_2026-12-14.html">
-      <time datetime="2026-12-14">14 декабря 2026</time>
-      <span class="name">Savunma Sanayi Haberleri: стадии сотрудничества</span>
-    </a>
-  </section>
-  <section id="panel-SSBulten" data-panel="SSBulten" role="tabpanel" aria-labelledby="tab-SSBulten">
-    <a class="review" href="SSBulten/2026-12-20 Еженедельный бюллетень SSBülten 14.12.2026-19.12.2026.html">
-      <time datetime="2026-12-19">19 декабря 2026</time>
-      <span class="name">Еженедельный бюллетень SSBülten, 14.12.2026 - 19.12.2026</span>
-    </a>
-    <a class="review" href="SSBulten/2026-12-13 Еженедельный бюллетень SSBülten 07.12.2026-12.12.2026.html">
-      <time datetime="2026-12-12">12 декабря 2026</time>
-      <span class="name">Еженедельный бюллетень SSBülten, 07.12.2026 - 12.12.2026</span>
-    </a>
-    <a class="review" href="SSBulten/2026-12-06 Еженедельный бюллетень SSBülten 30.11.2026-05.12.2026.html">
-      <time datetime="2026-12-05">5 декабря 2026</time>
-      <span class="name">Еженедельный бюллетень SSBülten, 30.11.2026 - 05.12.2026</span>
-    </a>
-    <a class="review" href="SSBulten/2026-11-22 Еженедельный бюллетень SSBülten 16.11.2026-21.11.2026.html">
-      <time datetime="2026-11-21">21 ноября 2026</time>
-      <span class="name">Еженедельный бюллетень SSBülten, 16.11.2026 - 21.11.2026</span>
-    </a>
-    <a class="review" href="SSBulten/2026-11-15 Еженедельный бюллетень SSBülten 09.11.2026-14.11.2026.html">
-      <time datetime="2026-11-14">14 ноября 2026</time>
-      <span class="name">Еженедельный бюллетень SSBülten, 09.11.2026 - 14.11.2026</span>
-    </a>
-  </section>
-  <section id="panel-STM" data-panel="STM" role="tabpanel" aria-labelledby="tab-STM">
-    <a class="review" href="STM/STM_Portugaliya_korabli_snabzheniya_2026-12-02.html">
-      <time datetime="2026-12-02">2 декабря 2026</time>
-      <span class="name">STM: корабли снабжения для ВМС Португалии — перевод публикации и справка</span>
-    </a>
-    <a class="review" href="STM/STM_KUZGUN_2026-12-02.html">
-      <time datetime="2026-12-01">1 декабря 2026</time>
-      <span class="name">STM: барражирующий боеприпас KUZGUN — перевод публикации и справка</span>
-    </a>
-    <a class="review" href="STM/STM_oktyabr_2026_ru.html">
-      <time datetime="2026-11-02">2 ноября 2026</time>
-      <span class="name">STM: главные события октября 2026 — перевод и справки</span>
-    </a>
-  </section>
-  <section id="panel-TEI" data-panel="TEI" role="tabpanel" aria-labelledby="tab-TEI">
-    <a class="review" href="TEI/TEI_bulten_noyabr_2026_ru.html">
-      <time datetime="2026-12-01">1 декабря 2026</time>
-      <span class="name">TEI Bülten, ноябрь 2026 — перевод и справки</span>
+      <span class="name">MKE Newsletter №3 — перевод и справки <span class="src">MKE</span></span>
     </a>
     <a class="review" href="TEI/TEI_bulten_sen-okt_2026_ru.html">
       <time datetime="2026-11-02">2 ноября 2026</time>
-      <span class="name">TEI Bülten, сентябрь–октябрь 2026 — перевод и справки</span>
+      <span class="name">TEI Bülten, сентябрь–октябрь 2026 — перевод и справки <span class="src">TEI</span></span>
+    </a>
+    <a class="review" href="STM/STM_oktyabr_2026_ru.html">
+      <time datetime="2026-11-02">2 ноября 2026</time>
+      <span class="name">STM: главные события октября 2026 — перевод и справки <span class="src">STM</span></span>
+    </a>
+    <a class="review" href="ASELSAN/ASELSAN_newsletter_26_ru.html">
+      <time datetime="2026-11-02">2 ноября 2026</time>
+      <span class="name">ASELSAN Newsletter #26 — перевод и справки <span class="src">ASELSAN</span></span>
     </a>
   </section>
 
   <p class="foot">PDF-файлы этих обзоров получает подписчик канала <a href="https://t.me/dpgl_news" target="_blank" rel="noopener noreferrer">https://t.me/dpgl_news</a>.</p>
 </div>
-<script>
-(function () {
-  var root = document.documentElement;
-  var tabs = document.querySelectorAll("[data-tab]");
-  var order = JSON.parse(document.getElementById("catalog-tabs").textContent);
-  function sync(id, push) {
-    root.setAttribute("data-open", id);
-    tabs.forEach(function (tab) {
-      var on = tab.getAttribute("data-tab") === id;
-      tab.setAttribute("aria-selected", on ? "true" : "false");
-      tab.tabIndex = on ? 0 : -1;
-    });
-    if (push) history.replaceState(null, "", "#" + encodeURIComponent(id));
-  }
-  if (order.length) sync(root.getAttribute("data-open") || order[0], false);
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      sync(tab.getAttribute("data-tab"), true);
-    });
-  });
-  var tablist = document.querySelector("[role=tablist]");
-  if (tablist) tablist.addEventListener("keydown", function (e) {
-    var current = root.getAttribute("data-open");
-    var i = order.indexOf(current);
-    if (e.key === "ArrowRight") i = (i + 1) % order.length;
-    else if (e.key === "ArrowLeft") i = (i - 1 + order.length) % order.length;
-    else return;
-    e.preventDefault();
-    sync(order[i], true);
-    document.getElementById("tab-" + order[i]).focus();
-  });
-})();
-</script>
 <style id="dpgl-print-compact">
 @media print{
 html,body{background:#fff!important;background-image:none!important;font-size:10pt!important;line-height:1.3!important;margin:0!important;padding:0!important}
