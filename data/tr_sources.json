@@ -1,0 +1,804 @@
+{
+ "schema_version": 1,
+ "country": "tr",
+ "updated": "2026-12-21",
+ "_doc": "Источники Турции и список «Отслеживать» для страницы tr/sources.html и автономного сборщика (BP Google News + Telegram t.me/s + RSS). Активные лица из track определяют состав списка «Первые лица» на главной; inoreader_tag — действующая метка Inoreader (не менять без необходимости). Правки на странице хранятся в браузере (localStorage); чтобы зафиксировать их для сборщика и сайта, скачайте JSON и пришлите в чат.",
+ "parallel_trial": {
+  "from": "2026-12-21",
+  "to": "2026-12-28",
+  "note": "Inoreader остаётся на сайте; две схемы работают параллельно, статистика собирается неделю."
+ },
+ "sites": [
+  {
+   "id": "tccb",
+   "name": "Администрация Президента (tccb.gov.tr)",
+   "url": "https://www.tccb.gov.tr/",
+   "kind": "html_list",
+   "collect": true,
+   "person_default": "erdogan",
+   "enabled": true,
+   "note": "доступен; список новостей/заявлений/выступлений"
+  },
+  {
+   "id": "iletisim",
+   "name": "Управление по связям Администрации Президента (iletisim.gov.tr)",
+   "url": "https://www.iletisim.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "официальный сайт"
+  },
+  {
+   "id": "mfa",
+   "name": "МИД Турции (mfa.gov.tr)",
+   "url": "https://www.mfa.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "пресс-релизы — через RSS во вкладке «RSS»"
+  },
+  {
+   "id": "msb",
+   "name": "Минобороны (msb.gov.tr)",
+   "url": "https://www.msb.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "бывает закрыт защитой (403); статус проверяется раз в сутки"
+  },
+  {
+   "id": "tsk",
+   "name": "Генеральный штаб (tsk.tr)",
+   "url": "https://www.tsk.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "закрыт защитой (403); статус проверяется раз в сутки"
+  },
+  {
+   "id": "ssb",
+   "name": "Управление оборонной промышленности — УОП (ssb.gov.tr)",
+   "url": "https://www.ssb.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "доступен; новостной ленты нет"
+  },
+  {
+   "id": "mit",
+   "name": "Национальная разведывательная организация — МИТ (mit.gov.tr)",
+   "url": "https://www.mit.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "доступен; новостной ленты нет"
+  },
+  {
+   "id": "tbmm",
+   "name": "Великое национальное собрание Турции — ВНСТ (tbmm.gov.tr)",
+   "url": "https://www.tbmm.gov.tr/",
+   "kind": "site",
+   "collect": false,
+   "enabled": true,
+   "note": "официальный сайт"
+  }
+ ],
+ "rss": [
+  {
+   "id": "gn_erdogan_tr",
+   "name": "Эрдоган — Google News (tr)",
+   "url": "https://news.google.com/rss/search?q=%22Erdo%C4%9Fan%22+-futbol+-Galatasaray+-Fenerbah%C3%A7e+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
+   "kind": "google_news",
+   "person": "erdogan",
+   "lang": "tr",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader",
+   "query": "\"Erdoğan\" -futbol -Galatasaray -Fenerbahçe when:2d"
+  },
+  {
+   "id": "gn_erdogan_ru",
+   "name": "Эрдоган — Google News (ru)",
+   "url": "https://news.google.com/rss/search?q=%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD+OR+%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD%D0%B0+OR+%22%D0%A0%D0%B5%D0%B4%D0%B6%D0%B5%D0%BF+%D0%A2%D0%B0%D0%B9%D0%B8%D0%BF+%D0%AD%D1%80%D0%B4%D0%BE%D0%B3%D0%B0%D0%BD%22+when%3A2d&hl=ru&gl=RU&ceid=RU%3Aru",
+   "kind": "google_news",
+   "person": "erdogan",
+   "lang": "ru",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader",
+   "query": "Эрдоган OR Эрдогана OR \"Реджеп Тайип Эрдоган\" when:2d"
+  },
+  {
+   "id": "gn_fidan_tr",
+   "name": "Фидан — Google News (tr)",
+   "url": "https://news.google.com/rss/search?q=%22D%C4%B1%C5%9Fi%C5%9Fleri+Bakan%C4%B1+Fidan%22+OR+%22Bakan+Fidan%22+OR+%22Hakan+Fidan%22+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
+   "kind": "google_news",
+   "person": "fidan",
+   "lang": "tr",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader",
+   "query": "\"Dışişleri Bakanı Fidan\" OR \"Bakan Fidan\" OR \"Hakan Fidan\" when:2d"
+  },
+  {
+   "id": "gn_guler_tr",
+   "name": "Гюлер — Google News (tr)",
+   "url": "https://news.google.com/rss/search?q=%22Milli+Savunma+Bakan%C4%B1+G%C3%BCler%22+OR+%22Ya%C5%9Far+G%C3%BCler%22+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
+   "kind": "google_news",
+   "person": "guler",
+   "lang": "tr",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader",
+   "query": "\"Milli Savunma Bakanı Güler\" OR \"Yaşar Güler\" when:2d"
+  },
+  {
+   "id": "gn_kalin_tr",
+   "name": "Калын — Google News (tr)",
+   "url": "https://news.google.com/rss/search?q=intitle%3A%22%C4%B0brahim+Kal%C4%B1n%22+OR+intitle%3A%22M%C4%B0T+Ba%C5%9Fkan%C4%B1+Kal%C4%B1n%22+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
+   "kind": "google_news",
+   "person": "kalin",
+   "lang": "tr",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader; intitle: — только заголовки, чтобы убрать шум",
+   "query": "intitle:\"İbrahim Kalın\" OR intitle:\"MİT Başkanı Kalın\" when:2d"
+  },
+  {
+   "id": "gn_bayraktaroglu_tr",
+   "name": "Байрактароглу — Google News (tr)",
+   "url": "https://news.google.com/rss/search?q=%22Sel%C3%A7uk+Bayraktaro%C4%9Flu%22+OR+%22Genelkurmay+Ba%C5%9Fkan%C4%B1+Bayraktaro%C4%9Flu%22+when%3A2d&hl=tr&gl=TR&ceid=TR%3Atr",
+   "kind": "google_news",
+   "person": "bayraktaroglu",
+   "lang": "tr",
+   "enabled": true,
+   "note": "BP: поиск Google News напрямую, без Inoreader",
+   "query": "\"Selçuk Bayraktaroğlu\" OR \"Genelkurmay Başkanı Bayraktaroğlu\" when:2d"
+  },
+  {
+   "id": "aa_tr_guncel",
+   "name": "Anadolu (güncel)",
+   "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "aa_tr_politika",
+   "name": "Anadolu (politika)",
+   "url": "https://www.aa.com.tr/tr/rss/default?cat=politika",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "aa_tr_dunya",
+   "name": "Anadolu (dünya)",
+   "url": "https://www.aa.com.tr/tr/rss/default?cat=dunya",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "aa_en_live",
+   "name": "Anadolu (EN live)",
+   "url": "https://www.aa.com.tr/en/rss/default?cat=live",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "trt_son",
+   "name": "TRT Haber (son dakika)",
+   "url": "https://www.trthaber.com/sondakika.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "trt_manset",
+   "name": "TRT Haber (manşet)",
+   "url": "https://www.trthaber.com/manset.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "dailysabah_defense",
+   "name": "Daily Sabah (defense)",
+   "url": "https://www.dailysabah.com/rssFeed/defense",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "dailysabah_politics",
+   "name": "Daily Sabah (politics)",
+   "url": "https://www.dailysabah.com/rssFeed/politics",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "dailysabah_turkey",
+   "name": "Daily Sabah (turkey)",
+   "url": "https://www.dailysabah.com/rssFeed/turkey",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "hdn_news",
+   "name": "Hürriyet Daily News",
+   "url": "https://www.hurriyetdailynews.com/rss/news",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "hdn_turkey",
+   "name": "Hürriyet Daily News (turkey)",
+   "url": "https://www.hurriyetdailynews.com/rss/turkey",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "hurriyet_gundem",
+   "name": "Hürriyet (gündem)",
+   "url": "https://www.hurriyet.com.tr/rss/gundem",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "hurriyet_ana",
+   "name": "Hürriyet (anasayfa)",
+   "url": "https://www.hurriyet.com.tr/rss/anasayfa",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "milliyet_gundem",
+   "name": "Milliyet (gündem)",
+   "url": "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "milliyet_siyaset",
+   "name": "Milliyet (siyaset)",
+   "url": "https://www.milliyet.com.tr/rss/rssnew/siyasetrss.xml",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "cnnturk_all",
+   "name": "CNN Türk",
+   "url": "https://www.cnnturk.com/feed/rss/all/news",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "cnnturk_turkiye",
+   "name": "CNN Türk (Türkiye)",
+   "url": "https://www.cnnturk.com/feed/rss/turkiye/news",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "haberturk",
+   "name": "Habertürk",
+   "url": "https://www.haberturk.com/rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "ntv_son",
+   "name": "NTV (son dakika)",
+   "url": "https://www.ntv.com.tr/son-dakika.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "ntv_gundem",
+   "name": "NTV (gündem)",
+   "url": "https://www.ntv.com.tr/gundem.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "ntv_turkiye",
+   "name": "NTV (Türkiye)",
+   "url": "https://www.ntv.com.tr/turkiye.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "sabah_ana",
+   "name": "Sabah (anasayfa)",
+   "url": "https://www.sabah.com.tr/rss/anasayfa.xml",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "sabah_gundem",
+   "name": "Sabah (gündem)",
+   "url": "https://www.sabah.com.tr/rss/gundem.xml",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "cumhuriyet",
+   "name": "Cumhuriyet",
+   "url": "https://www.cumhuriyet.com.tr/rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "aydinlik",
+   "name": "Aydınlık",
+   "url": "https://www.aydinlik.com.tr/tum-haberler.rss",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "turkiyegazetesi",
+   "name": "Türkiye Gazetesi",
+   "url": "https://www.turkiyegazetesi.com.tr/rss/son-dakika-haberleri",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "savunmasanayist",
+   "name": "SavunmaSanayiST",
+   "url": "https://www.savunmasanayist.com/feed/",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "defenceturk",
+   "name": "Defence Turk",
+   "url": "https://www.defenceturk.net/feed",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "ssbulten",
+   "name": "SSBülten",
+   "url": "https://ssbulten.com.tr/feed/",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "mfa_en",
+   "name": "МИД Турции (пресс-релизы, EN)",
+   "url": "https://www.mfa.gov.tr/en.rss.mfa?ad9093da-8e71-4678-a1b6-05f297baadc4",
+   "kind": "official",
+   "lang": "en",
+   "enabled": true,
+   "note": "RSS нашего сборщика"
+  },
+  {
+   "id": "haberler",
+   "name": "Haberler.com (son dakika)",
+   "url": "https://rss.haberler.com/rss.asp",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "лента из Inoreader (топ варианта A)"
+  },
+  {
+   "id": "haber7",
+   "name": "Haber7.com (son dakika)",
+   "url": "https://i12.haber7.net/sondakika/newsstand/latest.xml",
+   "kind": "media",
+   "lang": "tr",
+   "enabled": true,
+   "note": "лента из Inoreader (топ варианта A)"
+  },
+  {
+   "id": "trtworld",
+   "name": "TRT World",
+   "url": "https://www.trtworld.com/feed/rss.xml",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "лента из Inoreader"
+  },
+  {
+   "id": "dailysabah_home",
+   "name": "Daily Sabah (homepage)",
+   "url": "https://www.dailysabah.com/rss/homepage",
+   "kind": "media",
+   "lang": "en",
+   "enabled": true,
+   "note": "лента из Inoreader"
+  }
+ ],
+ "telegram": [
+  {
+   "id": "tg_levant24",
+   "handle": "@levant24",
+   "name": "Levant24",
+   "url": "https://t.me/s/levant24",
+   "enabled": true
+  },
+  {
+   "id": "tg_ummatodayru",
+   "handle": "@ummatodayru",
+   "name": "Umma Today | Иран | Палестина",
+   "url": "https://t.me/s/ummatodayru",
+   "enabled": true
+  },
+  {
+   "id": "tg_minval_az",
+   "handle": "@minval_az",
+   "name": "Minval — LIVE",
+   "url": "https://t.me/s/minval_az",
+   "enabled": true
+  },
+  {
+   "id": "tg_caucastower",
+   "handle": "@caucastower",
+   "name": "БАШНЯ",
+   "url": "https://t.me/s/caucastower",
+   "enabled": true
+  },
+  {
+   "id": "tg_svezhesti",
+   "handle": "@svezhesti",
+   "name": "СВЕЖЕСТИ",
+   "url": "https://t.me/s/svezhesti",
+   "enabled": true
+  },
+  {
+   "id": "tg_russian_turkiye",
+   "handle": "@russian_turkiye",
+   "name": "Главные новости Турции",
+   "url": "https://t.me/s/russian_turkiye",
+   "enabled": true
+  },
+  {
+   "id": "tg_yenisafak_ru",
+   "handle": "@yenisafak_ru",
+   "name": "Yeni Şafak на русском",
+   "url": "https://t.me/s/yenisafak_ru",
+   "enabled": true
+  },
+  {
+   "id": "tg_az_front",
+   "handle": "@az_front",
+   "name": "AZfront",
+   "url": "https://t.me/s/az_front",
+   "enabled": true
+  },
+  {
+   "id": "tg_libya_morning",
+   "handle": "@Libya_morning",
+   "name": "Ливийское утро",
+   "url": "https://t.me/s/Libya_morning",
+   "enabled": true
+  },
+  {
+   "id": "tg_oleg_blokhin",
+   "handle": "@Oleg_Blokhin",
+   "name": "Oleg Blokhin",
+   "url": "https://t.me/s/Oleg_Blokhin",
+   "enabled": true
+  },
+  {
+   "id": "tg_rybar_mena",
+   "handle": "@rybar_mena",
+   "name": "ОРИЕНТАРЬ",
+   "url": "https://t.me/s/rybar_mena",
+   "enabled": true
+  },
+  {
+   "id": "tg_the_wrong_side",
+   "handle": "@the_wrong_side",
+   "name": "ИЗНАНКА",
+   "url": "https://t.me/s/the_wrong_side",
+   "enabled": true
+  },
+  {
+   "id": "tg_turkicstates",
+   "handle": "@TurkicStates",
+   "name": "Türk Devletleri Teşkilatı-Organization of Turkic States",
+   "url": "https://t.me/s/TurkicStates",
+   "enabled": true
+  },
+  {
+   "id": "tg_bmpd_cast",
+   "handle": "@bmpd_cast",
+   "name": "bmpd",
+   "url": "https://t.me/s/bmpd_cast",
+   "enabled": true
+  },
+  {
+   "id": "tg_caliber_az_official",
+   "handle": "@caliber_az_official",
+   "name": "Caliber",
+   "url": "https://t.me/s/caliber_az_official",
+   "enabled": true
+  },
+  {
+   "id": "tg_crystal_book",
+   "handle": "@crystal_book",
+   "name": "КРИСТАЛЛ РОСТА",
+   "url": "https://t.me/s/crystal_book",
+   "enabled": true
+  },
+  {
+   "id": "tg_boris_rozhin",
+   "handle": "@boris_rozhin",
+   "name": "Colonelcassad",
+   "url": "https://t.me/s/boris_rozhin",
+   "enabled": true
+  },
+  {
+   "id": "tg_gundemedairhs",
+   "handle": "@gundemedairhs",
+   "name": "gdh",
+   "url": "https://t.me/s/gundemedairhs",
+   "enabled": true
+  },
+  {
+   "id": "tg_voiceof_syria",
+   "handle": "@voiceof_syria",
+   "name": "Голос Сирии | Сирия",
+   "url": "https://t.me/s/voiceof_syria",
+   "enabled": true
+  },
+  {
+   "id": "tg_npasyria",
+   "handle": "@npasyria",
+   "name": "North Press Agency English",
+   "url": "https://t.me/s/npasyria",
+   "enabled": true
+  },
+  {
+   "id": "tg_rybar",
+   "handle": "@rybar",
+   "name": "Рыбарь",
+   "url": "https://t.me/s/rybar",
+   "enabled": true
+  },
+  {
+   "id": "tg_cnnturkcomtr",
+   "handle": "@cnnturkcomtr",
+   "name": "CNN TÜRK",
+   "url": "https://t.me/s/cnnturkcomtr",
+   "enabled": true
+  },
+  {
+   "id": "tg_intellinews_russian",
+   "handle": "@intellinews_russian",
+   "name": "ИнтеллиНьюз - Израиль и Ближний Восток. Все о безопасности",
+   "url": "https://t.me/s/intellinews_russian",
+   "enabled": true
+  },
+  {
+   "id": "tg_parstodayrussian",
+   "handle": "@parstodayrussian",
+   "name": "ParsToday Russian 🇮🇷",
+   "url": "https://t.me/s/parstodayrussian",
+   "enabled": true
+  },
+  {
+   "id": "tg_theatervd",
+   "handle": "@theaterVD",
+   "name": "Театр Военных Действий | ТВД",
+   "url": "https://t.me/s/theaterVD",
+   "enabled": true
+  },
+  {
+   "id": "tg_trthaberdijital",
+   "handle": "@trthaberdijital",
+   "name": "TRT Haber",
+   "url": "https://t.me/s/trthaberdijital",
+   "enabled": true
+  },
+  {
+   "id": "tg_milinfolive",
+   "handle": "@milinfolive",
+   "name": "Военный Осведомитель",
+   "url": "https://t.me/s/milinfolive",
+   "enabled": true
+  },
+  {
+   "id": "tg_rterdogan",
+   "handle": "@RTErdogan",
+   "name": "Recep Tayyip Erdoğan",
+   "url": "https://t.me/s/RTErdogan",
+   "enabled": true
+  },
+  {
+   "id": "tg_wamnews_ar",
+   "handle": "@wamnews_ar",
+   "name": "وكالة أنباء الإمارات \"وام\"",
+   "url": "https://t.me/s/wamnews_ar",
+   "enabled": true
+  },
+  {
+   "id": "tg_dntreadonme",
+   "handle": "@dntreadonme",
+   "name": "DTM",
+   "url": "https://t.me/s/dntreadonme",
+   "enabled": true
+  }
+ ],
+ "track": [
+  {
+   "id": "erdogan",
+   "name_ru": "Реджеп Тайип Эрдоган",
+   "name_en": "Recep Tayyip Erdoğan",
+   "role_ru": "Президент",
+   "role_en": "President",
+   "role": "head_state",
+   "enabled": true,
+   "in_persons_list": true,
+   "inoreader_tag": "Recep Tayyip Erdoğan",
+   "feed_id": "tag2",
+   "gn_query": [
+    "\"Erdoğan\" -futbol -Galatasaray -Fenerbahçe when:2d",
+    "Эрдоган OR Эрдогана OR \"Реджеп Тайип Эрдоган\" when:2d"
+   ],
+   "keywords": [
+    "Erdoğan",
+    "Erdogan",
+    "Эрдоган"
+   ]
+  },
+  {
+   "id": "fidan",
+   "name_ru": "Хакан Фидан",
+   "name_en": "Hakan Fidan",
+   "role_ru": "Министр иностранных дел",
+   "role_en": "Foreign Minister",
+   "role": "foreign",
+   "enabled": true,
+   "in_persons_list": true,
+   "inoreader_tag": "Hakan Fidan",
+   "feed_id": "tag3",
+   "gn_query": [
+    "\"Dışişleri Bakanı Fidan\" OR \"Bakan Fidan\" OR \"Hakan Fidan\" when:2d"
+   ],
+   "keywords": [
+    "Hakan Fidan",
+    "Bakan Fidan",
+    "Dışişleri Bakanı Fidan",
+    "Хакан Фидан"
+   ]
+  },
+  {
+   "id": "guler",
+   "name_ru": "Яшар Гюлер",
+   "name_en": "Yaşar Güler",
+   "role_ru": "Министр обороны",
+   "role_en": "Defence Minister",
+   "role": "defence",
+   "enabled": true,
+   "in_persons_list": true,
+   "inoreader_tag": "Yaşar Güler",
+   "feed_id": "tag8",
+   "gn_query": [
+    "\"Milli Savunma Bakanı Güler\" OR \"Yaşar Güler\" when:2d"
+   ],
+   "keywords": [
+    "Yaşar Güler",
+    "Bakan Güler",
+    "Milli Savunma Bakanı Güler",
+    "Яшар Гюлер",
+    "Яшар Гулер"
+   ]
+  },
+  {
+   "id": "bayraktaroglu",
+   "name_ru": "Селчук Байрактароглу",
+   "name_en": "Selçuk Bayraktaroğlu",
+   "role_ru": "Начальник Генерального штаба",
+   "role_en": "Chief of the General Staff",
+   "role": "chief_staff",
+   "enabled": true,
+   "in_persons_list": true,
+   "inoreader_tag": "Bayraktaroğlu",
+   "feed_id": "pf-tr-bayraktaroglu",
+   "gn_query": [
+    "\"Selçuk Bayraktaroğlu\" OR \"Genelkurmay Başkanı Bayraktaroğlu\" when:2d"
+   ],
+   "keywords": [
+    "Bayraktaroğlu",
+    "Selçuk Bayraktaroğlu",
+    "Bayraktaroglu",
+    "Байрактароглу"
+   ]
+  },
+  {
+   "id": "kalin",
+   "name_ru": "Ибрахим Калын",
+   "name_en": "İbrahim Kalın",
+   "role_ru": "Глава национальной разведки (МИТ)",
+   "role_en": "Head of National Intelligence (MIT)",
+   "role": "intel",
+   "enabled": true,
+   "in_persons_list": true,
+   "inoreader_tag": "İbrahim Kalın",
+   "feed_id": "tag9",
+   "gn_query": [
+    "intitle:\"İbrahim Kalın\" OR intitle:\"MİT Başkanı Kalın\" when:2d"
+   ],
+   "keywords": [
+    "İbrahim Kalın",
+    "MİT Başkanı Kalın",
+    "Ibrahim Kalin",
+    "Ибрахим Калын"
+   ]
+  },
+  {
+   "id": "yilmaz",
+   "name_ru": "Джевдет Йылмаз",
+   "name_en": "Cevdet Yılmaz",
+   "role_ru": "Вице-президент",
+   "role_en": "Vice President",
+   "role": "other",
+   "enabled": false,
+   "in_persons_list": false,
+   "inoreader_tag": null,
+   "feed_id": null,
+   "gn_query": [
+    "\"Cevdet Yılmaz\" OR \"Cumhurbaşkanı Yardımcısı Yılmaz\" when:2d"
+   ],
+   "keywords": [
+    "Cevdet Yılmaz",
+    "Cumhurbaşkanı Yardımcısı Yılmaz",
+    "Джевдет Йылмаз"
+   ]
+  }
+ ],
+ "persons_all": {
+  "feed_id": "tag7",
+  "inoreader_tag": "All published"
+ }
+}

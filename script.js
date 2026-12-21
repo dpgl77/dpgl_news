@@ -593,6 +593,9 @@ const dpglCountries = (function initCountries() {
     // «Силовой блок»: вход только со страницы страны; кнопка видна лишь для стран с готовой страницей
     const countrySec = document.getElementById('country-security-link');
     const SECURITY_READY = { tr: 'news_letter/SECURITY/TR.html' };
+    const trSourcesLink = document.getElementById('tr-sources-link');
+    function renderTrSourcesLink(country) { if (trSourcesLink) trSourcesLink.hidden = country.code !== 'tr'; }
+
     function renderCountrySecurity(country) {
         if (!countrySec) return;
         if (SECURITY_READY[country.code]) {
@@ -654,6 +657,57 @@ const dpglCountries = (function initCountries() {
     const personsData = data.persons || {};
     let personsPane = null;
     function personsOf(country) { return personsData[country.code] || null; }
+    // «Источники» → «Отслеживать» (21.12.2026, Турция): активные лица из track в data/tr_sources.json
+    // (или из правок пользователя на tr/sources.html, сохранённых в localStorage) определяют состав списка «Первые лица».
+    // Ленты Inoreader лиц не меняются: лицо с прежней лентой открывает ту же вкладку; у нового лица с меткой Inoreader
+    // лента строится по метке; без метки — карточка с поиском новостей. Если конфиг недоступен — прежний список из persons.json.
+    const TR_SRC_KEY = 'dpgl-tr-sources-v1';
+    let trTrack = null;
+    function trLocalCfg() {
+        try { const s = localStorage.getItem(TR_SRC_KEY); if (!s) return null; const o = JSON.parse(s); return o && Array.isArray(o.track) ? o : null; } catch (e) { return null; }
+    }
+    function trTagPane(t) {
+        const id = 'pf-tr-src-' + String(t.id).replace(/[^a-z0-9_-]/gi, '');
+        if (!document.getElementById(id)) {
+            const url = 'https://www.inoreader.com/stream/user/1003999326/tag/' + encodeURIComponent(t.inoreader_tag) + '/view/html?l=https%3A%2F%2Fdpgl77.github.io%2Fdpgl_news%2Fimg%2Fdpgl77-white-bg-1024.jpg&cs=m';
+            const pane = document.createElement('div'); pane.id = id; pane.className = 'tab-content';
+            const fr = document.createElement('iframe'); fr.title = 'Inoreader: ' + t.inoreader_tag; fr.setAttribute('data-src', url);
+            pane.appendChild(fr); area.appendChild(pane);
+        }
+        return id;
+    }
+    function trApplyTrack(pd) {
+        const cfg = trLocalCfg() || trTrack;
+        if (!cfg || !Array.isArray(cfg.track)) return pd;
+        const base = (pd && pd.items) || [];
+        const byId = {}; base.forEach(p => { byId[p.id] = p; });
+        const items = [];
+        cfg.track.forEach(t => {
+            if (!t || !t.id || t.enabled === false) return;
+            const b = byId[t.id];
+            const it = b ? Object.assign({}, b) : { id: t.id, role: t.role || 'other' };
+            it.name = { ru: t.name_ru || (b && b.name && b.name.ru) || t.id, en: t.name_en || (b && b.name && b.name.en) || t.name_ru || t.id };
+            it.title = { ru: t.role_ru != null ? t.role_ru : ((b && b.title && b.title.ru) || ''), en: t.role_en != null ? t.role_en : ((b && b.title && b.title.en) || '') };
+            if (!it.feed && t.feed_id && document.getElementById(t.feed_id)) it.feed = t.feed_id;
+            if (!it.feed && t.inoreader_tag) it.feed = trTagPane(t);
+            items.push(it);
+        });
+        return { items: items, all: pd ? pd.all : null };
+    }
+    personsOf = function (country) {
+        const pd = personsData[country.code] || null;
+        return country.code === 'tr' ? trApplyTrack(pd) : pd;
+    };
+    function trRefreshPersons() {
+        const c = byCode(api.current);
+        if (!c || c.code !== 'tr') return;
+        const keep = personsSel ? personsSel.value : '';
+        renderPersons(c, keep);
+    }
+    fetch('data/tr_sources.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(o => { if (o && Array.isArray(o.track)) { trTrack = o; trRefreshPersons(); } }).catch(() => {});
+    window.addEventListener('storage', ev => { if (ev.key === TR_SRC_KEY || ev.key === null) trRefreshPersons(); });
+    try { if (window.BroadcastChannel) { const bc = new BroadcastChannel('dpgl-tr-sources'); bc.onmessage = () => trRefreshPersons(); } } catch (e) {}
+    window.addEventListener('pageshow', () => trRefreshPersons());
     function newsQuery(p) { return encodeURIComponent('"' + (p.name.en || pick(p.name)) + '"'); }
     function buildPersonCard(pane, p) {
         pane.textContent = '';
@@ -729,6 +783,7 @@ const dpglCountries = (function initCountries() {
         renderCountryVts(country);
         renderCountryEncyclopedia(country);
         renderCountrySecurity(country);
+        renderTrSourcesLink(country);
         renderInterests(country);
         if (changed && !o.initial) {
             renderFeeds(country);
@@ -779,6 +834,7 @@ const dpglCountries = (function initCountries() {
     renderCountryVts(byCode(data.default));
     renderMenu();
     renderPersons(byCode(data.default));
+    renderTrSourcesLink(byCode(data.default));
     renderInterests(byCode(data.default));
     let wanted = null;
     try { wanted = new URL(window.location.href).searchParams.get('c'); } catch (e) {}
