@@ -394,6 +394,26 @@ def inoreader_block(since_utc):
     except Exception as e:
         return {"available": False, "error": str(e)[:100]}
 
+def comparison_block(cfg, d_from, d_to):
+    """Таблица сравнения Контур 1 (Inoreader A+B) vs Контур 2 (автономный сборщик) — см. compare_loops.py."""
+    try:
+        sys.path.insert(0, str(HERE))
+        import compare_loops
+        order = [t["id"] for t in cfg.get("track", []) if t.get("enabled", True)]
+        res = compare_loops.compare(dt.date.fromisoformat(d_from), dt.date.fromisoformat(d_to), order, auto_db=DB)
+        names = {t["id"]: t for t in cfg.get("track", [])}
+        for row in res["persons"]:
+            row["name_ru"] = names.get(row["person"], {}).get("name_ru", row["person"])
+            row["name_en"] = names.get(row["person"], {}).get("name_en", row["person"])
+        il = res.pop("inoreader_last_seen", None); al = res.pop("auto_last_run", None)
+        res["inoreader_last_ank"] = ank(parse_date(il)) if il else None
+        res["auto_last_ank"] = ank(parse_date(al)) if al else None
+        res["period"] = {"from": d_from, "to": d_to}
+        res["available"] = True
+        return res
+    except Exception as e:
+        return {"available": False, "error": str(e)[:160]}
+
 def write_stats(c, cfg, stats_path):
     trial = cfg.get("parallel_trial", {})
     d_from = trial.get("from", "2026-12-21")
@@ -420,22 +440,12 @@ def write_stats(c, cfg, stats_path):
         meta = tg_names.get(s["source_id"]) or rss_names.get(s["source_id"]) or site_names.get(s["source_id"]) or {}
         s["name"] = meta.get("name") or s["source_id"]
     tg_seen = c.execute("SELECT COUNT(*) FROM tg_posts").fetchone()[0]
-    latest = []
-    for r in c.execute("SELECT stream, person, source_name, title, url, outlet, domain, published_at, first_seen_at, relevant FROM items ORDER BY id DESC LIMIT 80"):
-        latest.append({"stream": r["stream"], "person": r["person"], "person_ru": persons.get(r["person"], {}).get("name_ru", r["person"]),
-                       "source": r["source_name"], "title": r["title"][:220], "url": r["url"], "outlet": r["outlet"] or r["domain"],
-                       "published_ank": ank(parse_date(r["published_at"])) if r["published_at"] else None,
-                       "seen_ank": ank(parse_date(r["first_seen_at"])), "relevant": bool(r["relevant"])})
-    pick = []
-    for s in streams:
-        pick += [y for y in latest if y["stream"] == s][:10]
-    pick = pick[:30]
     probes = [dict(r) for r in c.execute("SELECT site_id, url, status, checked_at FROM probes WHERE id IN (SELECT MAX(id) FROM probes GROUP BY site_id)")]
     for p in probes:
         p["checked_ank"] = ank(parse_date(p["checked_at"]))
     gen = now_utc()
     out = {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": iso(gen), "generated_ank": ank(gen),
         "trial": {"from": d_from, "to": trial.get("to", "2026-12-28")},
         "runs_total": len(runs),
@@ -451,20 +461,29 @@ def write_stats(c, cfg, stats_path):
         "telegram_posts_seen": tg_seen,
         "sources_last_run": srcs,
         "site_probes": probes,
-        "latest": pick,
-        "inoreader": inoreader_block(since),
+        "comparison": comparison_block(cfg, d_from, trial.get("to", "2026-12-28")),
     }
-    if not out["inoreader"].get("available") and Path(stats_path).exists():
-        # на GitHub Actions базы Inoreader нет: сохраняем последний блок Inoreader, записанный на боксе
+    if not out["comparison"].get("available") and Path(stats_path).exists():
+        # на GitHub Actions базы Inoreader нет: сохраняем последнее сравнение, записанное на боксе
         try:
-            prev = json.load(open(stats_path, encoding="utf-8")).get("inoreader")
+            prev = json.load(open(stats_path, encoding="utf-8")).get("comparison")
             if prev and prev.get("available"):
-                out["inoreader"] = prev
+                out["comparison"] = prev
         except Exception:
             pass
-    tmp = Path(str(stats_path) + ".tmp")
-    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    os.replace(tmp, stats_path)
+    targets = [Path(stats_path)]
+    if Path(stats_path).resolve() == DEFAULT_STATS.resolve():
+        # копии вне клона сайта: клон сбрасывается при каждой публикации
+        targets += [HERE / "tr_autonomous_stats.json", Path("/workspace/dpgl_out/data/tr_autonomous_stats.json")]
+    data = json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+    for tp in targets:
+        try:
+            tp.parent.mkdir(parents=True, exist_ok=True)
+            tmp = Path(str(tp) + ".tmp")
+            tmp.write_text(data, encoding="utf-8")
+            os.replace(tmp, tp)
+        except Exception as e:
+            print("stats copy failed:", tp, str(e)[:80])
     return out
 
 def main():

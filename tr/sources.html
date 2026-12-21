@@ -46,7 +46,14 @@ main,.card,.scheme,.scheme .col,.two,.two>div,.lead{min-width:0;max-width:100%}
 .card{overflow-x:auto}
 .meta{margin:4px 0 0 54px;font-size:13px;opacity:.95}
 .card{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin:0 0 14px}
-.lead{margin:0 0 8px;font-size:15px}
+.lead{margin:0;font-size:15px}
+.card.intro{padding:10px 16px}
+.tab-note{margin:0 0 8px;padding:8px 12px;background:#fff;border-left:4px solid var(--navy);border-radius:6px;font-size:14.5px}
+table.cmp td.loop{white-space:nowrap}
+table.cmp tr.total td{font-weight:700;background:#e8edf6}
+table.cmp tr.p-start td{border-top:2px solid #b9c4d6}
+table.cmp td.n,table.cmp th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.cmp td.grp{font-weight:700;color:var(--navy);vertical-align:middle}
 .scheme{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .scheme .col{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#f8fafc}
 .scheme h3{margin:0 0 4px;font-size:15px;color:var(--navy)}
@@ -104,6 +111,8 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
   table.tbl td.num,table.tbl th.num{position:static}
   .hide-m{display:none}
 }
+table.cmp th{white-space:normal}
+@media (max-width:640px){table.cmp{font-size:12px}table.cmp th,table.cmp td{padding:4px 4px}table.cmp td.loop{white-space:normal;min-width:70px}table.cmp td.grp{max-width:64px}}
 </style>
 </head>
 <body>
@@ -124,17 +133,8 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
 </header>
 
 <main>
-  <section class="card">
-    <p class="lead" data-t="lead">Единый список источников Турции для пробного автономного сборщика и список «Отслеживать», который определяет состав выпадающего списка «Первые лица» на главной. Ленты Inoreader на сайте работают как раньше: две схемы идут параллельно, статистика собирается с 21.12.2026 по 28.12.2026.</p>
-    <div class="scheme">
-      <div class="col"><h3 data-t="sch1">Контур 1 — Inoreader (на сайте, без изменений)</h3><ul>
-        <li data-t="sch1a">Метки Inoreader по лицам (вариант A) и папка Google News в Inoreader (вариант B).</li>
-        <li data-t="sch1b">Ленты открываются из списка «Первые лица» на главной.</li></ul></div>
-      <div class="col"><h3 data-t="sch2">Контур 2 — автономный сборщик (пробный, раз в час)</h3><ul>
-        <li data-t="sch2a">BP — прямые RSS-поиски Google News по лицам из «Отслеживать», без Inoreader.</li>
-        <li data-t="sch2b">Все включённые открытые Telegram-каналы через t.me/s/…</li>
-        <li data-t="sch2c">Прямые RSS СМИ и ведомств и список новостей сайта Президента.</li></ul></div>
-    </div>
+  <section class="card intro">
+    <p class="lead" data-t="lead">Источники, которые читает пробный автономный сборщик, и список «Отслеживать» — он определяет состав «Первых лиц» на странице Турции. Inoreader на сайте работает как раньше; статистика параллельного сбора — во вкладке «Статистика».</p>
   </section>
 
   <nav class="tabs" role="tablist" aria-label="Категории источников">
@@ -145,6 +145,7 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
     <button type="button" role="tab" data-tab="stats" aria-selected="false"><span data-t="tab_stats">Параллельный сбор: статистика</span></button>
   </nav>
 
+  <p class="tab-note" id="tab-note"></p>
   <section class="card" id="edit-card">
     <div class="toolbar">
       <input type="search" id="filter" data-t-ph="filter_ph" placeholder="Поиск по вкладке…">
@@ -156,20 +157,14 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
     </div>
     <p class="hint" data-t="hint">Правки сохраняются в этом браузере сразу и сразу меняют список «Первые лица» на главной (в этом браузере). Чтобы зафиксировать их в сборщике и на сайте для всех, нажмите «Скачать JSON» и пришлите файл tr_sources.json в чат.</p>
     <div class="tbl-wrap" style="margin-top:10px"><table class="tbl" id="tbl"><thead></thead><tbody></tbody></table></div>
-    <p class="hint" id="track-note" hidden data-t="track_note">Включённые лица показываются в «Первых лицах» в этом порядке. У лица с меткой Inoreader открывается его лента Inoreader; без метки — карточка с поиском новостей.</p>
+    <p class="hint" id="track-note" hidden style="display:none" data-t="track_note">Включённые лица показываются в «Первых лицах» в этом порядке. У лица с меткой Inoreader открывается его лента Inoreader; без метки — карточка с поиском новостей.</p>
   </section>
 
   <section class="card" id="stats-card" hidden>
-    <h2 style="margin:0 0 4px;font-size:19px;color:var(--navy)" data-t="stats_title">Параллельный сбор: статистика</h2>
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--navy)" data-t="stats_title">Сравнение контуров</h2>
     <p class="hint" id="stats-meta"></p>
-    <div class="kpis" id="kpis"></div>
-    <div class="tbl-wrap"><table class="tbl" id="person-tbl"><thead></thead><tbody></tbody></table></div>
-    <div class="two" style="margin-top:12px">
-      <div><h3 style="margin:0 0 6px;font-size:16px;color:var(--navy)" data-t="latest_auto">Последние материалы автономного сборщика</h3>
-        <div class="tbl-wrap"><table class="tbl" id="latest-auto"><thead></thead><tbody></tbody></table></div></div>
-      <div><h3 style="margin:0 0 6px;font-size:16px;color:var(--navy)" data-t="latest_ino">Последние материалы Inoreader (A — метки, B — Google News)</h3>
-        <div class="tbl-wrap"><table class="tbl" id="latest-ino"><thead></thead><tbody></tbody></table></div></div>
-    </div>
+    <div class="tbl-wrap" style="margin-top:8px"><table class="tbl cmp" id="cmp-tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="hint" data-t="cmp_note">Сюжет — группа заметок об одном событии (близкие заголовки). «По делу» — в заголовке названо само лицо. «Общих сюжетов» — сюжеты по делу, которые нашли оба контура; «Уникальных сюжетов» — сюжеты по делу, которые нашёл только этот контур. Контур 1 — Inoreader: метки по лицам и папка Google News. Контур 2 — автономный сборщик: прямые поиски Google News, Telegram-каналы, RSS и сайт Президента.</p>
     <details class="src"><summary data-t="src_status">Состояние источников в последнем проходе</summary>
       <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="src-tbl"><thead></thead><tbody></tbody></table></div></details>
   </section>
@@ -187,35 +182,35 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
   var TABS = ['sites', 'rss', 'telegram', 'track'];
   var L = {
     ru: {title:'Источники — Турция', back:'← Назад', published:'Дата публикации',
-      lead:'Единый список источников Турции для пробного автономного сборщика и список «Отслеживать», который определяет состав выпадающего списка «Первые лица» на главной. Ленты Inoreader на сайте работают как раньше: две схемы идут параллельно, статистика собирается с 21.12.2026 по 28.12.2026.',
+      lead:'Источники, которые читает пробный автономный сборщик, и список «Отслеживать» — он определяет состав «Первых лиц» на странице Турции. Inoreader на сайте работает как раньше; статистика параллельного сбора — во вкладке «Статистика».',
       sch1:'Контур 1 — Inoreader (на сайте, без изменений)', sch1a:'Метки Inoreader по лицам (вариант A) и папка Google News в Inoreader (вариант B).', sch1b:'Ленты открываются из списка «Первые лица» на главной.',
       sch2:'Контур 2 — автономный сборщик (пробный, раз в час)', sch2a:'BP — прямые RSS-поиски Google News по лицам из «Отслеживать», без Inoreader.', sch2b:'Все включённые открытые Telegram-каналы через t.me/s/…', sch2c:'Прямые RSS СМИ и ведомств и список новостей сайта Президента.',
-      tab_sites:'Сайты', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Отслеживать', tab_stats:'Параллельный сбор: статистика',
+      note_sites:'Сайты — прямые веб-страницы без RSS: сайты ведомств и госорганов, откуда сборщик читает HTML напрямую.', note_rss:'RSS — готовые новостные RSS-ленты СМИ и прямые RSS-поиски Google News (BP).', note_telegram:'Telegram — открытые Telegram-каналы, читаемые напрямую через t.me/s/.', note_track:'Отслеживать — перечень лиц, который определяет состав списка «Первые лица» на странице Турции.', note_stats:'Сравнение двух контуров сбора за период параллельной работы.', tab_sites:'Сайты', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Отслеживать', tab_stats:'Статистика',
       filter_ph:'Поиск по вкладке…', add:'+ Добавить', download:'Скачать JSON', upload:'Загрузить JSON', reset:'Сбросить к базовому',
       hint:'Правки сохраняются в этом браузере сразу и сразу меняют список «Первые лица» на главной (в этом браузере). Чтобы зафиксировать их в сборщике и на сайте для всех, нажмите «Скачать JSON» и пришлите файл tr_sources.json в чат.',
       track_note:'Включённые лица показываются в «Первых лицах» в этом порядке. У лица с меткой Inoreader открывается его лента Inoreader; без метки — карточка с поиском новостей.',
-      cancel:'Отмена', save:'Сохранить', edit:'Изменить', del:'Удалить', up:'Выше', down:'Ниже', on:'вкл.', off:'выкл.', enabled:'Включён',
+      cmp_note:'Сюжет — группа заметок об одном событии (близкие заголовки). «По делу» — в заголовке названо само лицо. «Общих сюжетов» — сюжеты по делу, которые нашли оба контура; «Уникальных сюжетов» — сюжеты по делу, которые нашёл только этот контур. Контур 1 — Inoreader: метки по лицам и папка Google News. Контур 2 — автономный сборщик: прямые поиски Google News, Telegram-каналы, RSS и сайт Президента.', c_group:'Лицо', c_loop:'Контур', c_records:'Записей', c_stories:'Сюжетов по делу', c_pct:'%', c_outlets:'Изданий', c_shared:'Общих сюжетов', c_unique:'Уникальных сюжетов', c_total:'Итого', c_l1:'Контур 1 — Inoreader', c_l2:'Контур 2 — Автономный сборщик', cmp_period:'Период накопления', cmp_updated:'обновлено', cmp_ino:'Inoreader снят', cmp_auto:'последний проход автономного сборщика', cancel:'Отмена', save:'Сохранить', edit:'Изменить', del:'Удалить', up:'Выше', down:'Ниже', on:'вкл.', off:'выкл.', enabled:'Включён',
       n:'№', name:'Название', url:'Адрес', note:'Примечание', kind:'Тип', handle:'Канал', person:'Лицо', role:'Должность', tag:'Метка Inoreader', gn:'Запрос Google News (BP)', kw:'Ключевые слова',
       name_ru:'Имя (RU)', name_en:'Имя (EN)', role_ru:'Должность (RU)', role_en:'Должность (EN)', id:'Код (латиницей)', listsep:'через ; ',
       confirm_del:'Удалить запись?', confirm_reset:'Сбросить все правки в этом браузере к базовому списку?', saved:'Сохранено в браузере', reset_done:'Сброшено к базовому', loaded:'JSON загружен', bad_json:'Файл не похож на tr_sources.json', nothing:'Ничего не найдено',
       state_local:'есть правки в этом браузере', state_base:'базовый список', add_title:'Новая запись', edit_title:'Изменить запись',
-      stats_title:'Параллельный сбор: статистика', latest_auto:'Последние материалы автономного сборщика', latest_ino:'Последние материалы Inoreader (A — метки, B — Google News)', src_status:'Состояние источников в последнем проходе',
+      stats_title:'Сравнение контуров: Контур 1 (Inoreader) и Контур 2 (автономный сборщик)', src_status:'Состояние источников в последнем проходе',
       k_runs:'проходов сборщика', k_last:'последний проход (Анкара)', k_bp:'BP · Google News напрямую', k_tg:'Telegram', k_rss:'RSS', k_sites:'Сайт Президента', k_inoa:'Inoreader A · метки', k_inob:'Inoreader B · Google News',
       records:'записей', rel:'по делу', stream:'Поток', time:'Время', source:'Источник', headline:'Заголовок', status:'Статус', items:'Записей', variant:'Вариант', no_stats:'Статистика пока не собрана.', load_err:'Не удалось загрузить данные.', period:'Период'},
     en: {title:'Sources — Turkey', back:'← Back', published:'Publication date',
-      lead:'A single list of Turkey sources for the trial autonomous collector and the “Track” list that defines the “Key officials” dropdown on the home page. Inoreader feeds on the site work as before: the two schemes run in parallel, and statistics are collected from 21.12.2026 to 28.12.2026.',
+      lead:'Sources read by the trial autonomous collector, and the “Track” list that defines “Key officials” on the Turkey page. Inoreader on the site works as before; parallel collection statistics are in the “Statistics” tab.',
       sch1:'Loop 1 — Inoreader (on the site, unchanged)', sch1a:'Inoreader tags per official (variant A) and the Google News folder in Inoreader (variant B).', sch1b:'Feeds open from the “Key officials” list on the home page.',
       sch2:'Loop 2 — autonomous collector (trial, hourly)', sch2a:'BP — direct Google News RSS searches for officials in “Track”, without Inoreader.', sch2b:'All enabled public Telegram channels via t.me/s/…', sch2c:'Direct RSS feeds of media and agencies and the Presidential website news list.',
-      tab_sites:'Websites', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Track', tab_stats:'Parallel collection: statistics',
+      note_sites:'Websites — direct web pages without RSS: ministry and government sites that the collector reads as HTML.', note_rss:'RSS — ready-made news RSS feeds of media outlets and direct Google News RSS searches (BP).', note_telegram:'Telegram — public Telegram channels read directly via t.me/s/.', note_track:'Track — the list of officials that defines the “Key officials” dropdown on the Turkey page.', note_stats:'Comparison of the two collection loops over the parallel trial period.', tab_sites:'Websites', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Track', tab_stats:'Statistics',
       filter_ph:'Search this tab…', add:'+ Add', download:'Download JSON', upload:'Upload JSON', reset:'Reset to default',
       hint:'Edits are saved in this browser at once and immediately change the “Key officials” list on the home page (in this browser). To fix them in the collector and on the site for everyone, click “Download JSON” and send the tr_sources.json file in the chat.',
       track_note:'Enabled officials appear in “Key officials” in this order. An official with an Inoreader tag opens that Inoreader feed; without a tag, a card with news search opens.',
-      cancel:'Cancel', save:'Save', edit:'Edit', del:'Delete', up:'Up', down:'Down', on:'on', off:'off', enabled:'Enabled',
+      cmp_note:'A story is a group of reports about one event (similar headlines). “Relevant” means the headline names the official. “Shared stories” are relevant stories found by both loops; “Unique stories” are relevant stories found only by that loop. Loop 1 — Inoreader: tags per official and the Google News folder. Loop 2 — autonomous collector: direct Google News searches, Telegram channels, RSS and the Presidential website.', c_group:'Official', c_loop:'Loop', c_records:'Items', c_stories:'Relevant stories', c_pct:'%', c_outlets:'Outlets', c_shared:'Shared stories', c_unique:'Unique stories', c_total:'Total', c_l1:'Loop 1 — Inoreader', c_l2:'Loop 2 — Autonomous collector', cmp_period:'Accumulation period', cmp_updated:'updated', cmp_ino:'Inoreader read', cmp_auto:'last autonomous run', cancel:'Cancel', save:'Save', edit:'Edit', del:'Delete', up:'Up', down:'Down', on:'on', off:'off', enabled:'Enabled',
       n:'#', name:'Name', url:'Address', note:'Note', kind:'Type', handle:'Channel', person:'Official', role:'Position', tag:'Inoreader tag', gn:'Google News query (BP)', kw:'Keywords',
       name_ru:'Name (RU)', name_en:'Name (EN)', role_ru:'Position (RU)', role_en:'Position (EN)', id:'ID (Latin)', listsep:'separated by ; ',
       confirm_del:'Delete this entry?', confirm_reset:'Reset all edits in this browser to the default list?', saved:'Saved in this browser', reset_done:'Reset to default', loaded:'JSON loaded', bad_json:'This file does not look like tr_sources.json', nothing:'Nothing found',
       state_local:'edited in this browser', state_base:'default list', add_title:'New entry', edit_title:'Edit entry',
-      stats_title:'Parallel collection: statistics', latest_auto:'Latest items from the autonomous collector', latest_ino:'Latest items from Inoreader (A — tags, B — Google News)', src_status:'Source status in the last run',
+      stats_title:'Loop comparison: Loop 1 (Inoreader) and Loop 2 (autonomous collector)', src_status:'Source status in the last run',
       k_runs:'collector runs', k_last:'last run (Ankara)', k_bp:'BP · Google News direct', k_tg:'Telegram', k_rss:'RSS', k_sites:'Presidential website', k_inoa:'Inoreader A · tags', k_inob:'Inoreader B · Google News',
       records:'items', rel:'relevant', stream:'Stream', time:'Time', source:'Source', headline:'Headline', status:'Status', items:'Items', variant:'Variant', no_stats:'No statistics collected yet.', load_err:'Could not load data.', period:'Period'}
   };
@@ -262,6 +257,7 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
     var isStats = tab === 'stats';
     $('edit-card').hidden = isStats; $('stats-card').hidden = !isStats;
     document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
+    $('tab-note').textContent = t('note_' + tab);
     if (isStats) { renderStats(); return; }
     $('track-note').hidden = tab !== 'track';
     var f = ($('filter').value || '').trim().toLowerCase();
@@ -375,51 +371,39 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
     var o = readLocal(); cfg = o ? o : clone(base); localDirty = !!o; render();
   });
 
-  // ---------- статистика ----------
-  var STREAM = {bp:'k_bp', telegram:'k_tg', rss:'k_rss', sites:'k_sites'};
-  function kpi(label, val, sub) { return '<div class="kpi"><b>' + esc(val) + '</b><span>' + esc(label) + (sub ? '<br>' + esc(sub) : '') + '</span></div>'; }
+  // ---------- статистика: сравнение контуров ----------
   function link(u, txt) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + '</a>' : esc(txt); }
+  function pct(v) { return v == null ? '—' : Math.round(v * 100) + '%'; }
+  function dm(iso) { return iso ? iso.split('-').reverse().join('.') : ''; }
   function renderStats() {
     if (!stats) { $('stats-meta').textContent = stats === false ? t('load_err') : '…'; return; }
-    var s = stats, lr = s.last_run || {};
-    $('stats-meta').textContent = t('period') + ': ' + (s.trial ? s.trial.from.split('-').reverse().join('.') + ' — ' + s.trial.to.split('-').reverse().join('.') : '') + ' · ' + (s.generated_ank || '');
-    var bs = s.by_stream || {}, ino = s.inoreader || {};
-    var h = kpi(t('k_runs'), s.runs_total || 0, lr.finished_ank ? t('k_last') + ': ' + lr.finished_ank : '');
-    ['bp','telegram','rss','sites'].forEach(function (k) { var v = bs[k] || {items:0, relevant:0}; h += kpi(t(STREAM[k]), v.items + ' ' + t('records'), (v.relevant || 0) + ' ' + t('rel')); });
-    if (ino.available && ino.variants) {
-      ['A','B'].forEach(function (v) { var x = ino.variants[v] || {items:0}; h += kpi(t(v === 'A' ? 'k_inoa' : 'k_inob'), x.items + ' ' + t('records'), ino.last_seen_ank || ''); });
+    var c = stats.comparison;
+    if (!c || !c.available) { $('stats-meta').textContent = t('no_stats'); $('cmp-tbl').tHead.innerHTML = ''; $('cmp-tbl').tBodies[0].innerHTML = ''; return; }
+    var per = c.period || stats.trial || {};
+    $('stats-meta').textContent = t('cmp_period') + ': ' + dm(per.from) + ' — ' + dm(per.to) + ' · ' + t('cmp_updated') + ': ' + (stats.generated_ank || '') +
+      (c.inoreader_last_ank ? ' · ' + t('cmp_ino') + ': ' + c.inoreader_last_ank : '') + (c.auto_last_ank ? ' · ' + t('cmp_auto') + ': ' + c.auto_last_ank : '');
+    $('cmp-tbl').tHead.innerHTML = '<tr><th>' + t('c_group') + '</th><th>' + t('c_loop') + '</th>' +
+      ['c_records','c_stories','c_pct','c_outlets','c_shared','c_unique'].map(function (k) { return '<th class="n">' + t(k) + '</th>'; }).join('') + '</tr>';
+    function line(label, loopKey, m, cls, first, groupRows) {
+      m = m || {};
+      return '<tr class="' + cls + (first ? ' p-start' : '') + '">' +
+        (first ? '<td class="grp" rowspan="' + groupRows + '">' + esc(label) + '</td>' : '') +
+        '<td class="loop">' + t(loopKey) + '</td>' +
+        '<td class="n">' + (m.records || 0) + '</td><td class="n">' + (m.stories_rel || 0) + '</td><td class="n">' + pct(m.rel_share) + '</td><td class="n">' + (m.outlets || 0) + '</td>' +
+        '<td class="n">' + (m.shared || 0) + '</td><td class="n">' + (m.unique || 0) + '</td></tr>';
     }
-    $('kpis').innerHTML = h;
-    var names = {}; (cfg.track || []).forEach(function (p) { names[p.id] = lang === 'en' ? (p.name_en || p.name_ru) : p.name_ru; });
-    var bp = s.by_person || {}, iv = (ino.available && ino.variants) || {};
-    var pids = []; Object.keys(bp).forEach(function (p) { pids.push(p); });
-    ['A','B'].forEach(function (v) { if (iv[v]) Object.keys(iv[v].by_person || {}).forEach(function (p) { if (pids.indexOf(p) < 0) pids.push(p); }); });
-    $('person-tbl').tHead.innerHTML = '<tr><th>' + t('person') + '</th><th>' + t('k_bp') + '</th><th>' + t('k_tg') + '</th><th>' + t('k_rss') + '</th><th>' + t('k_sites') + '</th><th>' + t('k_inoa') + '</th><th>' + t('k_inob') + '</th></tr>';
-    $('person-tbl').tBodies[0].innerHTML = pids.map(function (p) {
-      var x = bp[p] || {};
-      function c(k) { var v = x[k]; return v ? v.items + ' <span class="small">(' + (v.relevant || 0) + ')</span>' : '0'; }
-      function ci(v) { return iv[v] && iv[v].by_person && iv[v].by_person[p] ? iv[v].by_person[p] : 0; }
-      return '<tr><td>' + esc(names[p] || p) + '</td><td>' + c('bp') + '</td><td>' + c('telegram') + '</td><td>' + c('rss') + '</td><td>' + c('sites') + '</td><td>' + ci('A') + '</td><td>' + ci('B') + '</td></tr>';
-    }).join('') || '<tr><td colspan="7" class="small">' + t('no_stats') + '</td></tr>';
-    var hd = '<tr><th>' + t('stream') + '</th><th>' + t('person') + '</th><th>' + t('headline') + '</th><th class="hide-m">' + t('source') + '</th><th class="hide-m">' + t('time') + '</th></tr>';
-    $('latest-auto').tHead.innerHTML = hd;
-    $('latest-auto').tBodies[0].innerHTML = (s.latest || []).map(function (x) {
-      return '<tr><td><span class="pill">' + esc(t(STREAM[x.stream] || x.stream).split(' ·')[0]) + '</span></td><td>' + esc(names[x.person] || x.person_ru || x.person) + '</td><td>' + link(x.url, x.title) + '</td><td class="hide-m small">' + esc(x.outlet || x.source || '') + '</td><td class="hide-m small">' + esc(x.published_ank || x.seen_ank || '') + '</td></tr>';
-    }).join('');
-    $('latest-ino').tHead.innerHTML = '<tr><th>' + t('variant') + '</th><th>' + t('person') + '</th><th>' + t('headline') + '</th><th class="hide-m">' + t('source') + '</th><th class="hide-m">' + t('time') + '</th></tr>';
-    var il = [];
-    ['A','B'].forEach(function (v) { if (iv[v]) (iv[v].latest || []).forEach(function (x) { il.push([v, x]); }); });
-    il.sort(function (a, b) { return String(b[1].seen_ank || '').split(' ').reverse().join('').localeCompare(String(a[1].seen_ank || '').split(' ').reverse().join('')); });
-    $('latest-ino').tBodies[0].innerHTML = il.slice(0, 30).map(function (p) {
-      var x = p[1];
-      return '<tr><td><span class="pill">' + p[0] + '</span></td><td>' + esc(names[x.person] || x.person) + '</td><td>' + link(x.url, x.title) + '</td><td class="hide-m small">' + esc(x.outlet || '') + '</td><td class="hide-m small">' + esc(x.published_ank || x.seen_ank || '') + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="small">—</td></tr>';
+    var body = line(t('c_total'), 'c_l1', c.total && c.total.loop1, 'total', true, 2) + line('', 'c_l2', c.total && c.total.loop2, 'total', false, 2);
+    (c.persons || []).forEach(function (r) {
+      var nm = lang === 'en' ? (r.name_en || r.name_ru || r.person) : (r.name_ru || r.person);
+      body += line(nm, 'c_l1', r.loop1, '', true, 2) + line('', 'c_l2', r.loop2, '', false, 2);
+    });
+    $('cmp-tbl').tBodies[0].innerHTML = body;
     $('src-tbl').tHead.innerHTML = '<tr><th>' + t('stream') + '</th><th>' + t('source') + '</th><th>' + t('status') + '</th><th>' + t('items') + '</th><th>' + t('note') + '</th></tr>';
-    var rows = (s.sources_last_run || []).map(function (x) {
+    var rows = (stats.sources_last_run || []).map(function (x) {
       var ok = x.status === 200;
       return '<tr><td>' + esc(x.stream) + '</td><td>' + esc(x.name || x.source_id) + '</td><td class="' + (ok ? 'status-ok' : 'status-bad') + '">' + esc(x.status || '—') + '</td><td>' + esc(x.items_n) + '</td><td class="small">' + esc(x.error || '') + '</td></tr>';
     });
-    (s.site_probes || []).forEach(function (x) {
+    (stats.site_probes || []).forEach(function (x) {
       rows.push('<tr><td>sites</td><td>' + link(x.url, x.site_id) + '</td><td class="' + (x.status === 200 ? 'status-ok' : 'status-bad') + '">' + esc(x.status || '—') + '</td><td>—</td><td class="small">' + esc(x.checked_ank || '') + '</td></tr>');
     });
     $('src-tbl').tBodies[0].innerHTML = rows.join('');
