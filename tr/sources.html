@@ -17,7 +17,7 @@
 <noscript><div><img src="https://mc.yandex.ru/watch/114715666" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
 <meta name="robots" content="index, follow">
-<meta name="description" content="Источники Турции: сайты, RSS, Telegram-каналы и список «Отслеживать» для «Первых лиц»; статистика параллельного сбора.">
+<meta name="description" content="Источники Турции: сайты, RSS, Telegram-каналы, аккаунты X и список «Отслеживать» для «Первых лиц»; статистика параллельного сбора.">
 <link rel="canonical" href="https://dpgl77.github.io/dpgl_news/tr/sources.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
 <title>Источники — Турция — DPGL NEWS</title>
@@ -80,6 +80,12 @@ table.tbl a{color:var(--navy);word-break:break-word}
 .acts button{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 8px;font:inherit;font-size:13px;cursor:pointer;margin:1px}
 .pill{display:inline-block;border-radius:10px;padding:1px 8px;font-size:12.5px;background:#e6ecf5;color:var(--navy)}
 .pill.off{background:#eee;color:#777}
+.pill.g-leader{background:#f6e7e7;color:#8b0000}
+.pill.g-ministry{background:#e6ecf5;color:#0b1f3a}
+.pill.g-vpk{background:#e7f2ea;color:#1b7a3a}
+.rate-filter{margin:6px 0 8px}
+.rate-filter button{padding:4px 12px;font-size:14px}
+table.rate td.n,table.rate th.n{text-align:right;font-variant-numeric:tabular-nums}
 .small{font-size:12.5px;color:var(--muted)}
 dialog{border:0;border-radius:12px;padding:0;max-width:560px;width:calc(100vw - 24px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
 dialog form{padding:16px 18px}
@@ -141,6 +147,7 @@ table.cmp th{white-space:normal}
     <button type="button" role="tab" data-tab="sites" aria-selected="true"><span data-t="tab_sites">Сайты</span><span class="cnt" id="cnt-sites"></span></button>
     <button type="button" role="tab" data-tab="rss" aria-selected="false"><span data-t="tab_rss">RSS</span><span class="cnt" id="cnt-rss"></span></button>
     <button type="button" role="tab" data-tab="telegram" aria-selected="false"><span data-t="tab_tg">Telegram</span><span class="cnt" id="cnt-telegram"></span></button>
+    <button type="button" role="tab" data-tab="x" aria-selected="false"><span data-t="tab_x">X</span><span class="cnt" id="cnt-x"></span></button>
     <button type="button" role="tab" data-tab="track" aria-selected="false"><span data-t="tab_track">Отслеживать</span><span class="cnt" id="cnt-track"></span></button>
     <button type="button" role="tab" data-tab="stats" aria-selected="false"><span data-t="tab_stats">Параллельный сбор: статистика</span></button>
   </nav>
@@ -165,6 +172,10 @@ table.cmp th{white-space:normal}
     <p class="hint" id="stats-meta"></p>
     <div class="tbl-wrap" style="margin-top:8px"><table class="tbl cmp" id="cmp-tbl"><thead></thead><tbody></tbody></table></div>
     <p class="hint" data-t="cmp_note">Сюжет — группа заметок об одном событии (близкие заголовки). «По делу» — в заголовке названо само лицо. «Общих сюжетов» — сюжеты по делу, которые нашли оба контура; «Уникальных сюжетов» — сюжеты по делу, которые нашёл только этот контур. Контур 1 — Inoreader: метки по лицам и папка Google News. Контур 2 — автономный сборщик: прямые поиски Google News, Telegram-каналы, RSS и сайт Президента.</p>
+    <h2 style="margin:18px 0 4px;font-size:19px;color:var(--navy)" data-t="rating_title">Рейтинг полезности источников</h2>
+    <div class="tabs rate-filter" role="group" id="rate-filter" aria-label="Тип источника"></div>
+    <div class="tbl-wrap"><table class="tbl cmp rate" id="rate-tbl"><thead></thead><tbody></tbody></table></div>
+    <p class="hint" data-t="rating_note">Все источники Контура 2: сайты, RSS (включая прямые поиски Google News), Telegram и X. «Записей» — собранные записи источника (для X — все посты аккаунта за период); «Сюжетов по делу» — сюжеты об отслеживаемых лицах, где источник дал запись по делу; «%» — доля записей по делу; «Уникальных сюжетов» — сюжеты по делу, которые среди источников Контура 2 дал только этот источник. Сортировка — по числу сюжетов по делу, затем по уникальным сюжетам.</p>
     <details class="src"><summary data-t="src_status">Состояние источников в последнем проходе</summary>
       <div class="tbl-wrap" style="margin-top:6px"><table class="tbl" id="src-tbl"><thead></thead><tbody></tbody></table></div></details>
   </section>
@@ -179,38 +190,39 @@ table.cmp th{white-space:normal}
   'use strict';
   var BASE_URL = '../data/tr_sources.json', STATS_URL = '../data/tr_autonomous_stats.json';
   var LS_KEY = 'dpgl-tr-sources-v1';
-  var TABS = ['sites', 'rss', 'telegram', 'track'];
+  var TABS = ['sites', 'rss', 'telegram', 'x', 'track'];
+  var REQ = ['sites', 'rss', 'telegram', 'track'];
   var L = {
     ru: {title:'Источники — Турция', back:'← Назад', published:'Дата публикации',
       lead:'Источники, которые читает пробный автономный сборщик, и список «Отслеживать» — он определяет состав «Первых лиц» на странице Турции. Inoreader на сайте работает как раньше; статистика параллельного сбора — во вкладке «Статистика».',
       sch1:'Контур 1 — Inoreader (на сайте, без изменений)', sch1a:'Метки Inoreader по лицам (вариант A) и папка Google News в Inoreader (вариант B).', sch1b:'Ленты открываются из списка «Первые лица» на главной.',
       sch2:'Контур 2 — автономный сборщик (пробный, раз в час)', sch2a:'BP — прямые RSS-поиски Google News по лицам из «Отслеживать», без Inoreader.', sch2b:'Все включённые открытые Telegram-каналы через t.me/s/…', sch2c:'Прямые RSS СМИ и ведомств и список новостей сайта Президента.',
-      note_sites:'Сайты — прямые веб-страницы без RSS: сайты ведомств и госорганов, откуда сборщик читает HTML напрямую.', note_rss:'RSS — готовые новостные RSS-ленты СМИ и прямые RSS-поиски Google News (BP).', note_telegram:'Telegram — открытые Telegram-каналы, читаемые напрямую через t.me/s/.', note_track:'Отслеживать — перечень лиц, который определяет состав списка «Первые лица» на странице Турции.', note_stats:'Сравнение двух контуров сбора за период параллельной работы.', tab_sites:'Сайты', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Отслеживать', tab_stats:'Статистика',
+      note_sites:'Сайты — прямые веб-страницы без RSS: сайты ведомств и госорганов, откуда сборщик читает HTML напрямую.', note_rss:'RSS — готовые новостные RSS-ленты СМИ и прямые RSS-поиски Google News (BP).', note_telegram:'Telegram — открытые Telegram-каналы, читаемые напрямую через t.me/s/.', note_track:'Отслеживать — перечень лиц, который определяет состав списка «Первые лица» на странице Турции.', note_x:'X — аккаунты турецких ведомств, первых лиц и компаний ВПК в X; посты попадают в автономный сборщик (Контур 2).', note_stats:'Сравнение двух контуров сбора за период параллельной работы.', tab_sites:'Сайты', tab_rss:'RSS', tab_tg:'Telegram', tab_x:'X', tab_track:'Отслеживать', tab_stats:'Статистика',
       filter_ph:'Поиск по вкладке…', add:'+ Добавить', download:'Скачать JSON', upload:'Загрузить JSON', reset:'Сбросить к базовому',
       hint:'Правки сохраняются в этом браузере сразу и сразу меняют список «Первые лица» на главной (в этом браузере). Чтобы зафиксировать их в сборщике и на сайте для всех, нажмите «Скачать JSON» и пришлите файл tr_sources.json в чат.',
       track_note:'Включённые лица показываются в «Первых лицах» в этом порядке. У лица с меткой Inoreader открывается его лента Inoreader; без метки — карточка с поиском новостей.',
-      cmp_note:'Сюжет — группа заметок об одном событии (близкие заголовки). «По делу» — в заголовке названо само лицо. «Общих сюжетов» — сюжеты по делу, которые нашли оба контура; «Уникальных сюжетов» — сюжеты по делу, которые нашёл только этот контур. Контур 1 — Inoreader: метки по лицам и папка Google News. Контур 2 — автономный сборщик: прямые поиски Google News, Telegram-каналы, RSS и сайт Президента.', c_group:'Лицо', c_loop:'Контур', c_records:'Записей', c_stories:'Сюжетов по делу', c_pct:'%', c_outlets:'Изданий', c_shared:'Общих сюжетов', c_unique:'Уникальных сюжетов', c_total:'Итого', c_l1:'Контур 1 — Inoreader', c_l2:'Контур 2 — Автономный сборщик', cmp_period:'Период накопления', cmp_updated:'обновлено', cmp_ino:'Inoreader снят', cmp_auto:'последний проход автономного сборщика', cancel:'Отмена', save:'Сохранить', edit:'Изменить', del:'Удалить', up:'Выше', down:'Ниже', on:'вкл.', off:'выкл.', enabled:'Включён',
+      cmp_note:'Сюжет — группа заметок об одном событии (близкие заголовки). «По делу» — в заголовке названо само лицо. «Общих сюжетов» — сюжеты по делу, которые нашли оба контура; «Уникальных сюжетов» — сюжеты по делу, которые нашёл только этот контур. Контур 1 — Inoreader: метки по лицам и папка Google News. Контур 2 — автономный сборщик: прямые поиски Google News, Telegram-каналы, RSS, сайт Президента и аккаунты X.', c_group:'Лицо', c_loop:'Контур', c_records:'Записей', c_stories:'Сюжетов по делу', c_pct:'%', c_outlets:'Изданий', c_shared:'Общих сюжетов', c_unique:'Уникальных сюжетов', c_total:'Итого', c_l1:'Контур 1 — Inoreader', c_l2:'Контур 2 — Автономный сборщик', cmp_period:'Период накопления', cmp_updated:'обновлено', cmp_ino:'Inoreader снят', cmp_auto:'последний проход автономного сборщика', cancel:'Отмена', save:'Сохранить', edit:'Изменить', del:'Удалить', up:'Выше', down:'Ниже', on:'вкл.', off:'выкл.', enabled:'Включён',
       n:'№', name:'Название', url:'Адрес', note:'Примечание', kind:'Тип', handle:'Канал', person:'Лицо', role:'Должность', tag:'Метка Inoreader', gn:'Запрос Google News (BP)', kw:'Ключевые слова',
       name_ru:'Имя (RU)', name_en:'Имя (EN)', role_ru:'Должность (RU)', role_en:'Должность (EN)', id:'Код (латиницей)', listsep:'через ; ',
       confirm_del:'Удалить запись?', confirm_reset:'Сбросить все правки в этом браузере к базовому списку?', saved:'Сохранено в браузере', reset_done:'Сброшено к базовому', loaded:'JSON загружен', bad_json:'Файл не похож на tr_sources.json', nothing:'Ничего не найдено',
       state_local:'есть правки в этом браузере', state_base:'базовый список', add_title:'Новая запись', edit_title:'Изменить запись',
-      stats_title:'Сравнение контуров: Контур 1 (Inoreader) и Контур 2 (автономный сборщик)', src_status:'Состояние источников в последнем проходе',
+      stats_title:'Сравнение контуров: Контур 1 (Inoreader) и Контур 2 (автономный сборщик)', rating_title:'Рейтинг полезности источников', rating_note:'Все источники Контура 2: сайты, RSS (включая прямые поиски Google News), Telegram и X. «Записей» — собранные записи источника (для X — все посты аккаунта за период); «Сюжетов по делу» — сюжеты об отслеживаемых лицах, где источник дал запись по делу; «%» — доля записей по делу; «Уникальных сюжетов» — сюжеты по делу, которые среди источников Контура 2 дал только этот источник. Сортировка — по числу сюжетов по делу, затем по уникальным сюжетам.', r_all:'Все', r_sites:'Сайты', r_rss:'RSS', r_telegram:'Telegram', r_x:'X', r_type:'Тип', group:'Группа', g_leader:'Первые лица', g_ministry:'Ведомства', g_vpk:'ВПК', g_other:'Другое', x_handle:'Аккаунт', src_status:'Состояние источников в последнем проходе',
       k_runs:'проходов сборщика', k_last:'последний проход (Анкара)', k_bp:'BP · Google News напрямую', k_tg:'Telegram', k_rss:'RSS', k_sites:'Сайт Президента', k_inoa:'Inoreader A · метки', k_inob:'Inoreader B · Google News',
       records:'записей', rel:'по делу', stream:'Поток', time:'Время', source:'Источник', headline:'Заголовок', status:'Статус', items:'Записей', variant:'Вариант', no_stats:'Статистика пока не собрана.', load_err:'Не удалось загрузить данные.', period:'Период'},
     en: {title:'Sources — Turkey', back:'← Back', published:'Publication date',
       lead:'Sources read by the trial autonomous collector, and the “Track” list that defines “Key officials” on the Turkey page. Inoreader on the site works as before; parallel collection statistics are in the “Statistics” tab.',
       sch1:'Loop 1 — Inoreader (on the site, unchanged)', sch1a:'Inoreader tags per official (variant A) and the Google News folder in Inoreader (variant B).', sch1b:'Feeds open from the “Key officials” list on the home page.',
       sch2:'Loop 2 — autonomous collector (trial, hourly)', sch2a:'BP — direct Google News RSS searches for officials in “Track”, without Inoreader.', sch2b:'All enabled public Telegram channels via t.me/s/…', sch2c:'Direct RSS feeds of media and agencies and the Presidential website news list.',
-      note_sites:'Websites — direct web pages without RSS: ministry and government sites that the collector reads as HTML.', note_rss:'RSS — ready-made news RSS feeds of media outlets and direct Google News RSS searches (BP).', note_telegram:'Telegram — public Telegram channels read directly via t.me/s/.', note_track:'Track — the list of officials that defines the “Key officials” dropdown on the Turkey page.', note_stats:'Comparison of the two collection loops over the parallel trial period.', tab_sites:'Websites', tab_rss:'RSS', tab_tg:'Telegram', tab_track:'Track', tab_stats:'Statistics',
+      note_sites:'Websites — direct web pages without RSS: ministry and government sites that the collector reads as HTML.', note_rss:'RSS — ready-made news RSS feeds of media outlets and direct Google News RSS searches (BP).', note_telegram:'Telegram — public Telegram channels read directly via t.me/s/.', note_track:'Track — the list of officials that defines the “Key officials” dropdown on the Turkey page.', note_x:'X — accounts of Turkish ministries, key officials and defence companies on X; their posts go to the autonomous collector (Loop 2).', note_stats:'Comparison of the two collection loops over the parallel trial period.', tab_sites:'Websites', tab_rss:'RSS', tab_tg:'Telegram', tab_x:'X', tab_track:'Track', tab_stats:'Statistics',
       filter_ph:'Search this tab…', add:'+ Add', download:'Download JSON', upload:'Upload JSON', reset:'Reset to default',
       hint:'Edits are saved in this browser at once and immediately change the “Key officials” list on the home page (in this browser). To fix them in the collector and on the site for everyone, click “Download JSON” and send the tr_sources.json file in the chat.',
       track_note:'Enabled officials appear in “Key officials” in this order. An official with an Inoreader tag opens that Inoreader feed; without a tag, a card with news search opens.',
-      cmp_note:'A story is a group of reports about one event (similar headlines). “Relevant” means the headline names the official. “Shared stories” are relevant stories found by both loops; “Unique stories” are relevant stories found only by that loop. Loop 1 — Inoreader: tags per official and the Google News folder. Loop 2 — autonomous collector: direct Google News searches, Telegram channels, RSS and the Presidential website.', c_group:'Official', c_loop:'Loop', c_records:'Items', c_stories:'Relevant stories', c_pct:'%', c_outlets:'Outlets', c_shared:'Shared stories', c_unique:'Unique stories', c_total:'Total', c_l1:'Loop 1 — Inoreader', c_l2:'Loop 2 — Autonomous collector', cmp_period:'Accumulation period', cmp_updated:'updated', cmp_ino:'Inoreader read', cmp_auto:'last autonomous run', cancel:'Cancel', save:'Save', edit:'Edit', del:'Delete', up:'Up', down:'Down', on:'on', off:'off', enabled:'Enabled',
+      cmp_note:'A story is a group of reports about one event (similar headlines). “Relevant” means the headline names the official. “Shared stories” are relevant stories found by both loops; “Unique stories” are relevant stories found only by that loop. Loop 1 — Inoreader: tags per official and the Google News folder. Loop 2 — autonomous collector: direct Google News searches, Telegram channels, RSS, the Presidential website and X accounts.', c_group:'Official', c_loop:'Loop', c_records:'Items', c_stories:'Relevant stories', c_pct:'%', c_outlets:'Outlets', c_shared:'Shared stories', c_unique:'Unique stories', c_total:'Total', c_l1:'Loop 1 — Inoreader', c_l2:'Loop 2 — Autonomous collector', cmp_period:'Accumulation period', cmp_updated:'updated', cmp_ino:'Inoreader read', cmp_auto:'last autonomous run', cancel:'Cancel', save:'Save', edit:'Edit', del:'Delete', up:'Up', down:'Down', on:'on', off:'off', enabled:'Enabled',
       n:'#', name:'Name', url:'Address', note:'Note', kind:'Type', handle:'Channel', person:'Official', role:'Position', tag:'Inoreader tag', gn:'Google News query (BP)', kw:'Keywords',
       name_ru:'Name (RU)', name_en:'Name (EN)', role_ru:'Position (RU)', role_en:'Position (EN)', id:'ID (Latin)', listsep:'separated by ; ',
       confirm_del:'Delete this entry?', confirm_reset:'Reset all edits in this browser to the default list?', saved:'Saved in this browser', reset_done:'Reset to default', loaded:'JSON loaded', bad_json:'This file does not look like tr_sources.json', nothing:'Nothing found',
       state_local:'edited in this browser', state_base:'default list', add_title:'New entry', edit_title:'Edit entry',
-      stats_title:'Loop comparison: Loop 1 (Inoreader) and Loop 2 (autonomous collector)', src_status:'Source status in the last run',
+      stats_title:'Loop comparison: Loop 1 (Inoreader) and Loop 2 (autonomous collector)', rating_title:'Source usefulness rating', rating_note:'All Loop 2 sources: websites, RSS (including direct Google News searches), Telegram and X. “Items” are the collected records of the source (for X — all posts of the account in the period); “Relevant stories” are stories about tracked officials where the source provided a relevant record; “%” is the share of relevant records; “Unique stories” are relevant stories provided only by this source among Loop 2 sources. Sorted by relevant stories, then by unique stories.', r_all:'All', r_sites:'Websites', r_rss:'RSS', r_telegram:'Telegram', r_x:'X', r_type:'Type', group:'Group', g_leader:'Key officials', g_ministry:'Ministries', g_vpk:'Defence industry', g_other:'Other', x_handle:'Account', src_status:'Source status in the last run',
       k_runs:'collector runs', k_last:'last run (Ankara)', k_bp:'BP · Google News direct', k_tg:'Telegram', k_rss:'RSS', k_sites:'Presidential website', k_inoa:'Inoreader A · tags', k_inob:'Inoreader B · Google News',
       records:'items', rel:'relevant', stream:'Stream', time:'Time', source:'Source', headline:'Headline', status:'Status', items:'Items', variant:'Variant', no_stats:'No statistics collected yet.', load_err:'Could not load data.', period:'Period'}
   };
@@ -224,14 +236,17 @@ table.cmp th{white-space:normal}
     sites: [['name','name'], ['url','url'], ['note','note']],
     rss: [['name','name'], ['url','url'], ['kind','kind'], ['person','person'], ['note','note']],
     telegram: [['handle','handle'], ['name','name'], ['url','url'], ['note','note']],
+    x: [['handle','x_handle'], ['name','name'], ['group','group'], ['url','url'], ['note','note']],
     track: [['id','id'], ['name_ru','name_ru'], ['name_en','name_en'], ['role_ru','role_ru'], ['role_en','role_en'], ['inoreader_tag','tag'], ['gn_query','gn'], ['keywords','kw']]
   };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = 'none'; }, 2200); }
-  function valid(o) { return o && typeof o === 'object' && TABS.every(function (k) { return Array.isArray(o[k]); }); }
+  function valid(o) { return o && typeof o === 'object' && REQ.every(function (k) { return Array.isArray(o[k]); }); }
   function readLocal() { try { var s = localStorage.getItem(LS_KEY); if (!s) return null; var o = JSON.parse(s); return valid(o) ? o : null; } catch (e) { return null; } }
+  // правки, сохранённые до появления вкладки X, не содержат секции x — берём её из базового списка
+  function fillMissing(o) { if (o && base && !Array.isArray(o.x)) o.x = clone(base.x || []); if (o && !Array.isArray(o.x)) o.x = []; return o; }
   function saveLocal() {
     try { localStorage.setItem(LS_KEY, JSON.stringify(cfg)); localDirty = true; } catch (e) {}
     try { if (window.BroadcastChannel) { var bc = new BroadcastChannel('dpgl-tr-sources'); bc.postMessage({type:'changed'}); bc.close(); } } catch (e) {}
@@ -265,7 +280,10 @@ table.cmp th{white-space:normal}
     var th = '<tr><th class="num">' + t('n') + '</th><th>' + t('enabled') + '</th>' + cols.map(function (c) { return '<th>' + t(c[1]) + '</th>'; }).join('') + '<th></th></tr>';
     $('tbl').tHead.innerHTML = th;
     var body = '', shown = 0;
-    rows.forEach(function (r, i) {
+    var order = rows.map(function (r, i) { return i; });
+    if (tab === 'x') { var go = {leader: 0, ministry: 1, vpk: 2}; order.sort(function (a, b) { var ga = go[rows[a].group] == null ? 3 : go[rows[a].group], gb = go[rows[b].group] == null ? 3 : go[rows[b].group]; return ga - gb || a - b; }); }
+    order.forEach(function (i) {
+      var r = rows[i];
       if (!matches(r, f)) return;
       shown++;
       var on = r.enabled !== false;
@@ -274,10 +292,10 @@ table.cmp th{white-space:normal}
         if (c[0] === 'url' && v) return '<td><a href="' + esc(v) + '" target="_blank" rel="noopener noreferrer">' + esc(v.replace(/^https?:\/\//, '')) + '</a></td>';
         if (c[0] === 'handle' && r.url) return '<td><a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v) + '</a></td>';
         if (c[0] === 'gn_query' || c[0] === 'keywords') return '<td>' + esc(listVal(v)) + '</td>';
+        if (c[0] === 'group') { var g = ['leader','ministry','vpk'].indexOf(v) >= 0 ? v : 'other'; return '<td><span class="pill g-' + g + '">' + t('g_' + g) + '</span></td>'; }
         if (c[0] === 'note' || c[0] === 'kind' || c[0] === 'person') return '<td class="small hide-m">' + esc(v) + '</td>';
         return '<td>' + esc(v) + '</td>';
       }).join('');
-      if (tab === 'sites' || tab === 'rss') tds = tds; 
       body += '<tr class="' + (on ? '' : 'off') + '" data-i="' + i + '"><td class="num">' + (i + 1) + '</td>' +
         '<td><label><input type="checkbox" data-act="toggle"' + (on ? ' checked' : '') + '> <span class="pill' + (on ? '' : ' off') + '">' + (on ? t('on') : t('off')) + '</span></label></td>' + tds +
         '<td class="acts">' + (tab === 'track' ? '<button type="button" data-act="up" title="' + t('up') + '">↑</button><button type="button" data-act="down" title="' + t('down') + '">↓</button>' : '') +
@@ -300,6 +318,7 @@ table.cmp th{white-space:normal}
     var h = cols.map(function (c) {
       var v = r[c[0]];
       if (c[0] === 'gn_query' || c[0] === 'keywords') return '<label><span>' + t(c[1]) + ' (' + t('listsep') + ')</span><textarea name="' + c[0] + '">' + esc(listVal(v)) + '</textarea></label>';
+      if (c[0] === 'group') { var gv = v || 'ministry'; return '<label><span>' + t('group') + '</span><select name="group">' + ['leader','ministry','vpk'].map(function (g) { return '<option value="' + g + '"' + (gv === g ? ' selected' : '') + '>' + t('g_' + g) + '</option>'; }).join('') + '</select></label>'; }
       return '<label><span>' + t(c[1]) + '</span><input type="text" name="' + c[0] + '" value="' + esc(v) + '"></label>';
     }).join('');
     h += '<label><input type="checkbox" name="enabled"' + (r.enabled !== false ? ' checked' : '') + '> ' + t('enabled') + '</label>';
@@ -319,6 +338,10 @@ table.cmp th{white-space:normal}
     if (tab === 'telegram') {
       var hnd = (r.handle || r.url || '').replace(/^https?:\/\/t\.me\/(s\/)?/, '').replace(/^@/, '').replace(/\/.*$/, '');
       r.handle = '@' + hnd; r.url = 'https://t.me/s/' + hnd; if (!r.id) r.id = 'tg_' + hnd.toLowerCase();
+    }
+    if (tab === 'x') {
+      var xh = (r.handle || r.url || '').replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//, '').replace(/^@/, '').replace(/[\/?].*$/, '');
+      r.handle = xh; r.url = 'https://x.com/' + xh; if (!r.id) r.id = 'x_' + xh.toLowerCase(); if (!r.group) r.group = 'ministry';
     }
     if (tab === 'track') { if (!r.id) r.id = slug(r.name_en || r.name_ru); if (!('in_persons_list' in r)) r.in_persons_list = false; if (!r.inoreader_tag) r.inoreader_tag = null; }
     if ((tab === 'sites' || tab === 'rss') && !r.id) r.id = slug(r.name || r.url);
@@ -354,7 +377,7 @@ table.cmp th{white-space:normal}
     var file = ev.target.files && ev.target.files[0]; if (!file) return;
     var rd = new FileReader();
     rd.onload = function () {
-      try { var o = JSON.parse(rd.result); if (!valid(o)) throw new Error('bad'); cfg = o; saveLocal(); toast(t('loaded')); }
+      try { var o = JSON.parse(rd.result); if (!valid(o)) throw new Error('bad'); cfg = fillMissing(o); saveLocal(); toast(t('loaded')); }
       catch (e) { alert(t('bad_json')); }
       ev.target.value = '';
     };
@@ -368,17 +391,35 @@ table.cmp th{white-space:normal}
   });
   window.addEventListener('storage', function (ev) {
     if (ev.key !== LS_KEY) return;
-    var o = readLocal(); cfg = o ? o : clone(base); localDirty = !!o; render();
+    var o = readLocal(); cfg = fillMissing(o ? o : clone(base)); localDirty = !!o; render();
   });
 
   // ---------- статистика: сравнение контуров ----------
   function link(u, txt) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + '</a>' : esc(txt); }
   function pct(v) { return v == null ? '—' : Math.round(v * 100) + '%'; }
   function dm(iso) { return iso ? iso.split('-').reverse().join('.') : ''; }
+  var rateType = 'all';
+  function renderRating() {
+    var rt = stats && stats.source_rating;
+    var types = ['all', 'sites', 'rss', 'telegram', 'x'];
+    $('rate-filter').innerHTML = types.map(function (k) { return '<button type="button" data-rt="' + k + '" aria-selected="' + (rateType === k ? 'true' : 'false') + '">' + t('r_' + k) + '</button>'; }).join('');
+    $('rate-tbl').tHead.innerHTML = '<tr><th class="num">' + t('n') + '</th><th>' + t('source') + '</th><th>' + t('r_type') + '</th>' +
+      ['c_records','c_stories','c_pct','c_unique'].map(function (k) { return '<th class="n">' + t(k) + '</th>'; }).join('') + '</tr>';
+    if (!rt || !rt.available) { $('rate-tbl').tBodies[0].innerHTML = '<tr><td colspan="7" class="small">' + t('no_stats') + '</td></tr>'; return; }
+    var list = (rt.sources || []).filter(function (x) { return rateType === 'all' || x.type === rateType; });
+    var body = list.map(function (x, i) {
+      var nm = link(x.url, x.name || x.source_id);
+      if (x.type === 'x' && x.group) { var g = ['leader','ministry','vpk'].indexOf(x.group) >= 0 ? x.group : 'other'; nm += ' <span class="pill g-' + g + ' hide-m">' + t('g_' + g) + '</span>'; }
+      return '<tr><td class="num">' + (i + 1) + '</td><td>' + nm + '</td><td>' + t('r_' + x.type) + '</td><td class="n">' + (x.records || 0) + '</td><td class="n">' + (x.stories_rel || 0) + '</td><td class="n">' + pct(x.rel_share) + '</td><td class="n">' + (x.unique || 0) + '</td></tr>';
+    }).join('');
+    $('rate-tbl').tBodies[0].innerHTML = body || '<tr><td colspan="7" class="small">' + t('nothing') + '</td></tr>';
+  }
+  $('rate-filter').addEventListener('click', function (ev) { var b = ev.target.closest('[data-rt]'); if (!b) return; rateType = b.getAttribute('data-rt'); renderRating(); });
+
   function renderStats() {
     if (!stats) { $('stats-meta').textContent = stats === false ? t('load_err') : '…'; return; }
     var c = stats.comparison;
-    if (!c || !c.available) { $('stats-meta').textContent = t('no_stats'); $('cmp-tbl').tHead.innerHTML = ''; $('cmp-tbl').tBodies[0].innerHTML = ''; return; }
+    if (!c || !c.available) { $('stats-meta').textContent = t('no_stats'); $('cmp-tbl').tHead.innerHTML = ''; $('cmp-tbl').tBodies[0].innerHTML = ''; renderRating(); return; }
     var per = c.period || stats.trial || {};
     $('stats-meta').textContent = t('cmp_period') + ': ' + dm(per.from) + ' — ' + dm(per.to) + ' · ' + t('cmp_updated') + ': ' + (stats.generated_ank || '') +
       (c.inoreader_last_ank ? ' · ' + t('cmp_ino') + ': ' + c.inoreader_last_ank : '') + (c.auto_last_ank ? ' · ' + t('cmp_auto') + ': ' + c.auto_last_ank : '');
@@ -398,6 +439,7 @@ table.cmp th{white-space:normal}
       body += line(nm, 'c_l1', r.loop1, '', true, 2) + line('', 'c_l2', r.loop2, '', false, 2);
     });
     $('cmp-tbl').tBodies[0].innerHTML = body;
+    renderRating();
     $('src-tbl').tHead.innerHTML = '<tr><th>' + t('stream') + '</th><th>' + t('source') + '</th><th>' + t('status') + '</th><th>' + t('items') + '</th><th>' + t('note') + '</th></tr>';
     var rows = (stats.sources_last_run || []).map(function (x) {
       var ok = x.status === 200;
@@ -417,8 +459,8 @@ table.cmp th{white-space:normal}
   if (TABS.indexOf(h0) >= 0 || h0 === 'stats') tab = h0;
   applyLang();
   fetch(BASE_URL, {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (j) {
-    base = j; var o = readLocal(); cfg = o || clone(base); localDirty = !!o; render();
-  }).catch(function () { var o = readLocal(); if (o) { base = clone(o); cfg = o; localDirty = true; render(); } else { $('tbl').tBodies[0].innerHTML = '<tr><td>' + t('load_err') + '</td></tr>'; } });
+    base = j; var o = readLocal(); cfg = fillMissing(o || clone(base)); localDirty = !!o; render();
+  }).catch(function () { var o = readLocal(); if (o) { base = clone(o); cfg = fillMissing(o); localDirty = true; render(); } else { $('tbl').tBodies[0].innerHTML = '<tr><td>' + t('load_err') + '</td></tr>'; } });
   loadStats();
   setInterval(loadStats, 10 * 60 * 1000);
 })();

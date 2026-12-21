@@ -2,7 +2,7 @@
  "schema_version": 1,
  "country": "tr",
  "updated": "2026-12-21",
- "_doc": "Источники Турции и список «Отслеживать» для страницы tr/sources.html и автономного сборщика (BP Google News + Telegram t.me/s + RSS). Активные лица из track определяют состав списка «Первые лица» на главной; inoreader_tag — действующая метка Inoreader (не менять без необходимости). Правки на странице хранятся в браузере (localStorage); чтобы зафиксировать их для сборщика и сайта, скачайте JSON и пришлите в чат.",
+ "_doc": "Источники Турции и список «Отслеживать» для страницы tr/sources.html и автономного сборщика (BP Google News + Telegram t.me/s + RSS, X). Активные лица из track определяют состав списка «Первые лица» на главной; inoreader_tag — действующая метка Inoreader (не менять без необходимости). Правки на странице хранятся в браузере (localStorage); чтобы зафиксировать их для сборщика и сайта, скачайте JSON и пришлите в чат.",
  "parallel_trial": {
   "from": "2026-12-21",
   "to": "2026-12-28",
@@ -800,5 +800,334 @@
  "persons_all": {
   "feed_id": "tag7",
   "inoreader_tag": "All published"
- }
+ },
+ "x": [
+  {
+   "id": "x_rterdogan",
+   "handle": "RTErdogan",
+   "name": "Recep Tayyip Erdoğan",
+   "group": "leader",
+   "enabled": true,
+   "url": "https://x.com/RTErdogan",
+   "note": "Президент Турции; проверен через X 21.12.2026",
+   "person": "erdogan"
+  },
+  {
+   "id": "x__cevdetyilmaz",
+   "handle": "_cevdetyilmaz",
+   "name": "Cevdet Yılmaz",
+   "group": "leader",
+   "enabled": true,
+   "url": "https://x.com/_cevdetyilmaz",
+   "note": "Вице-президент Турции; есть в реестре источников базы",
+   "person": "yilmaz"
+  },
+  {
+   "id": "x_hakanfidan",
+   "handle": "HakanFidan",
+   "name": "Hakan Fidan",
+   "group": "leader",
+   "enabled": true,
+   "url": "https://x.com/HakanFidan",
+   "note": "Министр иностранных дел; проверен через X 21.12.2026",
+   "person": "fidan"
+  },
+  {
+   "id": "x_trpresidency",
+   "handle": "trpresidency",
+   "name": "Presidency of the Republic of Türkiye",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/trpresidency",
+   "note": "Администрация Президента (англ.)"
+  },
+  {
+   "id": "x_iletisim",
+   "handle": "iletisim",
+   "name": "T.C. İletişim Başkanlığı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/iletisim",
+   "note": "Управление коммуникаций Администрации Президента"
+  },
+  {
+   "id": "x_tc_disisleri",
+   "handle": "TC_Disisleri",
+   "name": "T.C. Dışişleri Bakanlığı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/TC_Disisleri",
+   "note": "МИД Турции"
+  },
+  {
+   "id": "x_tcsavunma",
+   "handle": "tcsavunma",
+   "name": "T.C. Millî Savunma Bakanlığı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/tcsavunma",
+   "note": "Минобороны; самый частый X-источник в базе новостей"
+  },
+  {
+   "id": "x_tskgnkur",
+   "handle": "TSKGnkur",
+   "name": "TSK",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/TSKGnkur",
+   "note": "Генеральный штаб / Вооружённые силы Турции"
+  },
+  {
+   "id": "x_savunmasanayii",
+   "handle": "SavunmaSanayii",
+   "name": "SSB",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/SavunmaSanayii",
+   "note": "Управление оборонной промышленности (УОП)"
+  },
+  {
+   "id": "x_tc_icisleri",
+   "handle": "TC_icisleri",
+   "name": "T.C. İçişleri Bakanlığı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/TC_icisleri",
+   "note": "МВД Турции"
+  },
+  {
+   "id": "x_jandarma",
+   "handle": "jandarma",
+   "name": "T.C. Jandarma Gn. K",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/jandarma",
+   "note": "Жандармерия"
+  },
+  {
+   "id": "x_sahilguvkom",
+   "handle": "sahilguvkom",
+   "name": "T.C. Sahil Güvenlik Komutanlığı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/sahilguvkom",
+   "note": "Береговая охрана"
+  },
+  {
+   "id": "x_emniyetgm",
+   "handle": "EmniyetGM",
+   "name": "Türk Polis Teşkilatı",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/EmniyetGM",
+   "note": "Главное управление полиции"
+  },
+  {
+   "id": "x_tbmmresmi",
+   "handle": "TBMMresmi",
+   "name": "TBMM",
+   "group": "ministry",
+   "enabled": true,
+   "url": "https://x.com/TBMMresmi",
+   "note": "Великое национальное собрание Турции (ВНСТ)"
+  },
+  {
+   "id": "x_aselsan",
+   "handle": "aselsan",
+   "name": "ASELSAN",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/aselsan",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_tusas_tr",
+   "handle": "TUSAS_TR",
+   "name": "Türk Havacılık Uzay Sanayii",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/TUSAS_TR",
+   "note": "TUSAŞ / TAI"
+  },
+  {
+   "id": "x_roketsan",
+   "handle": "roketsan",
+   "name": "ROKETSAN",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/roketsan",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_baykartech",
+   "handle": "BaykarTech",
+   "name": "BAYKAR",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/BaykarTech",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_havelsan",
+   "handle": "HAVELSAN",
+   "name": "HAVELSAN",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/HAVELSAN",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_stmdefence",
+   "handle": "STMDefence",
+   "name": "STM",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/STMDefence",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_mkegovtr",
+   "handle": "MKEgovtr",
+   "name": "MKE",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/MKEgovtr",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_fnss_savunma",
+   "handle": "FNSS_Savunma",
+   "name": "FNSS Savunma",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/FNSS_Savunma",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_otokaras",
+   "handle": "OtokarAS",
+   "name": "Otokar",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/OtokarAS",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_bmcsavunma",
+   "handle": "bmcsavunma",
+   "name": "bmcsavunma",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/bmcsavunma",
+   "note": "BMC Savunma"
+  },
+  {
+   "id": "x_tei_tusas",
+   "handle": "TEI_TUSAS",
+   "name": "TEI",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/TEI_TUSAS",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_msb_asfat",
+   "handle": "MSB_ASFAT",
+   "name": "ASFAT",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/MSB_ASFAT",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_meteksansavunma",
+   "handle": "MeteksanSavunma",
+   "name": "Meteksan Savunma",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/MeteksanSavunma",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_nurolmakina",
+   "handle": "nurolmakina",
+   "name": "Nurol Makina ve Sanayi A.Ş",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/nurolmakina",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_sarsilmazsilah",
+   "handle": "SarsilmazSilah",
+   "name": "SARSILMAZ",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/SarsilmazSilah",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_aresshipyard",
+   "handle": "ARESShipyard",
+   "name": "ARES Shipyard",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/ARESShipyard",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_dearsanshipyard",
+   "handle": "DearsanShipyard",
+   "name": "Dearsan Shipyard",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/DearsanShipyard",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_sdtsavunma",
+   "handle": "SDTSavunma",
+   "name": "SDT Uzay ve Savunma Teknolojileri",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/SDTSavunma",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_canikarms",
+   "handle": "canikarms",
+   "name": "CANiK",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/canikarms",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_tubitakbilgem",
+   "handle": "tubitakbilgem",
+   "name": "TÜBİTAK BİLGEM",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/tubitakbilgem",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_altinaysavunma",
+   "handle": "altinaysavunma",
+   "name": "ALTINAY Savunma Teknolojileri",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/altinaysavunma",
+   "note": "ВПК"
+  },
+  {
+   "id": "x_skydaggerdrones",
+   "handle": "SkydaggerDrones",
+   "name": "SKYDAGGER",
+   "group": "vpk",
+   "enabled": true,
+   "url": "https://x.com/SkydaggerDrones",
+   "note": "ВПК"
+  }
+ ]
 }

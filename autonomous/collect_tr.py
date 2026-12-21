@@ -6,6 +6,7 @@
   BP        — прямые RSS-поиски Google News по активным лицам из «Отслеживать» (gn_query);
   telegram  — открытые Telegram-каналы через https://t.me/s/<канал>, отбор по keywords;
   rss       — прямые RSS СМИ и ведомств, отбор по keywords;
+  X         — посты аккаунтов из секции "x" попадают через import_x_json.py (JSON-выгрузка постов X);
   sites     — список новостей tccb.gov.tr (если включён), плюс раз в сутки статус официальных сайтов.
 Только стандартная библиотека Python, без секретов. Защита сайтов не обходится (403/429 фиксируются как есть).
 
@@ -414,6 +415,17 @@ def comparison_block(cfg, d_from, d_to):
     except Exception as e:
         return {"available": False, "error": str(e)[:160]}
 
+def rating_block(cfg, d_from, d_to):
+    """Рейтинг полезности источников Контура 2 (Сайты, RSS, Telegram, X) — см. compare_loops.source_rating."""
+    try:
+        sys.path.insert(0, str(HERE))
+        import compare_loops
+        res = compare_loops.source_rating(dt.date.fromisoformat(d_from), dt.date.fromisoformat(d_to), cfg, auto_db=DB)
+        res["available"] = True
+        return res
+    except Exception as e:
+        return {"available": False, "error": str(e)[:160]}
+
 def write_stats(c, cfg, stats_path):
     trial = cfg.get("parallel_trial", {})
     d_from = trial.get("from", "2026-12-21")
@@ -421,7 +433,7 @@ def write_stats(c, cfg, stats_path):
     runs = [dict(r) for r in c.execute("SELECT * FROM runs WHERE finished_at IS NOT NULL ORDER BY id")]
     last = runs[-1] if runs else None
     persons = {t["id"]: t for t in cfg.get("track", [])}
-    streams = ["bp", "telegram", "rss", "sites"]
+    streams = ["bp", "telegram", "rss", "sites", "x"]
     by_person = {}
     for r in c.execute("SELECT stream, person, COUNT(*) n, SUM(relevant) rel FROM items WHERE first_seen_at >= ? GROUP BY stream, person", (since,)):
         by_person.setdefault(r["person"], {s: {"items": 0, "relevant": 0} for s in streams})
@@ -462,6 +474,7 @@ def write_stats(c, cfg, stats_path):
         "sources_last_run": srcs,
         "site_probes": probes,
         "comparison": comparison_block(cfg, d_from, trial.get("to", "2026-12-28")),
+        "source_rating": rating_block(cfg, d_from, trial.get("to", "2026-12-28")),
     }
     if not out["comparison"].get("available") and Path(stats_path).exists():
         # на GitHub Actions базы Inoreader нет: сохраняем последнее сравнение, записанное на боксе
