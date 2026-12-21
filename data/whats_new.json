@@ -1,9 +1,58 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-20T23:54:03+03:00",
+ "generated": "2026-12-21T20:42:15+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/GOKTURK.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vvt",
+    "title": "GÖKTÜRK"
+   },
+   {
+    "url": "news_letter/VTS/SAUDI_ARABIA.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Саудовская Аравия"
+   },
+   {
+    "url": "news_letter/VTS/PAKISTAN.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Пакистан"
+   },
+   {
+    "url": "news_letter/COMPANIES/UOP.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vpk",
+    "title": "УОП — Управление оборонной промышленности Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/HAVELSAN.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vpk",
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-21T20:42:15+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/COMPANIES/ARES.html",
     "status": "new",
@@ -80,13 +129,6 @@
     "date": "2026-12-20T10:58:36+03:00",
     "section": "analytics",
     "title": "Аналитика ВВТ и ВТС"
-   },
-   {
-    "url": "news_letter/COMPANIES/UOP.html",
-    "status": "new",
-    "date": "2026-12-20T10:11:39+03:00",
-    "section": "vpk",
-    "title": "УОП — Управление оборонной промышленности Турции"
    },
    {
     "url": "news_letter/COMPANIES/YONCA.html",
@@ -241,48 +283,6 @@
     "date": "2026-12-20T08:40:59+03:00",
     "section": "vpk",
     "title": "Sefine Shipyard — частная верфь (Ялова)"
-   },
-   {
-    "url": "news_letter/VTS/SLOVAKIA.html",
-    "status": "new",
-    "date": "2026-12-20T08:24:08+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Словакия"
-   },
-   {
-    "url": "news_letter/VTS/CZECHIA.html",
-    "status": "new",
-    "date": "2026-12-20T08:19:38+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Чехия"
-   },
-   {
-    "url": "news_letter/VVT/KNT-76.html",
-    "status": "updated",
-    "date": "2026-12-20T08:04:54+03:00",
-    "section": "vvt",
-    "title": "KNT-76"
-   },
-   {
-    "url": "news_letter/COMPANIES/NITRADYN.html",
-    "status": "new",
-    "date": "2026-12-20T00:17:14+03:00",
-    "section": "vpk",
-    "title": "Nitradyn — турецко-австралийское СП по взрывчатым веществам в США"
-   },
-   {
-    "url": "news_letter/VTS/CROATIA.html",
-    "status": "new",
-    "date": "2026-12-20T00:12:22+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Хорватия"
-   },
-   {
-    "url": "news_letter/VVT/KN-12.html",
-    "status": "updated",
-    "date": "2026-12-20T00:07:08+03:00",
-    "section": "vvt",
-    "title": "KN-12"
    }
   ],
   "az": [
@@ -308,7 +308,7 @@
    {
     "url": "news_letter/VTS/PAKISTAN.html",
     "status": "updated",
-    "date": "2026-12-17T20:33:33+03:00",
+    "date": "2026-12-21T20:42:15+03:00",
     "section": "vts",
     "title": "ВТС Турции: Пакистан"
    }
@@ -326,7 +326,7 @@
    {
     "url": "news_letter/VTS/SAUDI_ARABIA.html",
     "status": "updated",
-    "date": "2026-12-14T20:38:34+03:00",
+    "date": "2026-12-21T20:42:15+03:00",
     "section": "vts",
     "title": "ВТС Турции: Саудовская Аравия"
    }
