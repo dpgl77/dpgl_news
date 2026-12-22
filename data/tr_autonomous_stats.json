@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-22T04:30:44Z",
- "generated_ank": "22.12.2026 07:30",
+ "generated_at": "2026-12-22T05:30:57Z",
+ "generated_ank": "22.12.2026 08:30",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 16,
+ "runs_total": 17,
  "last_run": {
-  "id": 16,
-  "started_ank": "22.12.2026 07:27",
-  "finished_ank": "22.12.2026 07:30",
+  "id": 17,
+  "started_ank": "22.12.2026 08:27",
+  "finished_ank": "22.12.2026 08:30",
   "runner": "box",
   "bp_ok": 0,
   "bp_fail": 6,
@@ -20,7 +20,7 @@
   "rss_fail": 0,
   "sites_ok": 1,
   "sites_fail": 0,
-  "new_items": 9
+  "new_items": 1
  },
  "runs": [
   {
@@ -134,6 +134,13 @@
    "new_items": 9,
    "ok": 65,
    "fail": 6
+  },
+  {
+   "id": 17,
+   "started_ank": "22.12.2026 08:27",
+   "new_items": 1,
+   "ok": 65,
+   "fail": 6
   }
  ],
  "by_stream": {
@@ -142,8 +149,8 @@
    "relevant": 574
   },
   "telegram": {
-   "items": 33,
-   "relevant": 26
+   "items": 34,
+   "relevant": 27
   },
   "rss": {
    "items": 240,
@@ -189,8 +196,8 @@
     "relevant": 329
    },
    "telegram": {
-    "items": 28,
-    "relevant": 22
+    "items": 29,
+    "relevant": 23
    },
    "rss": {
     "items": 169,
@@ -280,7 +287,7 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 1059,
+ "telegram_posts_seen": 1092,
  "sources_last_run": [
   {
    "stream": "bp",
@@ -335,11 +342,11 @@
   {
    "stream": "bp",
    "source_id": "gn_kalin_tr",
-   "status": 429,
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": "HTTP 429",
+   "error": "HTTP 503",
    "name": "Калын — Google News (tr)"
   },
   {
@@ -387,8 +394,8 @@
    "source_id": "aydinlik",
    "status": 200,
    "items_n": 50,
-   "new_n": 1,
-   "matched_n": 1,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "Aydınlık"
   },
@@ -408,7 +415,7 @@
    "status": 200,
    "items_n": 35,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "CNN Türk (Türkiye)"
   },
@@ -417,7 +424,7 @@
    "source_id": "cumhuriyet",
    "status": 200,
    "items_n": 100,
-   "new_n": 2,
+   "new_n": 0,
    "matched_n": 2,
    "error": null,
    "name": "Cumhuriyet"
@@ -476,7 +483,7 @@
    "stream": "rss",
    "source_id": "haber7",
    "status": 200,
-   "items_n": 95,
+   "items_n": 96,
    "new_n": 0,
    "matched_n": 5,
    "error": null,
@@ -526,9 +533,9 @@
    "stream": "rss",
    "source_id": "hurriyet_ana",
    "status": 200,
-   "items_n": 56,
+   "items_n": 64,
    "new_n": 0,
-   "matched_n": 0,
+   "matched_n": 1,
    "error": null,
    "name": "Hürriyet (anasayfa)"
   },
@@ -537,7 +544,7 @@
    "source_id": "hurriyet_gundem",
    "status": 200,
    "items_n": 100,
-   "new_n": 3,
+   "new_n": 0,
    "matched_n": 11,
    "error": null,
    "name": "Hürriyet (gündem)"
@@ -617,7 +624,7 @@
    "source_id": "sabah_gundem",
    "status": 200,
    "items_n": 10,
-   "new_n": 3,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "Sabah (gündem)"
@@ -658,7 +665,7 @@
    "status": 200,
    "items_n": 50,
    "new_n": 0,
-   "matched_n": 3,
+   "matched_n": 1,
    "error": null,
    "name": "TRT Haber (son dakika)"
   },
@@ -716,7 +723,7 @@
    "stream": "telegram",
    "source_id": "tg_boris_rozhin",
    "status": 200,
-   "items_n": 16,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -736,7 +743,7 @@
    "stream": "telegram",
    "source_id": "tg_caucastower",
    "status": 200,
-   "items_n": 15,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -748,7 +755,7 @@
    "status": 200,
    "items_n": 20,
    "new_n": 0,
-   "matched_n": 3,
+   "matched_n": 2,
    "error": null,
    "name": "CNN TÜRK"
   },
@@ -756,9 +763,9 @@
    "stream": "telegram",
    "source_id": "tg_crystal_book",
    "status": 200,
-   "items_n": 7,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 8,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "КРИСТАЛЛ РОСТА"
   },
@@ -776,7 +783,7 @@
    "stream": "telegram",
    "source_id": "tg_gundemedairhs",
    "status": 200,
-   "items_n": 20,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -826,7 +833,7 @@
    "stream": "telegram",
    "source_id": "tg_minval_az",
    "status": 200,
-   "items_n": 19,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -906,7 +913,7 @@
    "stream": "telegram",
    "source_id": "tg_svezhesti",
    "status": 200,
-   "items_n": 14,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -1047,44 +1054,44 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 286,
-    "records_rel": 210,
+    "records": 289,
+    "records_rel": 212,
     "rel_share": 0.734,
-    "outlets": 95,
+    "outlets": 96,
     "shared": 125,
-    "unique": 46,
-    "stories_rel": 171
+    "unique": 48,
+    "stories_rel": 173
    },
    "loop2": {
-    "records": 565,
-    "records_rel": 440,
+    "records": 566,
+    "records_rel": 441,
     "rel_share": 0.779,
-    "outlets": 192,
+    "outlets": 193,
     "shared": 125,
-    "unique": 182,
-    "stories_rel": 307
+    "unique": 183,
+    "stories_rel": 308
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 249,
-     "records_rel": 192,
-     "rel_share": 0.771,
-     "stories_rel": 157,
-     "outlets": 81,
+     "records": 252,
+     "records_rel": 194,
+     "rel_share": 0.77,
+     "stories_rel": 159,
+     "outlets": 82,
      "shared": 113,
-     "unique": 44
+     "unique": 46
     },
     "loop2": {
-     "records": 518,
-     "records_rel": 401,
-     "rel_share": 0.774,
-     "stories_rel": 276,
-     "outlets": 166,
+     "records": 519,
+     "records_rel": 402,
+     "rel_share": 0.775,
+     "stories_rel": 277,
+     "outlets": 167,
      "shared": 113,
-     "unique": 163
+     "unique": 164
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -1182,8 +1189,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "22.12.2026 07:27",
-  "auto_last_ank": "22.12.2026 07:30",
+  "inoreader_last_ank": "22.12.2026 08:27",
+  "auto_last_ank": "22.12.2026 08:30",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1566,6 +1573,17 @@
     "name": "TRT World",
     "type": "rss",
     "url": "https://www.trtworld.com/feed/rss.xml",
+    "records": 1,
+    "records_rel": 1,
+    "rel_share": 1.0,
+    "stories_rel": 1,
+    "unique": 1
+   },
+   {
+    "source_id": "tg_crystal_book",
+    "name": "КРИСТАЛЛ РОСТА",
+    "type": "telegram",
+    "url": "https://t.me/crystal_book",
     "records": 1,
     "records_rel": 1,
     "rel_share": 1.0,
@@ -2333,17 +2351,6 @@
     "unique": 0
    },
    {
-    "source_id": "tg_crystal_book",
-    "name": "КРИСТАЛЛ РОСТА",
-    "type": "telegram",
-    "url": "https://t.me/crystal_book",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "tg_libya_morning",
     "name": "Ливийское утро",
     "type": "telegram",
@@ -2424,6 +2431,17 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1005,
+     "title": "🌏 🇹🇷 Восхвалявшие либерализацию теперь укрываются за таможенными барьерами, — Эрдоган ▪️ « Западные страны , которые десятилетиями извлекали выгоду из свободной торговли, пытаются …",
+     "text": "🌏 🇹🇷 Восхвалявшие либерализацию теперь укрываются за таможенными барьерами, — Эрдоган ▪️ « Западные страны , которые десятилетиями извлекали выгоду из свободной торговли, пытаются изменить правила игры, чтобы сохранить свои преимущества, поскольку они потеряли свою конкурентоспособность по сравнению с активно растущими экономиками », —заявил президент Турции Реджеп Тайип Эрдоган «КРИСТАЛЛ РОСТА» ранее информировал о том, что по мнению Александра Галушки «глобализация закончилась, а капитализм исчерпал себя». По мнению британского The Economist либеральный мировой порядок разваливается, его крах может быть внезапным и необратимым 📬 КРИСТАЛЛ РОСТА в Max",
+     "outlet": "КРИСТАЛЛ РОСТА",
+     "stream": "tg",
+     "published_ank": "22.12.2026 07:28",
+     "seen_ank": "22.12.2026 08:27",
+     "relevant": true,
+     "url": "https://t.me/crystal_book/30502"
+    },
     {
      "id": 998,
      "title": "İstanbul’da 4’üncü yürüyüş çağrısı… Gazze için 1 Ocak’ta Galata Köprüsü’ne",
@@ -3655,17 +3673,6 @@
      "seen_ank": "21.12.2026 16:53",
      "relevant": true,
      "url": "https://x.com/TBMMresmi/status/2135008518545514525"
-    },
-    {
-     "id": 663,
-     "title": "🇹🇷 🇰🇬 🇰🇿 18 декабря в Стамбуле на заседании правления Молодежной платформы Организации тюркских государств выясняли, хочет ли молодежь и дальше пользоваться кириллицей. ▪️ Вопрос з…",
-     "text": "🇹🇷 🇰🇬 🇰🇿 18 декабря в Стамбуле на заседании правления Молодежной платформы Организации тюркских государств выясняли, хочет ли молодежь и дальше пользоваться кириллицей. ▪️ Вопрос задал 70-летний председатель Совета аксакалов ОТГ , бывший премьер-министр Турции Бинали Йылдырым . И сам же на него ответил: «Есть ли у молодежи желание продолжать пользоваться кириллицей? Нет. Мы обязательно должны обеспечить языковое единство». ▪️ По словам аксакала, вопрос перехода на общий тюркский алфавит он лично обсуждал с президентом Казахстана Касым-Жомартом Токаевым . В республике соответствующая работа ведется. Киргизия, как уверяет Йылдырым, планирует последовать ее примеру . 🐍 Последнее особенно интересно в свете того, что еще в июле в администрации президента КР заверяли , что никаких планов по реформированию киргизского алфавита у государства нет . ▪️ Нашлось в выступлении Йылдырыма место и дискредитации общего с Россией прошлого. Товарищ Сталин, по версии турка, перевел тюркские народы СССР на кириллицу, дабы разорвать их связи с другими тюркскими народами (считай с Турцией) . 🐍 Причем о результатах перехода самой Турции с арабской графики на латиницу аксакал отозвался с похвальной откровенностью — « все разом стали неграмотными ». ▪️ Масштабы предстоящей работы по воссоединению «разлученных» народов Йылдырым также обрисовал . На 170 млн жителей т.н. тюркского мира, раскинувшегося на 8,5 тыс. км от Адриатики до Монголии приходится всего 4 тыс. участников программы студенческих обмено",
-     "outlet": "DTM",
-     "stream": "tg",
-     "published_ank": "21.12.2026 16:00",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": false,
-     "url": "https://t.me/dntreadonme/2813"
     },
     {
      "id": 550,
