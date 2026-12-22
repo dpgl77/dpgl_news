@@ -1,9 +1,72 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-22T09:43:51+03:00",
+ "generated": "2026-12-22T20:40:47+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/GOKSUR.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vvt",
+    "title": "GÖKSUR (морская система ракетной обороны ближнего рубежа)"
+   },
+   {
+    "url": "news_letter/VTS/SAUDI_ARABIA.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Саудовская Аравия"
+   },
+   {
+    "url": "news_letter/VTS/AZERBAIJAN.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Азербайджан"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/SAGE.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "TÜBİTAK SAGE — Институт исследований и разработок оборонной промышленности"
+   },
+   {
+    "url": "news_letter/COMPANIES/MKE.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "MKE — машиностроительная и химическая промышленность Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/FNSS.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "FNSS — гусеничные и колёсные бронемашины KAPLAN, PARS, ZAHA, ACV-15 и инженерная техника"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASFAT.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "ASFAT — компания Минобороны Турции по управлению военными заводами и верфями"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-22T20:40:47+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/VVT/KAAN.html",
     "status": "updated",
@@ -31,13 +94,6 @@
     "date": "2026-12-21T23:57:22+03:00",
     "section": "vvt",
     "title": "Bayraktar TB3"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-21T23:56:15+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/COMPANIES/BEST_DEFENCE.html",
@@ -138,13 +194,6 @@
     "title": "GÖKTÜRK"
    },
    {
-    "url": "news_letter/VTS/SAUDI_ARABIA.html",
-    "status": "updated",
-    "date": "2026-12-21T20:42:15+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Саудовская Аравия"
-   },
-   {
     "url": "news_letter/VTS/PAKISTAN.html",
     "status": "updated",
     "date": "2026-12-21T20:42:15+03:00",
@@ -164,13 +213,6 @@
     "date": "2026-12-21T20:42:15+03:00",
     "section": "vpk",
     "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-21T20:42:15+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
    },
    {
     "url": "news_letter/COMPANIES/ARES.html",
@@ -241,58 +283,15 @@
     "date": "2026-12-20T10:07:28+03:00",
     "section": "vpk",
     "title": "Yonca-Onuk — верфь быстроходных патрульных катеров MRTP"
-   },
-   {
-    "url": "news_letter/COMPANIES/ULAQ.html",
-    "status": "new",
-    "date": "2026-12-20T10:03:56+03:00",
-    "section": "vpk",
-    "title": "ULAQ Global — разработчик безэкипажных катеров ULAQ"
-   },
-   {
-    "url": "news_letter/VVT/NRP-LUIS-DE-CAMOES.html",
-    "status": "updated",
-    "date": "2026-12-20T10:01:41+03:00",
-    "section": "vvt",
-    "title": "N.R.P. Luís de Camões / Fernando Pessoa"
-   },
-   {
-    "url": "news_letter/COMPANIES/UZAY.html",
-    "status": "new",
-    "date": "2026-12-20T09:59:19+03:00",
-    "section": "vpk",
-    "title": "TÜBİTAK UZAY — Институт исследований космических технологий"
-   },
-   {
-    "url": "news_letter/VVT/MUFS-MUFA.html",
-    "status": "updated",
-    "date": "2026-12-20T09:56:45+03:00",
-    "section": "vvt",
-    "title": "MUFS / MUFA"
-   },
-   {
-    "url": "news_letter/COMPANIES/SAGE.html",
-    "status": "new",
-    "date": "2026-12-20T09:53:12+03:00",
-    "section": "vpk",
-    "title": "TÜBİTAK SAGE — Институт исследований и разработок оборонной промышленности"
-   },
-   {
-    "url": "news_letter/VVT/MPT-76-MH.html",
-    "status": "updated",
-    "date": "2026-12-20T09:50:37+03:00",
-    "section": "vvt",
-    "title": "MPT-76 MH"
    }
   ],
   "az": [
    {
     "url": "news_letter/VTS/AZERBAIJAN.html",
     "status": "updated",
-    "date": "2026-12-11T22:07:52+03:00",
+    "date": "2026-12-22T20:40:47+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Азербайджан",
-    "commit": "7d0a792"
+    "title": "ВТС Турции: Азербайджан"
    }
   ],
   "id": [
@@ -326,7 +325,7 @@
    {
     "url": "news_letter/VTS/SAUDI_ARABIA.html",
     "status": "updated",
-    "date": "2026-12-21T20:42:15+03:00",
+    "date": "2026-12-22T20:40:47+03:00",
     "section": "vts",
     "title": "ВТС Турции: Саудовская Аравия"
    }
