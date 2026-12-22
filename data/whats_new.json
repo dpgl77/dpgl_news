@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-22T07:47:08+03:00",
+ "generated": "2026-12-22T09:43:51+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/KAAN.html",
+    "status": "updated",
+    "date": "2026-12-22T09:43:51+03:00",
+    "section": "vvt",
+    "title": "KAAN"
+   },
    {
     "url": "news_letter/PERSONS/tr-erdogan.html",
     "status": "updated",
@@ -31,13 +38,6 @@
     "date": "2026-12-21T23:56:15+03:00",
     "section": "vpk",
     "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
-   },
-   {
-    "url": "news_letter/VVT/KAAN.html",
-    "status": "updated",
-    "date": "2026-12-21T23:54:50+03:00",
-    "section": "vvt",
-    "title": "KAAN"
    },
    {
     "url": "news_letter/COMPANIES/BEST_DEFENCE.html",
