@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-22T13:33:43Z",
- "generated_ank": "22.12.2026 16:33",
+ "generated_at": "2026-12-22T17:30:22Z",
+ "generated_ank": "22.12.2026 20:30",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 23,
+ "runs_total": 24,
  "last_run": {
-  "id": 23,
-  "started_ank": "22.12.2026 16:33",
-  "finished_ank": "22.12.2026 16:33",
+  "id": 24,
+  "started_ank": "22.12.2026 20:30",
+  "finished_ank": "22.12.2026 20:30",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 0
+  "new_items": 5
  },
  "runs": [
   {
@@ -183,6 +183,13 @@
    "new_items": 0,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 24,
+   "started_ank": "22.12.2026 20:30",
+   "new_items": 5,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -203,8 +210,8 @@
    "relevant": 24
   },
   "x": {
-   "items": 13,
-   "relevant": 13
+   "items": 18,
+   "relevant": 18
   }
  },
  "by_person": {
@@ -250,8 +257,8 @@
     "relevant": 24
    },
    "x": {
-    "items": 13,
-    "relevant": 13
+    "items": 17,
+    "relevant": 17
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -298,8 +305,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 0,
-    "relevant": 0
+    "items": 1,
+    "relevant": 1
    },
    "name_ru": "Яшар Гюлер",
    "name_en": "Yaşar Güler"
@@ -335,8 +342,8 @@
    "stream": "x",
    "source_id": "x__cevdetyilmaz",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x__cevdetyilmaz"
@@ -375,8 +382,8 @@
    "stream": "x",
    "source_id": "x_baykartech",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_baykartech"
@@ -425,8 +432,8 @@
    "stream": "x",
    "source_id": "x_fnss_savunma",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_fnss_savunma"
@@ -445,8 +452,8 @@
    "stream": "x",
    "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_havelsan"
@@ -455,9 +462,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 6,
+   "new_n": 6,
+   "matched_n": 4,
    "error": null,
    "name": "x_iletisim"
   },
@@ -465,7 +472,7 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 1,
+   "items_n": 2,
    "new_n": 1,
    "matched_n": 0,
    "error": null,
@@ -495,8 +502,8 @@
    "stream": "x",
    "source_id": "x_msb_asfat",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_msb_asfat"
@@ -535,8 +542,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -545,7 +552,7 @@
    "stream": "x",
    "source_id": "x_sahilguvkom",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -565,8 +572,8 @@
    "stream": "x",
    "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_savunmasanayii"
@@ -595,8 +602,8 @@
    "stream": "x",
    "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_stmdefence"
@@ -605,8 +612,8 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 6,
-   "new_n": 6,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tbmmresmi"
@@ -615,8 +622,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -626,7 +633,7 @@
    "source_id": "x_tc_icisleri",
    "status": 200,
    "items_n": 2,
-   "new_n": 2,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_icisleri"
@@ -635,9 +642,9 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 0,
+   "items_n": 3,
+   "new_n": 3,
+   "matched_n": 1,
    "error": null,
    "name": "x_tcsavunma"
   },
@@ -645,8 +652,8 @@
    "stream": "x",
    "source_id": "x_tei_tusas",
    "status": 200,
-   "items_n": 2,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tei_tusas"
@@ -655,8 +662,8 @@
    "stream": "x",
    "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_trpresidency"
@@ -685,8 +692,8 @@
    "stream": "x",
    "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tusas_tr"
@@ -755,13 +762,13 @@
     "stories_rel": 178
    },
    "loop2": {
-    "records": 573,
-    "records_rel": 445,
-    "rel_share": 0.777,
-    "outlets": 193,
+    "records": 578,
+    "records_rel": 450,
+    "rel_share": 0.779,
+    "outlets": 194,
     "shared": 126,
-    "unique": 186,
-    "stories_rel": 312
+    "unique": 191,
+    "stories_rel": 317
    }
   },
   "persons": [
@@ -777,13 +784,13 @@
      "unique": 50
     },
     "loop2": {
-     "records": 526,
-     "records_rel": 406,
-     "rel_share": 0.772,
-     "stories_rel": 281,
+     "records": 530,
+     "records_rel": 410,
+     "rel_share": 0.774,
+     "stories_rel": 285,
      "outlets": 167,
      "shared": 114,
-     "unique": 167
+     "unique": 171
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -823,13 +830,13 @@
      "unique": 2
     },
     "loop2": {
-     "records": 11,
-     "records_rel": 9,
-     "rel_share": 0.818,
-     "stories_rel": 6,
-     "outlets": 10,
+     "records": 12,
+     "records_rel": 10,
+     "rel_share": 0.833,
+     "stories_rel": 7,
+     "outlets": 11,
      "shared": 3,
-     "unique": 3
+     "unique": 4
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -882,7 +889,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "22.12.2026 16:33",
+  "auto_last_ank": "22.12.2026 20:30",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -945,11 +952,11 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 14,
-    "records_rel": 12,
-    "rel_share": 0.857,
-    "stories_rel": 12,
-    "unique": 11
+    "records": 20,
+    "records_rel": 16,
+    "rel_share": 0.8,
+    "stories_rel": 16,
+    "unique": 15
    },
    {
     "source_id": "tg_gundemedairhs",
@@ -1217,6 +1224,18 @@
     "unique": 1
    },
    {
+    "source_id": "x_tcsavunma",
+    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
+    "type": "x",
+    "url": "https://x.com/tcsavunma",
+    "group": "ministry",
+    "records": 11,
+    "records_rel": 1,
+    "rel_share": 0.091,
+    "stories_rel": 1,
+    "unique": 1
+   },
+   {
     "source_id": "aa_en_live",
     "name": "Anadolu (EN live)",
     "type": "rss",
@@ -1299,19 +1318,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 11,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tcsavunma",
-    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
-    "type": "x",
-    "url": "https://x.com/tcsavunma",
-    "group": "ministry",
-    "records": 8,
+    "records": 12,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1323,7 +1330,7 @@
     "type": "x",
     "url": "https://x.com/TC_icisleri",
     "group": "ministry",
-    "records": 7,
+    "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1335,7 +1342,7 @@
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 7,
+    "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1347,7 +1354,7 @@
     "type": "x",
     "url": "https://x.com/EmniyetGM",
     "group": "ministry",
-    "records": 7,
+    "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1359,6 +1366,18 @@
     "type": "x",
     "url": "https://x.com/_cevdetyilmaz",
     "group": "leader",
+    "records": 4,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_trpresidency",
+    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
+    "type": "x",
+    "url": "https://x.com/trpresidency",
+    "group": "ministry",
     "records": 4,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1395,18 +1414,6 @@
     "type": "x",
     "url": "https://x.com/aselsan",
     "group": "vpk",
-    "records": 3,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_trpresidency",
-    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
-    "type": "x",
-    "url": "https://x.com/trpresidency",
-    "group": "ministry",
     "records": 3,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1454,6 +1461,18 @@
     "name": "FNSS Savunma (@FNSS_Savunma)",
     "type": "x",
     "url": "https://x.com/FNSS_Savunma",
+    "group": "vpk",
+    "records": 2,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_havelsan",
+    "name": "HAVELSAN (@HAVELSAN)",
+    "type": "x",
+    "url": "https://x.com/HAVELSAN",
     "group": "vpk",
     "records": 2,
     "records_rel": 0,
@@ -1522,10 +1541,11 @@
     "unique": 0
    },
    {
-    "source_id": "tg_dntreadonme",
-    "name": "DTM",
-    "type": "telegram",
-    "url": "https://t.me/dntreadonme",
+    "source_id": "x_baykartech",
+    "name": "BAYKAR (@BaykarTech)",
+    "type": "x",
+    "url": "https://x.com/BaykarTech",
+    "group": "vpk",
     "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1533,11 +1553,10 @@
     "unique": 0
    },
    {
-    "source_id": "x_havelsan",
-    "name": "HAVELSAN (@HAVELSAN)",
-    "type": "x",
-    "url": "https://x.com/HAVELSAN",
-    "group": "vpk",
+    "source_id": "tg_dntreadonme",
+    "name": "DTM",
+    "type": "telegram",
+    "url": "https://t.me/dntreadonme",
     "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1641,18 +1660,6 @@
     "name": "ARES Shipyard (@ARESShipyard)",
     "type": "x",
     "url": "https://x.com/ARESShipyard",
-    "group": "vpk",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_baykartech",
-    "name": "BAYKAR (@BaykarTech)",
-    "type": "x",
-    "url": "https://x.com/BaykarTech",
     "group": "vpk",
     "records": 0,
     "records_rel": 0,
@@ -2123,6 +2130,50 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1013,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Türkiye’nin kültür ve sanat birikimine değer katan her yapıcı tartışmayı, bu minvalde kıymetli buluruz. Fakat Türk isminin, Türk kiml…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Türkiye’nin kültür ve sanat birikimine değer katan her yapıcı tartışmayı, bu minvalde kıymetli buluruz. Fakat Türk isminin, Türk kimliğinin, dar bir alana sıkıştırılmak istenmesi, tarihimizin gerçekleriyle bağdaşmamaktadır. Bazı çevrelerin Amerikan Sineması, İngiliz Edebiyatı, Rus Romanı, Alman Sanatı, Fransız Tiyatrosu gibi tabirleri rahatça kullanırken, söz konusu Türk Sineması olunca, Türk Edebiyatı olunca, farklı bir tavır içine girmeleri, kuşkusuz, her yönüyle izaha muhtaçtır. Türk Milletinin kuşatıcı, kapsayıcı ve kucaklayıcı yönünü göz ardı eden bu tarz yaklaşımların, meselenin özünü ıskaladıklarını düşünüyorum. Hiçbir kavramsal tartışma, icra edilen sanatın önüne geçmemelidir. Bizim için esas mesele, bu toprakların zengin birikimini kimin, hangi bakış açısıyla, hangi tarih ve medeniyet perspektifiyle anlattığıdır. Onun için sinemamızın kimliğini tartışmaktan önce, neden dünya sinemasına kendi özgün hikâyelerimizi daha güçlü biçimde taşıyamadığını sorgulamamızın çok daha faydalı olacağına inanıyorum.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "22.12.2026 20:26",
+     "seen_ank": "22.12.2026 20:30",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135426830144241950"
+    },
+    {
+     "id": 1014,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Töreni’nde konuştu: \"Bilim ve Kültür Ödülümüzü; Türk halk kültürü ve biyografi bilgisi…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Töreni’nde konuştu: \"Bilim ve Kültür Ödülümüzü; Türk halk kültürü ve biyografi bilgisinin kuşaklar arası aktarımına yaptığı katkılar dolayısıyla Sayın Sabri Koz’a takdim ediyoruz. Edebiyat Ödülümüzü; İslam medeniyetinin müstesna şahsiyetlerini öykü, roman ve fikir yazılarıyla günümüze taşıyan Sayın Sibel Eraslan’a tevcih ediyoruz. Geleneksel Sanatlar Ödülümüzü; klasik cilt, kaligrafi ve yazı sanatlarını, asli kaidelerine bağlı kalarak grafik tasarım anlayışıyla buluşturan Sayın İlhami Turan’a tevdi ediyoruz. Kıymetli dostlarım, yaptığı çalışmalarla Osmanlı musiki mirasını farklı veçheleriyle gün yüzüne çıkaran Sayın Gönül Paçacı’ya, Müzik Ödülümüzü veriyoruz. Sinema Ödülümüzü; Türk sinemasını isimler, dergiler ve salon kültürü üzerinden çok yönlü bir şekilde ve başarıyla ele alan Sayın Burçak Evren’e takdim ediyoruz. Son olarak, Vefa Ödülümüzü ise; gerek şahsiyetiyle, gerekse eserleriyle gönül ve fikir dünyamızda silinmez izler bırakan Ahmed-i Hani’nin aziz hatırasına ithaf ediyoruz. Hayırlı-uğurlu olsun, diyorum.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "22.12.2026 20:15",
+     "seen_ank": "22.12.2026 20:30",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135424073710645427"
+    },
+    {
+     "id": 1015,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın liderliğinde, Türkiye Yüzyılı’nı ailenin yüzyılı kılma hedefiyle Aile ve Gençlik Fonu aracılığıyla gençlerin yuva kurma hayalleri des…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın liderliğinde, Türkiye Yüzyılı’nı ailenin yüzyılı kılma hedefiyle Aile ve Gençlik Fonu aracılığıyla gençlerin yuva kurma hayalleri desteklenirken güçlü aile yapısı ve sağlıklı nesiller için geleceğe yatırım yapılıyor. https://t.co/r9DMJdkOVS",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "22.12.2026 18:11",
+     "seen_ank": "22.12.2026 20:30",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135392723721224212"
+    },
+    {
+     "id": 1016,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, eski Kuzey Kıbrıs Türk Cumhuriyeti (KKTC) Başbakanı Ünal Üstel’i Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/TwifYzwMV4",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, eski Kuzey Kıbrıs Türk Cumhuriyeti (KKTC) Başbakanı Ünal Üstel’i Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/TwifYzwMV4",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "22.12.2026 17:46",
+     "seen_ank": "22.12.2026 20:30",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135386541715317134"
+    },
     {
      "id": 1011,
      "title": "Cumhurbaşkanı Erdoğan'ın dikkat çektiği tehlike rakamlara yansıdı",
@@ -3180,28 +3231,6 @@
      "url": "https://t.me/minval_az/174695"
     },
     {
-     "id": 859,
-     "title": "Cumhurbaşkanı Erdoğan: \"Akademisyeniyle, gazetecisiyle, siyasetçisiyle bu ülkenin muhalefetinin tüm umutlarını Türkiye'nin tökezlemesine bağlaması, ülkemizin diplomatik kazanımlarından rahatsızlık duyması gerçekten büyük talihsizliktir\"",
-     "text": "Cumhurbaşkanı Erdoğan: \"Akademisyeniyle, gazetecisiyle, siyasetçisiyle bu ülkenin muhalefetinin tüm umutlarını Türkiye'nin tökezlemesine bağlaması, ülkemizin diplomatik kazanımlarından rahatsızlık duyması gerçekten büyük talihsizliktir\"",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 19:44",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-akademisyeniyle-20547866-haberi/"
-    },
-    {
-     "id": 860,
-     "title": "Cumhurbaşkanı Erdoğan: \"İster rakibimiz ister dostumuz olsun tüm ülkeler Türkiye'nin ulusal çıkarlarını savunma noktasında neler yapabileceğini gayet iyi bilmektedir. Bunun idrakinde olmayan sadece ülkemizdeki bir kısım muhalefettir\"",
-     "text": "Cumhurbaşkanı Erdoğan: \"İster rakibimiz ister dostumuz olsun tüm ülkeler Türkiye'nin ulusal çıkarlarını savunma noktasında neler yapabileceğini gayet iyi bilmektedir.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 19:43",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-ister-rakibimiz-ister-20547860-haberi/"
-    },
-    {
      "id": 844,
      "title": "Cumhurbaşkanı Erdoğan: Türkiye'yi dışlayan bir yaklaşımın Avrupa'nın sorunlarını çözmeye değil yeni sorun alanlarının ortaya çıkmasına sebep olacağı gayet açıktır. Hem tedarik zinc…",
      "text": "Cumhurbaşkanı Erdoğan: Türkiye'yi dışlayan bir yaklaşımın Avrupa'nın sorunlarını çözmeye değil yeni sorun alanlarının ortaya çıkmasına sebep olacağı gayet açıktır. Hem tedarik zincirlerini çeşitlendirmekten söz edeceksiniz hem de yıllardır birlikte üretim yaptığınız sanayi ve lojistik altyapınızın entegre olduğu bir ülkeyi dışarıda bırakmaya çalışacaksınız. Bunun ekonomik değil, siyasi bir tasarruf olduğu apaçık ortadadır. Avrupa'nın güvenliği söz konusu olduğunda ülkemizin kapısını çalanların, Avrupa'nın ekonomik güvenliğine dair politikalarında Türkiye'yi dışlayan bir yaklaşım içinde olmaları bizim kabul edeceğimiz bir durum değildir.",
@@ -3211,17 +3240,6 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://t.me/gundemedairhs/255728"
-    },
-    {
-     "id": 894,
-     "title": "Cumhurbaşkanı Erdoğan'dan Made in EU taslağına tepki: \"Hakkımızı korumakta tereddüt göstermeyiz\"",
-     "text": "",
-     "outlet": "CNBC-e",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:42",
-     "seen_ank": "21.12.2026 20:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRVhYLW1nNGRMTHJBTUZETktYTUhhZ0NidkN3TW9rZndiVTFxUk80djBnckRwVnQ0ZUZqTjF5MFN0YzZHVjhaNHUzc21UNi1CVnVvWkI0SHpDV2FycFFkWmJnVmJfR0YxTjFRcWc4aG1RRGw3NjVmT1lqVGs4NVppc1JhR1NOVkl6bkVYQkRjbWJ6XzE5TFZpUU55SlhkNjZJSm54TDEzTXN5NjQ0cEhldUY3S3c3N2tKblNRMTYwUU5SM3g3U1lGWlJB?oc=5"
     },
     {
      "id": 843,
@@ -4843,6 +4861,17 @@
    "name_en": "Yaşar Güler",
    "enabled": true,
    "items": [
+    {
+     "id": 1017,
+     "title": "Millî Savunma Bakanı Yaşar Güler, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Ünal Üstel ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https:…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Ünal Üstel ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/iQoayqDcyO",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "22.12.2026 17:56",
+     "seen_ank": "22.12.2026 20:30",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2135389068166881535"
+    },
     {
      "id": 857,
      "title": "Bakan Güler: Bedelli askerlik herkes için değil, ihtiyacı olanlar içindir",
