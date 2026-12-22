@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-22T06:31:17Z",
- "generated_ank": "22.12.2026 09:31",
+ "generated_at": "2026-12-22T07:31:07Z",
+ "generated_ank": "22.12.2026 10:31",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 19,
+ "runs_total": 20,
  "last_run": {
-  "id": 19,
-  "started_ank": "22.12.2026 09:27",
-  "finished_ank": "22.12.2026 09:31",
+  "id": 20,
+  "started_ank": "22.12.2026 10:27",
+  "finished_ank": "22.12.2026 10:31",
   "runner": "box",
   "bp_ok": 0,
   "bp_fail": 6,
@@ -20,7 +20,7 @@
   "rss_fail": 0,
   "sites_ok": 1,
   "sites_fail": 0,
-  "new_items": 1
+  "new_items": 3
  },
  "runs": [
   {
@@ -155,6 +155,13 @@
    "new_items": 1,
    "ok": 65,
    "fail": 6
+  },
+  {
+   "id": 20,
+   "started_ank": "22.12.2026 10:27",
+   "new_items": 3,
+   "ok": 65,
+   "fail": 6
   }
  ],
  "by_stream": {
@@ -163,12 +170,12 @@
    "relevant": 574
   },
   "telegram": {
-   "items": 34,
-   "relevant": 27
+   "items": 35,
+   "relevant": 28
   },
   "rss": {
-   "items": 241,
-   "relevant": 151
+   "items": 243,
+   "relevant": 152
   },
   "sites": {
    "items": 24,
@@ -210,12 +217,12 @@
     "relevant": 329
    },
    "telegram": {
-    "items": 29,
-    "relevant": 23
+    "items": 30,
+    "relevant": 24
    },
    "rss": {
-    "items": 170,
-    "relevant": 111
+    "items": 172,
+    "relevant": 112
    },
    "sites": {
     "items": 24,
@@ -301,7 +308,7 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 1130,
+ "telegram_posts_seen": 1185,
  "sources_last_run": [
   {
    "stream": "bp",
@@ -362,76 +369,6 @@
    "matched_n": 0,
    "error": "HTTP 503",
    "name": "Калын — Google News (tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "iletisim",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Управление по связям Администрации Президента (iletisim.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "mfa",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "МИД Турции (mfa.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "mit",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Национальная разведывательная организация — МИТ (mit.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "msb",
-   "status": 403,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 403",
-   "name": "Минобороны (msb.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "ssb",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Управление оборонной промышленности — УОП (ssb.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "tbmm",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Великое национальное собрание Турции — ВНСТ (tbmm.gov.tr)"
-  },
-  {
-   "stream": "probe",
-   "source_id": "tsk",
-   "status": 403,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 403",
-   "name": "Генеральный штаб (tsk.tr)"
   },
   {
    "stream": "rss",
@@ -499,7 +436,7 @@
    "status": 200,
    "items_n": 35,
    "new_n": 0,
-   "matched_n": 1,
+   "matched_n": 0,
    "error": null,
    "name": "CNN Türk (Türkiye)"
   },
@@ -509,7 +446,7 @@
    "status": 200,
    "items_n": 100,
    "new_n": 0,
-   "matched_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "Cumhuriyet"
   },
@@ -567,9 +504,9 @@
    "stream": "rss",
    "source_id": "haber7",
    "status": 200,
-   "items_n": 96,
+   "items_n": 98,
    "new_n": 0,
-   "matched_n": 4,
+   "matched_n": 2,
    "error": null,
    "name": "Haber7.com (son dakika)"
   },
@@ -578,7 +515,7 @@
    "source_id": "haberler",
    "status": 200,
    "items_n": 250,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "Haberler.com (son dakika)"
@@ -598,8 +535,8 @@
    "source_id": "hdn_news",
    "status": 200,
    "items_n": 64,
-   "new_n": 0,
-   "matched_n": 1,
+   "new_n": 1,
+   "matched_n": 2,
    "error": null,
    "name": "Hürriyet Daily News"
   },
@@ -609,7 +546,7 @@
    "status": 200,
    "items_n": 100,
    "new_n": 0,
-   "matched_n": 9,
+   "matched_n": 8,
    "error": null,
    "name": "Hürriyet Daily News (turkey)"
   },
@@ -617,7 +554,7 @@
    "stream": "rss",
    "source_id": "hurriyet_ana",
    "status": 200,
-   "items_n": 72,
+   "items_n": 69,
    "new_n": 0,
    "matched_n": 1,
    "error": null,
@@ -698,7 +635,7 @@
    "source_id": "sabah_ana",
    "status": 200,
    "items_n": 10,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "Sabah (anasayfa)"
@@ -789,7 +726,7 @@
    "status": 200,
    "items_n": 19,
    "new_n": 0,
-   "matched_n": 1,
+   "matched_n": 0,
    "error": null,
    "name": "AZfront"
   },
@@ -807,7 +744,7 @@
    "stream": "telegram",
    "source_id": "tg_boris_rozhin",
    "status": 200,
-   "items_n": 17,
+   "items_n": 18,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -827,7 +764,7 @@
    "stream": "telegram",
    "source_id": "tg_caucastower",
    "status": 200,
-   "items_n": 15,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -867,7 +804,7 @@
    "stream": "telegram",
    "source_id": "tg_gundemedairhs",
    "status": 200,
-   "items_n": 19,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -877,7 +814,7 @@
    "stream": "telegram",
    "source_id": "tg_intellinews_russian",
    "status": 200,
-   "items_n": 20,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -907,7 +844,7 @@
    "stream": "telegram",
    "source_id": "tg_milinfolive",
    "status": 200,
-   "items_n": 5,
+   "items_n": 7,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -917,7 +854,7 @@
    "stream": "telegram",
    "source_id": "tg_minval_az",
    "status": 200,
-   "items_n": 16,
+   "items_n": 18,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -927,7 +864,7 @@
    "stream": "telegram",
    "source_id": "tg_npasyria",
    "status": 200,
-   "items_n": 8,
+   "items_n": 11,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -968,8 +905,8 @@
    "source_id": "tg_russian_turkiye",
    "status": 200,
    "items_n": 20,
-   "new_n": 0,
-   "matched_n": 3,
+   "new_n": 1,
+   "matched_n": 4,
    "error": null,
    "name": "Главные новости Турции"
   },
@@ -1029,7 +966,7 @@
    "status": 200,
    "items_n": 20,
    "new_n": 0,
-   "matched_n": 4,
+   "matched_n": 3,
    "error": null,
    "name": "TRT Haber"
   },
@@ -1047,7 +984,7 @@
    "stream": "telegram",
    "source_id": "tg_ummatodayru",
    "status": 200,
-   "items_n": 17,
+   "items_n": 18,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -1138,44 +1075,44 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 291,
-    "records_rel": 214,
-    "rel_share": 0.735,
-    "outlets": 96,
+    "records": 295,
+    "records_rel": 216,
+    "rel_share": 0.732,
+    "outlets": 98,
     "shared": 125,
-    "unique": 49,
-    "stories_rel": 174
+    "unique": 51,
+    "stories_rel": 176
    },
    "loop2": {
-    "records": 568,
-    "records_rel": 442,
+    "records": 571,
+    "records_rel": 444,
     "rel_share": 0.778,
     "outlets": 193,
     "shared": 125,
-    "unique": 184,
-    "stories_rel": 309
+    "unique": 186,
+    "stories_rel": 311
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 254,
-     "records_rel": 196,
-     "rel_share": 0.772,
-     "stories_rel": 160,
-     "outlets": 82,
+     "records": 257,
+     "records_rel": 198,
+     "rel_share": 0.77,
+     "stories_rel": 162,
+     "outlets": 84,
      "shared": 113,
-     "unique": 47
+     "unique": 49
     },
     "loop2": {
-     "records": 521,
-     "records_rel": 403,
-     "rel_share": 0.774,
-     "stories_rel": 278,
+     "records": 524,
+     "records_rel": 405,
+     "rel_share": 0.773,
+     "stories_rel": 280,
      "outlets": 167,
      "shared": 113,
-     "unique": 165
+     "unique": 167
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -1206,11 +1143,11 @@
    {
     "person": "guler",
     "loop1": {
-     "records": 10,
+     "records": 11,
      "records_rel": 6,
-     "rel_share": 0.6,
+     "rel_share": 0.545,
      "stories_rel": 5,
-     "outlets": 9,
+     "outlets": 10,
      "shared": 3,
      "unique": 2
     },
@@ -1273,8 +1210,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "22.12.2026 09:27",
-  "auto_last_ank": "22.12.2026 09:31",
+  "inoreader_last_ank": "22.12.2026 10:27",
+  "auto_last_ank": "22.12.2026 10:31",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1325,9 +1262,9 @@
     "name": "Haberler.com (son dakika)",
     "type": "rss",
     "url": "https://rss.haberler.com/rss.asp",
-    "records": 26,
+    "records": 27,
     "records_rel": 19,
-    "rel_share": 0.731,
+    "rel_share": 0.704,
     "stories_rel": 18,
     "unique": 10
    },
@@ -1443,6 +1380,17 @@
     "unique": 0
    },
    {
+    "source_id": "tg_russian_turkiye",
+    "name": "Главные новости Турции",
+    "type": "telegram",
+    "url": "https://t.me/russian_turkiye",
+    "records": 4,
+    "records_rel": 4,
+    "rel_share": 1.0,
+    "stories_rel": 4,
+    "unique": 4
+   },
+   {
     "source_id": "gn_kalin_tr",
     "name": "Калын — Google News (tr)",
     "type": "rss",
@@ -1487,13 +1435,13 @@
     "unique": 3
    },
    {
-    "source_id": "tg_russian_turkiye",
-    "name": "Главные новости Турции",
-    "type": "telegram",
-    "url": "https://t.me/russian_turkiye",
-    "records": 3,
+    "source_id": "hdn_news",
+    "name": "Hürriyet Daily News",
+    "type": "rss",
+    "url": "https://www.hurriyetdailynews.com/rss/news",
+    "records": 4,
     "records_rel": 3,
-    "rel_share": 1.0,
+    "rel_share": 0.75,
     "stories_rel": 3,
     "unique": 3
    },
@@ -1513,17 +1461,6 @@
     "name": "Daily Sabah (defense)",
     "type": "rss",
     "url": "https://www.dailysabah.com/rssFeed/defense",
-    "records": 3,
-    "records_rel": 2,
-    "rel_share": 0.667,
-    "stories_rel": 2,
-    "unique": 2
-   },
-   {
-    "source_id": "hdn_news",
-    "name": "Hürriyet Daily News",
-    "type": "rss",
-    "url": "https://www.hurriyetdailynews.com/rss/news",
     "records": 3,
     "records_rel": 2,
     "rel_share": 0.667,
@@ -2515,6 +2452,39 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1008,
+     "title": "Президент Турции Реджеп Тайип Эрдоган, комментируя инициативу «Сделано в Европе» (Made in Europe), заявил, что Анкара по-прежнему рассчитывает на пересмотр нынешнего подхода и отка…",
+     "text": "Президент Турции Реджеп Тайип Эрдоган, комментируя инициативу «Сделано в Европе» (Made in Europe), заявил, что Анкара по-прежнему рассчитывает на пересмотр нынешнего подхода и отказ от ошибочного курса. «Мы по-прежнему верим, что от этого ошибочного пути удастся отказаться. Надеемся, что по итогам переговоров возобладает здравый смысл и от ошибочного решения откажутся», – сказал Эрдоган, выступая с обращением к гражданам после последнего в 2026 году заседания кабинета министров, состоявшегося в президентском комплексе.",
+     "outlet": "Главные новости Турции",
+     "stream": "tg",
+     "published_ank": "22.12.2026 09:51",
+     "seen_ank": "22.12.2026 10:27",
+     "relevant": true,
+     "url": "https://t.me/russian_turkiye/39868"
+    },
+    {
+     "id": 1010,
+     "title": "Tansu Çiller son hali, şimdiki hali nasıl? Tansu Çiller kaç yaşında?",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan ile Cumhurbaşkanlığı Külliyesi’nde düzenlenen programda bir araya gelen eski Başbakan Tansu Çiller, son görüntüleriyle gündeme geldi. Selamlaşma anlarının kameralara yansımasının ardından Çiller’in şimdiki hali ve kaç yaşında olduğu merak konusu oldu. Peki, Tansu Çiller son hali, şimdiki hali nasıl? Tansu Çiller kaç yaşında? Detaylar haberimizde.",
+     "outlet": "Haberler.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "22.12.2026 09:41",
+     "seen_ank": "22.12.2026 10:27",
+     "relevant": false,
+     "url": "https://www.haberler.com/haber/tansu-ciller-son-hali-simdiki-hali-nasil-tansu-20548760-haberi/"
+    },
+    {
+     "id": 1009,
+     "title": "Erdoğan: Excluding Türkiye from 'Made in EU' policy would hurt Europe",
+     "text": "Excluding Türkiye from the EU's proposed \"Made in Europe\" industrial rules would create new problems for the bloc rather than solve existing ones, Turkish President Recep Tayyip Erdoğan warned on Dec. 21.",
+     "outlet": "Hürriyet Daily News",
+     "stream": "rss",
+     "published_ank": "22.12.2026 09:21",
+     "seen_ank": "22.12.2026 10:27",
+     "relevant": true,
+     "url": "https://www.hurriyetdailynews.com/erdogan-excluding-turkiye-from-made-in-eu-policy-would-hurt-europe-230860"
+    },
     {
      "id": 1005,
      "title": "🌏 🇹🇷 Восхвалявшие либерализацию теперь укрываются за таможенными барьерами, — Эрдоган ▪️ « Западные страны , которые десятилетиями извлекали выгоду из свободной торговли, пытаются …",
@@ -3594,28 +3564,6 @@
      "url": "https://t.me/gundemedairhs/255727"
     },
     {
-     "id": 861,
-     "title": "Cumhurbaşkanı Erdoğan: \"Miami'de gördük ki Türkiye artık farklı bir ligin oyuncusu haline geliyor. Diplomasi deyince akıllarına sadece taviz ve teslimiyet gelenler bu gerçeği kabullenmeseler de Türkiye, küresel siyasetteki ağırlığını artırıyor\"",
-     "text": "Cumhurbaşkanı Erdoğan: \"Miami'de gördük ki Türkiye artık farklı bir ligin oyuncusu haline geliyor.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 19:40",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-miami-de-gorduk-ki-turkiye-20547849-haberi/"
-    },
-    {
-     "id": 790,
-     "title": "Erdoğan’dan kabine sonrası 300 milyar dolarlık açık mesajı",
-     "text": "",
-     "outlet": "Paratic Haber",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:40",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNeGhvcFZJY1hTZGZWZ1B3VXo2UXd5T1BYdUlkeG9rVTFicm1wdFkzTXYxbEVfZmNHSGZ6Z2dPaXNIQzVjRTRDVGpNa29INkpqS1h5VVBXaGQtTDZqb2thc21rSzUyNkE3QXRra1UtRm0yRXo4ZnJId0lYOWlsQXFaVHFYNng?oc=5"
-    },
-    {
      "id": 845,
      "title": "Cumhurbaşkanı Erdoğan: “Devletimiz tüm birimleriyle Vanlı kardeşlerimizin yanında” 📌 Van’ın Muradiye ilçesinde meydana gelen depremden etkilenen vatandaşlarımıza geçmiş olsun. Paza…",
      "text": "Cumhurbaşkanı Erdoğan: “Devletimiz tüm birimleriyle Vanlı kardeşlerimizin yanında” 📌 Van’ın Muradiye ilçesinde meydana gelen depremden etkilenen vatandaşlarımıza geçmiş olsun. Pazar günü 5, bugün 3 vatandaşımızın yaralandığı depremde herhangi bir can kaybı yaşanmadı.",
@@ -3735,17 +3683,6 @@
      "seen_ank": "21.12.2026 17:31",
      "relevant": true,
      "url": "https://t.me/gundemedairhs/255694"
-    },
-    {
-     "id": 662,
-     "title": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u Cumhurbaşkanlığı Külliyesi'nde kabul etti.",
-     "text": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u Cumhurbaşkanlığı Külliyesi'nde kabul etti.",
-     "outlet": "TRT Haber",
-     "stream": "tg",
-     "published_ank": "21.12.2026 17:12",
-     "seen_ank": "21.12.2026 17:00",
-     "relevant": true,
-     "url": "https://t.me/trthaberdijital/70261"
     },
     {
      "id": 553,
