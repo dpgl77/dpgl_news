@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-23T13:34:13Z",
- "generated_ank": "23.12.2026 16:34",
+ "generated_at": "2026-12-23T17:37:21Z",
+ "generated_ank": "23.12.2026 20:37",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 27,
+ "runs_total": 28,
  "last_run": {
-  "id": 27,
-  "started_ank": "23.12.2026 16:34",
-  "finished_ank": "23.12.2026 16:34",
+  "id": 28,
+  "started_ank": "23.12.2026 20:37",
+  "finished_ank": "23.12.2026 20:37",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 5
+  "new_items": 2
  },
  "runs": [
   {
@@ -211,6 +211,13 @@
    "new_items": 5,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 28,
+   "started_ank": "23.12.2026 20:37",
+   "new_items": 2,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -231,8 +238,8 @@
    "relevant": 24
   },
   "x": {
-   "items": 26,
-   "relevant": 26
+   "items": 28,
+   "relevant": 28
   }
  },
  "by_person": {
@@ -278,8 +285,8 @@
     "relevant": 24
    },
    "x": {
-    "items": 23,
-    "relevant": 23
+    "items": 25,
+    "relevant": 25
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -374,7 +381,7 @@
    "source_id": "x_altinaysavunma",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_altinaysavunma"
@@ -404,7 +411,7 @@
    "source_id": "x_baykartech",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_baykartech"
@@ -444,7 +451,7 @@
    "source_id": "x_emniyetgm",
    "status": 200,
    "items_n": 1,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_emniyetgm"
@@ -473,8 +480,8 @@
    "stream": "x",
    "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_havelsan"
@@ -483,9 +490,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 4,
-   "new_n": 4,
-   "matched_n": 3,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "x_iletisim"
   },
@@ -494,7 +501,7 @@
    "source_id": "x_jandarma",
    "status": 200,
    "items_n": 2,
-   "new_n": 2,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -524,7 +531,7 @@
    "source_id": "x_msb_asfat",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_msb_asfat"
@@ -563,8 +570,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 2,
-   "new_n": 1,
+   "items_n": 8,
+   "new_n": 8,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -593,7 +600,7 @@
    "stream": "x",
    "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -613,8 +620,8 @@
    "stream": "x",
    "source_id": "x_skydaggerdrones",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_skydaggerdrones"
@@ -623,8 +630,8 @@
    "stream": "x",
    "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_stmdefence"
@@ -633,9 +640,9 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "x_tbmmresmi"
   },
@@ -663,9 +670,9 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 4,
-   "new_n": 4,
-   "matched_n": 1,
+   "items_n": 2,
+   "new_n": 2,
+   "matched_n": 0,
    "error": null,
    "name": "x_tcsavunma"
   },
@@ -684,7 +691,7 @@
    "source_id": "x_trpresidency",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_trpresidency"
@@ -693,9 +700,9 @@
    "stream": "x",
    "source_id": "x_tskgnkur",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 1,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "x_tskgnkur"
   },
@@ -714,7 +721,7 @@
    "source_id": "x_tusas_tr",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tusas_tr"
@@ -783,13 +790,13 @@
     "stories_rel": 178
    },
    "loop2": {
-    "records": 586,
-    "records_rel": 458,
+    "records": 588,
+    "records_rel": 460,
     "rel_share": 0.782,
     "outlets": 195,
     "shared": 126,
-    "unique": 199,
-    "stories_rel": 325
+    "unique": 201,
+    "stories_rel": 327
    }
   },
   "persons": [
@@ -805,13 +812,13 @@
      "unique": 50
     },
     "loop2": {
-     "records": 536,
-     "records_rel": 416,
-     "rel_share": 0.776,
-     "stories_rel": 291,
+     "records": 538,
+     "records_rel": 418,
+     "rel_share": 0.777,
+     "stories_rel": 293,
      "outlets": 167,
      "shared": 114,
-     "unique": 177
+     "unique": 179
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -910,7 +917,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "23.12.2026 16:34",
+  "auto_last_ank": "23.12.2026 20:37",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -951,11 +958,11 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 26,
-    "records_rel": 21,
-    "rel_share": 0.808,
-    "stories_rel": 21,
-    "unique": 20
+    "records": 27,
+    "records_rel": 22,
+    "rel_share": 0.815,
+    "stories_rel": 22,
+    "unique": 21
    },
    {
     "source_id": "haberler",
@@ -1112,6 +1119,18 @@
     "unique": 3
    },
    {
+    "source_id": "x_tbmmresmi",
+    "name": "TBMM (@TBMMresmi)",
+    "type": "x",
+    "url": "https://x.com/TBMMresmi",
+    "group": "ministry",
+    "records": 16,
+    "records_rel": 3,
+    "rel_share": 0.188,
+    "stories_rel": 3,
+    "unique": 3
+   },
+   {
     "source_id": "cnnturk_turkiye",
     "name": "CNN Türk (Türkiye)",
     "type": "rss",
@@ -1161,21 +1180,9 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 15,
+    "records": 17,
     "records_rel": 2,
-    "rel_share": 0.133,
-    "stories_rel": 2,
-    "unique": 2
-   },
-   {
-    "source_id": "x_tbmmresmi",
-    "name": "TBMM (@TBMMresmi)",
-    "type": "x",
-    "url": "https://x.com/TBMMresmi",
-    "group": "ministry",
-    "records": 15,
-    "records_rel": 2,
-    "rel_share": 0.133,
+    "rel_share": 0.118,
     "stories_rel": 2,
     "unique": 2
    },
@@ -1351,7 +1358,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 18,
+    "records": 26,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1363,7 +1370,7 @@
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 11,
+    "records": 12,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1375,7 +1382,7 @@
     "type": "x",
     "url": "https://x.com/EmniyetGM",
     "group": "ministry",
-    "records": 11,
+    "records": 12,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1388,6 +1395,18 @@
     "url": "https://x.com/TC_icisleri",
     "group": "ministry",
     "records": 8,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_tc_disisleri",
+    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
+    "type": "x",
+    "url": "https://x.com/TC_Disisleri",
+    "group": "ministry",
+    "records": 7,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1410,18 +1429,6 @@
     "name": "SSB (@SavunmaSanayii)",
     "type": "x",
     "url": "https://x.com/SavunmaSanayii",
-    "group": "ministry",
-    "records": 6,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tc_disisleri",
-    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
-    "type": "x",
-    "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
     "records": 6,
     "records_rel": 0,
@@ -1490,6 +1497,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_havelsan",
+    "name": "HAVELSAN (@HAVELSAN)",
+    "type": "x",
+    "url": "https://x.com/HAVELSAN",
+    "group": "vpk",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_mkegovtr",
     "name": "MKE (@MKEgovtr)",
     "type": "x",
@@ -1542,18 +1561,6 @@
     "name": "FNSS Savunma (@FNSS_Savunma)",
     "type": "x",
     "url": "https://x.com/FNSS_Savunma",
-    "group": "vpk",
-    "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_havelsan",
-    "name": "HAVELSAN (@HAVELSAN)",
-    "type": "x",
-    "url": "https://x.com/HAVELSAN",
     "group": "vpk",
     "records": 2,
     "records_rel": 0,
@@ -2151,6 +2158,28 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1026,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 17. Büyükelçiler Konferansı kapsamında düzenlenen öğle yemeğinde konuştu. https://t.co/szCRO6I3Wk https://t.co/RHjGI0J9TD",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 17. Büyükelçiler Konferansı kapsamında düzenlenen öğle yemeğinde konuştu. https://t.co/szCRO6I3Wk https://t.co/RHjGI0J9TD",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "23.12.2026 17:02",
+     "seen_ank": "23.12.2026 20:37",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135737811554725918"
+    },
+    {
+     "id": 1027,
+     "title": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, 17’nci Büyükelçiler Konferansı dolayısıyla Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın teşrifleriyle Cumhurbaşkanlığı Kü…",
+     "text": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, 17’nci Büyükelçiler Konferansı dolayısıyla Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın teşrifleriyle Cumhurbaşkanlığı Külliyesinde düzenlenen programa katıldı. https://t.co/Fyt7Xhqnc8",
+     "outlet": "@TBMMresmi",
+     "stream": "x",
+     "published_ank": "23.12.2026 16:38",
+     "seen_ank": "23.12.2026 20:37",
+     "relevant": true,
+     "url": "https://x.com/TBMMresmi/status/2135731682586361858"
+    },
     {
      "id": 1021,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Uluslararası girişimleriyle, savunma sanayisiyle, ekonomik gücüyle, kültürel diplomasisi ve turizmiyle Türkiye büyüdükçe, küresel siy…",
@@ -3241,17 +3270,6 @@
      "url": "https://x.com/iletisim/status/2135054921808720048"
     },
     {
-     "id": 913,
-     "title": "Cumhurbaşkanı Erdoğan duyurdu! Evlilik kredisinde rakam artıyor",
-     "text": "",
-     "outlet": "Haber Dairesi",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:48",
-     "seen_ank": "21.12.2026 20:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSEdRaWhCQVc2QmdXek0wbXJqM1dWSUM2eVBqZ1VXMTBPS3M1cDI3Zmdad25KRnR3U0lFVERDR1lVWHJ1UVU2dHdrNTRnU1VqNlhIYWVtcDFWay1makRLSGpkTnRtWGNDdXlkSHhCc05xUmhoZXZGQUVCQy0zVGs5ZENyWGlSVWdCYXQ5bGRzTE44ZDJ1SEpmRGdRX1pwcUZYMXRVRQ?oc=5"
-    },
-    {
      "id": 942,
      "title": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный…",
      "text": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный мир и процветание» (TRIPP) стало ещё одним историческим шагом на пути реализации стратегического транспортного маршрута. По его словам, проект позволит соединить Азербайджан с Нахичеванью через территорию Армении, а затем обеспечить выход на Турцию и Европу. В церемонии подписания участвовал также президент США Дональд Трамп. @minval_az",
@@ -3384,17 +3402,6 @@
      "url": "https://x.com/iletisim/status/2135021311365902839"
     },
     {
-     "id": 880,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, veda ziyaretinde bulunan eski Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya'yı Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/4…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, veda ziyaretinde bulunan eski Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya'yı Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/42zQWx5aaf",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 17:32",
-     "seen_ank": "21.12.2026 20:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135020698917617933"
-    },
-    {
      "id": 761,
      "title": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabul etti.",
      "text": "Cumhurbaşkanı Erdoğan, 15 Temmuz şehidi Ömer Halisdemir'in kızı Elif Nur Halisdemir ve damadı Muhammed Aslankol'u kabul etti.",
@@ -3404,17 +3411,6 @@
      "seen_ank": "21.12.2026 17:31",
      "relevant": true,
      "url": "https://t.me/gundemedairhs/255694"
-    },
-    {
-     "id": 553,
-     "title": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, TBMM tarafından Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın ev sahipliğinde Cumhurbaşkanlığı Külliyesinde düzenlenen “Mi…",
-     "text": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, TBMM tarafından Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın ev sahipliğinde Cumhurbaşkanlığı Külliyesinde düzenlenen “Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150. Yılı Programı”na katıldı. https://t.co/I7DSNojMbW",
-     "outlet": "@TBMMresmi",
-     "stream": "x",
-     "published_ank": "21.12.2026 16:44",
-     "seen_ank": "21.12.2026 16:53",
-     "relevant": true,
-     "url": "https://x.com/TBMMresmi/status/2135008518545514525"
     },
     {
      "id": 872,
