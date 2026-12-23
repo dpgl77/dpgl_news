@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-23T23:37:10+03:00",
+ "generated": "2026-12-23T23:40:28+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/T700-TEI-701D.html",
+    "status": "updated",
+    "date": "2026-12-23T23:40:28+03:00",
+    "section": "vvt",
+    "title": "T700-TEI-701D"
+   },
    {
     "url": "news_letter/VVT/NETA-300.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T20:58:36+03:00",
     "section": "reviews",
     "title": "Новости ВПК Турции — 21 декабря 2026"
-   },
-   {
-    "url": "news_letter/VVT/GOKTURK.html",
-    "status": "updated",
-    "date": "2026-12-21T20:42:15+03:00",
-    "section": "vvt",
-    "title": "GÖKTÜRK"
    }
   ],
   "az": [
