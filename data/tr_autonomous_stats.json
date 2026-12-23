@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-23T09:33:07Z",
- "generated_ank": "23.12.2026 12:33",
+ "generated_at": "2026-12-23T13:34:13Z",
+ "generated_ank": "23.12.2026 16:34",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 26,
+ "runs_total": 27,
  "last_run": {
-  "id": 26,
-  "started_ank": "23.12.2026 12:33",
-  "finished_ank": "23.12.2026 12:33",
+  "id": 27,
+  "started_ank": "23.12.2026 16:34",
+  "finished_ank": "23.12.2026 16:34",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 1
+  "new_items": 5
  },
  "runs": [
   {
@@ -204,6 +204,13 @@
    "new_items": 1,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 27,
+   "started_ank": "23.12.2026 16:34",
+   "new_items": 5,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -224,8 +231,8 @@
    "relevant": 24
   },
   "x": {
-   "items": 21,
-   "relevant": 21
+   "items": 26,
+   "relevant": 26
   }
  },
  "by_person": {
@@ -247,8 +254,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 0,
-    "relevant": 0
+    "items": 1,
+    "relevant": 1
    },
    "name_ru": "Селчук Байрактароглу",
    "name_en": "Selçuk Bayraktaroğlu"
@@ -271,8 +278,8 @@
     "relevant": 24
    },
    "x": {
-    "items": 20,
-    "relevant": 20
+    "items": 23,
+    "relevant": 23
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -319,8 +326,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 1,
-    "relevant": 1
+    "items": 2,
+    "relevant": 2
    },
    "name_ru": "Яшар Гюлер",
    "name_en": "Yaşar Güler"
@@ -366,8 +373,8 @@
    "stream": "x",
    "source_id": "x_altinaysavunma",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_altinaysavunma"
@@ -396,8 +403,8 @@
    "stream": "x",
    "source_id": "x_baykartech",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_baykartech"
@@ -416,8 +423,8 @@
    "stream": "x",
    "source_id": "x_canikarms",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_canikarms"
@@ -436,8 +443,8 @@
    "stream": "x",
    "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_emniyetgm"
@@ -476,9 +483,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 1,
+   "items_n": 4,
+   "new_n": 4,
+   "matched_n": 3,
    "error": null,
    "name": "x_iletisim"
   },
@@ -486,8 +493,8 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 2,
+   "new_n": 2,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -506,8 +513,8 @@
    "stream": "x",
    "source_id": "x_mkegovtr",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_mkegovtr"
@@ -516,8 +523,8 @@
    "stream": "x",
    "source_id": "x_msb_asfat",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_msb_asfat"
@@ -587,7 +594,7 @@
    "source_id": "x_savunmasanayii",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_savunmasanayii"
@@ -606,8 +613,8 @@
    "stream": "x",
    "source_id": "x_skydaggerdrones",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_skydaggerdrones"
@@ -616,8 +623,8 @@
    "stream": "x",
    "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_stmdefence"
@@ -636,8 +643,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -656,9 +663,9 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 4,
+   "new_n": 4,
+   "matched_n": 1,
    "error": null,
    "name": "x_tcsavunma"
   },
@@ -676,8 +683,8 @@
    "stream": "x",
    "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_trpresidency"
@@ -686,9 +693,9 @@
    "stream": "x",
    "source_id": "x_tskgnkur",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "x_tskgnkur"
   },
@@ -706,8 +713,8 @@
    "stream": "x",
    "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tusas_tr"
@@ -776,13 +783,13 @@
     "stories_rel": 178
    },
    "loop2": {
-    "records": 581,
-    "records_rel": 453,
-    "rel_share": 0.78,
-    "outlets": 194,
+    "records": 586,
+    "records_rel": 458,
+    "rel_share": 0.782,
+    "outlets": 195,
     "shared": 126,
-    "unique": 194,
-    "stories_rel": 320
+    "unique": 199,
+    "stories_rel": 325
    }
   },
   "persons": [
@@ -798,13 +805,13 @@
      "unique": 50
     },
     "loop2": {
-     "records": 533,
-     "records_rel": 413,
-     "rel_share": 0.775,
-     "stories_rel": 288,
+     "records": 536,
+     "records_rel": 416,
+     "rel_share": 0.776,
+     "stories_rel": 291,
      "outlets": 167,
      "shared": 114,
-     "unique": 174
+     "unique": 177
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -844,13 +851,13 @@
      "unique": 2
     },
     "loop2": {
-     "records": 12,
-     "records_rel": 10,
-     "rel_share": 0.833,
-     "stories_rel": 7,
+     "records": 13,
+     "records_rel": 11,
+     "rel_share": 0.846,
+     "stories_rel": 8,
      "outlets": 11,
      "shared": 3,
-     "unique": 4
+     "unique": 5
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -867,13 +874,13 @@
      "unique": 0
     },
     "loop2": {
-     "records": 0,
-     "records_rel": 0,
-     "rel_share": null,
-     "stories_rel": 0,
-     "outlets": 0,
+     "records": 1,
+     "records_rel": 1,
+     "rel_share": 1.0,
+     "stories_rel": 1,
+     "outlets": 1,
      "shared": 0,
-     "unique": 0
+     "unique": 1
     },
     "name_ru": "Селчук Байрактароглу",
     "name_en": "Selçuk Bayraktaroğlu"
@@ -903,7 +910,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "23.12.2026 12:33",
+  "auto_last_ank": "23.12.2026 16:34",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -939,6 +946,18 @@
     "unique": 25
    },
    {
+    "source_id": "x_iletisim",
+    "name": "T.C. İletişim Başkanlığı (@iletisim)",
+    "type": "x",
+    "url": "https://x.com/iletisim",
+    "group": "ministry",
+    "records": 26,
+    "records_rel": 21,
+    "rel_share": 0.808,
+    "stories_rel": 21,
+    "unique": 20
+   },
+   {
     "source_id": "haberler",
     "name": "Haberler.com (son dakika)",
     "type": "rss",
@@ -948,18 +967,6 @@
     "rel_share": 0.714,
     "stories_rel": 19,
     "unique": 11
-   },
-   {
-    "source_id": "x_iletisim",
-    "name": "T.C. İletişim Başkanlığı (@iletisim)",
-    "type": "x",
-    "url": "https://x.com/iletisim",
-    "group": "ministry",
-    "records": 22,
-    "records_rel": 18,
-    "rel_share": 0.818,
-    "stories_rel": 18,
-    "unique": 17
    },
    {
     "source_id": "gn_fidan_tr",
@@ -1149,6 +1156,18 @@
     "unique": 1
    },
    {
+    "source_id": "x_tcsavunma",
+    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
+    "type": "x",
+    "url": "https://x.com/tcsavunma",
+    "group": "ministry",
+    "records": 15,
+    "records_rel": 2,
+    "rel_share": 0.133,
+    "stories_rel": 2,
+    "unique": 2
+   },
+   {
     "source_id": "x_tbmmresmi",
     "name": "TBMM (@TBMMresmi)",
     "type": "x",
@@ -1238,18 +1257,6 @@
     "unique": 0
    },
    {
-    "source_id": "x_tcsavunma",
-    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
-    "type": "x",
-    "url": "https://x.com/tcsavunma",
-    "group": "ministry",
-    "records": 11,
-    "records_rel": 1,
-    "rel_share": 0.091,
-    "stories_rel": 1,
-    "unique": 1
-   },
-   {
     "source_id": "aa_en_live",
     "name": "Anadolu (EN live)",
     "type": "rss",
@@ -1305,6 +1312,18 @@
     "unique": 1
    },
    {
+    "source_id": "x_tskgnkur",
+    "name": "TSK (@TSKGnkur)",
+    "type": "x",
+    "url": "https://x.com/TSKGnkur",
+    "group": "ministry",
+    "records": 1,
+    "records_rel": 1,
+    "rel_share": 1.0,
+    "stories_rel": 1,
+    "unique": 1
+   },
+   {
     "source_id": "tg_crystal_book",
     "name": "КРИСТАЛЛ РОСТА",
     "type": "telegram",
@@ -1332,7 +1351,19 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 17,
+    "records": 18,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_jandarma",
+    "name": "T.C. Jandarma Gn. K (@jandarma)",
+    "type": "x",
+    "url": "https://x.com/jandarma",
+    "group": "ministry",
+    "records": 11,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1351,24 +1382,24 @@
     "unique": 0
    },
    {
-    "source_id": "x_jandarma",
-    "name": "T.C. Jandarma Gn. K (@jandarma)",
-    "type": "x",
-    "url": "https://x.com/jandarma",
-    "group": "ministry",
-    "records": 9,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_tc_icisleri",
     "name": "T.C. İçişleri Bakanlığı (@TC_icisleri)",
     "type": "x",
     "url": "https://x.com/TC_icisleri",
     "group": "ministry",
     "records": 8,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_trpresidency",
+    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
+    "type": "x",
+    "url": "https://x.com/trpresidency",
+    "group": "ministry",
+    "records": 6,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1387,24 +1418,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_trpresidency",
-    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
-    "type": "x",
-    "url": "https://x.com/trpresidency",
-    "group": "ministry",
-    "records": 5,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_tc_disisleri",
     "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
     "type": "x",
     "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
-    "records": 5,
+    "records": 6,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1427,6 +1446,30 @@
     "name": "ASELSAN (@aselsan)",
     "type": "x",
     "url": "https://x.com/aselsan",
+    "group": "vpk",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_msb_asfat",
+    "name": "ASFAT (@MSB_ASFAT)",
+    "type": "x",
+    "url": "https://x.com/MSB_ASFAT",
+    "group": "vpk",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_baykartech",
+    "name": "BAYKAR (@BaykarTech)",
+    "type": "x",
+    "url": "https://x.com/BaykarTech",
     "group": "vpk",
     "records": 3,
     "records_rel": 0,
@@ -1459,6 +1502,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_stmdefence",
+    "name": "STM (@STMDefence)",
+    "type": "x",
+    "url": "https://x.com/STMDefence",
+    "group": "vpk",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_tei_tusas",
     "name": "TEI (@TEI_TUSAS)",
     "type": "x",
@@ -1471,24 +1526,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_msb_asfat",
-    "name": "ASFAT (@MSB_ASFAT)",
+    "source_id": "x_tusas_tr",
+    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
     "type": "x",
-    "url": "https://x.com/MSB_ASFAT",
+    "url": "https://x.com/TUSAS_TR",
     "group": "vpk",
-    "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_baykartech",
-    "name": "BAYKAR (@BaykarTech)",
-    "type": "x",
-    "url": "https://x.com/BaykarTech",
-    "group": "vpk",
-    "records": 2,
+    "records": 3,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1531,18 +1574,6 @@
     "unique": 0
    },
    {
-    "source_id": "x_stmdefence",
-    "name": "STM (@STMDefence)",
-    "type": "x",
-    "url": "https://x.com/STMDefence",
-    "group": "vpk",
-    "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_sahilguvkom",
     "name": "T.C. Sahil Güvenlik Komutanlığı (@sahilguvkom)",
     "type": "x",
@@ -1555,12 +1586,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_tusas_tr",
-    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
+    "source_id": "x_altinaysavunma",
+    "name": "ALTINAY Savunma Teknolojileri (@altinaysavunma)",
     "type": "x",
-    "url": "https://x.com/TUSAS_TR",
+    "url": "https://x.com/altinaysavunma",
     "group": "vpk",
-    "records": 2,
+    "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1614,6 +1645,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_skydaggerdrones",
+    "name": "SKYDAGGER (@SkydaggerDrones)",
+    "type": "x",
+    "url": "https://x.com/SkydaggerDrones",
+    "group": "vpk",
+    "records": 1,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "trt_manset",
     "name": "TRT Haber (manşet)",
     "type": "rss",
@@ -1632,18 +1675,6 @@
     "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_altinaysavunma",
-    "name": "ALTINAY Savunma Teknolojileri (@altinaysavunma)",
-    "type": "x",
-    "url": "https://x.com/altinaysavunma",
-    "group": "vpk",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
     "stories_rel": 0,
     "unique": 0
    },
@@ -1929,30 +1960,6 @@
     "unique": 0
    },
    {
-    "source_id": "x_skydaggerdrones",
-    "name": "SKYDAGGER (@SkydaggerDrones)",
-    "type": "x",
-    "url": "https://x.com/SkydaggerDrones",
-    "group": "vpk",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tskgnkur",
-    "name": "TSK (@TSKGnkur)",
-    "type": "x",
-    "url": "https://x.com/TSKGnkur",
-    "group": "ministry",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_tubitakbilgem",
     "name": "TÜBİTAK BİLGEM (@tubitakbilgem)",
     "type": "x",
@@ -2144,6 +2151,39 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1021,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Uluslararası girişimleriyle, savunma sanayisiyle, ekonomik gücüyle, kültürel diplomasisi ve turizmiyle Türkiye büyüdükçe, küresel siy…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Uluslararası girişimleriyle, savunma sanayisiyle, ekonomik gücüyle, kültürel diplomasisi ve turizmiyle Türkiye büyüdükçe, küresel siyasetteki ağırlığımız arttıkça, bizlerin de mesaisi her geçen gün artıyor. Geçen yıl yurtiçi ve yurtdışında yaptığımız kabul ve görüşme sayısı 260’ı buldu. Telefon diplomasimiz, aynı şekilde çok ciddi yoğunluk kazandı. Önümüzdeki sene bu temaslarımızı daha da artırıp, aziz milletimize karşı vazifemizi en güzel şekilde yerine getirmeyi arzu ediyoruz. İnşallah bunu da son 24 yıldır olduğu gibi yine sizlerle birlikte yapacağız.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "23.12.2026 15:20",
+     "seen_ank": "23.12.2026 16:34",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135712210059931805"
+    },
+    {
+     "id": 1022,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Çevremizde kriz varsa, istikrarsızlık varsa, komşumuzun evi yanıyorsa, millet ve devlet olarak, biz, bunları uzaktan seyredemeyiz. Yü…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Çevremizde kriz varsa, istikrarsızlık varsa, komşumuzun evi yanıyorsa, millet ve devlet olarak, biz, bunları uzaktan seyredemeyiz. Yüzyıllardır aynı coğrafyayı ve aynı kaderi paylaştığımız kardeşlerimiz, dostlarımız sıkıntı içindeyse, biz nemelazımcı bir tutum içinde olamayız. Her zaman söylüyorum; bizim ecdat kabirlerimiz ve şehitliklerimiz, dış politikamızın da doğal sınırlarını belirleyen ufuk çizgilerimizdir. Onun için Gazze’de, Lübnan’da, Suriye’de ve daha pek çok yerde olduğu gibi, nerede bir zulüm, nerede bir adaletsizlik varsa, biz kimin ne dediğine bakmıyor, milletimize yakışan neyse, onu yapmaya gayret ediyoruz.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "23.12.2026 15:18",
+     "seen_ank": "23.12.2026 16:34",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135711525243412626"
+    },
+    {
+     "id": 1023,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 17. Büyükelçiler Konferansı Öğle Yemeği Programı’nda konuştu: \"Türkiye olarak biz, kendimiz için istediğimiz kadar, bölgemizdeki her ü…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, 17. Büyükelçiler Konferansı Öğle Yemeği Programı’nda konuştu: \"Türkiye olarak biz, kendimiz için istediğimiz kadar, bölgemizdeki her ülke için de huzur istiyor, barış istiyor, istikrar istiyoruz. İster coğrafyamızda, ister küresel ölçekte olsun; haktan, uluslararası hukuktan, adaletten ve dayanışmadan öte hiçbir amaç taşımıyoruz. Bu çizgimizi, tüm zorluklarına rağmen, sonuna kadar koruyacağız. Ne birilerinin iddia ettiği gibi eksen kayması, ne de maceraperestlik… Bunların hiçbiri Türk dış politikasını tanımlayamaz, bizim ne yapmaya çalıştığımızı tarif ve tahlil edemez. Belli çevreler tarafından zaman zaman tedavüle konulan bu ifadeler; her şeyden önce, beş asırlık birikimiyle Türk Hariciyesine, binlerce yıllık devlet geleneğiyle Türkiye Cumhuriyeti’ne, şanlı tarihiyle Türk milletine en hafif tabiriyle haksızlıktır.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "23.12.2026 15:16",
+     "seen_ank": "23.12.2026 16:34",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135711063047798982"
+    },
     {
      "id": 1020,
      "title": "Bugün Türk dizileri, müziğimiz, sporcularımız ve mutfağımız dünyanın pek çok coğrafyasında Türkiye ile farklı toplumlar arasında kültürel bağlar kuruyor. Ülkemizin kültürel zengin…",
@@ -3212,39 +3252,6 @@
      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQSEdRaWhCQVc2QmdXek0wbXJqM1dWSUM2eVBqZ1VXMTBPS3M1cDI3Zmdad25KRnR3U0lFVERDR1lVWHJ1UVU2dHdrNTRnU1VqNlhIYWVtcDFWay1makRLSGpkTnRtWGNDdXlkSHhCc05xUmhoZXZGQUVCQy0zVGs5ZENyWGlSVWdCYXQ5bGRzTE44ZDJ1SEpmRGdRX1pwcUZYMXRVRQ?oc=5"
     },
     {
-     "id": 858,
-     "title": "Cumhurbaşkanı Erdoğan'dan evlenecek genç çiftlere müjde",
-     "text": "Kabine sonrası konuşan Cumhurbaşkanı Erdoğan, evlenecek genç çiftlere müjdeyi verdi. Erdoğan, \"Aile ve Gençlik Fonu kapsamında, 18-25 arası için halihazırda 250 bin lira olan kredi miktarını ocak ayından itibaren 300 bin liraya, 26 29 yaş arası için 200 bin lira olan miktarı 250 bin liraya yükseltiyoruz.\" dedi.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "21.12.2026 19:47",
-     "seen_ank": "21.12.2026 19:43",
-     "relevant": true,
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogandan-evlenecek-genc-ciftlere-20547872-haberi/"
-    },
-    {
-     "id": 901,
-     "title": "Erdoğan, Trump’ın F-35 konusundaki yaklaşımının olumlu olduğunu açıkladı",
-     "text": "",
-     "outlet": "gdh dijital",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:47",
-     "seen_ank": "21.12.2026 20:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOUTlMLUoxZXdJd0luMGtfTEtlSDZHQS1SZThTZGVFc3Y5ZXpmelY2QVdhdzh6Y2U1SnlZWVpmMjhucTF0S3VSeHB6WFdfdDhTRW9nbDItVXlndDkzaEJIaGxMakdIZmtvd3FDMjdlRU5jXzhjNmluY29vSFhRbDZKbk1iLXhTM1ZHRGFOSDVwLUlTbHpGRGJPWjJ6OUptMHlrd2hwQkZCWlgxUGdSSWpnMGVn?oc=5"
-    },
-    {
-     "id": 923,
-     "title": "После заседания кабинета предупреждение президента Эрдогана Европе по поводу «Made in EU»",
-     "text": "",
-     "outlet": "Haberler",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:46",
-     "seen_ank": "21.12.2026 20:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1WYzlxb3pQX3BSWjBvQ25iblBKMzdoQmQtN09SWkhCZ3F2TER2d2tsb2pxRW5MNk5xVzBxcF9NZmp1SmZTRUR1Y04yMXBkLTRqX05XMHdjZw?oc=5"
-    },
-    {
      "id": 942,
      "title": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный…",
      "text": "⚡️ Эрдоган назвал историческим шагом подписание декларации по TRIPP Президент Турции Реджеп Тайип Эрдоган заявил, что подписание декларации по проекту «Путь Трампа за международный мир и процветание» (TRIPP) стало ещё одним историческим шагом на пути реализации стратегического транспортного маршрута. По его словам, проект позволит соединить Азербайджан с Нахичеванью через территорию Армении, а затем обеспечить выход на Турцию и Европу. В церемонии подписания участвовал также президент США Дональд Трамп. @minval_az",
@@ -3408,39 +3415,6 @@
      "seen_ank": "21.12.2026 16:53",
      "relevant": true,
      "url": "https://x.com/TBMMresmi/status/2135008518545514525"
-    },
-    {
-     "id": 550,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Yeni Anayasa milletin yazdığı, parametrelerini bizzat milletin belirlediği bir metin olmalıdır. Demokrasimizi aşağıdan yukarıya doğr…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Yeni Anayasa milletin yazdığı, parametrelerini bizzat milletin belirlediği bir metin olmalıdır. Demokrasimizi aşağıdan yukarıya doğru inşa edebilmek için cesur, özgür ve katılımcı bir anlayışla toplumsal tartışmaların sürdürülmesi https://t.co/6qZo4x1d5s",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 15:19",
-     "seen_ank": "21.12.2026 16:53",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2134986994535047500"
-    },
-    {
-     "id": 551,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu: \"Yapılan onca değişikliğe rağmen mevcut anayas…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu: \"Yapılan onca değişikliğe rağmen mevcut anayasamız, darbecilerin satır aralarına ince ince işledikleri vesayetçi ruhu halen taşımaktadır. https://t.co/ix4PtC9xvK",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 15:13",
-     "seen_ank": "21.12.2026 16:53",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2134985715331043388"
-    },
-    {
-     "id": 552,
-     "title": "Beştepe Gündemi: Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar. https://t.co/tyQnch56gE",
-     "text": "Beştepe Gündemi: Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın son bir haftada gerçekleştirdiği önemli program ve temaslardan öne çıkan başlıklar. https://t.co/tyQnch56gE",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 13:34",
-     "seen_ank": "21.12.2026 16:53",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2134960692801507624"
     },
     {
      "id": 872,
@@ -4887,6 +4861,17 @@
    "enabled": true,
    "items": [
     {
+     "id": 1024,
+     "title": "Millî Savunma Bakanı Yaşar Güler, Katar eski Savunma Bakanı Halid Bin Muhammed El-Atiyye ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https:…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, Katar eski Savunma Bakanı Halid Bin Muhammed El-Atiyye ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/bu9vIpk1Qt",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "23.12.2026 15:30",
+     "seen_ank": "23.12.2026 16:34",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2135714670707106292"
+    },
+    {
      "id": 1017,
      "title": "Millî Savunma Bakanı Yaşar Güler, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Ünal Üstel ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https:…",
      "text": "Millî Savunma Bakanı Yaşar Güler, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Ünal Üstel ile Millî Savunma Bakanlığında bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/iQoayqDcyO",
@@ -5976,17 +5961,6 @@
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQWFl4cXFrN0lRcDdUSDNlazlFZEMxWHdzQ1JEQmZnNzA5VzMzT01RZTROX3c4LWVBVXpoSjFoR3RNSU8xdVhxZFRITFlIUzBIa1VEckwtVlo3T3V3Zl9MM1YxU3V1VTRXcEptVmlPd1ZRWGQ1YXJINDAtRi1GbTVlZEVMVzI0dVg4dFVzbk5ncEJEU3IzZTJIc1lDWjRnR3UtcnRkREpWQTROdw?oc=5"
     },
     {
-     "id": 305,
-     "title": "Milli Savunma Bakanı Güler'den 'S-400' açıklaması",
-     "text": "",
-     "outlet": "Yirmidort.tv",
-     "stream": "bp",
-     "published_ank": "19.12.2026 13:00",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObHhjQjBZdWc1SEdQbGdUQVpBdDF0NXNzc1p5a3dRbU4wLTktQktVVGRKYUhadWUxN1B6RXEtcllXLU81QVY1bWVIaE9tYnJlTV8ycGVTYXJZWXJub0xfNTRteTRGRnhMc3l2eG4tSEVxTjVILWMzcEVtaTNCb2JOemxmSDBlaHNHSzcxQUJn?oc=5"
-    },
-    {
      "id": 376,
      "title": "Türkiye outlines steps toward F-35 return as S-400 talks continue",
      "text": "Defense Minister Yaşar Güler has said Türkiye wants to give up its Russian-made S-400 air defense systems as Ankara seeks to rejoin the U.S.-led F-35 fighter jet program.",
@@ -6037,6 +6011,17 @@
    "name_en": "Selçuk Bayraktaroğlu",
    "enabled": true,
    "items": [
+    {
+     "id": 1025,
+     "title": "Genelkurmay Başkanı Orgeneral Selçuk Bayraktaroğlu, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Sn. Ünal Üstel ile Genelkurmay Başkanlığı Karargâhında bir araya geldi. #TürkSilah…",
+     "text": "Genelkurmay Başkanı Orgeneral Selçuk Bayraktaroğlu, Kuzey Kıbrıs Türk Cumhuriyeti eski Başbakanı Sn. Ünal Üstel ile Genelkurmay Başkanlığı Karargâhında bir araya geldi. #TürkSilahlıKuvvetleri #MillîSavunmaBakanlığı https://t.co/qZY1Qe0UOn",
+     "outlet": "@TSKGnkur",
+     "stream": "x",
+     "published_ank": "23.12.2026 15:15",
+     "seen_ank": "23.12.2026 16:34",
+     "relevant": true,
+     "url": "https://x.com/TSKGnkur/status/2135710799222239350"
+    },
     {
      "id": 335,
      "title": "Cumhurbaşkanı Erdoğan'dan şehit ailesine taziye mesajı",
