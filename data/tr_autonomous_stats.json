@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-22T17:30:22Z",
- "generated_ank": "22.12.2026 20:30",
+ "generated_at": "2026-12-23T05:31:19Z",
+ "generated_ank": "23.12.2026 08:31",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 24,
+ "runs_total": 25,
  "last_run": {
-  "id": 24,
-  "started_ank": "22.12.2026 20:30",
-  "finished_ank": "22.12.2026 20:30",
+  "id": 25,
+  "started_ank": "23.12.2026 08:31",
+  "finished_ank": "23.12.2026 08:31",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 5
+  "new_items": 2
  },
  "runs": [
   {
@@ -190,6 +190,13 @@
    "new_items": 5,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 25,
+   "started_ank": "23.12.2026 08:31",
+   "new_items": 2,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -210,8 +217,8 @@
    "relevant": 24
   },
   "x": {
-   "items": 18,
-   "relevant": 18
+   "items": 20,
+   "relevant": 20
   }
  },
  "by_person": {
@@ -257,8 +264,8 @@
     "relevant": 24
    },
    "x": {
-    "items": 17,
-    "relevant": 17
+    "items": 19,
+    "relevant": 19
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -452,8 +459,8 @@
    "stream": "x",
    "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_havelsan"
@@ -462,9 +469,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 6,
-   "new_n": 6,
-   "matched_n": 4,
+   "items_n": 3,
+   "new_n": 1,
+   "matched_n": 3,
    "error": null,
    "name": "x_iletisim"
   },
@@ -472,8 +479,8 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 2,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -542,8 +549,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 4,
+   "new_n": 4,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -572,8 +579,8 @@
    "stream": "x",
    "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_savunmasanayii"
@@ -612,9 +619,9 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "x_tbmmresmi"
   },
@@ -622,8 +629,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -632,8 +639,8 @@
    "stream": "x",
    "source_id": "x_tc_icisleri",
    "status": 200,
-   "items_n": 2,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_icisleri"
@@ -642,9 +649,9 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 3,
-   "new_n": 3,
-   "matched_n": 1,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "x_tcsavunma"
   },
@@ -762,13 +769,13 @@
     "stories_rel": 178
    },
    "loop2": {
-    "records": 578,
-    "records_rel": 450,
+    "records": 580,
+    "records_rel": 452,
     "rel_share": 0.779,
     "outlets": 194,
     "shared": 126,
-    "unique": 191,
-    "stories_rel": 317
+    "unique": 193,
+    "stories_rel": 319
    }
   },
   "persons": [
@@ -784,13 +791,13 @@
      "unique": 50
     },
     "loop2": {
-     "records": 530,
-     "records_rel": 410,
+     "records": 532,
+     "records_rel": 412,
      "rel_share": 0.774,
-     "stories_rel": 285,
+     "stories_rel": 287,
      "outlets": 167,
      "shared": 114,
-     "unique": 171
+     "unique": 173
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -889,7 +896,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "22.12.2026 20:30",
+  "auto_last_ank": "23.12.2026 08:31",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -952,11 +959,11 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 20,
-    "records_rel": 16,
-    "rel_share": 0.8,
-    "stories_rel": 16,
-    "unique": 15
+    "records": 21,
+    "records_rel": 17,
+    "rel_share": 0.81,
+    "stories_rel": 17,
+    "unique": 16
    },
    {
     "source_id": "tg_gundemedairhs",
@@ -1135,6 +1142,18 @@
     "unique": 1
    },
    {
+    "source_id": "x_tbmmresmi",
+    "name": "TBMM (@TBMMresmi)",
+    "type": "x",
+    "url": "https://x.com/TBMMresmi",
+    "group": "ministry",
+    "records": 15,
+    "records_rel": 2,
+    "rel_share": 0.133,
+    "stories_rel": 2,
+    "unique": 2
+   },
+   {
     "source_id": "dailysabah_defense",
     "name": "Daily Sabah (defense)",
     "type": "rss",
@@ -1210,18 +1229,6 @@
     "rel_share": 1.0,
     "stories_rel": 2,
     "unique": 0
-   },
-   {
-    "source_id": "x_tbmmresmi",
-    "name": "TBMM (@TBMMresmi)",
-    "type": "x",
-    "url": "https://x.com/TBMMresmi",
-    "group": "ministry",
-    "records": 14,
-    "records_rel": 1,
-    "rel_share": 0.071,
-    "stories_rel": 1,
-    "unique": 1
    },
    {
     "source_id": "x_tcsavunma",
@@ -1318,7 +1325,19 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 12,
+    "records": 16,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_emniyetgm",
+    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
+    "type": "x",
+    "url": "https://x.com/EmniyetGM",
+    "group": "ministry",
+    "records": 9,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1349,36 +1368,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_emniyetgm",
-    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
-    "type": "x",
-    "url": "https://x.com/EmniyetGM",
-    "group": "ministry",
-    "records": 8,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x__cevdetyilmaz",
-    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
-    "type": "x",
-    "url": "https://x.com/_cevdetyilmaz",
-    "group": "leader",
-    "records": 4,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_trpresidency",
     "name": "Presidency of the Republic of Türkiye (@trpresidency)",
     "type": "x",
     "url": "https://x.com/trpresidency",
     "group": "ministry",
-    "records": 4,
+    "records": 5,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1390,7 +1385,7 @@
     "type": "x",
     "url": "https://x.com/SavunmaSanayii",
     "group": "ministry",
-    "records": 4,
+    "records": 5,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1402,6 +1397,18 @@
     "type": "x",
     "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
+    "records": 5,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x__cevdetyilmaz",
+    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
+    "type": "x",
+    "url": "https://x.com/_cevdetyilmaz",
+    "group": "leader",
     "records": 4,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1437,6 +1444,18 @@
     "name": "ASFAT (@MSB_ASFAT)",
     "type": "x",
     "url": "https://x.com/MSB_ASFAT",
+    "group": "vpk",
+    "records": 2,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_baykartech",
+    "name": "BAYKAR (@BaykarTech)",
+    "type": "x",
+    "url": "https://x.com/BaykarTech",
     "group": "vpk",
     "records": 2,
     "records_rel": 0,
@@ -1535,18 +1554,6 @@
     "url": "https://x.com/TUSAS_TR",
     "group": "vpk",
     "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_baykartech",
-    "name": "BAYKAR (@BaykarTech)",
-    "type": "x",
-    "url": "https://x.com/BaykarTech",
-    "group": "vpk",
-    "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -2130,6 +2137,28 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1019,
+     "title": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın teşrifleriyle düzenlenen “Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Tö…",
+     "text": "Türkiye Büyük Millet Meclisi Başkanımız @NumanKurtulmus, Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın teşrifleriyle düzenlenen “Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Töreni”ne katıldı. https://t.co/KwmulARSll",
+     "outlet": "@TBMMresmi",
+     "stream": "x",
+     "published_ank": "22.12.2026 22:12",
+     "seen_ank": "23.12.2026 08:31",
+     "relevant": true,
+     "url": "https://x.com/TBMMresmi/status/2135453501459411097"
+    },
+    {
+     "id": 1018,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Töreni’nde konuştu. https://t.co/sU6R00ntff https://t.co/dat9c5Auwc",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kültür ve Sanat Büyük Ödülleri Töreni’nde konuştu. https://t.co/sU6R00ntff https://t.co/dat9c5Auwc",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "22.12.2026 21:46",
+     "seen_ank": "23.12.2026 08:31",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2135446985528205373"
+    },
     {
      "id": 1013,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Türkiye’nin kültür ve sanat birikimine değer katan her yapıcı tartışmayı, bu minvalde kıymetli buluruz. Fakat Türk isminin, Türk kiml…",
@@ -3207,17 +3236,6 @@
      "seen_ank": "21.12.2026 19:43",
      "relevant": true,
      "url": "https://www.ntv.com.tr/turkiye/cumhurbaskani-erdogan-kabine-toplantisi-sonrasi-aciklamalarda-bulunuyor-1756603"
-    },
-    {
-     "id": 920,
-     "title": "Эрдоган: Если Европа будет упорствовать в своей ошибке, мы выберем для себя новый путь",
-     "text": "",
-     "outlet": "Apa.az",
-     "stream": "bp",
-     "published_ank": "21.12.2026 19:45",
-     "seen_ank": "21.12.2026 20:43",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUnU1Zzd6Mmg0aDdyXzRRYUZ0T3hrX2ZOdjJaZUpvVk14c0p5c3NIbjFnRVVJUWlSTkQ3em9Ja3hkRE5vY2ljWTJZS1BYZUZNeFF6SXJ6T21ySmpBYW8zcTliLWJLZi1RM0xqV2pTLTdmYnpqN1JPVUNhYjZrV1ZwUkR3TUVQaHAzX29tMTVuZF9yY3VwYzZJY0YyQWlLLTJNRVdLWDh2YlZSU0Q2U3lob1lLZDM?oc=5"
     },
     {
      "id": 942,
