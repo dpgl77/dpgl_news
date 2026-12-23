@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-23T10:19:54+03:00",
+ "generated": "2026-12-23T10:20:43+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/SIMSEK-2.html",
+    "status": "updated",
+    "date": "2026-12-23T10:20:43+03:00",
+    "section": "vvt",
+    "title": "ŞİMŞEK-2"
+   },
    {
     "url": "news_letter/VVT/SIMSEK-1.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-20T11:12:24+03:00",
     "section": "bulletins",
     "title": "Яшар Гюлер — министр национальной обороны Турции"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-fidan.html",
-    "status": "new",
-    "date": "2026-12-20T11:02:51+03:00",
-    "section": "bulletins",
-    "title": "Хакан Фидан — министр иностранных дел Турции"
    }
   ],
   "az": [
