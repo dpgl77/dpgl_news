@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-24T20:34:40+03:00",
+ "generated": "2026-12-24T22:18:51+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/PERSONS/tr-bahceli.html",
+    "status": "new",
+    "date": "2026-12-24T22:18:51+03:00",
+    "section": "bulletins",
+    "title": "Девлет Бахчели — председатель ПНД"
+   },
    {
     "url": "news_letter/VVT/KAAN.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T21:11:18+03:00",
     "section": "bulletins",
     "title": "MKE Newsletter №5"
-   },
-   {
-    "url": "news_letter/DefenceTurk/2026-12-21 Defence Turk - Главное за неделю.html",
-    "status": "new",
-    "date": "2026-12-21T21:11:18+03:00",
-    "section": "bulletins",
-    "title": "Defence Turk: главное за неделю"
    }
   ],
   "az": [
