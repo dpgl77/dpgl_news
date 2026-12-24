@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-24T13:29:58Z",
- "generated_ank": "24.12.2026 16:29",
+ "generated_at": "2026-12-24T17:35:22Z",
+ "generated_ank": "24.12.2026 20:35",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 31,
+ "runs_total": 32,
  "last_run": {
-  "id": 31,
-  "started_ank": "24.12.2026 16:29",
-  "finished_ank": "24.12.2026 16:29",
+  "id": 32,
+  "started_ank": "24.12.2026 20:35",
+  "finished_ank": "24.12.2026 20:35",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 4
+  "new_items": 3
  },
  "runs": [
   {
@@ -239,6 +239,13 @@
    "new_items": 4,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 32,
+   "started_ank": "24.12.2026 20:35",
+   "new_items": 3,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -259,8 +266,8 @@
    "relevant": 24
   },
   "x": {
-   "items": 32,
-   "relevant": 32
+   "items": 35,
+   "relevant": 35
   }
  },
  "by_person": {
@@ -282,8 +289,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 2,
-    "relevant": 2
+    "items": 3,
+    "relevant": 3
    },
    "name_ru": "Селчук Байрактароглу",
    "name_en": "Selçuk Bayraktaroğlu"
@@ -354,8 +361,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 4,
-    "relevant": 4
+    "items": 6,
+    "relevant": 6
    },
    "name_ru": "Яшар Гюлер",
    "name_en": "Yaşar Güler"
@@ -391,8 +398,8 @@
    "stream": "x",
    "source_id": "x__cevdetyilmaz",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x__cevdetyilmaz"
@@ -452,7 +459,7 @@
    "source_id": "x_canikarms",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_canikarms"
@@ -471,7 +478,7 @@
    "stream": "x",
    "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 1,
+   "items_n": 2,
    "new_n": 1,
    "matched_n": 0,
    "error": null,
@@ -511,9 +518,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
-   "matched_n": 1,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "x_iletisim"
   },
@@ -521,8 +528,8 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -562,7 +569,7 @@
    "source_id": "x_nurolmakina",
    "status": 200,
    "items_n": 1,
-   "new_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_nurolmakina"
@@ -581,8 +588,8 @@
    "stream": "x",
    "source_id": "x_roketsan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_roketsan"
@@ -591,8 +598,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -651,8 +658,8 @@
    "stream": "x",
    "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_stmdefence"
@@ -661,8 +668,8 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 3,
-   "new_n": 2,
+   "items_n": 11,
+   "new_n": 11,
    "matched_n": 0,
    "error": null,
    "name": "x_tbmmresmi"
@@ -671,8 +678,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 4,
+   "new_n": 4,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -681,8 +688,8 @@
    "stream": "x",
    "source_id": "x_tc_icisleri",
    "status": 200,
-   "items_n": 5,
-   "new_n": 5,
+   "items_n": 2,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_icisleri"
@@ -691,7 +698,7 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 7,
+   "items_n": 2,
    "new_n": 2,
    "matched_n": 3,
    "error": null,
@@ -711,8 +718,8 @@
    "stream": "x",
    "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_trpresidency"
@@ -741,7 +748,7 @@
    "stream": "x",
    "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 1,
+   "items_n": 2,
    "new_n": 1,
    "matched_n": 0,
    "error": null,
@@ -811,13 +818,13 @@
     "stories_rel": 178
    },
    "loop2": {
-    "records": 592,
-    "records_rel": 464,
-    "rel_share": 0.784,
+    "records": 595,
+    "records_rel": 467,
+    "rel_share": 0.785,
     "outlets": 195,
     "shared": 126,
-    "unique": 205,
-    "stories_rel": 331
+    "unique": 206,
+    "stories_rel": 332
    }
   },
   "persons": [
@@ -879,13 +886,13 @@
      "unique": 2
     },
     "loop2": {
-     "records": 15,
-     "records_rel": 13,
-     "rel_share": 0.867,
-     "stories_rel": 10,
+     "records": 17,
+     "records_rel": 15,
+     "rel_share": 0.882,
+     "stories_rel": 11,
      "outlets": 11,
      "shared": 3,
-     "unique": 7
+     "unique": 8
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -902,8 +909,8 @@
      "unique": 0
     },
     "loop2": {
-     "records": 2,
-     "records_rel": 2,
+     "records": 3,
+     "records_rel": 3,
      "rel_share": 1.0,
      "stories_rel": 2,
      "outlets": 2,
@@ -938,7 +945,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "24.12.2026 16:29",
+  "auto_last_ank": "24.12.2026 20:35",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1063,6 +1070,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_tcsavunma",
+    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
+    "type": "x",
+    "url": "https://x.com/tcsavunma",
+    "group": "ministry",
+    "records": 28,
+    "records_rel": 8,
+    "rel_share": 0.286,
+    "stories_rel": 6,
+    "unique": 6
+   },
+   {
     "source_id": "cumhuriyet",
     "name": "Cumhuriyet",
     "type": "rss",
@@ -1072,18 +1091,6 @@
     "rel_share": 0.857,
     "stories_rel": 6,
     "unique": 1
-   },
-   {
-    "source_id": "x_tcsavunma",
-    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
-    "type": "x",
-    "url": "https://x.com/tcsavunma",
-    "group": "ministry",
-    "records": 26,
-    "records_rel": 5,
-    "rel_share": 0.192,
-    "stories_rel": 5,
-    "unique": 5
    },
    {
     "source_id": "gn_guler_tr",
@@ -1157,9 +1164,9 @@
     "type": "x",
     "url": "https://x.com/TBMMresmi",
     "group": "ministry",
-    "records": 19,
+    "records": 30,
     "records_rel": 3,
-    "rel_share": 0.158,
+    "rel_share": 0.1,
     "stories_rel": 3,
     "unique": 3
    },
@@ -1379,7 +1386,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 31,
+    "records": 32,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1390,6 +1397,30 @@
     "name": "Türk Polis Teşkilatı (@EmniyetGM)",
     "type": "x",
     "url": "https://x.com/EmniyetGM",
+    "group": "ministry",
+    "records": 15,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_tc_disisleri",
+    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
+    "type": "x",
+    "url": "https://x.com/TC_Disisleri",
+    "group": "ministry",
+    "records": 14,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_jandarma",
+    "name": "T.C. Jandarma Gn. K (@jandarma)",
+    "type": "x",
+    "url": "https://x.com/jandarma",
     "group": "ministry",
     "records": 14,
     "records_rel": 0,
@@ -1410,24 +1441,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_jandarma",
-    "name": "T.C. Jandarma Gn. K (@jandarma)",
+    "source_id": "x_trpresidency",
+    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
     "type": "x",
-    "url": "https://x.com/jandarma",
+    "url": "https://x.com/trpresidency",
     "group": "ministry",
-    "records": 13,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tc_disisleri",
-    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
-    "type": "x",
-    "url": "https://x.com/TC_Disisleri",
-    "group": "ministry",
-    "records": 10,
+    "records": 7,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1446,10 +1465,10 @@
     "unique": 0
    },
    {
-    "source_id": "x_trpresidency",
-    "name": "Presidency of the Republic of Türkiye (@trpresidency)",
+    "source_id": "x_savunmasanayii",
+    "name": "SSB (@SavunmaSanayii)",
     "type": "x",
-    "url": "https://x.com/trpresidency",
+    "url": "https://x.com/SavunmaSanayii",
     "group": "ministry",
     "records": 6,
     "records_rel": 0,
@@ -1458,12 +1477,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_savunmasanayii",
-    "name": "SSB (@SavunmaSanayii)",
+    "source_id": "x_tusas_tr",
+    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
     "type": "x",
-    "url": "https://x.com/SavunmaSanayii",
-    "group": "ministry",
-    "records": 6,
+    "url": "https://x.com/TUSAS_TR",
+    "group": "vpk",
+    "records": 5,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1494,10 +1513,10 @@
     "unique": 0
    },
    {
-    "source_id": "x_tusas_tr",
-    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
+    "source_id": "x_stmdefence",
+    "name": "STM (@STMDefence)",
     "type": "x",
-    "url": "https://x.com/TUSAS_TR",
+    "url": "https://x.com/STMDefence",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -1558,18 +1577,6 @@
     "name": "ROKETSAN (@roketsan)",
     "type": "x",
     "url": "https://x.com/roketsan",
-    "group": "vpk",
-    "records": 3,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_stmdefence",
-    "name": "STM (@STMDefence)",
-    "type": "x",
-    "url": "https://x.com/STMDefence",
     "group": "vpk",
     "records": 3,
     "records_rel": 0,
@@ -4867,6 +4874,28 @@
    "enabled": true,
    "items": [
     {
+     "id": 1032,
+     "title": "Millî Savunma Bakanı Yaşar Güler, bir dizi program kapsamında İzmir’e gitti. İlk olarak İzmir Valiliğini ziyaret eden Bakan Yaşar Güler, resmî törenle karşılandı. Kısa süre önce İz…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, bir dizi program kapsamında İzmir’e gitti. İlk olarak İzmir Valiliğini ziyaret eden Bakan Yaşar Güler, resmî törenle karşılandı. Kısa süre önce İzmir Valisi olarak göreve başlayan İsmail Ustaoğlu’na başarılar dileyen Bakan Yaşar Güler, kentteki https://t.co/sNLDwZFbmO",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "24.12.2026 17:27",
+     "seen_ank": "24.12.2026 20:35",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136106605263401130"
+    },
+    {
+     "id": 1033,
+     "title": "Millî Savunma Bakanı Yaşar Güler’in katılımıyla Millî Savunma Bakanlığı Atatürk Kültür Sitesinde “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni” gerçe…",
+     "text": "Millî Savunma Bakanı Yaşar Güler’in katılımıyla Millî Savunma Bakanlığı Atatürk Kültür Sitesinde “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni” gerçekleştirildi. Bakan Yaşar Güler’in beraberinde Genelkurmay Başkanı Orgeneral Selçuk Bayraktaroğlu, https://t.co/9ofQ8TGVFK",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "24.12.2026 16:46",
+     "seen_ank": "24.12.2026 20:35",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136096256770425138"
+    },
+    {
      "id": 1029,
      "title": "Millî Savunma Bakanı Yaşar Güler ve beraberindeki TSK Komuta Kademesi’nin katılımıyla gerçekleşen “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni”nde; …",
      "text": "Millî Savunma Bakanı Yaşar Güler ve beraberindeki TSK Komuta Kademesi’nin katılımıyla gerçekleşen “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni”nde; başarılı birlik ve birimler ile personele başarı belgeleri Bakan Yaşar Güler, Genelkurmay Başkanı https://t.co/lc6ThHhJv2",
@@ -5945,28 +5974,6 @@
      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaUxjdkZjWU5oMklUcno3Z0Z5Unc4anZyMjlCeWJVd0hpekNDV0tEblNmNWhjNGVNR1pNRkVCcGRURjBHd2wyc1QwelBVMkNGTzM1amlhc2dQdVJDeE9xMU90ZnN0VjBZRW1Pb3VqUTIyOTNBM0JlT0lhNU8wZFdielRpVFE0blVBV0EtcnhXcEtVd19QMF9LcUtFbkZSMkxwZDN0T1V4U1Q?oc=5"
     },
     {
-     "id": 315,
-     "title": "Bakan Yaşar Güler’den Bedelli Askerlik Açıklaması!",
-     "text": "",
-     "outlet": "Afyon Türkeli Gazetesi",
-     "stream": "bp",
-     "published_ank": "19.12.2026 13:49",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTkxUaFdEQllaLWtQTXE1c1B0bE0yQUcwRFh4Y2FkLUt4QWxsQXRRQ3Q5NXUtZ29pNzFfeU5PU19EbmxQSWNlcmlMOFV1d1FkQUU3cFdUNXZpQTRSN3VNSnFtYnZPQUo2aE5NOE1oYW9vYkV5N3Q4c0tia0dKUUhPY2Q5NUVZV3RUOHZwLVlrSVNZM0kzLWVR?oc=5"
-    },
-    {
-     "id": 334,
-     "title": "2027 Bedelli Askerlik Ücreti Ne Kadar Olacak? Bakan Yaşar Güler'den Yeni Açıklama",
-     "text": "",
-     "outlet": "Haber Gazetesi",
-     "stream": "bp",
-     "published_ank": "19.12.2026 13:30",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1OWW8zUEMzczViY1pqSXJZUTJsTVZjcXFQSkJxQlRKaXR0djhYTEJwdUlfd3Q3Vkk1aVliZTZaclVpeFU1clJUVy1iWkxXVmtxQmMtUjQwNXBoSjYzM2Z2cjNhZDlpNG5fc19NS1JR?oc=5"
-    },
-    {
      "id": 376,
      "title": "Türkiye outlines steps toward F-35 return as S-400 talks continue",
      "text": "Defense Minister Yaşar Güler has said Türkiye wants to give up its Russian-made S-400 air defense systems as Ankara seeks to rejoin the U.S.-led F-35 fighter jet program.",
@@ -6017,6 +6024,17 @@
    "name_en": "Selçuk Bayraktaroğlu",
    "enabled": true,
    "items": [
+    {
+     "id": 1034,
+     "title": "Millî Savunma Bakanı Yaşar Güler’in katılımıyla Millî Savunma Bakanlığı Atatürk Kültür Sitesinde “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni” gerçe…",
+     "text": "Millî Savunma Bakanı Yaşar Güler’in katılımıyla Millî Savunma Bakanlığı Atatürk Kültür Sitesinde “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni” gerçekleştirildi. Bakan Yaşar Güler’in beraberinde Genelkurmay Başkanı Orgeneral Selçuk Bayraktaroğlu, https://t.co/9ofQ8TGVFK",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "24.12.2026 16:46",
+     "seen_ank": "24.12.2026 20:35",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136096256770425138"
+    },
     {
      "id": 1031,
      "title": "Millî Savunma Bakanı Yaşar Güler’in katılımıyla Millî Savunma Bakanlığı Atatürk Kültür Sitesinde “Madalya Tevcih, Başarılı Birlik/Birim ve Personelin Ödüllendirilmesi Töreni” gerçe…",
