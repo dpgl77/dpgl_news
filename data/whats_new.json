@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-24T23:52:23+03:00",
+ "generated": "2026-12-24T23:56:04+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/MASTTECH.html",
+    "status": "new",
+    "date": "2026-12-24T23:56:04+03:00",
+    "section": "vpk",
+    "title": "MASTTECH — телескопические мачты и электромеханические системы"
+   },
    {
     "url": "news_letter/VVT/TEI-TF6000.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T23:44:18+03:00",
     "section": "vvt",
     "title": "SAGAN"
-   },
-   {
-    "url": "news_letter/VVT/PIRANA-KIDA.html",
-    "status": "updated",
-    "date": "2026-12-21T23:42:26+03:00",
-    "section": "vvt",
-    "title": "PİRANA KİDA"
    }
   ],
   "az": [
