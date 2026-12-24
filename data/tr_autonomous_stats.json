@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-24T05:31:40Z",
- "generated_ank": "24.12.2026 08:31",
+ "generated_at": "2026-12-24T09:37:50Z",
+ "generated_ank": "24.12.2026 12:37",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 29,
+ "runs_total": 30,
  "last_run": {
-  "id": 29,
-  "started_ank": "24.12.2026 08:31",
-  "finished_ank": "24.12.2026 08:31",
+  "id": 30,
+  "started_ank": "24.12.2026 12:37",
+  "finished_ank": "24.12.2026 12:37",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -225,6 +225,13 @@
    "new_items": 0,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 30,
+   "started_ank": "24.12.2026 12:37",
+   "new_items": 0,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -407,8 +414,8 @@
    "stream": "x",
    "source_id": "x_aselsan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_aselsan"
@@ -457,8 +464,8 @@
    "stream": "x",
    "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_emniyetgm"
@@ -507,8 +514,8 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -577,8 +584,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 8,
-   "new_n": 5,
+   "items_n": 2,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -587,8 +594,8 @@
    "stream": "x",
    "source_id": "x_sahilguvkom",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_sahilguvkom"
@@ -647,8 +654,8 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tbmmresmi"
@@ -657,8 +664,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 3,
-   "new_n": 3,
+   "items_n": 1,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -677,8 +684,8 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 6,
+   "new_n": 6,
    "matched_n": 0,
    "error": null,
    "name": "x_tcsavunma"
@@ -717,8 +724,8 @@
    "stream": "x",
    "source_id": "x_tubitakbilgem",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tubitakbilgem"
@@ -924,7 +931,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "24.12.2026 08:31",
+  "auto_last_ank": "24.12.2026 12:37",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1131,9 +1138,9 @@
     "type": "x",
     "url": "https://x.com/TBMMresmi",
     "group": "ministry",
-    "records": 16,
+    "records": 17,
     "records_rel": 3,
-    "rel_share": 0.188,
+    "rel_share": 0.176,
     "stories_rel": 3,
     "unique": 3
    },
@@ -1187,9 +1194,9 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 18,
+    "records": 24,
     "records_rel": 2,
-    "rel_share": 0.111,
+    "rel_share": 0.083,
     "stories_rel": 2,
     "unique": 2
    },
@@ -1377,7 +1384,7 @@
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 12,
+    "records": 13,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1389,7 +1396,7 @@
     "type": "x",
     "url": "https://x.com/EmniyetGM",
     "group": "ministry",
-    "records": 12,
+    "records": 13,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1444,11 +1451,11 @@
     "unique": 0
    },
    {
-    "source_id": "x__cevdetyilmaz",
-    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
+    "source_id": "x_aselsan",
+    "name": "ASELSAN (@aselsan)",
     "type": "x",
-    "url": "https://x.com/_cevdetyilmaz",
-    "group": "leader",
+    "url": "https://x.com/aselsan",
+    "group": "vpk",
     "records": 4,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1456,12 +1463,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_aselsan",
-    "name": "ASELSAN (@aselsan)",
+    "source_id": "x__cevdetyilmaz",
+    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
     "type": "x",
-    "url": "https://x.com/aselsan",
-    "group": "vpk",
-    "records": 3,
+    "url": "https://x.com/_cevdetyilmaz",
+    "group": "leader",
+    "records": 4,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1540,6 +1547,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_sahilguvkom",
+    "name": "T.C. Sahil Güvenlik Komutanlığı (@sahilguvkom)",
+    "type": "x",
+    "url": "https://x.com/sahilguvkom",
+    "group": "ministry",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_tei_tusas",
     "name": "TEI (@TEI_TUSAS)",
     "type": "x",
@@ -1581,18 +1600,6 @@
     "type": "x",
     "url": "https://x.com/roketsan",
     "group": "vpk",
-    "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_sahilguvkom",
-    "name": "T.C. Sahil Güvenlik Komutanlığı (@sahilguvkom)",
-    "type": "x",
-    "url": "https://x.com/sahilguvkom",
-    "group": "ministry",
     "records": 2,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1675,6 +1682,18 @@
     "name": "TRT Haber (manşet)",
     "type": "rss",
     "url": "https://www.trthaber.com/manset.rss",
+    "records": 1,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_tubitakbilgem",
+    "name": "TÜBİTAK BİLGEM (@tubitakbilgem)",
+    "type": "x",
+    "url": "https://x.com/tubitakbilgem",
+    "group": "vpk",
     "records": 1,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1967,18 +1986,6 @@
     "name": "SavunmaSanayiST",
     "type": "rss",
     "url": "https://www.savunmasanayist.com/feed/",
-    "records": 0,
-    "records_rel": 0,
-    "rel_share": null,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tubitakbilgem",
-    "name": "TÜBİTAK BİLGEM (@tubitakbilgem)",
-    "type": "x",
-    "url": "https://x.com/tubitakbilgem",
-    "group": "vpk",
     "records": 0,
     "records_rel": 0,
     "rel_share": null,
