@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-23T17:37:21Z",
- "generated_ank": "23.12.2026 20:37",
+ "generated_at": "2026-12-24T05:31:40Z",
+ "generated_ank": "24.12.2026 08:31",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 28,
+ "runs_total": 29,
  "last_run": {
-  "id": 28,
-  "started_ank": "23.12.2026 20:37",
-  "finished_ank": "23.12.2026 20:37",
+  "id": 29,
+  "started_ank": "24.12.2026 08:31",
+  "finished_ank": "24.12.2026 08:31",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 2
+  "new_items": 0
  },
  "runs": [
   {
@@ -218,6 +218,13 @@
    "new_items": 2,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 29,
+   "started_ank": "24.12.2026 08:31",
+   "new_items": 0,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -380,7 +387,7 @@
    "stream": "x",
    "source_id": "x_altinaysavunma",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -410,7 +417,7 @@
    "stream": "x",
    "source_id": "x_baykartech",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -450,8 +457,8 @@
    "stream": "x",
    "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_emniyetgm"
@@ -480,8 +487,8 @@
    "stream": "x",
    "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_havelsan"
@@ -490,9 +497,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 1,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "x_iletisim"
   },
@@ -500,8 +507,8 @@
    "stream": "x",
    "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 2,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -530,7 +537,7 @@
    "stream": "x",
    "source_id": "x_msb_asfat",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -571,7 +578,7 @@
    "source_id": "x_rterdogan",
    "status": 200,
    "items_n": 8,
-   "new_n": 8,
+   "new_n": 5,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -640,9 +647,9 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 1,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
    "error": null,
    "name": "x_tbmmresmi"
   },
@@ -650,8 +657,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 3,
+   "new_n": 3,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -670,8 +677,8 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tcsavunma"
@@ -690,7 +697,7 @@
    "stream": "x",
    "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -720,7 +727,7 @@
    "stream": "x",
    "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -917,7 +924,7 @@
    }
   ],
   "inoreader_last_ank": "22.12.2026 11:27",
-  "auto_last_ank": "23.12.2026 20:37",
+  "auto_last_ank": "24.12.2026 08:31",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1180,9 +1187,9 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 17,
+    "records": 18,
     "records_rel": 2,
-    "rel_share": 0.118,
+    "rel_share": 0.111,
     "stories_rel": 2,
     "unique": 2
    },
@@ -1358,7 +1365,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 26,
+    "records": 31,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1389,24 +1396,24 @@
     "unique": 0
    },
    {
-    "source_id": "x_tc_icisleri",
-    "name": "T.C. İçişleri Bakanlığı (@TC_icisleri)",
+    "source_id": "x_tc_disisleri",
+    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
     "type": "x",
-    "url": "https://x.com/TC_icisleri",
+    "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
-    "records": 8,
+    "records": 10,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
     "unique": 0
    },
    {
-    "source_id": "x_tc_disisleri",
-    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
+    "source_id": "x_tc_icisleri",
+    "name": "T.C. İçişleri Bakanlığı (@TC_icisleri)",
     "type": "x",
-    "url": "https://x.com/TC_Disisleri",
+    "url": "https://x.com/TC_icisleri",
     "group": "ministry",
-    "records": 7,
+    "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
