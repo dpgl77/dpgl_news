@@ -1,22 +1,22 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-24T22:18:51+03:00",
+ "generated": "2026-12-24T22:25:44+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/KAAN.html",
+    "status": "updated",
+    "date": "2026-12-24T22:25:44+03:00",
+    "section": "vvt",
+    "title": "KAAN"
+   },
    {
     "url": "news_letter/PERSONS/tr-bahceli.html",
     "status": "new",
     "date": "2026-12-24T22:18:51+03:00",
     "section": "bulletins",
     "title": "Девлет Бахчели — председатель ПНД"
-   },
-   {
-    "url": "news_letter/VVT/KAAN.html",
-    "status": "updated",
-    "date": "2026-12-24T20:34:40+03:00",
-    "section": "vvt",
-    "title": "KAAN"
    },
    {
     "url": "news_letter/VTS/USA.html",
