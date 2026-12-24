@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-24T23:49:28+03:00",
+ "generated": "2026-12-24T23:52:23+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/TEI-TF6000.html",
+    "status": "updated",
+    "date": "2026-12-24T23:52:23+03:00",
+    "section": "vvt",
+    "title": "TEI-TF6000"
+   },
    {
     "url": "news_letter/VVT/TEI-TF10000.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T23:42:26+03:00",
     "section": "vvt",
     "title": "PİRANA KİDA"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-bayraktaroglu.html",
-    "status": "new",
-    "date": "2026-12-21T22:12:47+03:00",
-    "section": "bulletins",
-    "title": "Селчук Байрактароглу — начальник Генерального штаба ВС Турции"
    }
   ],
   "az": [
