@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-25T07:55:52+03:00",
+ "generated": "2026-12-25T17:35:54+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/INTERESTS/TR.html",
+    "status": "updated",
+    "date": "2026-12-25T17:35:54+03:00",
+    "section": "bulletins",
+    "title": "Турция: стратегические интересы"
+   },
+   {
+    "url": "news_letter/COUNTRIES/TR.html",
+    "status": "updated",
+    "date": "2026-12-25T17:35:54+03:00",
+    "section": "bulletins",
+    "title": "Турция — энциклопедическая справка"
+   },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-24.html",
     "status": "new",
@@ -250,13 +264,6 @@
     "title": "Реджеп Тайип Эрдоган — президент Турции"
    },
    {
-    "url": "news_letter/INTERESTS/TR.html",
-    "status": "updated",
-    "date": "2026-12-22T07:46:03+03:00",
-    "section": "bulletins",
-    "title": "Турция: стратегические интересы"
-   },
-   {
     "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
     "status": "updated",
     "date": "2026-12-21T23:57:22+03:00",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T23:47:54+03:00",
     "section": "vts",
     "title": "ВТС Турции: Нигер"
-   },
-   {
-    "url": "news_letter/VVT/SANCAR.html",
-    "status": "updated",
-    "date": "2026-12-21T23:45:47+03:00",
-    "section": "vvt",
-    "title": "SANCAR"
    }
   ],
   "az": [
