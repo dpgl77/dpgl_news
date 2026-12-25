@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-25T14:27:02Z",
- "generated_ank": "25.12.2026 17:27",
+ "generated_at": "2026-12-25T17:33:10Z",
+ "generated_ank": "25.12.2026 20:33",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 41,
+ "runs_total": 42,
  "last_run": {
-  "id": 41,
-  "started_ank": "25.12.2026 17:27",
-  "finished_ank": "25.12.2026 17:27",
+  "id": 42,
+  "started_ank": "25.12.2026 20:33",
+  "finished_ank": "25.12.2026 20:33",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 3
+  "new_items": 8
  },
  "runs": [
   {
@@ -309,6 +309,13 @@
    "new_items": 3,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 42,
+   "started_ank": "25.12.2026 20:33",
+   "new_items": 8,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -329,8 +336,8 @@
    "relevant": 29
   },
   "x": {
-   "items": 45,
-   "relevant": 45
+   "items": 53,
+   "relevant": 53
   }
  },
  "by_person": {
@@ -376,8 +383,8 @@
     "relevant": 29
    },
    "x": {
-    "items": 27,
-    "relevant": 27
+    "items": 28,
+    "relevant": 28
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -424,8 +431,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 15,
-    "relevant": 15
+    "items": 22,
+    "relevant": 22
    },
    "name_ru": "Яшар Гюлер",
    "name_en": "Yaşar Güler"
@@ -461,8 +468,8 @@
    "stream": "x",
    "source_id": "x__cevdetyilmaz",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x__cevdetyilmaz"
@@ -491,8 +498,8 @@
    "stream": "x",
    "source_id": "x_aselsan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_aselsan"
@@ -571,8 +578,8 @@
    "stream": "x",
    "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_havelsan"
@@ -581,9 +588,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 2,
+   "new_n": 2,
+   "matched_n": 1,
    "error": null,
    "name": "x_iletisim"
   },
@@ -611,8 +618,8 @@
    "stream": "x",
    "source_id": "x_mkegovtr",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_mkegovtr"
@@ -721,8 +728,8 @@
    "stream": "x",
    "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_stmdefence"
@@ -731,8 +738,8 @@
    "stream": "x",
    "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tbmmresmi"
@@ -741,8 +748,8 @@
    "stream": "x",
    "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_disisleri"
@@ -751,8 +758,8 @@
    "stream": "x",
    "source_id": "x_tc_icisleri",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_icisleri"
@@ -761,9 +768,9 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 6,
-   "new_n": 3,
-   "matched_n": 6,
+   "items_n": 7,
+   "new_n": 7,
+   "matched_n": 7,
    "error": null,
    "name": "x_tcsavunma"
   },
@@ -771,7 +778,7 @@
    "stream": "x",
    "source_id": "x_tei_tusas",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -811,8 +818,8 @@
    "stream": "x",
    "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 3,
+   "new_n": 2,
    "matched_n": 0,
    "error": null,
    "name": "x_tusas_tr"
@@ -881,13 +888,13 @@
     "stories_rel": 592
    },
    "loop2": {
-    "records": 753,
-    "records_rel": 554,
-    "rel_share": 0.736,
+    "records": 761,
+    "records_rel": 562,
+    "rel_share": 0.739,
     "outlets": 197,
     "shared": 171,
-    "unique": 239,
-    "stories_rel": 410
+    "unique": 245,
+    "stories_rel": 416
    }
   },
   "persons": [
@@ -903,13 +910,13 @@
      "unique": 335
     },
     "loop2": {
-     "records": 678,
-     "records_rel": 491,
-     "rel_share": 0.724,
-     "stories_rel": 357,
+     "records": 679,
+     "records_rel": 492,
+     "rel_share": 0.725,
+     "stories_rel": 358,
      "outlets": 170,
      "shared": 153,
-     "unique": 204
+     "unique": 205
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -949,13 +956,13 @@
      "unique": 45
     },
     "loop2": {
-     "records": 33,
-     "records_rel": 29,
-     "rel_share": 0.879,
-     "stories_rel": 25,
+     "records": 40,
+     "records_rel": 36,
+     "rel_share": 0.9,
+     "stories_rel": 30,
      "outlets": 13,
      "shared": 8,
-     "unique": 17
+     "unique": 22
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -1008,7 +1015,7 @@
    }
   ],
   "inoreader_last_ank": "25.12.2026 17:00",
-  "auto_last_ank": "25.12.2026 17:27",
+  "auto_last_ank": "25.12.2026 20:33",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1060,11 +1067,23 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 32,
+    "records": 34,
+    "records_rel": 25,
+    "rel_share": 0.735,
+    "stories_rel": 25,
+    "unique": 24
+   },
+   {
+    "source_id": "x_tcsavunma",
+    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
+    "type": "x",
+    "url": "https://x.com/tcsavunma",
+    "group": "ministry",
+    "records": 46,
     "records_rel": 24,
-    "rel_share": 0.75,
-    "stories_rel": 24,
-    "unique": 23
+    "rel_share": 0.522,
+    "stories_rel": 20,
+    "unique": 20
    },
    {
     "source_id": "gn_fidan_tr",
@@ -1076,18 +1095,6 @@
     "rel_share": 0.833,
     "stories_rel": 18,
     "unique": 16
-   },
-   {
-    "source_id": "x_tcsavunma",
-    "name": "T.C. Millî Savunma Bakanlığı (@tcsavunma)",
-    "type": "x",
-    "url": "https://x.com/tcsavunma",
-    "group": "ministry",
-    "records": 39,
-    "records_rel": 17,
-    "rel_share": 0.436,
-    "stories_rel": 15,
-    "unique": 15
    },
    {
     "source_id": "hurriyet_gundem",
@@ -1348,9 +1355,9 @@
     "type": "x",
     "url": "https://x.com/TBMMresmi",
     "group": "ministry",
-    "records": 30,
+    "records": 31,
     "records_rel": 3,
-    "rel_share": 0.1,
+    "rel_share": 0.097,
     "stories_rel": 3,
     "unique": 3
    },
@@ -1511,6 +1518,30 @@
     "unique": 0
    },
    {
+    "source_id": "x_emniyetgm",
+    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
+    "type": "x",
+    "url": "https://x.com/EmniyetGM",
+    "group": "ministry",
+    "records": 19,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_tc_disisleri",
+    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
+    "type": "x",
+    "url": "https://x.com/TC_Disisleri",
+    "group": "ministry",
+    "records": 18,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_tc_icisleri",
     "name": "T.C. İçişleri Bakanlığı (@TC_icisleri)",
     "type": "x",
@@ -1523,48 +1554,12 @@
     "unique": 0
    },
    {
-    "source_id": "x_emniyetgm",
-    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
-    "type": "x",
-    "url": "https://x.com/EmniyetGM",
-    "group": "ministry",
-    "records": 18,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_tc_disisleri",
-    "name": "T.C. Dışişleri Bakanlığı (@TC_Disisleri)",
-    "type": "x",
-    "url": "https://x.com/TC_Disisleri",
-    "group": "ministry",
-    "records": 17,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_jandarma",
     "name": "T.C. Jandarma Gn. K (@jandarma)",
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 17,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x__cevdetyilmaz",
-    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
-    "type": "x",
-    "url": "https://x.com/_cevdetyilmaz",
-    "group": "leader",
-    "records": 8,
+    "records": 18,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1576,6 +1571,18 @@
     "type": "x",
     "url": "https://x.com/TUSAS_TR",
     "group": "vpk",
+    "records": 10,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x__cevdetyilmaz",
+    "name": "Cevdet Yılmaz (@_cevdetyilmaz)",
+    "type": "x",
+    "url": "https://x.com/_cevdetyilmaz",
+    "group": "leader",
     "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
@@ -1619,6 +1626,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_mkegovtr",
+    "name": "MKE (@MKEgovtr)",
+    "type": "x",
+    "url": "https://x.com/MKEgovtr",
+    "group": "vpk",
+    "records": 5,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_stmdefence",
     "name": "STM (@STMDefence)",
     "type": "x",
@@ -1647,18 +1666,6 @@
     "name": "HAVELSAN (@HAVELSAN)",
     "type": "x",
     "url": "https://x.com/HAVELSAN",
-    "group": "vpk",
-    "records": 4,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_mkegovtr",
-    "name": "MKE (@MKEgovtr)",
-    "type": "x",
-    "url": "https://x.com/MKEgovtr",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -1727,6 +1734,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_skydaggerdrones",
+    "name": "SKYDAGGER (@SkydaggerDrones)",
+    "type": "x",
+    "url": "https://x.com/SkydaggerDrones",
+    "group": "vpk",
+    "records": 3,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_fnss_savunma",
     "name": "FNSS Savunma (@FNSS_Savunma)",
     "type": "x",
@@ -1743,18 +1762,6 @@
     "name": "Nurol Makina ve Sanayi A.Ş (@nurolmakina)",
     "type": "x",
     "url": "https://x.com/nurolmakina",
-    "group": "vpk",
-    "records": 2,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_skydaggerdrones",
-    "name": "SKYDAGGER (@SkydaggerDrones)",
-    "type": "x",
-    "url": "https://x.com/SkydaggerDrones",
     "group": "vpk",
     "records": 2,
     "records_rel": 0,
@@ -2249,6 +2256,17 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1193,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Birleşmiş Milletler Genel Sekreteri Antonio Guterres ile bir telefon görüşmesi gerçekleştirdi. Görüşmede, bölgesel ve küresel gelişmel…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Birleşmiş Milletler Genel Sekreteri Antonio Guterres ile bir telefon görüşmesi gerçekleştirdi. Görüşmede, bölgesel ve küresel gelişmeler ele alındı. Cumhurbaşkanı Erdoğan, Türkiye olarak Gazze ve Sudan başta olmak üzere dünyada yaşanan insani krizlerin çözümü konusunda gayret göstermeye devam ettiğimizi, Genel Sekreter Guterres’in bu konudaki gayretlerini de takdirle karşıladığımızı belirtti. Cumhurbaşkanımız, BM Genel Sekreterliği görevinin sonuna gelen Guterres’e görev süresi boyunca Türkiye ile uyumlu çalışmaları nedeniyle teşekkür ederek hayatının yeni döneminde başarı ve sağlık dileklerini ifade etti.",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "25.12.2026 20:03",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136508043902755002"
+    },
     {
      "id": 1172,
      "title": "AK Parti'den İzmir paylaşımı: \"Geri sayım başladı\"",
@@ -3339,17 +3357,6 @@
      "url": "https://www.haber7.com/guncel/haber/3687749-cumhurbaskani-erdogan-aym-baskanini-kabul-etti"
     },
     {
-     "id": 1109,
-     "title": "Savunma Sanayii Başkanı Görgün’den Cumhurbaşkanı Erdoğan’a: \"KAAN’ı göklerle buluşturan iradenin ardında zatıalinizin Türk mühendislerine duyduğu güven var\"",
-     "text": "Savunma Sanayii Başkanı Haluk Görgün, Milli Muharip Uçak KAAN’ın ilk uçuşunu yapmasının ardından Cumhurbaşkanı Recep Tayyip Erdoğan için, \"KAAN’ı göklerle buluşturan iradenin ardında zatıalinizin Türk mühendislerine duyduğu güven ve ortaya koyduğu güçlü liderlik var\" dedi.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "24.12.2026 20:38",
-     "seen_ank": "25.12.2026 07:52",
-     "relevant": true,
-     "url": "https://www.haberler.com/politika/savunma-sanayii-baskani-gorgun-den-cumhurbaskani-20559225-haberi/"
-    },
-    {
      "id": 1044,
      "title": "🇹🇷 Cumhurbaşkanı Erdoğan, milli muharip uçağımız KAAN'ın seri üretime esas ilk prototipinin Gök Vatan'daki ilk uçuşunu paylaştı. 📌 \"Türkiye Yüzyılı, inşallah KAAN'ın kanatlarında y…",
      "text": "🇹🇷 Cumhurbaşkanı Erdoğan, milli muharip uçağımız KAAN'ın seri üretime esas ilk prototipinin Gök Vatan'daki ilk uçuşunu paylaştı. 📌 \"Türkiye Yüzyılı, inşallah KAAN'ın kanatlarında yükselişini sürdürecek.\"",
@@ -3898,17 +3905,6 @@
      "seen_ank": "21.12.2026 20:31",
      "relevant": true,
      "url": "https://x.com/iletisim/status/2135049867546259502"
-    },
-    {
-     "id": 877,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu. https://t.co/bUngLEhQ3x https://t.co/6F1vcO9iE…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Millî Egemenliğin Hafızası: Anayasa ve Parlamentonun 150’nci Yılı Programı’nda konuştu. https://t.co/bUngLEhQ3x https://t.co/6F1vcO9iEJ",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 18:57",
-     "seen_ank": "21.12.2026 20:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135041910431682819"
     },
     {
      "id": 872,
@@ -5289,6 +5285,83 @@
    "enabled": true,
    "items": [
     {
+     "id": 1194,
+     "title": "Millî Savunma Bakanı Yaşar Güler, İzmir Büyükşehir Belediyesini de ziyaret ederek Belediye Başkanı Cemil Tugay’dan kentteki çalışmalara ilişkin bilgi aldı. #MillîSavunmaBakanlığı …",
+     "text": "Millî Savunma Bakanı Yaşar Güler, İzmir Büyükşehir Belediyesini de ziyaret ederek Belediye Başkanı Cemil Tugay’dan kentteki çalışmalara ilişkin bilgi aldı. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/LQiJFMdbsb",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 18:12",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136480312917987784"
+    },
+    {
+     "id": 1195,
+     "title": "Millî Savunma Bakanı Yaşar Güler’in İzmir’de Hava Eğitim Komutanlığındaki inceleme ve denetlemelerinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/NRO0OtS8sV",
+     "text": "Millî Savunma Bakanı Yaşar Güler’in İzmir’de Hava Eğitim Komutanlığındaki inceleme ve denetlemelerinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/NRO0OtS8sV",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 18:09",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136479381467931029"
+    },
+    {
+     "id": 1196,
+     "title": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Hava Eğitim Komutanlığımızı da ziyaret etti. Korgeneral Ergin Dinç tarafından askerî törenle karşılanan Bakan Yaşar Gü…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Hava Eğitim Komutanlığımızı da ziyaret etti. Korgeneral Ergin Dinç tarafından askerî törenle karşılanan Bakan Yaşar Güler, inceleme ve denetlemelerde bulunarak devam eden faaliyetlere ilişkin talimatlar verdi. #MillîSavunmaBakanlığı #YaşarGüler",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 18:06",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136478720147804355"
+    },
+    {
+     "id": 1197,
+     "title": "İzmir’de bulunan Millî Savunma Bakanı Yaşar Güler, Foça’da faaliyet gösteren sivil toplum kuruluşlarının temsilcileriyle yemekte bir araya gelerek onlara hitaben bir konuşma yaptı.…",
+     "text": "İzmir’de bulunan Millî Savunma Bakanı Yaşar Güler, Foça’da faaliyet gösteren sivil toplum kuruluşlarının temsilcileriyle yemekte bir araya gelerek onlara hitaben bir konuşma yaptı. Bakan Yaşar Güler şunları söyledi: İZMİR, MİLLÎ DİRENİŞ ATEŞİNİN YAKILDIĞI ŞEHİRLERDEN BİRİ İstiklal Harbi’mizin sembol şehri İzmir’imizin binlerce yıllık tarihi, eşsiz doğal güzellikleri ve köklü denizcilik kültürüyle öne çıkan güzide ilçesi Foça’mızda bu güzel yemekte sizlerle birlikte olmaktan büyük bir memnuniyet duyuyorum. Bugün üzerinde huzur ve güven içerisinde yaşadığımız bu toprakların milletimizin büyük fedakârlıkları neticesinde bizlere emanet edildiğini hiçbir zaman unutmamalıyız. Öyle ki Birinci Dünya Savaşı’nın ardından 15 Mayıs 1919’da İzmir’imizin işgaline karşı gösterilen millî tepki, Anadolu’nun dört bir yanında istiklal ruhunun güçlenmesine vesile olmuştur. Millî direniş ateşinin yakıldığı şehirlerden biri olan İzmir, 9 Eylül 1922’de ise Büyük Taarruz’la başlayan zafer yürüyüşümüzün taçlandığı, milletimizin bağımsız yaşama iradesinin sembolleştiği kutlu şehir olmuştur. Askerî zaferimizin ardından İktisat Kongresi’ne de ev sahipliği yapan İzmir’imiz, millî ve bağımsız bir ekonominin temellerinin atılmasına da öncülük etmiştir. İşgalin ve büyük yangının yol açtığı ağır tahribata rağmen köklü birikimi ve nitelikli insanının gayretleriyle hızlıca ayağa kalkan şehrimiz, Cumhuriyet döneminde ülkemizin ekonomik, sosyal ve kültürel gelişimine müstesna katkılar sağlamıştır. Bu vesileyle b",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 17:57",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136476389289197568"
+    },
+    {
+     "id": 1198,
+     "title": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığ…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/rZ5M2Srn1M",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 17:09",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136464298805285072"
+    },
+    {
+     "id": 1199,
+     "title": "Millî Savunma Bakanı Yaşar Güler’in Foça Kaymakamlığını ve Foça Belediyesini ziyaretinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/fGGxW5fKBX",
+     "text": "Millî Savunma Bakanı Yaşar Güler’in Foça Kaymakamlığını ve Foça Belediyesini ziyaretinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/fGGxW5fKBX",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 17:06",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136463587975774436"
+    },
+    {
+     "id": 1200,
+     "title": "Millî Savunma Bakanı Yaşar Güler, Foça Belediyesini ziyaret ederek Belediye Başkanı Saniye Bora Fıçı’dan çalışmalara ilişkin bilgi aldı. #MillîSavunmaBakanlığı #YaşarGüler https:/…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, Foça Belediyesini ziyaret ederek Belediye Başkanı Saniye Bora Fıçı’dan çalışmalara ilişkin bilgi aldı. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/fGJaYSMI7i",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 16:49",
+     "seen_ank": "25.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136459438265614633"
+    },
+    {
      "id": 1190,
      "title": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığ…",
      "text": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/8eVJonxZQn",
@@ -6310,83 +6383,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSTBmT2YybGtJRkQ4bnJPbnUwdjF0T1FraTRGRi16X1Y4Z3JrbDhQOTZhR1diQ2RIc29fTzdVSjljXzFPVEVONFBROU50NjlMN1dQbHZYYkpyZ1JCaGhvc3A1MHBKMGhsUEQwRmhJNmdRejZvc3RrT0lHUzhZSXBiWS1XYl9IZU91RGJYVjJrUHMtY1Zvelpwbmw2c2lTek410gGcAUFVX3lxTE5uNW9kbzRWai01a2NFYzJDRktxZ2RJTTUxVnBlWkY2ZmY4bC1GdDNoQVh6bjFXTFJGZnkzWnpxRnp2cmZHeWtpUHR5RlRuNTlKeWp4V0MwTHJRc2Fnc0VSVm13RnlUbm5FZnhJSFYzcnBobU1paWJtZDJvVkRZQTFPV3VtZWVOWUZZVTFYV1RFNTVBYUVaMWdZRl9mbQ?oc=5"
-    },
-    {
-     "id": 304,
-     "title": "Milli Savunma Bakanı Güler, Erzincan’da ziyaretlerde bulundu",
-     "text": "",
-     "outlet": "https://www.ensondakika.com.tr/",
-     "stream": "bp",
-     "published_ank": "19.12.2026 19:46",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOc0tQNGtoRGIwaF9UQ3FWeFNKQ2hwY3U3bDR3bmI0bVRPY0ZlU3hRaC1BRlhTaXhKM0dnQ2hhWTk0NTNwck9VT2hRa2d1Ylo4Q0d1d3lFNjJsTmRyZFFRbk1kMGpJOTNfaTRaZHh0dmFWWGlIWUo0X25NaEhQZmNRbm5QcDIweHQwYjFQVlk4YTl1eS1oXzdQQ1VSTU1aNTg?oc=5"
-    },
-    {
-     "id": 331,
-     "title": "Bakan Yaşar Güler Erzincan'daki 3. Ordu Komutanlığı'nda İncelemelerde Bulundu",
-     "text": "",
-     "outlet": "Öğretmenler Sitesi",
-     "stream": "bp",
-     "published_ank": "19.12.2026 19:29",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNalJoWHNrdllrWFNnajhkTTkxckhlZ3E4YzhUZGhHVmxOUjFLNEdtWVlGQkl3SG8zeGpMZ3JnS1B0aXNfTXNVUEtYZlBTX21RdlZiZkJuc0N4ZHNSQjl1LUN4a3kxZ2NxTDc4Q0x3bjVEM1dIWnh2NUdPMmU3ZnFmYmNuNE9HNWhhQ0N5REY5UUJXYzlxSWE5S0l4MDI1WjA4b2o5NjdDRGN6WjY0ay1XVFE1dVVHN0g3?oc=5"
-    },
-    {
-     "id": 330,
-     "title": "Bakan Yaşar Güler Erzincan Valiliği'nde Çalışmaları Yerinde İnceledi",
-     "text": "",
-     "outlet": "Öğretmenler Sitesi",
-     "stream": "bp",
-     "published_ank": "19.12.2026 19:29",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOVTl0TDhwRVFkNlFfV1ZmUEtWN0Fsai1OMm14SGRxS2ZWVTFXSzN1QVkwUy0wOS1idGVqM04tb2Q0QWpDRTlFem14aHRONFBaWlBIQ0owVmUtM2EzemdhV0l4aGRwWGxrV1BfR2lqRklnSjc4QW1EckF1Q3hOclhmVlRlVTNqa0pNMlhwVTFzcE1fQTdlenpjSWdvVEpVSjdnbmFaQnhfRWd6Zm9IMmNv?oc=5"
-    },
-    {
-     "id": 306,
-     "title": "Yaşar Güler Bayburt'ta gençlere Terörsüz Türkiye'yi anlattı",
-     "text": "",
-     "outlet": "Diriliş Postası",
-     "stream": "bp",
-     "published_ank": "19.12.2026 19:17",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbnZMWkpzMGJUZmdlTlAtRUh5TG11RFNHNl9fTEFZZXRXNks4UnJxejhjWjJXOHNlWVlGMFAxQjlnX1lxY1VPS1JMMk5NM3N2WjJhQnVJa3I5N21QLTQ4SzRJVktxeWtSay1zaWYwazBicDg1bDVycFotb2xuelo3dWNYT3ozVUZBZm1mVFZEanQtQQ?oc=5"
-    },
-    {
-     "id": 321,
-     "title": "Milli Savunma Bakanı Yaşar Güler Bayburt'ta Belediye ve Valilikle Bir Araya Geldi",
-     "text": "",
-     "outlet": "HaberGo",
-     "stream": "bp",
-     "published_ank": "19.12.2026 19:05",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNNjZSZlZjRmZNTFF3WFFJTXFwZGpCNGtISHFPMkV0NW9ZYXN2czdsamhoa29odkZUWkswQkdkNDFCZkg1QXgxdHpDTUJLMldEVlcwRms4Mi0zRFlGX3h0U0dfU0xYRlZkNlI0RXl0bm5odDlaN0ZzOVJCYjgzSXUxWUhWbGZRclU2UVRLeFNUTVZUcnFsOTZybjhmS0hYRjFyRGdmOU1rZjZ0RXF1QU9WQ0dYZXfSAboBQVVfeXFMUGxfNDNkdk9lVFVVQjNXOTlqZVdBSzQxcTFRRzMtbWc5R1BoYVA0S2trbUFydUVVSEJUS3FOWXJHWUVRMURIMWlBaHE5a0RvcWpveVJSNm5uTnB0a2RJSS01MWs2YV93TFBJeVo3RERQclZXWlF1ejZmWXFCTS1NejNVcEFYSDkzN29WMlRJcUtNZ0Q3QXFKTmtONHFvYk9Pa2c0c2JXN2c2dlh0ai1EaENJWEJlNnM5YzV3?oc=5"
-    },
-    {
-     "id": 282,
-     "title": "Milli Savunma Bakanı Güler, \"Bayburt Üniversitesi Gençlerle Buluşma\" programında konuştu:",
-     "text": "",
-     "outlet": "Haberler",
-     "stream": "bp",
-     "published_ank": "19.12.2026 18:46",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQQXVYVUNSV3VkN0xqV2x0VTA0bmpUMU1rek1rYmoyS2NlbVdrWUNHWmRmdjJOYlZZXzhMZUVxTTJadlczNHNxbjFyTnh5NGdTMkR5dnJ3cmVjRHJrZzdnb0daTm9RY1ROS1RYenVXcHg0LUF0MFFrVGYwck5DMlVTZUFBNDhkb0lfZXRGSHdWYVpnSnhMSlFCLXZscFF5cXfSAZgBQVVfeXFMUFZxZGoxckVfU2x2NGxsMC1ZVko5aGlfSkF3V19tcV82dlFxajVab0lhcFQ2SnE1bE1WR1lUYjRVUGNvZnRwR29YUVFrVWo4RTNlcTVEdWF6alJBX3oyenJnc1M2Q3Y0RHJZaWRCNWxTWHV4Z25oSlZUNkRrWUUtVFhWYkNZQVowbWg3NXpPbzlhVmZVZXRNZzQ?oc=5"
-    },
-    {
-     "id": 326,
-     "title": "Yaşar Güler: S-400’ler Değiştirilecek, Hedef 40 Adet F-35 Tedariki",
-     "text": "",
-     "outlet": "Bölge Gündemi",
-     "stream": "bp",
-     "published_ank": "19.12.2026 18:30",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbkRQRlVVZ0RIbHhWMEczcEtKXzdESU9LaFhDVGI4WUd1YS1KREFLSVAtOThULVJkaXN5WGI4ZzhISlF2X3VuSFZsT2FBSTBCZW1ZRGdfc2RJMzkxcnpITnVOeER1SHg4ZWFmVGRfdzk3MDVyTC1sU1ZsQXZzbmlFNmVGQUg3S2U4bEY2bHdPdm9FNVpCMHZFVlJ1NkY1VnFiT2xNaFhkellHb3BrMnhN?oc=5"
     },
     {
      "id": 376,
