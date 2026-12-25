@@ -1,26 +1,26 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-25T14:04:03Z",
- "generated_ank": "25.12.2026 17:04",
+ "generated_at": "2026-12-25T14:27:02Z",
+ "generated_ank": "25.12.2026 17:27",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 40,
+ "runs_total": 41,
  "last_run": {
-  "id": 40,
-  "started_ank": "25.12.2026 17:00",
-  "finished_ank": "25.12.2026 17:04",
-  "runner": "box",
-  "bp_ok": 0,
-  "bp_fail": 6,
-  "tg_ok": 30,
-  "tg_fail": 0,
-  "rss_ok": 34,
-  "rss_fail": 0,
-  "sites_ok": 1,
-  "sites_fail": 0,
-  "new_items": 5
+  "id": 41,
+  "started_ank": "25.12.2026 17:27",
+  "finished_ank": "25.12.2026 17:27",
+  "runner": "x-import",
+  "bp_ok": null,
+  "bp_fail": null,
+  "tg_ok": null,
+  "tg_fail": null,
+  "rss_ok": null,
+  "rss_fail": null,
+  "sites_ok": null,
+  "sites_fail": null,
+  "new_items": 3
  },
  "runs": [
   {
@@ -302,6 +302,13 @@
    "new_items": 5,
    "ok": 65,
    "fail": 6
+  },
+  {
+   "id": 41,
+   "started_ank": "25.12.2026 17:27",
+   "new_items": 3,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -322,8 +329,8 @@
    "relevant": 29
   },
   "x": {
-   "items": 42,
-   "relevant": 42
+   "items": 45,
+   "relevant": 45
   }
  },
  "by_person": {
@@ -417,8 +424,8 @@
     "relevant": 0
    },
    "x": {
-    "items": 12,
-    "relevant": 12
+    "items": 15,
+    "relevant": 15
    },
    "name_ru": "Яшар Гюлер",
    "name_en": "Yaşar Güler"
@@ -451,714 +458,364 @@
  "telegram_posts_seen": 2076,
  "sources_last_run": [
   {
-   "stream": "bp",
-   "source_id": "gn_bayraktaroglu_tr",
-   "status": 429,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 429",
-   "name": "Байрактароглу — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_erdogan_ru",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Эрдоган — Google News (ru)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_erdogan_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Эрдоган — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_fidan_tr",
-   "status": 429,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 429",
-   "name": "Фидан — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_guler_tr",
-   "status": 429,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 429",
-   "name": "Гюлер — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_kalin_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Калын — Google News (tr)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_en_live",
+   "stream": "x",
+   "source_id": "x__cevdetyilmaz",
    "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Anadolu (EN live)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_tr_dunya",
-   "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Anadolu (dünya)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_tr_guncel",
-   "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Anadolu (güncel)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_tr_politika",
-   "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 7,
-   "error": null,
-   "name": "Anadolu (politika)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aydinlik",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Aydınlık"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cnnturk_all",
-   "status": 200,
-   "items_n": 35,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "CNN Türk"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cnnturk_turkiye",
-   "status": 200,
-   "items_n": 35,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "CNN Türk (Türkiye)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cumhuriyet",
-   "status": 200,
-   "items_n": 100,
+   "items_n": 1,
    "new_n": 1,
-   "matched_n": 2,
+   "matched_n": 0,
    "error": null,
-   "name": "Cumhuriyet"
+   "name": "x__cevdetyilmaz"
   },
   {
-   "stream": "rss",
-   "source_id": "dailysabah_defense",
+   "stream": "x",
+   "source_id": "x_altinaysavunma",
    "status": 200,
-   "items_n": 39,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Daily Sabah (defense)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_home",
-   "status": 200,
-   "items_n": 39,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Daily Sabah (homepage)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_politics",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 5,
-   "error": null,
-   "name": "Daily Sabah (politics)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_turkey",
-   "status": 200,
-   "items_n": 39,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Daily Sabah (turkey)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "defenceturk",
-   "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Defence Turk"
+   "name": "x_altinaysavunma"
   },
   {
-   "stream": "rss",
-   "source_id": "haber7",
+   "stream": "x",
+   "source_id": "x_aresshipyard",
    "status": 200,
-   "items_n": 94,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Haber7.com (son dakika)"
+   "name": "x_aresshipyard"
   },
   {
-   "stream": "rss",
-   "source_id": "haberler",
+   "stream": "x",
+   "source_id": "x_aselsan",
    "status": 200,
-   "items_n": 250,
+   "items_n": 1,
    "new_n": 1,
-   "matched_n": 1,
+   "matched_n": 0,
    "error": null,
-   "name": "Haberler.com (son dakika)"
+   "name": "x_aselsan"
   },
   {
-   "stream": "rss",
-   "source_id": "haberturk",
+   "stream": "x",
+   "source_id": "x_baykartech",
    "status": 200,
-   "items_n": 100,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Habertürk"
+   "name": "x_baykartech"
   },
   {
-   "stream": "rss",
-   "source_id": "hdn_news",
+   "stream": "x",
+   "source_id": "x_bmcsavunma",
    "status": 200,
-   "items_n": 63,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Hürriyet Daily News"
-  },
-  {
-   "stream": "rss",
-   "source_id": "hdn_turkey",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 8,
-   "error": null,
-   "name": "Hürriyet Daily News (turkey)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "hurriyet_ana",
-   "status": 200,
-   "items_n": 68,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Hürriyet (anasayfa)"
+   "name": "x_bmcsavunma"
   },
   {
-   "stream": "rss",
-   "source_id": "hurriyet_gundem",
+   "stream": "x",
+   "source_id": "x_canikarms",
    "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 8,
-   "error": null,
-   "name": "Hürriyet (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "mfa_en",
-   "status": 200,
-   "items_n": 200,
-   "new_n": 0,
-   "matched_n": 30,
-   "error": null,
-   "name": "МИД Турции (пресс-релизы, EN)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "milliyet_gundem",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 2,
-   "matched_n": 1,
-   "error": null,
-   "name": "Milliyet (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "milliyet_siyaset",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "Milliyet (siyaset)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "ntv_gundem",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "NTV (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "ntv_son",
-   "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "NTV (son dakika)"
+   "name": "x_canikarms"
   },
   {
-   "stream": "rss",
-   "source_id": "ntv_turkiye",
+   "stream": "x",
+   "source_id": "x_dearsanshipyard",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "NTV (Türkiye)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "sabah_ana",
-   "status": 200,
-   "items_n": 10,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Sabah (anasayfa)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "sabah_gundem",
-   "status": 200,
-   "items_n": 10,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Sabah (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "savunmasanayist",
-   "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "SavunmaSanayiST"
+   "name": "x_dearsanshipyard"
   },
   {
-   "stream": "rss",
-   "source_id": "ssbulten",
+   "stream": "x",
+   "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 2,
-   "error": null,
-   "name": "SSBülten"
-  },
-  {
-   "stream": "rss",
-   "source_id": "trt_manset",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 5,
-   "error": null,
-   "name": "TRT Haber (manşet)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "trt_son",
-   "status": 200,
-   "items_n": 50,
+   "items_n": 1,
    "new_n": 1,
-   "matched_n": 1,
+   "matched_n": 0,
    "error": null,
-   "name": "TRT Haber (son dakika)"
+   "name": "x_emniyetgm"
   },
   {
-   "stream": "rss",
-   "source_id": "trtworld",
+   "stream": "x",
+   "source_id": "x_fnss_savunma",
    "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 2,
-   "error": null,
-   "name": "TRT World"
-  },
-  {
-   "stream": "rss",
-   "source_id": "turkiyegazetesi",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Türkiye Gazetesi"
-  },
-  {
-   "stream": "sites",
-   "source_id": "tccb",
-   "status": 200,
-   "items_n": 18,
-   "new_n": 0,
-   "matched_n": 18,
-   "error": null,
-   "name": "Администрация Президента (tccb.gov.tr)"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_az_front",
-   "status": 200,
-   "items_n": 16,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "AZfront"
+   "name": "x_fnss_savunma"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_bmpd_cast",
+   "stream": "x",
+   "source_id": "x_hakanfidan",
    "status": 200,
-   "items_n": 7,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "bmpd"
+   "name": "x_hakanfidan"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_boris_rozhin",
+   "stream": "x",
+   "source_id": "x_havelsan",
    "status": 200,
-   "items_n": 19,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_havelsan"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_iletisim",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Colonelcassad"
+   "name": "x_iletisim"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_caliber_az_official",
+   "stream": "x",
+   "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 14,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_jandarma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_meteksansavunma",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Caliber"
+   "name": "x_meteksansavunma"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_caucastower",
+   "stream": "x",
+   "source_id": "x_mkegovtr",
    "status": 200,
-   "items_n": 9,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "БАШНЯ"
+   "name": "x_mkegovtr"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_cnnturkcomtr",
+   "stream": "x",
+   "source_id": "x_msb_asfat",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 2,
-   "error": null,
-   "name": "CNN TÜRK"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_crystal_book",
-   "status": 200,
-   "items_n": 7,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "КРИСТАЛЛ РОСТА"
+   "name": "x_msb_asfat"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_dntreadonme",
+   "stream": "x",
+   "source_id": "x_nurolmakina",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "DTM"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_gundemedairhs",
-   "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "gdh"
+   "name": "x_nurolmakina"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_intellinews_russian",
+   "stream": "x",
+   "source_id": "x_otokaras",
    "status": 200,
-   "items_n": 12,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ИнтеллиНьюз - Израиль и Ближний Восток. Все о безопасности"
+   "name": "x_otokaras"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_levant24",
+   "stream": "x",
+   "source_id": "x_roketsan",
    "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Levant24"
+   "name": "x_roketsan"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_libya_morning",
+   "stream": "x",
+   "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 16,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Ливийское утро"
+   "name": "x_rterdogan"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_milinfolive",
+   "stream": "x",
+   "source_id": "x_sahilguvkom",
    "status": 200,
-   "items_n": 7,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Военный Осведомитель"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_minval_az",
-   "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Minval — LIVE"
+   "name": "x_sahilguvkom"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_npasyria",
+   "stream": "x",
+   "source_id": "x_sarsilmazsilah",
    "status": 200,
-   "items_n": 5,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "North Press Agency English"
+   "name": "x_sarsilmazsilah"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_oleg_blokhin",
+   "stream": "x",
+   "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 12,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Oleg Blokhin"
+   "name": "x_savunmasanayii"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_parstodayrussian",
+   "stream": "x",
+   "source_id": "x_sdtsavunma",
    "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ParsToday Russian 🇮🇷"
+   "name": "x_sdtsavunma"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_rterdogan",
+   "stream": "x",
+   "source_id": "x_skydaggerdrones",
    "status": 200,
-   "items_n": 18,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_skydaggerdrones"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_stmdefence",
+   "status": 200,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_stmdefence"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tbmmresmi",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Recep Tayyip Erdoğan"
+   "name": "x_tbmmresmi"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_russian_turkiye",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Главные новости Турции"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_rybar",
-   "status": 200,
-   "items_n": 19,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Рыбарь"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_rybar_mena",
+   "stream": "x",
+   "source_id": "x_tc_disisleri",
    "status": 200,
    "items_n": 2,
+   "new_n": 2,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_tc_disisleri"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tc_icisleri",
+   "status": 200,
+   "items_n": 2,
+   "new_n": 2,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_tc_icisleri"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tcsavunma",
+   "status": 200,
+   "items_n": 6,
+   "new_n": 3,
+   "matched_n": 6,
+   "error": null,
+   "name": "x_tcsavunma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tei_tusas",
+   "status": 200,
+   "items_n": 1,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ОРИЕНТАРЬ"
+   "name": "x_tei_tusas"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_svezhesti",
+   "stream": "x",
+   "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 18,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "СВЕЖЕСТИ"
+   "name": "x_trpresidency"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_the_wrong_side",
+   "stream": "x",
+   "source_id": "x_tskgnkur",
    "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ИЗНАНКА"
+   "name": "x_tskgnkur"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_theatervd",
+   "stream": "x",
+   "source_id": "x_tubitakbilgem",
    "status": 200,
-   "items_n": 18,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Театр Военных Действий | ТВД"
+   "name": "x_tubitakbilgem"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_trthaberdijital",
+   "stream": "x",
+   "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 16,
-   "new_n": 0,
-   "matched_n": 4,
-   "error": null,
-   "name": "TRT Haber"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_turkicstates",
-   "status": 200,
-   "items_n": 11,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
-   "name": "Türk Devletleri Teşkilatı-Organization of Turkic States"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_ummatodayru",
-   "status": 200,
-   "items_n": 19,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Umma Today | Иран | Палестина"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_voiceof_syria",
-   "status": 200,
-   "items_n": 17,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Голос Сирии | Сирия"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_wamnews_ar",
-   "status": 200,
-   "items_n": 17,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "وكالة أنباء الإمارات \"وام\""
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_yenisafak_ru",
-   "status": 200,
-   "items_n": 15,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Yeni Şafak на русском"
+   "name": "x_tusas_tr"
   }
  ],
  "site_probes": [
@@ -1224,13 +881,13 @@
     "stories_rel": 592
    },
    "loop2": {
-    "records": 750,
-    "records_rel": 551,
-    "rel_share": 0.735,
+    "records": 753,
+    "records_rel": 554,
+    "rel_share": 0.736,
     "outlets": 197,
     "shared": 171,
-    "unique": 236,
-    "stories_rel": 407
+    "unique": 239,
+    "stories_rel": 410
    }
   },
   "persons": [
@@ -1292,13 +949,13 @@
      "unique": 45
     },
     "loop2": {
-     "records": 30,
-     "records_rel": 26,
-     "rel_share": 0.867,
-     "stories_rel": 22,
+     "records": 33,
+     "records_rel": 29,
+     "rel_share": 0.879,
+     "stories_rel": 25,
      "outlets": 13,
      "shared": 8,
-     "unique": 14
+     "unique": 17
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -1351,7 +1008,7 @@
    }
   ],
   "inoreader_last_ank": "25.12.2026 17:00",
-  "auto_last_ank": "25.12.2026 17:04",
+  "auto_last_ank": "25.12.2026 17:27",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1426,11 +1083,11 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 36,
-    "records_rel": 14,
-    "rel_share": 0.389,
-    "stories_rel": 12,
-    "unique": 12
+    "records": 39,
+    "records_rel": 17,
+    "rel_share": 0.436,
+    "stories_rel": 15,
+    "unique": 15
    },
    {
     "source_id": "hurriyet_gundem",
@@ -1854,36 +1511,24 @@
     "unique": 0
    },
    {
-    "source_id": "x_emniyetgm",
-    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
-    "type": "x",
-    "url": "https://x.com/EmniyetGM",
-    "group": "ministry",
-    "records": 17,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_tc_icisleri",
     "name": "T.C. İçişleri Bakanlığı (@TC_icisleri)",
     "type": "x",
     "url": "https://x.com/TC_icisleri",
     "group": "ministry",
-    "records": 16,
+    "records": 18,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
     "unique": 0
    },
    {
-    "source_id": "x_jandarma",
-    "name": "T.C. Jandarma Gn. K (@jandarma)",
+    "source_id": "x_emniyetgm",
+    "name": "Türk Polis Teşkilatı (@EmniyetGM)",
     "type": "x",
-    "url": "https://x.com/jandarma",
+    "url": "https://x.com/EmniyetGM",
     "group": "ministry",
-    "records": 16,
+    "records": 18,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1895,7 +1540,19 @@
     "type": "x",
     "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
-    "records": 15,
+    "records": 17,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_jandarma",
+    "name": "T.C. Jandarma Gn. K (@jandarma)",
+    "type": "x",
+    "url": "https://x.com/jandarma",
+    "group": "ministry",
+    "records": 17,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1907,7 +1564,19 @@
     "type": "x",
     "url": "https://x.com/_cevdetyilmaz",
     "group": "leader",
-    "records": 7,
+    "records": 8,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_tusas_tr",
+    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
+    "type": "x",
+    "url": "https://x.com/TUSAS_TR",
+    "group": "vpk",
+    "records": 8,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1938,24 +1607,24 @@
     "unique": 0
    },
    {
-    "source_id": "x_tusas_tr",
-    "name": "Türk Havacılık Uzay Sanayii (@TUSAS_TR)",
+    "source_id": "x_aselsan",
+    "name": "ASELSAN (@aselsan)",
     "type": "x",
-    "url": "https://x.com/TUSAS_TR",
+    "url": "https://x.com/aselsan",
     "group": "vpk",
-    "records": 7,
+    "records": 5,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
     "unique": 0
    },
    {
-    "source_id": "x_aselsan",
-    "name": "ASELSAN (@aselsan)",
+    "source_id": "x_stmdefence",
+    "name": "STM (@STMDefence)",
     "type": "x",
-    "url": "https://x.com/aselsan",
+    "url": "https://x.com/STMDefence",
     "group": "vpk",
-    "records": 4,
+    "records": 5,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1974,10 +1643,10 @@
     "unique": 0
    },
    {
-    "source_id": "x_mkegovtr",
-    "name": "MKE (@MKEgovtr)",
+    "source_id": "x_havelsan",
+    "name": "HAVELSAN (@HAVELSAN)",
     "type": "x",
-    "url": "https://x.com/MKEgovtr",
+    "url": "https://x.com/HAVELSAN",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -1986,10 +1655,10 @@
     "unique": 0
    },
    {
-    "source_id": "x_stmdefence",
-    "name": "STM (@STMDefence)",
+    "source_id": "x_mkegovtr",
+    "name": "MKE (@MKEgovtr)",
     "type": "x",
-    "url": "https://x.com/STMDefence",
+    "url": "https://x.com/MKEgovtr",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -2046,18 +1715,6 @@
     "unique": 0
    },
    {
-    "source_id": "x_havelsan",
-    "name": "HAVELSAN (@HAVELSAN)",
-    "type": "x",
-    "url": "https://x.com/HAVELSAN",
-    "group": "vpk",
-    "records": 3,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
     "source_id": "x_roketsan",
     "name": "ROKETSAN (@roketsan)",
     "type": "x",
@@ -2086,6 +1743,18 @@
     "name": "Nurol Makina ve Sanayi A.Ş (@nurolmakina)",
     "type": "x",
     "url": "https://x.com/nurolmakina",
+    "group": "vpk",
+    "records": 2,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_skydaggerdrones",
+    "name": "SKYDAGGER (@SkydaggerDrones)",
+    "type": "x",
+    "url": "https://x.com/SkydaggerDrones",
     "group": "vpk",
     "records": 2,
     "records_rel": 0,
@@ -2133,18 +1802,6 @@
     "name": "SDT Uzay ve Savunma Teknolojileri (@SDTSavunma)",
     "type": "x",
     "url": "https://x.com/SDTSavunma",
-    "group": "vpk",
-    "records": 1,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_skydaggerdrones",
-    "name": "SKYDAGGER (@SkydaggerDrones)",
-    "type": "x",
-    "url": "https://x.com/SkydaggerDrones",
     "group": "vpk",
     "records": 1,
     "records_rel": 0,
@@ -5632,6 +5289,17 @@
    "enabled": true,
    "items": [
     {
+     "id": 1190,
+     "title": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığ…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça’da faaliyet gösteren sivil toplum kuruluşlarımızın temsilcileri ile yemekte bir araya geldi. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/8eVJonxZQn",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 16:32",
+     "seen_ank": "25.12.2026 17:27",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136455005070586254"
+    },
+    {
      "id": 1178,
      "title": "Bakan Güler'den İzmir'de Komutanlıklara peş peşe ziyaretler!",
      "text": "Milli Savunma Bakanı Yaşar Güler, İzmir'de Ege Ordusu ile Amfibi Görev Grup Komutanlıklarını ziyaret ederek inceleme ve denetlemelerde bulundu. Devamı için tıklayınız",
@@ -5641,6 +5309,28 @@
      "seen_ank": "25.12.2026 13:13",
      "relevant": true,
      "url": "https://www.sabah.com.tr/gundem/2026/12/25/bakan-gulerden-izmirde-komutanliklara-pes-pese-ziyaretler"
+    },
+    {
+     "id": 1191,
+     "title": "Millî Savunma Bakanı Yaşar Güler’in Foça Kaymakamlığını ziyaretinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/U6E9czHTHG",
+     "text": "Millî Savunma Bakanı Yaşar Güler’in Foça Kaymakamlığını ziyaretinden görüntüler… #MillîSavunmaBakanlığı #YaşarGüler https://t.co/U6E9czHTHG",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 12:59",
+     "seen_ank": "25.12.2026 17:27",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136401430521217443"
+    },
+    {
+     "id": 1192,
+     "title": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça Kaymakamlığını da ziyaret ederek Kaymakam İhsan Emre Aydın’dan ilçedeki çalışmalara ilişkin bilgi aldı. #MillîSavu…",
+     "text": "Millî Savunma Bakanı Yaşar Güler, İzmir programı kapsamında Foça Kaymakamlığını da ziyaret ederek Kaymakam İhsan Emre Aydın’dan ilçedeki çalışmalara ilişkin bilgi aldı. #MillîSavunmaBakanlığı #YaşarGüler https://t.co/lGEPkHlQu2",
+     "outlet": "@tcsavunma",
+     "stream": "x",
+     "published_ank": "25.12.2026 12:38",
+     "seen_ank": "25.12.2026 17:27",
+     "relevant": true,
+     "url": "https://x.com/tcsavunma/status/2136396059056517488"
     },
     {
      "id": 1161,
@@ -6697,39 +6387,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbkRQRlVVZ0RIbHhWMEczcEtKXzdESU9LaFhDVGI4WUd1YS1KREFLSVAtOThULVJkaXN5WGI4ZzhISlF2X3VuSFZsT2FBSTBCZW1ZRGdfc2RJMzkxcnpITnVOeER1SHg4ZWFmVGRfdzk3MDVyTC1sU1ZsQXZzbmlFNmVGQUg3S2U4bEY2bHdPdm9FNVpCMHZFVlJ1NkY1VnFiT2xNaFhkellHb3BrMnhN?oc=5"
-    },
-    {
-     "id": 298,
-     "title": "Bakan Yaşar Güler Bayburt’ta: Valilik ve Belediye’ye Temaslarda Bulundu",
-     "text": "",
-     "outlet": "afyonkenthaber.com.tr",
-     "stream": "bp",
-     "published_ank": "19.12.2026 18:01",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObVhlVzZHcHlrNnlHNGJ3OTdBWjgybGplQ3JhU2lMb2VmLVpyTWZCUVYxMG41QVQ2N0pESUh0cTF5YWYxamJNeWRnNWFfbFNCRWJmd0RTUC12MTUyamVjbFJwZnhCemc2dmtuR1lwd08wUlI3WHZSQkxEeHRFNXZCbjlfSG04MTd2WHJ6T0ZrNmJ2ZnpLV0R4dnFJQzFsNGpL?oc=5"
-    },
-    {
-     "id": 302,
-     "title": "Milli Savunma Bakanı Yaşar Güler’den Bayburt’ta Yoğun Ziyaret",
-     "text": "",
-     "outlet": "Taka Gazete",
-     "stream": "bp",
-     "published_ank": "19.12.2026 17:02",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOOFlybjNaZnRPYWc2M1FqYjZRemdhdDhWb2JldkRYV0NkcTdNU05DdW9TYTNVUUx5ZktFaTVZQTE1Mk1HS2xabzI0Q1diQ0hNQmpWV0ZDdDR4MHlPWHlxa2pacDVUU29xdy1kUWxIeUljYTJaRVlJM0xGeHpiUVBqdjhtV2ptcDZUeHJKYTF2ampIalE?oc=5"
-    },
-    {
-     "id": 288,
-     "title": "Bakan Yaşar Güler'den Bedelli Askerlik ve S-400 Açıklaması",
-     "text": "",
-     "outlet": "Akşam Haberleri",
-     "stream": "bp",
-     "published_ank": "19.12.2026 16:30",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaWZJaGNrWHV3bERYeU11d1E1VlVhWkxVTlZIU2JYNGU2d2xTQWd2S3lzRGpwY2t4a0ZYVTdoT2VmOU5iZi1BcHJBYjFHa21OemlyTGlhYlphSUJCdkdPZUVjb1F0UkY4QlQ0Wlpvd3U1ZEZnM25EWGdxOTg0dU1NSV9QcDVQa2ZwMjh3cXRfX1pnZ2QzNWdyODd0dnhlcTBRdFVNbVdJV1owQdIBrwFBVV95cUxNVWJtMEpiZ1J1OXJLQkNZN3NEdTd4aDZTMFMyTDZLMHBaMVJZQV9lZWJnZTk2ejBhbEloaTRyRk5mMXd6WVpreS1MQ2xIa2dBQUk3QUxXaTRQQ19xR0tPc3FpXzBmalJzbTU4cWdwM0Q0cWcwYVZYY0RGMkFMSXlLbFNabEpkS2V4eGpRbm1zMGZCdzhJTklPZkw5M05ab182QVNDMGhfRDF5T0NERURz?oc=5"
     },
     {
      "id": 376,
