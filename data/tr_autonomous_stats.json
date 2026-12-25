@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-25T13:35:00Z",
- "generated_ank": "25.12.2026 16:35",
+ "generated_at": "2026-12-25T14:04:03Z",
+ "generated_ank": "25.12.2026 17:04",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 39,
+ "runs_total": 40,
  "last_run": {
-  "id": 39,
-  "started_ank": "25.12.2026 16:24",
-  "finished_ank": "25.12.2026 16:35",
+  "id": 40,
+  "started_ank": "25.12.2026 17:00",
+  "finished_ank": "25.12.2026 17:04",
   "runner": "box",
   "bp_ok": 0,
   "bp_fail": 6,
@@ -20,7 +20,7 @@
   "rss_fail": 0,
   "sites_ok": 1,
   "sites_fail": 0,
-  "new_items": 1
+  "new_items": 5
  },
  "runs": [
   {
@@ -295,6 +295,13 @@
    "new_items": 1,
    "ok": 65,
    "fail": 6
+  },
+  {
+   "id": 40,
+   "started_ank": "25.12.2026 17:00",
+   "new_items": 5,
+   "ok": 65,
+   "fail": 6
   }
  ],
  "by_stream": {
@@ -307,7 +314,7 @@
    "relevant": 47
   },
   "rss": {
-   "items": 363,
+   "items": 368,
    "relevant": 209
   },
   "sites": {
@@ -354,7 +361,7 @@
     "relevant": 42
    },
    "rss": {
-    "items": 283,
+    "items": 288,
     "relevant": 164
    },
    "sites": {
@@ -441,16 +448,16 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 2050,
+ "telegram_posts_seen": 2076,
  "sources_last_run": [
   {
    "stream": "bp",
    "source_id": "gn_bayraktaroglu_tr",
-   "status": 503,
+   "status": 429,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": "HTTP 503",
+   "error": "HTTP 429",
    "name": "Байрактароглу — Google News (tr)"
   },
   {
@@ -476,21 +483,21 @@
   {
    "stream": "bp",
    "source_id": "gn_fidan_tr",
-   "status": 503,
+   "status": 429,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": "HTTP 503",
+   "error": "HTTP 429",
    "name": "Фидан — Google News (tr)"
   },
   {
    "stream": "bp",
    "source_id": "gn_guler_tr",
-   "status": 503,
+   "status": 429,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": "HTTP 503",
+   "error": "HTTP 429",
    "name": "Гюлер — Google News (tr)"
   },
   {
@@ -578,7 +585,7 @@
    "source_id": "cumhuriyet",
    "status": 200,
    "items_n": 100,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 2,
    "error": null,
    "name": "Cumhuriyet"
@@ -648,8 +655,8 @@
    "source_id": "haberler",
    "status": 200,
    "items_n": 250,
-   "new_n": 0,
-   "matched_n": 2,
+   "new_n": 1,
+   "matched_n": 1,
    "error": null,
    "name": "Haberler.com (son dakika)"
   },
@@ -667,7 +674,7 @@
    "stream": "rss",
    "source_id": "hdn_news",
    "status": 200,
-   "items_n": 64,
+   "items_n": 63,
    "new_n": 0,
    "matched_n": 1,
    "error": null,
@@ -687,7 +694,7 @@
    "stream": "rss",
    "source_id": "hurriyet_ana",
    "status": 200,
-   "items_n": 70,
+   "items_n": 68,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -718,7 +725,7 @@
    "source_id": "milliyet_gundem",
    "status": 200,
    "items_n": 20,
-   "new_n": 0,
+   "new_n": 2,
    "matched_n": 1,
    "error": null,
    "name": "Milliyet (gündem)"
@@ -818,7 +825,7 @@
    "source_id": "trt_son",
    "status": 200,
    "items_n": 50,
-   "new_n": 0,
+   "new_n": 1,
    "matched_n": 1,
    "error": null,
    "name": "TRT Haber (son dakika)"
@@ -857,8 +864,8 @@
    "stream": "telegram",
    "source_id": "tg_az_front",
    "status": 200,
-   "items_n": 18,
-   "new_n": 1,
+   "items_n": 16,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "AZfront"
@@ -887,7 +894,7 @@
    "stream": "telegram",
    "source_id": "tg_caliber_az_official",
    "status": 200,
-   "items_n": 13,
+   "items_n": 14,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -897,7 +904,7 @@
    "stream": "telegram",
    "source_id": "tg_caucastower",
    "status": 200,
-   "items_n": 10,
+   "items_n": 9,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -1057,7 +1064,7 @@
    "stream": "telegram",
    "source_id": "tg_rybar_mena",
    "status": 200,
-   "items_n": 9,
+   "items_n": 2,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -1208,43 +1215,43 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 1093,
-    "records_rel": 719,
-    "rel_share": 0.658,
-    "outlets": 210,
-    "shared": 170,
-    "unique": 420,
-    "stories_rel": 590
+    "records": 1102,
+    "records_rel": 721,
+    "rel_share": 0.654,
+    "outlets": 213,
+    "shared": 171,
+    "unique": 421,
+    "stories_rel": 592
    },
    "loop2": {
-    "records": 745,
+    "records": 750,
     "records_rel": 551,
-    "rel_share": 0.74,
+    "rel_share": 0.735,
     "outlets": 197,
-    "shared": 170,
+    "shared": 171,
     "unique": 236,
-    "stories_rel": 406
+    "stories_rel": 407
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 857,
-     "records_rel": 575,
-     "rel_share": 0.671,
-     "stories_rel": 487,
+     "records": 863,
+     "records_rel": 576,
+     "rel_share": 0.667,
+     "stories_rel": 488,
      "outlets": 134,
-     "shared": 152,
+     "shared": 153,
      "unique": 335
     },
     "loop2": {
-     "records": 673,
+     "records": 678,
      "records_rel": 491,
-     "rel_share": 0.73,
-     "stories_rel": 356,
+     "rel_share": 0.724,
+     "stories_rel": 357,
      "outlets": 170,
-     "shared": 152,
+     "shared": 153,
      "unique": 204
     },
     "name_ru": "Реджеп Тайип Эрдоган",
@@ -1322,13 +1329,13 @@
    {
     "person": "kalin",
     "loop1": {
-     "records": 23,
-     "records_rel": 7,
-     "rel_share": 0.304,
-     "stories_rel": 7,
-     "outlets": 17,
+     "records": 26,
+     "records_rel": 8,
+     "rel_share": 0.308,
+     "stories_rel": 8,
+     "outlets": 20,
      "shared": 4,
-     "unique": 3
+     "unique": 4
     },
     "loop2": {
      "records": 5,
@@ -1343,8 +1350,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "25.12.2026 16:24",
-  "auto_last_ank": "25.12.2026 16:35",
+  "inoreader_last_ank": "25.12.2026 17:00",
+  "auto_last_ank": "25.12.2026 17:04",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1373,9 +1380,9 @@
     "name": "Haberler.com (son dakika)",
     "type": "rss",
     "url": "https://rss.haberler.com/rss.asp",
-    "records": 49,
+    "records": 50,
     "records_rel": 30,
-    "rel_share": 0.612,
+    "rel_share": 0.6,
     "stories_rel": 28,
     "unique": 19
    },
@@ -1485,9 +1492,9 @@
     "name": "Cumhuriyet",
     "type": "rss",
     "url": "https://www.cumhuriyet.com.tr/rss",
-    "records": 14,
+    "records": 15,
     "records_rel": 8,
-    "rel_share": 0.571,
+    "rel_share": 0.533,
     "stories_rel": 8,
     "unique": 3
    },
@@ -1507,9 +1514,9 @@
     "name": "TRT Haber (son dakika)",
     "type": "rss",
     "url": "https://www.trthaber.com/sondakika.rss",
-    "records": 11,
+    "records": 12,
     "records_rel": 8,
-    "rel_share": 0.727,
+    "rel_share": 0.667,
     "stories_rel": 7,
     "unique": 2
    },
@@ -1551,9 +1558,9 @@
     "name": "Milliyet (gündem)",
     "type": "rss",
     "url": "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
-    "records": 11,
+    "records": 13,
     "records_rel": 6,
-    "rel_share": 0.545,
+    "rel_share": 0.462,
     "stories_rel": 6,
     "unique": 1
    },
@@ -2597,6 +2604,50 @@
      "url": "https://www.cnnturk.com/turkiye/ak-partiden-izmir-paylasimi-geri-sayim-basladi-3513240"
     },
     {
+     "id": 1188,
+     "title": "Atatürk’ün Ankara’ya gelişi 'Kızılcagün' söyleşisiyle anılacak",
+     "text": "İktisadi Bağımsızlık Müzesi, Mustafa Kemal Atatürk’ün Ankara’ya gelişinin 107. yıl dönümünde tarihçi ve yazar Dr. Selim Erdoğan’ı ağırlayacak. 27 Aralık’ta düzenlenecek söyleşide, Millî Mücadele’de Ankara’nın rolü ve tarihî Seğmen Alayı ele alınacak.",
+     "outlet": "Cumhuriyet",
+     "stream": "rss",
+     "published_ank": "25.12.2026 16:49",
+     "seen_ank": "25.12.2026 17:00",
+     "relevant": false,
+     "url": "https://www.cumhuriyet.com.tr/kultur-sanat/ataturk-un-ankara-ya-gelisi-kizilcagun-soylesisiyle-anilacak-2568076"
+    },
+    {
+     "id": 1187,
+     "title": "31 Aralık'tan önce S-400'e veda! Transfer süreci başladı, ilk parti limanda",
+     "text": "Milli Savunma Bakanlığı'nın S-400 hava savunma sistemlerinin sahipliğinden çıkma sürecinin başladığını duyurmasının ardından sevkiyat aşamasına geçildi. S-400'lerin 31 Aralık'a kadar parti parti gemiye yüklenmesi ve geminin Türk kara sularından ayrılması bekleniyor. Bu gelişmeyle birlikte CAATSA yaptırımları ve F-35 tedarikine ilişkin hukuki sürecin de yeni bir aşamaya geçmesi öngörülüyor. KAAN'ın tarihi uçuşu dünyada yankılandı! 'Görünmez Türk gücü havada, Ankara'nın bir sonraki adımı' S-400'LERİN SEVKİYATINDA YENİ GELİŞME Türkiye ile Rusya arasında 2017 yılında imzalanan anlaşmayla başlayan S-400 sürecinde yeni bir aşamaya geçildi. Detayları CNN Türk Muhabiri Paşa Alyurt aktardı; \"2017 yılında Türkiye ile Rusya arasında özellikle S-400'lerin tedarik süreciyle ilgili bir sözleşme imzalanmıştı. 2019 yılında ise farklı dönemlerde iki ayrı parti halinde S-400'ler Türkiye'ye geldi. Sonrasında ABD tarafından yaptırım kararı alındı. Türkiye'nin F-35 programındaki ortak üretim sürecinden çıkarılmasına yönelik açıklamalar yapıldı ve süreç askıya alındı. Daha sonra ise süreç tamamen tersine döndü. Hatırlanacağı üzere bu süreç aslında NATO Zirvesi ile birlikte başlamıştı. Trump ile Erdoğan arasındaki yakın ilişki ve bu ilişkinin ardından gelen gelişmelerle birlikte, özellikle G20 Zirvesi dönüşünde Cumhurbaşkanı Erdoğan, S-400'lerin üçüncü bir ülkeye transfer edilmesi süreciyle ilgili Endonezya ile yapılacak görüşmelere işaret etmişti. \"Bir görüşme halindeyiz\" ifadelerini kullanmıştı.",
+     "outlet": "Milliyet (gündem)",
+     "stream": "rss",
+     "published_ank": "25.12.2026 16:43",
+     "seen_ank": "25.12.2026 17:00",
+     "relevant": false,
+     "url": "https://www.milliyet.com.tr/gundem/son-dakika-31-araliktan-once-s-400e-veda-transfer-sureci-basladi-ilk-parti-limanda-7798562"
+    },
+    {
+     "id": 1186,
+     "title": "İzmir için hangi adımlar atılacak? Cemil Tugay: 25 yılın açığının kapatılacağı bir dönem olacak",
+     "text": "İzmir Büyükşehir Belediye Başkanı Dr. Cemil Tugay, katıldığı canlı yayında kent gündemine ve yatırımlara ilişkin değerlendirmelerde bulundu. Cumhurbaşkanı Recep Tayyip Erdoğan’ın yarın gerçekleştireceği İzmir programına da değinen Başkan Tugay, kentsel dönüşümden çöp sorununa kadar birçok konuda proje müjdelerinin açıklanmasını beklediklerini söyledi. Cumhurbaşkanı Erdoğan’ın İzmir ziyaretinin kent açısından önemli olduğunu kaydeden Tugay, \"Bugüne kadar yaptığımız hazırlıklardan dolayı beklediğimiz çok önemli açıklamaların olacağını düşünüyorum. Nihayetlendiğini bildiğim çok konu var. Söyleyecekleri şehrimiz açısından çok önemli konular. Heyecanlıyız ve bekliyoruz\" diye konuştu. \"DEPOLAMAYI TAMAMEN TERK EDİYORUZ\" İzmir’in uzun yıllardır çözüm bekleyen atık sorununa ilişkin değerlendirmelerde bulunan Başkan Tugay, Harmandalı bölgesinde 1995 yılından bu yana sürdürülen depolama uygulamasının kalıcı bir çözüm olmadığını söyledi. Kentte günlük yaklaşık 6 bin 500 ton atık oluştuğunu belirten Tugay, atıkların bertarafı için yakma teknolojisine dayalı tesis hazırlığında olduklarını ifade etti. Tugay, \"Kentin çöp sorununun çözümüne ilişkin 1995 yılından itibaren Çiğli Harmandalı bölgesinde depolama uygulaması vardı. Şu an günde 6 bin 500 ton civarında atığı var kentin. Büyük miktarda çöp Harmandalı bölgesine dökülüyor. Bizim kalıcı bir çözüme ihtiyacımız var. Bunun için bütün dünyadaki çağdaş yöntem çöplerin yakılması. Bizim buna ihtiyacımız olduğunu söylemiştim. Yakın zamana kadar b",
+     "outlet": "Milliyet (gündem)",
+     "stream": "rss",
+     "published_ank": "25.12.2026 16:40",
+     "seen_ank": "25.12.2026 17:00",
+     "relevant": false,
+     "url": "https://www.milliyet.com.tr/gundem/izmir-icin-hangi-adimlar-atilacak-cemil-tugay-25-yilin-aciginin-kapatilacagi-bir-donem-olacak-7799566"
+    },
+    {
+     "id": 1189,
+     "title": "AK Parti Edirne İl Başkanı İba'dan Özgür Özel ve Yücel Balkanlı'ya tepki",
+     "text": "AK Parti Edirne İl Başkanı Belgin İba, Yeni Parti Genel Başkanı Özgür Özel'in Cumhurbaşkanı Recep Tayyip Erdoğan'a yönelik sözlerine ve Yeni Parti Edirne İl Başkanı Yücel Balkanlı'nın bu ifadeleri sosyal medya hesabında paylaşmasına tepki gösterdi.",
+     "outlet": "Haberler.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "25.12.2026 16:34",
+     "seen_ank": "25.12.2026 17:00",
+     "relevant": false,
+     "url": "https://www.haberler.com/guncel/ak-parti-edirne-il-baskani-iba-dan-ozgur-ozel-ve-20561908-haberi/"
+    },
+    {
      "id": 1184,
      "title": "🇮🇩 🇹🇷 СМИ: Турция начала передачу Индонезии систем С-400 Турция начала передачу Индонезии зенитно-ракетных комплексов С-400 российского производства. Как сообщают турецкие СМИ проц…",
      "text": "🇮🇩 🇹🇷 СМИ: Турция начала передачу Индонезии систем С-400 Турция начала передачу Индонезии зенитно-ракетных комплексов С-400 российского производства. Как сообщают турецкие СМИ процесс находится в процессе реализации. Этот шаг должен вернуть Анкару к программе истребителей F-35 и приблизить ее к получению первых 6 американских истребителей, за которые она уже заплатила. Администрация Трампа представит Конгрессу США доклад, в котором будет указано, что Турция не располагает комплексами С-400, и Конгресс отменит санкции, введенные против Турции. Турция начала процесс отказа от российских С-400 ради снятия санкций и возвращения к программе F-35 Эрдоган: Турция продолжает усилия по вопросу российских С-400 Индонезия опровергла планы по покупке российских С-400 у Турции #Турция",
@@ -2606,6 +2657,17 @@
      "seen_ank": "25.12.2026 16:24",
      "relevant": false,
      "url": "https://t.me/az_front/109817"
+    },
+    {
+     "id": 1185,
+     "title": "Duran: Türkiye, uluslararası sistemde kurucu bir rol üstleniyor",
+     "text": "İletişim Başkanı Burhanettin Duran, Türkiye'nin uluslararası sistemdeki belirsizlikler karşısında Cumhurbaşkanı Recep Tayyip Erdoğan'ın lider diplomasisiyle kurucu bir rol üstlendiğini söyledi.",
+     "outlet": "TRT Haber (son dakika)",
+     "stream": "rss",
+     "published_ank": "25.12.2026 16:20",
+     "seen_ank": "25.12.2026 17:00",
+     "relevant": false,
+     "url": "https://www.trthaber.com/haber/gundem/duran-turkiye-uluslararasi-sistemde-kurucu-bir-rol-ustleniyor-967896.html"
     },
     {
      "id": 1173,
@@ -3640,50 +3702,6 @@
      "seen_ank": "25.12.2026 07:52",
      "relevant": true,
      "url": "https://t.me/trthaberdijital/70318"
-    },
-    {
-     "id": 1061,
-     "title": "Cumhurbaşkanı Erdoğan'dan 'KAAN’ paylaşımı: Türkiye Yüzyılı, KAAN’ın kanatlarında yükselişini sürdürecek",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Milli Muharip Uçak KAAN'ın seri üretime esas teşkil edecek ilk prototipinin bugün ilk uçuşunu gerçekleştirdiğini bildirdi. Erdoğan, \"\"Türkiye Yüzyılı, inşallah KAAN'ın kanatlarında yükselişini sürdürecek\" ifadelerini kullandı.",
-     "outlet": "Hürriyet (gündem)",
-     "stream": "rss",
-     "published_ank": "24.12.2026 20:25",
-     "seen_ank": "25.12.2026 07:52",
-     "relevant": true,
-     "url": "https://www.hurriyet.com.tr/gundem/cumhurbaskani-erdogandan-kaan-paylasimi-turkiye-yuzyili-kaanin-kanatlarinda-yukselisini-surdurecek-43425984"
-    },
-    {
-     "id": 1114,
-     "title": "Başkan Erdoğan'dan tarihi paylaşım! İşte KAAN 1 savaş uçağının ilk uçuşu! Yer gök inledi",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Milli Muharip Uçak KAAN 1 savaş uçağının tarihe geçen ilk uçuş görüntülerini paylaştı.",
-     "outlet": "Haber7.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "24.12.2026 20:20",
-     "seen_ank": "25.12.2026 07:52",
-     "relevant": true,
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3687742-baskan-erdogandan-tarihi-paylasim-iste-kaan-1-savas-ucaginin-ilk-ucusu-yer-gok-inledi"
-    },
-    {
-     "id": 1048,
-     "title": "Cumhurbaşkanı Erdoğan: Türkiye Yüzyılı KAANın kanatlarında yükselişini sürdürecek",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, \"Türkiye Yüzyılı, inşallah KAANın kanatlarında yükselişini sürdürecek.\" dedi.",
-     "outlet": "TRT Haber (son dakika)",
-     "stream": "rss",
-     "published_ank": "24.12.2026 20:16",
-     "seen_ank": "25.12.2026 07:52",
-     "relevant": true,
-     "url": "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-turkiye-yuzyili-kaanin-kanatlarinda-yukselisini-surdurecek-967800.html"
-    },
-    {
-     "id": 1062,
-     "title": "Son dakika... Cumhurbaşkanı Erdoğan, AYM Başkanı İnce'yi kabul etti",
-     "text": "Son dakika haberi... Cumhurbaşkanı Erdoğan, Anayasa Mahkemesi (AYM) Başkanı Muhterem İnce'yi Cumhurbaşkanlığı Külliyesi'nde kabul etti.",
-     "outlet": "Hürriyet (gündem)",
-     "stream": "rss",
-     "published_ank": "24.12.2026 19:55",
-     "seen_ank": "25.12.2026 07:52",
-     "relevant": true,
-     "url": "https://www.hurriyet.com.tr/gundem/son-dakika-cumhurbaskani-erdogan-aym-baskani-inceyi-kabul-etti-43425958"
     },
     {
      "id": 1040,
