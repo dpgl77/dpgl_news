@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-25T17:35:54+03:00",
+ "generated": "2026-12-25T20:29:48+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/KAAN.html",
+    "status": "updated",
+    "date": "2026-12-25T20:29:48+03:00",
+    "section": "vvt",
+    "title": "KAAN"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-25T20:29:48+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
    {
     "url": "news_letter/INTERESTS/TR.html",
     "status": "updated",
@@ -54,13 +68,6 @@
     "title": "TEI-PD170"
    },
    {
-    "url": "news_letter/VVT/KAAN.html",
-    "status": "updated",
-    "date": "2026-12-24T22:25:44+03:00",
-    "section": "vvt",
-    "title": "KAAN"
-   },
-   {
     "url": "news_letter/PERSONS/tr-bahceli.html",
     "status": "new",
     "date": "2026-12-24T22:18:51+03:00",
@@ -73,13 +80,6 @@
     "date": "2026-12-24T20:34:40+03:00",
     "section": "vts",
     "title": "ВТС Турции: США"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-24T20:34:40+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-23.html",
