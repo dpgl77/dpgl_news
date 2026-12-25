@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-25T20:29:48+03:00",
+ "generated": "2026-12-25T22:22:56+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/PERSONS/tr-ozel.html",
+    "status": "new",
+    "date": "2026-12-25T22:22:56+03:00",
+    "section": "bulletins",
+    "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
+   },
    {
     "url": "news_letter/VVT/KAAN.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-21T23:52:28+03:00",
     "section": "vpk",
     "title": "BEST DEFENCE — дистанционно управляемые боевые модули KORALP и наземные роботы"
-   },
-   {
-    "url": "news_letter/VTS/NIGER.html",
-    "status": "new",
-    "date": "2026-12-21T23:47:54+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Нигер"
    }
   ],
   "az": [
