@@ -1,35 +1,28 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-26T17:33:31Z",
- "generated_ank": "26.12.2026 20:33",
+ "generated_at": "2026-12-26T17:37:46Z",
+ "generated_ank": "26.12.2026 20:37",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 50,
+ "runs_total": 51,
  "last_run": {
-  "id": 50,
+  "id": 51,
   "started_ank": "26.12.2026 20:33",
-  "finished_ank": "26.12.2026 20:33",
-  "runner": "x-import",
-  "bp_ok": null,
-  "bp_fail": null,
-  "tg_ok": null,
-  "tg_fail": null,
-  "rss_ok": null,
-  "rss_fail": null,
-  "sites_ok": null,
-  "sites_fail": null,
-  "new_items": 2
+  "finished_ank": "26.12.2026 20:37",
+  "runner": "box",
+  "bp_ok": 0,
+  "bp_fail": 6,
+  "tg_ok": 30,
+  "tg_fail": 0,
+  "rss_ok": 34,
+  "rss_fail": 0,
+  "sites_ok": 1,
+  "sites_fail": 0,
+  "new_items": 14
  },
  "runs": [
-  {
-   "id": 3,
-   "started_ank": "21.12.2026 13:12",
-   "new_items": 5,
-   "ok": 70,
-   "fail": 1
-  },
   {
    "id": 4,
    "started_ank": "21.12.2026 14:45",
@@ -358,6 +351,13 @@
    "new_items": 2,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 51,
+   "started_ank": "26.12.2026 20:33",
+   "new_items": 14,
+   "ok": 65,
+   "fail": 6
   }
  ],
  "by_stream": {
@@ -366,16 +366,16 @@
    "relevant": 869
   },
   "telegram": {
-   "items": 74,
-   "relevant": 66
+   "items": 75,
+   "relevant": 67
   },
   "rss": {
-   "items": 461,
-   "relevant": 274
+   "items": 473,
+   "relevant": 282
   },
   "sites": {
-   "items": 30,
-   "relevant": 30
+   "items": 31,
+   "relevant": 31
   },
   "x": {
    "items": 60,
@@ -413,16 +413,16 @@
     "relevant": 471
    },
    "telegram": {
-    "items": 67,
-    "relevant": 60
+    "items": 68,
+    "relevant": 61
    },
    "rss": {
-    "items": 375,
-    "relevant": 225
+    "items": 387,
+    "relevant": 233
    },
    "sites": {
-    "items": 30,
-    "relevant": 30
+    "items": 31,
+    "relevant": 31
    },
    "x": {
     "items": 35,
@@ -504,367 +504,717 @@
    "name_en": "İbrahim Kalın"
   }
  },
- "telegram_posts_seen": 2694,
+ "telegram_posts_seen": 2784,
  "sources_last_run": [
   {
-   "stream": "x",
-   "source_id": "x__cevdetyilmaz",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_bayraktaroglu_tr",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x__cevdetyilmaz"
+   "error": "HTTP 503",
+   "name": "Байрактароглу — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_altinaysavunma",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_erdogan_ru",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x_altinaysavunma"
+   "error": "HTTP 503",
+   "name": "Эрдоган — Google News (ru)"
   },
   {
-   "stream": "x",
-   "source_id": "x_aresshipyard",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_erdogan_tr",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x_aresshipyard"
+   "error": "HTTP 503",
+   "name": "Эрдоган — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_aselsan",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_fidan_tr",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x_aselsan"
+   "error": "HTTP 503",
+   "name": "Фидан — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_baykartech",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_guler_tr",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x_baykartech"
+   "error": "HTTP 503",
+   "name": "Гюлер — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_bmcsavunma",
-   "status": 200,
+   "stream": "bp",
+   "source_id": "gn_kalin_tr",
+   "status": 503,
    "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
-   "error": null,
-   "name": "x_bmcsavunma"
+   "error": "HTTP 503",
+   "name": "Калын — Google News (tr)"
   },
   {
-   "stream": "x",
-   "source_id": "x_canikarms",
+   "stream": "rss",
+   "source_id": "aa_en_live",
    "status": 200,
-   "items_n": 0,
+   "items_n": 30,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_canikarms"
+   "name": "Anadolu (EN live)"
   },
   {
-   "stream": "x",
-   "source_id": "x_dearsanshipyard",
+   "stream": "rss",
+   "source_id": "aa_tr_dunya",
    "status": 200,
-   "items_n": 0,
+   "items_n": 30,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_dearsanshipyard"
+   "name": "Anadolu (dünya)"
   },
   {
-   "stream": "x",
-   "source_id": "x_emniyetgm",
+   "stream": "rss",
+   "source_id": "aa_tr_guncel",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_emniyetgm"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_fnss_savunma",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_fnss_savunma"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_hakanfidan",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_hakanfidan"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_havelsan",
-   "status": 200,
-   "items_n": 1,
+   "items_n": 30,
    "new_n": 1,
-   "matched_n": 0,
+   "matched_n": 2,
    "error": null,
-   "name": "x_havelsan"
+   "name": "Anadolu (güncel)"
   },
   {
-   "stream": "x",
-   "source_id": "x_iletisim",
+   "stream": "rss",
+   "source_id": "aa_tr_politika",
    "status": 200,
-   "items_n": 3,
-   "new_n": 2,
+   "items_n": 30,
+   "new_n": 0,
+   "matched_n": 7,
+   "error": null,
+   "name": "Anadolu (politika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "aydinlik",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
    "matched_n": 3,
    "error": null,
-   "name": "x_iletisim"
+   "name": "Aydınlık"
   },
   {
-   "stream": "x",
-   "source_id": "x_jandarma",
+   "stream": "rss",
+   "source_id": "cnnturk_all",
    "status": 200,
-   "items_n": 1,
+   "items_n": 35,
    "new_n": 1,
-   "matched_n": 0,
+   "matched_n": 3,
    "error": null,
-   "name": "x_jandarma"
+   "name": "CNN Türk"
   },
   {
-   "stream": "x",
-   "source_id": "x_meteksansavunma",
+   "stream": "rss",
+   "source_id": "cnnturk_turkiye",
    "status": 200,
-   "items_n": 0,
+   "items_n": 35,
+   "new_n": 0,
+   "matched_n": 4,
+   "error": null,
+   "name": "CNN Türk (Türkiye)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "cumhuriyet",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 5,
+   "error": null,
+   "name": "Cumhuriyet"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_defense",
+   "status": 200,
+   "items_n": 46,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Daily Sabah (defense)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_home",
+   "status": 200,
+   "items_n": 46,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Daily Sabah (homepage)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_politics",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 8,
+   "error": null,
+   "name": "Daily Sabah (politics)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "dailysabah_turkey",
+   "status": 200,
+   "items_n": 46,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Daily Sabah (turkey)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "defenceturk",
+   "status": 200,
+   "items_n": 10,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_meteksansavunma"
+   "name": "Defence Turk"
   },
   {
-   "stream": "x",
-   "source_id": "x_mkegovtr",
+   "stream": "rss",
+   "source_id": "haber7",
    "status": 200,
-   "items_n": 0,
+   "items_n": 94,
+   "new_n": 1,
+   "matched_n": 3,
+   "error": null,
+   "name": "Haber7.com (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "haberler",
+   "status": 200,
+   "items_n": 250,
+   "new_n": 3,
+   "matched_n": 4,
+   "error": null,
+   "name": "Haberler.com (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "haberturk",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Habertürk"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hdn_news",
+   "status": 200,
+   "items_n": 64,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "Hürriyet Daily News"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hdn_turkey",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 9,
+   "error": null,
+   "name": "Hürriyet Daily News (turkey)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hurriyet_ana",
+   "status": 200,
+   "items_n": 72,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Hürriyet (anasayfa)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "hurriyet_gundem",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 1,
+   "matched_n": 9,
+   "error": null,
+   "name": "Hürriyet (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "mfa_en",
+   "status": 200,
+   "items_n": 200,
+   "new_n": 0,
+   "matched_n": 28,
+   "error": null,
+   "name": "МИД Турции (пресс-релизы, EN)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "milliyet_gundem",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 2,
+   "matched_n": 2,
+   "error": null,
+   "name": "Milliyet (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "milliyet_siyaset",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "Milliyet (siyaset)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "ntv_gundem",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 1,
+   "matched_n": 3,
+   "error": null,
+   "name": "NTV (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "ntv_son",
+   "status": 200,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_mkegovtr"
+   "name": "NTV (son dakika)"
   },
   {
-   "stream": "x",
-   "source_id": "x_msb_asfat",
+   "stream": "rss",
+   "source_id": "ntv_turkiye",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "NTV (Türkiye)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "sabah_ana",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "Sabah (anasayfa)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "sabah_gundem",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 2,
+   "matched_n": 5,
+   "error": null,
+   "name": "Sabah (gündem)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "savunmasanayist",
+   "status": 200,
+   "items_n": 10,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_msb_asfat"
+   "name": "SavunmaSanayiST"
   },
   {
-   "stream": "x",
-   "source_id": "x_nurolmakina",
+   "stream": "rss",
+   "source_id": "ssbulten",
    "status": 200,
-   "items_n": 0,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 2,
+   "error": null,
+   "name": "SSBülten"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trt_manset",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 7,
+   "error": null,
+   "name": "TRT Haber (manşet)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trt_son",
+   "status": 200,
+   "items_n": 50,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "TRT Haber (son dakika)"
+  },
+  {
+   "stream": "rss",
+   "source_id": "trtworld",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 3,
+   "error": null,
+   "name": "TRT World"
+  },
+  {
+   "stream": "rss",
+   "source_id": "turkiyegazetesi",
+   "status": 200,
+   "items_n": 100,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "Türkiye Gazetesi"
+  },
+  {
+   "stream": "sites",
+   "source_id": "tccb",
+   "status": 200,
+   "items_n": 17,
+   "new_n": 1,
+   "matched_n": 17,
+   "error": null,
+   "name": "Администрация Президента (tccb.gov.tr)"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_az_front",
+   "status": 200,
+   "items_n": 19,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_nurolmakina"
+   "name": "AZfront"
   },
   {
-   "stream": "x",
-   "source_id": "x_otokaras",
+   "stream": "telegram",
+   "source_id": "tg_bmpd_cast",
    "status": 200,
-   "items_n": 0,
+   "items_n": 9,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_otokaras"
+   "name": "bmpd"
   },
   {
-   "stream": "x",
-   "source_id": "x_roketsan",
+   "stream": "telegram",
+   "source_id": "tg_boris_rozhin",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_roketsan"
+   "name": "Colonelcassad"
   },
   {
-   "stream": "x",
-   "source_id": "x_rterdogan",
+   "stream": "telegram",
+   "source_id": "tg_caliber_az_official",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Caliber"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_caucastower",
+   "status": 200,
+   "items_n": 16,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "БАШНЯ"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_cnnturkcomtr",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "CNN TÜRK"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_crystal_book",
+   "status": 200,
+   "items_n": 9,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "КРИСТАЛЛ РОСТА"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_dntreadonme",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 1,
+   "error": null,
+   "name": "DTM"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_gundemedairhs",
+   "status": 200,
+   "items_n": 19,
+   "new_n": 0,
+   "matched_n": 5,
+   "error": null,
+   "name": "gdh"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_intellinews_russian",
+   "status": 200,
+   "items_n": 17,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "ИнтеллиНьюз - Израиль и Ближний Восток. Все о безопасности"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_levant24",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Levant24"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_libya_morning",
+   "status": 200,
+   "items_n": 11,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Ливийское утро"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_milinfolive",
+   "status": 200,
+   "items_n": 10,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Военный Осведомитель"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_minval_az",
+   "status": 200,
+   "items_n": 17,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Minval — LIVE"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_npasyria",
+   "status": 200,
+   "items_n": 7,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "North Press Agency English"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_oleg_blokhin",
+   "status": 200,
+   "items_n": 16,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Oleg Blokhin"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_parstodayrussian",
+   "status": 200,
+   "items_n": 18,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "ParsToday Russian 🇮🇷"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_rterdogan",
+   "status": 200,
+   "items_n": 15,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "Recep Tayyip Erdoğan"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_russian_turkiye",
+   "status": 200,
+   "items_n": 20,
+   "new_n": 1,
+   "matched_n": 4,
+   "error": null,
+   "name": "Главные новости Турции"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_rybar",
    "status": 200,
    "items_n": 8,
-   "new_n": 8,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_rterdogan"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_sahilguvkom",
-   "status": 200,
-   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sahilguvkom"
+   "name": "Рыбарь"
   },
   {
-   "stream": "x",
-   "source_id": "x_sarsilmazsilah",
+   "stream": "telegram",
+   "source_id": "tg_rybar_mena",
    "status": 200,
-   "items_n": 0,
+   "items_n": 14,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sarsilmazsilah"
+   "name": "ОРИЕНТАРЬ"
   },
   {
-   "stream": "x",
-   "source_id": "x_savunmasanayii",
+   "stream": "telegram",
+   "source_id": "tg_svezhesti",
    "status": 200,
-   "items_n": 0,
+   "items_n": 16,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_savunmasanayii"
+   "name": "СВЕЖЕСТИ"
   },
   {
-   "stream": "x",
-   "source_id": "x_sdtsavunma",
+   "stream": "telegram",
+   "source_id": "tg_the_wrong_side",
    "status": 200,
-   "items_n": 0,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_sdtsavunma"
+   "name": "ИЗНАНКА"
   },
   {
-   "stream": "x",
-   "source_id": "x_skydaggerdrones",
+   "stream": "telegram",
+   "source_id": "tg_theatervd",
    "status": 200,
-   "items_n": 0,
+   "items_n": 15,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_skydaggerdrones"
+   "name": "Театр Военных Действий | ТВД"
   },
   {
-   "stream": "x",
-   "source_id": "x_stmdefence",
+   "stream": "telegram",
+   "source_id": "tg_trthaberdijital",
    "status": 200,
-   "items_n": 0,
+   "items_n": 13,
+   "new_n": 0,
+   "matched_n": 6,
+   "error": null,
+   "name": "TRT Haber"
+  },
+  {
+   "stream": "telegram",
+   "source_id": "tg_turkicstates",
+   "status": 200,
+   "items_n": 11,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_stmdefence"
+   "name": "Türk Devletleri Teşkilatı-Organization of Turkic States"
   },
   {
-   "stream": "x",
-   "source_id": "x_tbmmresmi",
+   "stream": "telegram",
+   "source_id": "tg_ummatodayru",
    "status": 200,
-   "items_n": 0,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tbmmresmi"
+   "name": "Umma Today | Иран | Палестина"
   },
   {
-   "stream": "x",
-   "source_id": "x_tc_disisleri",
+   "stream": "telegram",
+   "source_id": "tg_voiceof_syria",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_tc_disisleri"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_tc_icisleri",
-   "status": 200,
-   "items_n": 0,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tc_icisleri"
+   "name": "Голос Сирии | Сирия"
   },
   {
-   "stream": "x",
-   "source_id": "x_tcsavunma",
+   "stream": "telegram",
+   "source_id": "tg_wamnews_ar",
    "status": 200,
-   "items_n": 4,
-   "new_n": 3,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_tcsavunma"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_tei_tusas",
-   "status": 200,
-   "items_n": 0,
+   "items_n": 17,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tei_tusas"
+   "name": "وكالة أنباء الإمارات \"وام\""
   },
   {
-   "stream": "x",
-   "source_id": "x_trpresidency",
+   "stream": "telegram",
+   "source_id": "tg_yenisafak_ru",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_trpresidency"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_tskgnkur",
-   "status": 200,
-   "items_n": 0,
+   "items_n": 20,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "x_tskgnkur"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_tubitakbilgem",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_tubitakbilgem"
-  },
-  {
-   "stream": "x",
-   "source_id": "x_tusas_tr",
-   "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "x_tusas_tr"
+   "name": "Yeni Şafak на русском"
   }
  ],
  "site_probes": [
@@ -921,44 +1271,44 @@
  "comparison": {
   "total": {
    "loop1": {
-    "records": 1298,
-    "records_rel": 870,
-    "rel_share": 0.67,
-    "outlets": 235,
-    "shared": 295,
-    "unique": 411,
-    "stories_rel": 706
+    "records": 1374,
+    "records_rel": 937,
+    "rel_share": 0.682,
+    "outlets": 240,
+    "shared": 320,
+    "unique": 436,
+    "stories_rel": 756
    },
    "loop2": {
-    "records": 1215,
-    "records_rel": 948,
-    "rel_share": 0.78,
+    "records": 1229,
+    "records_rel": 957,
+    "rel_share": 0.779,
     "outlets": 312,
-    "shared": 295,
-    "unique": 382,
-    "stories_rel": 677
+    "shared": 320,
+    "unique": 364,
+    "stories_rel": 684
    }
   },
   "persons": [
    {
     "person": "erdogan",
     "loop1": {
-     "records": 1009,
-     "records_rel": 687,
-     "rel_share": 0.681,
-     "stories_rel": 582,
-     "outlets": 140,
-     "shared": 217,
-     "unique": 365
+     "records": 1075,
+     "records_rel": 745,
+     "rel_share": 0.693,
+     "stories_rel": 626,
+     "outlets": 144,
+     "shared": 238,
+     "unique": 388
     },
     "loop2": {
-     "records": 954,
-     "records_rel": 720,
-     "rel_share": 0.755,
-     "stories_rel": 528,
+     "records": 968,
+     "records_rel": 729,
+     "rel_share": 0.753,
+     "stories_rel": 535,
      "outlets": 215,
-     "shared": 217,
-     "unique": 311
+     "shared": 238,
+     "unique": 297
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -966,13 +1316,13 @@
    {
     "person": "fidan",
     "loop1": {
-     "records": 106,
-     "records_rel": 73,
-     "rel_share": 0.689,
-     "stories_rel": 39,
-     "outlets": 55,
-     "shared": 19,
-     "unique": 20
+     "records": 112,
+     "records_rel": 79,
+     "rel_share": 0.705,
+     "stories_rel": 42,
+     "outlets": 59,
+     "shared": 21,
+     "unique": 21
     },
     "loop2": {
      "records": 92,
@@ -980,8 +1330,8 @@
      "rel_share": 0.87,
      "stories_rel": 46,
      "outlets": 65,
-     "shared": 19,
-     "unique": 27
+     "shared": 21,
+     "unique": 25
     },
     "name_ru": "Хакан Фидан",
     "name_en": "Hakan Fidan"
@@ -989,13 +1339,13 @@
    {
     "person": "guler",
     "loop1": {
-     "records": 126,
-     "records_rel": 87,
-     "rel_share": 0.69,
-     "stories_rel": 70,
-     "outlets": 57,
-     "shared": 51,
-     "unique": 19
+     "records": 130,
+     "records_rel": 90,
+     "rel_share": 0.692,
+     "stories_rel": 73,
+     "outlets": 58,
+     "shared": 53,
+     "unique": 20
     },
     "loop2": {
      "records": 144,
@@ -1003,8 +1353,8 @@
      "rel_share": 0.951,
      "stories_rel": 93,
      "outlets": 71,
-     "shared": 51,
-     "unique": 42
+     "shared": 53,
+     "unique": 40
     },
     "name_ru": "Яшар Гюлер",
     "name_en": "Yaşar Güler"
@@ -1056,8 +1406,8 @@
     "name_en": "İbrahim Kalın"
    }
   ],
-  "inoreader_last_ank": "26.12.2026 16:33",
-  "auto_last_ank": "26.12.2026 20:33",
+  "inoreader_last_ank": "26.12.2026 20:33",
+  "auto_last_ank": "26.12.2026 20:37",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1119,11 +1469,11 @@
     "name": "Haberler.com (son dakika)",
     "type": "rss",
     "url": "https://rss.haberler.com/rss.asp",
-    "records": 61,
-    "records_rel": 35,
-    "rel_share": 0.574,
-    "stories_rel": 33,
-    "unique": 18
+    "records": 64,
+    "records_rel": 37,
+    "rel_share": 0.578,
+    "stories_rel": 35,
+    "unique": 19
    },
    {
     "source_id": "x_iletisim",
@@ -1154,21 +1504,21 @@
     "name": "Haber7.com (son dakika)",
     "type": "rss",
     "url": "https://i12.haber7.net/sondakika/newsstand/latest.xml",
-    "records": 29,
-    "records_rel": 18,
-    "rel_share": 0.621,
-    "stories_rel": 18,
-    "unique": 10
+    "records": 30,
+    "records_rel": 19,
+    "rel_share": 0.633,
+    "stories_rel": 19,
+    "unique": 11
    },
    {
     "source_id": "hurriyet_gundem",
     "name": "Hürriyet (gündem)",
     "type": "rss",
     "url": "https://www.hurriyet.com.tr/rss/gundem",
-    "records": 27,
-    "records_rel": 16,
-    "rel_share": 0.593,
-    "stories_rel": 16,
+    "records": 28,
+    "records_rel": 17,
+    "rel_share": 0.607,
+    "stories_rel": 17,
     "unique": 6
    },
    {
@@ -1194,6 +1544,28 @@
     "unique": 8
    },
    {
+    "source_id": "sabah_gundem",
+    "name": "Sabah (gündem)",
+    "type": "rss",
+    "url": "https://www.sabah.com.tr/rss/gundem.xml",
+    "records": 22,
+    "records_rel": 13,
+    "rel_share": 0.591,
+    "stories_rel": 13,
+    "unique": 5
+   },
+   {
+    "source_id": "tg_russian_turkiye",
+    "name": "Главные новости Турции",
+    "type": "telegram",
+    "url": "https://t.me/russian_turkiye",
+    "records": 12,
+    "records_rel": 12,
+    "rel_share": 1.0,
+    "stories_rel": 12,
+    "unique": 12
+   },
+   {
     "source_id": "tg_trthaberdijital",
     "name": "TRT Haber",
     "type": "telegram",
@@ -1203,28 +1575,6 @@
     "rel_share": 0.882,
     "stories_rel": 12,
     "unique": 10
-   },
-   {
-    "source_id": "tg_russian_turkiye",
-    "name": "Главные новости Турции",
-    "type": "telegram",
-    "url": "https://t.me/russian_turkiye",
-    "records": 11,
-    "records_rel": 11,
-    "rel_share": 1.0,
-    "stories_rel": 11,
-    "unique": 11
-   },
-   {
-    "source_id": "sabah_gundem",
-    "name": "Sabah (gündem)",
-    "type": "rss",
-    "url": "https://www.sabah.com.tr/rss/gundem.xml",
-    "records": 20,
-    "records_rel": 11,
-    "rel_share": 0.55,
-    "stories_rel": 11,
-    "unique": 4
    },
    {
     "source_id": "trt_son",
@@ -1253,11 +1603,33 @@
     "name": "Anadolu (güncel)",
     "type": "rss",
     "url": "https://www.aa.com.tr/tr/rss/default?cat=guncel",
-    "records": 15,
+    "records": 16,
     "records_rel": 11,
-    "rel_share": 0.733,
+    "rel_share": 0.688,
     "stories_rel": 10,
     "unique": 1
+   },
+   {
+    "source_id": "ntv_gundem",
+    "name": "NTV (gündem)",
+    "type": "rss",
+    "url": "https://www.ntv.com.tr/gundem.rss",
+    "records": 9,
+    "records_rel": 9,
+    "rel_share": 1.0,
+    "stories_rel": 9,
+    "unique": 5
+   },
+   {
+    "source_id": "milliyet_gundem",
+    "name": "Milliyet (gündem)",
+    "type": "rss",
+    "url": "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
+    "records": 21,
+    "records_rel": 9,
+    "rel_share": 0.429,
+    "stories_rel": 9,
+    "unique": 2
    },
    {
     "source_id": "aydinlik",
@@ -1280,28 +1652,6 @@
     "rel_share": 1.0,
     "stories_rel": 8,
     "unique": 8
-   },
-   {
-    "source_id": "ntv_gundem",
-    "name": "NTV (gündem)",
-    "type": "rss",
-    "url": "https://www.ntv.com.tr/gundem.rss",
-    "records": 8,
-    "records_rel": 8,
-    "rel_share": 1.0,
-    "stories_rel": 8,
-    "unique": 4
-   },
-   {
-    "source_id": "milliyet_gundem",
-    "name": "Milliyet (gündem)",
-    "type": "rss",
-    "url": "https://www.milliyet.com.tr/rss/rssnew/gundemrss.xml",
-    "records": 19,
-    "records_rel": 8,
-    "rel_share": 0.421,
-    "stories_rel": 8,
-    "unique": 1
    },
    {
     "source_id": "dailysabah_defense",
@@ -1330,11 +1680,11 @@
     "name": "CNN Türk",
     "type": "rss",
     "url": "https://www.cnnturk.com/feed/rss/all/news",
-    "records": 14,
+    "records": 15,
     "records_rel": 7,
-    "rel_share": 0.5,
+    "rel_share": 0.467,
     "stories_rel": 7,
-    "unique": 5
+    "unique": 4
    },
    {
     "source_id": "cnnturk_turkiye",
@@ -1429,9 +1779,9 @@
     "name": "Администрация Президента (tccb.gov.tr)",
     "type": "sites",
     "url": "https://www.tccb.gov.tr/",
-    "records": 12,
+    "records": 13,
     "records_rel": 6,
-    "rel_share": 0.5,
+    "rel_share": 0.462,
     "stories_rel": 4,
     "unique": 2
    },
@@ -2299,6 +2649,17 @@
    "enabled": true,
    "items": [
     {
+     "id": 1660,
+     "title": "SON DAKİKA | İzmir Büyükşehir Belediye Başkanı Cemil Tugay'dan CNN Türk'e özel açıklamalar",
+     "text": "Son dakika haberi... İzmir Büyükşehir Belediye Başkanı Cemil Tugay CNN Türk'e özel açıklamalarda bulundu. Tugay \"Cumhurbaşkanı Erdoğan İzmir'den memnun ayrıldı.\" dedi.",
+     "outlet": "CNN Türk",
+     "stream": "rss",
+     "published_ank": "26.12.2026 23:09",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": false,
+     "url": "https://www.cnnturk.com/turkiye/son-dakika-izmir-buyuksehir-belediye-baskani-cemil-tugaydan-cnn-turke-ozel-aciklamalar-3513989"
+    },
+    {
      "id": 1619,
      "title": "Cumhurbaşkanı Erdoğan'dan İzmir Büyükşehir Belediyesine ziyaret",
      "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir Valiliği ziyaretinin ardından İzmir Büyükşehir Belediye Başkanlığına geçti. Büyükşehir Belediye Başkanı Cemil Tugay tarafından karşılanan Erdoğan, kentteki çalışmalara ilişkin bilgi aldıktan sonra şeref defterini imzaladı. Ziyarette Tugay, Cumhurbaşkanı Erdoğan'a \"Şems-i Asr\" tablosunu takdim etti.",
@@ -2332,6 +2693,39 @@
      "url": "https://www.cnnturk.com/video/turkiye/izmirliler-mujdeleri-nasil-karsiladi-3513967"
     },
     {
+     "id": 1658,
+     "title": "Cemil Tugay'dan CNN Türk'e özel açıklamalar: Cumhurbaşkanı Erdoğan İzmir'den memnun ayrıldı",
+     "text": "İzmir'e gelen Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir Eğitim Yatırımları Toplu Açılış Töreni'ne de katıldı. İzmir Büyükşehir Belediye Başkanı Cemil Tugay ise Cumhurbaşkanı Erdoğan'ın ziyaretinin ardından CNN Türk'e özel açıklamalarda bulundu. Tugay \"Cumhurbaşkanı Erdoğan İzmir'den memnun ayrıldı.\" dedi. Cemil Tugay'ın açıklamalarından satır başları: Cumhurbaşkanımızı tabii İzmir'de ağırlamanın büyük onurunu yaşadık bugün. Kendisi oldukça pozitif bir ruh hâliyle buraya geldi. Dinlenmiş ve aynı zamanda genç bir hâldeydi. Yoğun bir programa aktif olarak katıldı. Ayrılırken de gerçekten memnun ayrıldığını hissettim. O yönde bir şey oldu. Yani bizim tabii hepimizin memnuniyeti şu: Bunu öyle görmek lazım. Şu anda kış ayındayız. 26 Aralık günündeyiz. Bugün İzmir soğuk, yağışlı, rüzgârlı bir havada. Ortada seçim yok, bir şey yok. Tamamen İzmir'in sorunlarıyla, İzmir'in konularıyla ilgili aslında yapılan bir ziyaret. Aynı zamanda bana da sağ olsunlar, ziyarette bulunmak istedi. O çerçevede de geldi. Biz aylardır, ben AK Parti'ye geçtiğimden beri yoğun bir şekilde çalışıyoruz. Bakanlarımızla çalışıyoruz. Hemen her bakanlıkta çalıştığımız konu var. Bugün bütün bakanlar da buradaydı. Cumhurbaşkanımız on bir bakanla beraber geldi. Onların katılımını da özellikle istemiş, sağ olsunlar. Hepsi bize büyük onur verdiler. Neticede hepsiyle çalıştığımız konular var. Aslında bugün bazı konuları Cumhurbaşkanımıza açıkladım ama arka planda üzerinde çalışılan gerçekten onlarca, hatta yüzlerce konu",
+     "outlet": "Milliyet (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 20:33",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.milliyet.com.tr/gundem/izmir-buyuksehir-belediye-baskani-cemil-tugaydan-cnn-turke-ozel-aciklamalar-7827438"
+    },
+    {
+     "id": 1662,
+     "title": "Başkan Erdoğan İzmir'de taksi esnafı ile sohbet etti",
+     "text": "Başkan Recep Tayyip Erdoğan, İzmir ziyareti kapsamında Adnan Menderes Havalimanı Taksi Durağı'nda taksi esnafıyla bir araya geldi. Devamı için tıklayınız",
+     "outlet": "Sabah (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:55",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.sabah.com.tr/gundem/2026/12/26/baskan-erdogan-izmirde-taksi-esnafi-ile-sohbet-etti"
+    },
+    {
+     "id": 1661,
+     "title": "Cumhurbaşkanı Erdoğan, İzmir'de taksi esnafıyla görüştü",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir ziyareti kapsamında Adnan Menderes Havalimanı Taksi Durağı'nda taksi esnafıyla bir araya geldi.",
+     "outlet": "NTV (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:53",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.ntv.com.tr/turkiye/cumhurbaskani-erdogan-izmirde-taksi-esnafiyla-gorustu-1757391"
+    },
+    {
      "id": 1622,
      "title": "SON DAKİKA... Cumhurbaşkanı Erdoğan'dan İzmir'de KAAN mesajı: Alay edenlere yanıtı TUSAŞ verdi",
      "text": "Son dakika haberine göre; Cumhurbaşkanı Recep Tayyip Erdoğan, Konak Meydanı’nda İzmir eğitim yatırımları toplu açılış töreninde konuştu. Cumhurbaşkanı Erdoğan net mesajlar vererek \"Biz İzmir'e oy oranları üzerinden, siyasi tercihler üzerinden bakmadık. İzmir'e kalp gözüyle hizmet gözüyle istiklalimizi taçlandıran şehir gözüyle baktık\" dedi. Yarısı Bizden Kampanyası'nın da İzmir'de başlayacağını ifade eden Erdoğan, yatırım projelerini de açıkladı. Cumhurbaşkanı Erdoğan, KAAN ile ilgili de \" Rabbim, KAAN'ımızın kanatlarına taş değdirmesin diyorum. KAAN ile alay edenlere en güzel cevabı TUSAŞ'ın mühendisleri, teknisyenleri verdi. Demek ki neymiş; çalışınca oluyormuş. İnanınca, hazmedince, aşkla, sabırla çalışınca oluyormuş. Milletçe bizleri bir kez daha gururlandıran TUSAŞ ailesini İzmir'den tebrik ediyorum. Biz büyük düşünüyoruz sevgili kardeşlerim.\" ifadelerini kullandı.",
@@ -2343,6 +2737,39 @@
      "url": "https://www.cnnturk.com/turkiye/son-dakika-cumhurbaskani-erdogandan-izmirde-aciklamalar-3513943"
     },
     {
+     "id": 1657,
+     "title": "Cumhurbaşkanı Erdoğan, İzmir'de taksi esnafıyla bir araya geldi",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir ziyareti kapsamında Adnan Menderes Havalimanı Taksi Durağı'nda taksi esnafıyla bir araya geldi.",
+     "outlet": "Hürriyet (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:39",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.hurriyet.com.tr/gundem/cumhurbaskani-erdogan-izmirde-taksi-esnafiyla-sohbet-etti-43428157"
+    },
+    {
+     "id": 1664,
+     "title": "Cumhurbaşkanı Erdoğan, İzmir’de taksi esnafıyla bir araya geldi",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir ziyareti kapsamında Adnan Menderes Havalimanı Taksi Durağı’nda taksi esnafıyla bir araya geldi.",
+     "outlet": "Haberler.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:35",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.haberler.com/yerel/cumhurbaskani-erdogan-izmir-de-taksi-esnafiyla-bir-20564764-haberi/"
+    },
+    {
+     "id": 1667,
+     "title": "Başkan Erdoğan'a İzmir mitingi öncesi AK Parti'den sürpriz hediye: İmzasını attı",
+     "text": "Cumhurbaşkanı Erdoğan, AK Parti İzmir Gençlik Kolları'nın hazırladığı, içinde İzmir Saat Kulesi, KAAN ve TAYFUN'un bulunduğu yağlı boya tablosunu imzaladı.",
+     "outlet": "Haber7.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:23",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.haber7.com/siyaset/haber/3688229-baskan-erdogana-izmir-mitingi-oncesi-ak-partiden-surpriz-hediye-imzasini-atti"
+    },
+    {
      "id": 1653,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu. https://t.co/kfEhLK2Xwe https://t.co/oLWjVas66j",
      "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu. https://t.co/kfEhLK2Xwe https://t.co/oLWjVas66j",
@@ -2352,6 +2779,72 @@
      "seen_ank": "26.12.2026 20:33",
      "relevant": true,
      "url": "https://x.com/iletisim/status/2136859087115841939"
+    },
+    {
+     "id": 1656,
+     "title": "İzmir İş Dünyası Toplantısı yapıldı",
+     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan'ın katılımıyla, İzmir Ticaret Odası, Ege Bölgesi Sanayi Odası, İzmir Ticaret Borsası ve İzmir Esnaf ve Sanatkarlar Odaları Birliği işbirliğinde, kentteki bir otelde \"İzmir İş Dünyası Toplantısı\" düzenlendi.",
+     "outlet": "Anadolu (güncel)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:16",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": false,
+     "url": "https://www.aa.com.tr/tr/ekonomi/izmir-is-dunyasi-toplantisi-yapildi/4171977"
+    },
+    {
+     "id": 1665,
+     "title": "İzmir İş Dünyası Toplantısı",
+     "text": "- İzmir Büyükşehir Belediye Başkanı Cemil Tugay: \"İzmir, bütün kurumlarının ortak hedefler doğrultusunda uyumlu çalışmasıyla kalkınma hamlesini büyütecektir\" İzmir Ticaret Odası Yönetim Kurulu Başkanı Mahmut Özgener: \"(Cumhurbaşkanı Erdoğan) Bilgi birikimimizle, tecrübemizle, kaynaklarımızla ve girişimcilik gücümüzle yanınızdayız. Bizim öncelikli hedefimiz çok net. İzmir'i daha da büyütmek istiyoruz\"",
+     "outlet": "Haberler.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 19:04",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": false,
+     "url": "https://www.haberler.com/ekonomi/izmir-is-dunyasi-toplantisi-20564702-haberi/"
+    },
+    {
+     "id": 1655,
+     "title": "Президент Турции Реджеп Тайип Эрдоган выступил на церемонии коллективного открытия объектов, реализованных в рамках инвестиций в сферу образования в Измире – Новый прототип KAAN ус…",
+     "text": "Президент Турции Реджеп Тайип Эрдоган выступил на церемонии коллективного открытия объектов, реализованных в рамках инвестиций в сферу образования в Измире – Новый прототип KAAN успешно совершил свой первый полет без каких-либо проблем. – Мы ставим перед собой масштабные цели и делаем большие шаги. – Турция продолжит терпеливо и решительно работать над достижением цели - полной независимости в сфере оборонной промышленности.",
+     "outlet": "Главные новости Турции",
+     "stream": "tg",
+     "published_ank": "26.12.2026 18:57",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://t.me/russian_turkiye/39970"
+    },
+    {
+     "id": 1659,
+     "title": "Dışişleri Bakanlığı Çad'daki terör saldırısını kınadı",
+     "text": "Bakanlıktan yapılan yazılı açıklamada, \"Çad Gölü bölgesinde Boko Haram terör örgütü tarafından gerçekleştirilen ve çok sayıda askerin yaşamını yitirmesine yol açan menfur saldırıyı şiddetle kınıyoruz. Saldırıda hayatını kaybedenlere Allah’tan rahmet, yakınlarına ve Çad hükümeti ile halkına başsağlığı diliyoruz. Yaralılara acil şifalar temenni ediyoruz. Türkiye, terörizmle mücadelesinde Çad’la tam dayanışma içinde olmaya devam edecektir\" denildi. Son dakika... Erdoğan'dan İzmir'e peş peşe müjdeler: Şehir hastanesi, ulaşım, kentsel dönüşüm, körfez, stadyum... Son dakika... Meteoroloji ve AKOM’dan peş peşe uyarı! Yılbaşına kadar sürecek",
+     "outlet": "Milliyet (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 18:47",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": false,
+     "url": "https://www.milliyet.com.tr/gundem/disisleri-bakanligi-caddaki-teror-saldirisini-kinadi-7827426"
+    },
+    {
+     "id": 1666,
+     "title": "Cumhurbaşkanı Erdoğan İzmir İş Dünyası Toplantısı'nda konuştu:",
+     "text": "- \"İzmir'in yıllardır onu paçasından aşağı çeken ikilikten kurtulmuş olması, şehrimizin iş dünyasına da olumlu yansıyacaktır\" \"Kasım 2026 itibarıyla yıllıklandırılmış mal ve hizmet ihracatımızın 415 milyar dolarla rekor düzeyde gerçekleşmesini öngörüyoruz. Böylece bu alanda 410 milyar dolar olan yıl sonu hedefimizi şimdiden geçmiş bulunuyoruz\" \"Bu sene 966 bin çiftçimizin kredi faizinin yüzde 70'ini, 237 bin esnafımızın kredi faizinin yüzde 50'sini devlet olarak biz üstlendik\" \"Ekonomimizin uç beyleri olarak gördüğümüz ihracatçılarımıza hem İzmir özelinde hem de ülkemiz genelinde her türlü desteği sunuyoruz\"",
+     "outlet": "Haberler.com (son dakika)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 18:42",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-izmir-is-dunyasi-toplantisi-20564682-haberi/"
+    },
+    {
+     "id": 1663,
+     "title": "Başkan Erdoğan'dan İzmir Büyükşehir Belediyesine ziyaret",
+     "text": "Başkan Recep Tayyip Erdoğan, İzmir Büyükşehir Belediyesini ziyaret etti. İzmir Büyükşehir Belediye Başkanı Tugay, Başkan Erdoğan'a üzerinde Asr suresinin ve İzmir Saat Kulesi figürünün olduğu \"Şems-i Asr\"... Devamı için tıklayınız",
+     "outlet": "Sabah (gündem)",
+     "stream": "rss",
+     "published_ank": "26.12.2026 18:36",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.sabah.com.tr/gundem/2026/12/26/baskan-erdogandan-izmir-buyuksehir-belediyesine-ziyaret"
     },
     {
      "id": 1654,
@@ -3256,28 +3749,6 @@
      "url": "https://www.cnnturk.com/turkiye/resmi-gazetede-yayimlandi-sivil-havacilik-genel-mudurlugune-cengiz-pasaoglu-atandi-3513514"
     },
     {
-     "id": 1572,
-     "title": "Erdoğan ve İsrail",
-     "text": "ABD Devlet Başkanı Donald Trump bu hafta içinde İsrail’in yeni başbakanı Gadi Eisenkot ile görüşmesinin ardından şu açıklamaları yaptı: “Cumhurbaşkanı Erdoğan’a büyük saygı duyuyorum. O benim arkadaşım ve NATO üyesi. Türkiye’nin İsrail açısından harika olacağına inanıyorum. Cumhurbaşkanı Erdoğan ile gerçekten istisnai bir ilişkim oldu. İnsanlar, farklı isimler altında geçen bin yılın ardından Suriye’deki yönetimi devirenin aslında Türkiye olduğunun farkında değil.",
-     "outlet": "Cumhuriyet",
-     "stream": "rss",
-     "published_ank": "26.12.2026 04:00",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": true,
-     "url": "https://www.cumhuriyet.com.tr/yazarlar/orsan-k-oymen/erdogan-ve-israil-2568130"
-    },
-    {
-     "id": 1571,
-     "title": "Çok vakit geçmedi",
-     "text": "AKP Genel Başkanvekili Mustafa Elitaş ekranda. Bir hafta kadar önceydi. Birilerine hitap ediyor. Belli ki AKP’lilere hitap ediyor. Denk getirip Tayyip Erdoğan’a yağ yaktıktan sonra özetle şunları söyledi: “Öyle bir Türkiye’de yaşıyoruz ki daha önce bunların hiçbirini görmemiştik.” Allah biliyor. Bu sözlerin altına hemen imzamı atasım geldi.",
-     "outlet": "Cumhuriyet",
-     "stream": "rss",
-     "published_ank": "26.12.2026 04:00",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": false,
-     "url": "https://www.cumhuriyet.com.tr/yazarlar/oktay-eksi/cok-vakit-gecmedi-2568128"
-    },
-    {
      "id": 1233,
      "title": "Fatih Erbakan’dan Cumhurbaşkanı Erdoğan’a: Filistin’in yanındayız demeli",
      "text": "",
@@ -3355,17 +3826,6 @@
      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPYU45X0QzT2xKdXhkaktPb3U4V2tLXzhzendLdXRyOS1aM0QtVkNjQ2cyd1RBR2NFWFlzalJGZ3VhaFNSc3dMcHdPdnRyQ0hJcnJGdHU3RGdTS1NaYXBUQ1h5U1ZvSU9wMXdBSEdoNTI1Wm5HdmpjdkZLVEpuOFpUeWg1VExobmhuT20wdHBvVlFUNGJNT2lSRDM5RmxPQWExVDkzbVh5UmtvWXJ4X05nVy1PV3FvVVhWUkZEc3p5YkRuMkZfNGk4WGRQWXp3d2l0ZDZmUTRHZlZhWXpqVjZIYnY2cDJvcjVpUXRz?oc=5"
     },
     {
-     "id": 1578,
-     "title": "İzmir'de kentsel dönüşüm için 1 milyon 750 bin TL'lik destek",
-     "text": "İzmir'de kentsel dönüşüm kapsamında riskli yapılarını yenilemek isteyen hak sahiplerine sağlanacak destekler belli oldu. Cumhurbaşkanı Recep Tayyip Erdoğan'ın imzasıyla Resmi Gazete'de yayımlanan karara göre konut başına 875 bin TL hibe ve 875 bin TL kredi, iş yerlerine ise toplam 875 bin TL destek verilecek. Ayrıca 125 bin TL tahliye yardımı yapılacak. Gelir ve kredi puanı şartı aranmaksızın kullandırılacak krediler, 24 ay geri ödemesiz ve 120 ay vadeli olacak.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "26.12.2026 00:50",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": false,
-     "url": "https://www.haberler.com/haberler/izmirde-kentsel-donusum-icin-1-milyon-750-bin-20562773-haberi/"
-    },
-    {
      "id": 1302,
      "title": "Cumhurbaşkanı Erdoğan imzaladı! Sivil Havacılık Genel Müdürlüğüne yeni atama",
      "text": "",
@@ -3375,28 +3835,6 @@
      "seen_ank": "26.12.2026 07:31",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMlB5ZnFaR0ota2JqTkVYcDJYazd0dEMwYi1Ndjh2RGpsT3JlVWFIQkdtNzRWNkQxNHl1U3QyRUxDREwxUnBTU2N6RUllZTNvSG4xMzlRZU4weVJDY2ZaZGhXTVh5Q3lCQ0g0UjY4ZzM0clAwNGw0MDFVRjk5NXl2T3Q3bVk4em9aMXE2ZktxcUxTOE5PbUtxN3QwNlBNTlgxYUVveVo0Q3cxdGlJcjJIcEs3U21sSDV0TXdybUlzRlDSAcMBQVVfeXFMTVFFV0tuZldLc094QW1mUFJERWZocWVtekNITmJ5N3RrbDBJTWZUYzhKckhwV3JLYVhiLXl6d2pRTFFvdWJHd1Rlb3hjWnJicGNTYlozWExIeXBjSWEtQjBUbVZSWlJIbWFKYmtka3VQdlY1VUE0dkF5RzlPMHE0V1BZRW1FTHc1bzlhVUhfRkRtbGVqMU5aVXdnTjRJWHpJdDlvZ1VoTmxEcXF2c2pqdGJiaktEdEJZVEloLUdGWDR2M2RZ?oc=5"
-    },
-    {
-     "id": 1569,
-     "title": "Şener Koltuk, Barbaros Demirbaş, Gökhan Bayramoğlu...",
-     "text": "Gel de bir kez daha Cumhurbaşkanı Tayyip Erdoğan'a hak verme! \"Neredeeen nereye!?\" 40 yıl öncesinin mesajları ile bugünkü beyanları birlikte okuduğumuzda, bunca kat edilen mesafeye rağmen ülkenin yönetimine... Devamı için tıklayınız",
-     "outlet": "Sabah (gündem)",
-     "stream": "rss",
-     "published_ank": "26.12.2026 00:38",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": false,
-     "url": "https://www.sabah.com.tr/yazarlar/muderrisoglu/2026/12/26/sener-koltuk-barbaros-demirbas-gokhan-bayramoglu"
-    },
-    {
-     "id": 1568,
-     "title": "Türkiye Yüzyılı’nı medeniyet mirasımız üzerinde inşa ediyoruz",
-     "text": "Osmanlı hat ekolünün kurucusu Şeyh Hamdullah’ın Meşariku’l-Envari’n-Nebeviyye adlı eserinin tıpkıbasımı Başkan Erdoğan’a hediye edildi. Erdoğan: Dini, ilmi ve sanatsal değeri olan bu eseri gelecek kuşaklarla... Devamı için tıklayınız",
-     "outlet": "Sabah (anasayfa)",
-     "stream": "rss",
-     "published_ank": "26.12.2026 00:35",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": false,
-     "url": "https://www.sabah.com.tr/gundem/2026/12/26/turkiye-yuzyilini-medeniyet-mirasimiz-uzerinde-insa-ediyoruz"
     },
     {
      "id": 1261,
@@ -3419,6 +3857,17 @@
      "seen_ank": "26.12.2026 07:31",
      "relevant": true,
      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPTkFWNUVuOFV1bEZWS0NWYTVpSExZYlZrcG5qRWZpUGNUMG81MnNLX01PbDlWdXBhYnpUdnRUdUlITHdQcHN5LTUzZlFDb3hBMVN3RTQyMlVoNzkyRVhoU0VNNFhBZ2x0WE0zZVZLeWVLTWg4cC1FRGtyUjc3Y01GNXZqa1NmZ0tjbldjeg?oc=5"
+    },
+    {
+     "id": 1668,
+     "title": "“2027, ülkemiz için çok daha iyi bir yıl olacak”",
+     "text": "Cumhurbaşkanı Erdoğan, İzmir İş Dünyası Toplantısı'nda yaptığı konuşmada, “2026, şoklar karşısında direncimizi ispat ettiğimiz bir seneydi. 2027'nin ise ülkemiz için inşallah çok daha iyi bir yıl olacağına inanıyoruz” dedi. Cumhurbaşkanı Recep Tayyip Erdoğan, İzmir Ticaret Odası, Ege Bölgesi Sanayi Odası, İzmir Ticaret Borsası ile İzmir Esnaf ve Sanatkârlar Odaları Birliği iş birliğinde düzenlenen İzmir İş Dünyası Toplantısı'na katıldı. Konuşmasına katılımcıları selamlayarak başlayan Cumhurbaşkanı Erdoğan, Konak Saat Kulesi Meydanı'nda düzenlenen “İzmir Eğitim Yatırımları Toplu Açılış Töreni”nde coşkulu bir biçimde İzmirlilerle bir araya geldiklerini anımsattı. Bir yandan İzmir'le hasret giderdiklerini diğer yandan da yapımı tamamlanan eğitim yatırımlarının açılışını gerçekleştirdiklerini hatırlatan Cumhurbaşkanı Erdoğan, yeni projelerin de müjdelerini verdiklerini söyledi. Cumhurbaşkanı Erdoğan, kendilerini en güzel şekilde ağırlayan ve samimiyetle bağrına basan İzmir halkına bir kez daha teşekkürlerini iletti. İzmir'in ekonomisini sırtlayan odalardaki seçim sonuçlarının hayırlara vesile olmasını dileyen Cumhurbaşkanı Erdoğan, seçilen yönetim kurulu başkanları ve meclis başkanları başta olmak üzere oda başkanları ile yönetim kurullarında görev alan tüm temsilcileri tebrik etti. “İZMİR'İN MESELELERİNİ YAKINDAN TAKİP ETMEYİ SÜRDÜRECEĞİZ” İzmir'de oluşan bu geniş mutabakat zeminini oldukça kıymetli bulduğunu belirten Cumhurbaşkanı Erdoğan, şöyle devam etti: \"İzmir'in yıllardır",
+     "outlet": "tccb.gov.tr",
+     "stream": "site",
+     "published_ank": "26.12.2026 00:00",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://www.tccb.gov.tr/haberler/410/168451/-2027-ulkemiz-icin-cok-daha-iyi-bir-yil-olacak-"
     },
     {
      "id": 1652,
@@ -3529,17 +3978,6 @@
      "seen_ank": "25.12.2026 16:24",
      "relevant": false,
      "url": "https://t.me/az_front/109817"
-    },
-    {
-     "id": 1165,
-     "title": "Эрдоган предложил Путину забрать комплексы С-400, купленные Турцией в 2017 году, ради возвращения страны в американскую программу F-35. Как утверждает Bloomberg со ссылкой на источ…",
-     "text": "Эрдоган предложил Путину забрать комплексы С-400, купленные Турцией в 2017 году, ради возвращения страны в американскую программу F-35. Как утверждает Bloomberg со ссылкой на источники, данный вопрос поднимался на встрече президентов России и Турции 12 декабря…",
-     "outlet": "Военный Осведомитель",
-     "stream": "tg",
-     "published_ank": "25.12.2026 13:59",
-     "seen_ank": "25.12.2026 13:13",
-     "relevant": true,
-     "url": "https://t.me/milinfolive/185416"
     },
     {
      "id": 1123,
@@ -3870,17 +4308,6 @@
      "seen_ank": "21.12.2026 12:55",
      "relevant": true,
      "url": "https://www.tccb.gov.tr/haberler/410/168357/-tum-toplumlarin-guvenilir-ve-uygun-maliyetli-enerjiye-erisebilmeleri-bir-insanlik-hakkidir-"
-    },
-    {
-     "id": 483,
-     "title": "Cumhurbaşkanı Erdoğan, Fransa Cumhurbaşkanı Macron ile görüştü",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, G20 Liderler Zirvesi vesilesiyle bulunduğu Amerika Birleşik Devletleri'nin (ABD) Miami kentinde Fransa Cumhurbaşkanı Emmanuel Macron ile bir araya geldi.",
-     "outlet": "tccb.gov.tr",
-     "stream": "site",
-     "published_ank": "15.12.2026 00:00",
-     "seen_ank": "21.12.2026 12:55",
-     "relevant": true,
-     "url": "https://www.tccb.gov.tr/haberler/410/168361/cumhurbaskani-erdogan-fransa-cumhurbaskani-macron-ile-gorustu"
     }
    ]
   },
