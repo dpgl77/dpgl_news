@@ -1,16 +1,16 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-26T09:35:09Z",
- "generated_ank": "26.12.2026 12:35",
+ "generated_at": "2026-12-26T13:33:04Z",
+ "generated_ank": "26.12.2026 16:33",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 47,
+ "runs_total": 48,
  "last_run": {
-  "id": 47,
-  "started_ank": "26.12.2026 12:35",
-  "finished_ank": "26.12.2026 12:35",
+  "id": 48,
+  "started_ank": "26.12.2026 16:33",
+  "finished_ank": "26.12.2026 16:33",
   "runner": "x-import",
   "bp_ok": null,
   "bp_fail": null,
@@ -20,7 +20,7 @@
   "rss_fail": null,
   "sites_ok": null,
   "sites_fail": null,
-  "new_items": 0
+  "new_items": 4
  },
  "runs": [
   {
@@ -351,6 +351,13 @@
    "new_items": 0,
    "ok": 0,
    "fail": 0
+  },
+  {
+   "id": 48,
+   "started_ank": "26.12.2026 16:33",
+   "new_items": 4,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -371,8 +378,8 @@
    "relevant": 29
   },
   "x": {
-   "items": 54,
-   "relevant": 54
+   "items": 58,
+   "relevant": 58
   }
  },
  "by_person": {
@@ -418,8 +425,8 @@
     "relevant": 29
    },
    "x": {
-    "items": 29,
-    "relevant": 29
+    "items": 33,
+    "relevant": 33
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -543,8 +550,8 @@
    "stream": "x",
    "source_id": "x_baykartech",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_baykartech"
@@ -583,8 +590,8 @@
    "stream": "x",
    "source_id": "x_emniyetgm",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_emniyetgm"
@@ -623,9 +630,9 @@
    "stream": "x",
    "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
+   "items_n": 4,
+   "new_n": 4,
+   "matched_n": 4,
    "error": null,
    "name": "x_iletisim"
   },
@@ -634,7 +641,7 @@
    "source_id": "x_jandarma",
    "status": 200,
    "items_n": 2,
-   "new_n": 2,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_jandarma"
@@ -653,8 +660,8 @@
    "stream": "x",
    "source_id": "x_mkegovtr",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_mkegovtr"
@@ -703,8 +710,8 @@
    "stream": "x",
    "source_id": "x_rterdogan",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_rterdogan"
@@ -733,8 +740,8 @@
    "stream": "x",
    "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 0,
+   "new_n": 0,
    "matched_n": 0,
    "error": null,
    "name": "x_savunmasanayii"
@@ -793,8 +800,8 @@
    "stream": "x",
    "source_id": "x_tc_icisleri",
    "status": 200,
-   "items_n": 2,
-   "new_n": 2,
+   "items_n": 4,
+   "new_n": 4,
    "matched_n": 0,
    "error": null,
    "name": "x_tc_icisleri"
@@ -803,8 +810,8 @@
    "stream": "x",
    "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 1,
-   "new_n": 1,
+   "items_n": 4,
+   "new_n": 3,
    "matched_n": 0,
    "error": null,
    "name": "x_tcsavunma"
@@ -823,8 +830,8 @@
    "stream": "x",
    "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 0,
-   "new_n": 0,
+   "items_n": 1,
+   "new_n": 1,
    "matched_n": 0,
    "error": null,
    "name": "x_trpresidency"
@@ -843,7 +850,7 @@
    "stream": "x",
    "source_id": "x_tubitakbilgem",
    "status": 200,
-   "items_n": 1,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
@@ -923,13 +930,13 @@
     "stories_rel": 651
    },
    "loop2": {
-    "records": 1146,
-    "records_rel": 889,
-    "rel_share": 0.776,
+    "records": 1150,
+    "records_rel": 893,
+    "rel_share": 0.777,
     "outlets": 312,
     "shared": 280,
-    "unique": 346,
-    "stories_rel": 626
+    "unique": 350,
+    "stories_rel": 630
    }
   },
   "persons": [
@@ -945,13 +952,13 @@
      "unique": 326
     },
     "loop2": {
-     "records": 885,
-     "records_rel": 661,
-     "rel_share": 0.747,
-     "stories_rel": 477,
+     "records": 889,
+     "records_rel": 665,
+     "rel_share": 0.748,
+     "stories_rel": 481,
      "outlets": 215,
      "shared": 203,
-     "unique": 274
+     "unique": 278
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -1050,7 +1057,7 @@
    }
   ],
   "inoreader_last_ank": "26.12.2026 11:31",
-  "auto_last_ank": "26.12.2026 12:35",
+  "auto_last_ank": "26.12.2026 16:33",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1124,11 +1131,11 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 34,
-    "records_rel": 25,
-    "rel_share": 0.735,
-    "stories_rel": 25,
-    "unique": 24
+    "records": 38,
+    "records_rel": 29,
+    "rel_share": 0.763,
+    "stories_rel": 29,
+    "unique": 28
    },
    {
     "source_id": "x_tcsavunma",
@@ -1136,9 +1143,9 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 47,
+    "records": 50,
     "records_rel": 24,
-    "rel_share": 0.511,
+    "rel_share": 0.48,
     "stories_rel": 20,
     "unique": 19
    },
@@ -1490,9 +1497,9 @@
     "type": "x",
     "url": "https://x.com/trpresidency",
     "group": "ministry",
-    "records": 8,
+    "records": 9,
     "records_rel": 1,
-    "rel_share": 0.125,
+    "rel_share": 0.111,
     "stories_rel": 1,
     "unique": 1
    },
@@ -1558,7 +1565,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 32,
+    "records": 33,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1570,7 +1577,7 @@
     "type": "x",
     "url": "https://x.com/TC_icisleri",
     "group": "ministry",
-    "records": 20,
+    "records": 24,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1582,7 +1589,7 @@
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 20,
+    "records": 21,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1684,12 +1691,36 @@
     "unique": 0
    },
    {
+    "source_id": "x_roketsan",
+    "name": "ROKETSAN (@roketsan)",
+    "type": "x",
+    "url": "https://x.com/roketsan",
+    "group": "vpk",
+    "records": 5,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_stmdefence",
     "name": "STM (@STMDefence)",
     "type": "x",
     "url": "https://x.com/STMDefence",
     "group": "vpk",
     "records": 5,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
+    "source_id": "x_baykartech",
+    "name": "BAYKAR (@BaykarTech)",
+    "type": "x",
+    "url": "https://x.com/BaykarTech",
+    "group": "vpk",
+    "records": 4,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1712,18 +1743,6 @@
     "name": "HAVELSAN (@HAVELSAN)",
     "type": "x",
     "url": "https://x.com/HAVELSAN",
-    "group": "vpk",
-    "records": 4,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_roketsan",
-    "name": "ROKETSAN (@roketsan)",
-    "type": "x",
-    "url": "https://x.com/roketsan",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -1760,18 +1779,6 @@
     "name": "ASFAT (@MSB_ASFAT)",
     "type": "x",
     "url": "https://x.com/MSB_ASFAT",
-    "group": "vpk",
-    "records": 3,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_baykartech",
-    "name": "BAYKAR (@BaykarTech)",
-    "type": "x",
-    "url": "https://x.com/BaykarTech",
     "group": "vpk",
     "records": 3,
     "records_rel": 0,
@@ -2291,6 +2298,50 @@
    "name_en": "Recep Tayyip Erdoğan",
    "enabled": true,
    "items": [
+    {
+     "id": 1586,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir Eğitim Yatırımları Toplu Açılış Töreni’nde konuştu. https://t.co/CtOM81aHl6 https://t.co/hBf4hmyjWP",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir Eğitim Yatırımları Toplu Açılış Töreni’nde konuştu. https://t.co/CtOM81aHl6 https://t.co/hBf4hmyjWP",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 16:22",
+     "seen_ank": "26.12.2026 16:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136814825317753232"
+    },
+    {
+     "id": 1587,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Sağlıklı bir İzmir bizim en temel önceliklerimizden biri oldu. İzmir'e güncel fiyatlarla 84 milyar lirayı aşan sağlık yatırımı yaptık…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Sağlıklı bir İzmir bizim en temel önceliklerimizden biri oldu. İzmir'e güncel fiyatlarla 84 milyar lirayı aşan sağlık yatırımı yaptık. 2023'te Cumhuriyetimizin 100. yılında 2.060 yataklı İzmir Şehir Hastanemizi hizmete açmıştık. https://t.co/osLbkCEz3I",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 14:49",
+     "seen_ank": "26.12.2026 16:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136791410988749022"
+    },
+    {
+     "id": 1588,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Savunma sanayiinde büyük bir atılım içerisindeyiz. İnsansız hava araçlarında dünyada ilk 3 ülke arasına girdik. İnsansız savaş uçağın…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Savunma sanayiinde büyük bir atılım içerisindeyiz. İnsansız hava araçlarında dünyada ilk 3 ülke arasına girdik. İnsansız savaş uçağını ordusunun envanterine katan ilk ülke olduk. Kendi 5. nesil savaş uçağımızı da tüm engellere https://t.co/P8LdE6vKmP",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 14:33",
+     "seen_ank": "26.12.2026 16:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136787493127143600"
+    },
+    {
+     "id": 1589,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir Eğitim Yatırımları Toplu Açılış Töreni’nde konuştu: \"İzmir'de hem eğitim alanında yapımı tamamlanan eserlerimizin resmi açılışın…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir Eğitim Yatırımları Toplu Açılış Töreni’nde konuştu: \"İzmir'de hem eğitim alanında yapımı tamamlanan eserlerimizin resmi açılışını gerçekleştiriyor hem de yeni projelerimizin müjdesini veriyoruz. Bugün tek seferde 3500 derslik https://t.co/1IeGqka77k",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 14:26",
+     "seen_ank": "26.12.2026 16:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136785795918757894"
+    },
     {
      "id": 1584,
      "title": "Sivas Devlet Türk Halk Müziği Korosu “Bir Nefes Türkü” konseriyle sahne aldı",
@@ -3348,50 +3399,6 @@
      "url": "https://www.hurriyet.com.tr/gundem/cumhurbaskani-erdogan-bm-genel-sekreteri-guterres-ile-gorustu-43427248"
     },
     {
-     "id": 1204,
-     "title": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile telefonda görüştü",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Birleşmiş Milletler Genel Sekreteri Antonio Guterres ile bir telefon görüşmesi gerçekleştirdi.",
-     "outlet": "Anadolu (güncel)",
-     "stream": "rss",
-     "published_ank": "25.12.2026 20:07",
-     "seen_ank": "25.12.2026 21:00",
-     "relevant": true,
-     "url": "https://www.aa.com.tr/tr/gundem/cumhurbaskani-erdogan-bm-genel-sekreteri-guterres-ile-telefonda-gorustu/4171248"
-    },
-    {
-     "id": 1281,
-     "title": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
-     "text": "",
-     "outlet": "İhlas Haber Ajansı",
-     "stream": "bp",
-     "published_ank": "25.12.2026 20:07",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQeklYSXV0aEJjUEZDekctbEpsM0NhUURIczN2ZnlVM1k5YlBXVEpFM2ZxYk81eVNCVXpyMDlua295UFNUek1TcUcwVU8wYVN0WlJHMnNZYzk5dUxkTUk4N3VuREtpWm1lbHhQeFdndzY0QmJqMHFTTnlTbm1uNlNoZDF3ekpfQXN1TnZOV3pSVzlKdFVpYTEtVUZ6MVdZeVJXYzllWnlraDJFSmI0NzQ5Zjhn?oc=5"
-    },
-    {
-     "id": 1220,
-     "title": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan, Birleşmiş Milletler (MB) Genel Sekreteri Antonio Guterres ile telefon görüşmesi gerçekleştirdi.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "25.12.2026 20:07",
-     "seen_ank": "25.12.2026 21:00",
-     "relevant": true,
-     "url": "https://www.haberler.com/politika/cumhurbaskani-erdogan-bm-genel-sekreteri-guterres-20562408-haberi/"
-    },
-    {
-     "id": 1271,
-     "title": "Başkan Erdoğan-Guterres hattında kritik temas! Gazze ve Sudan masaya yatırıldı",
-     "text": "",
-     "outlet": "Takvim",
-     "stream": "bp",
-     "published_ank": "25.12.2026 20:06",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": true,
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVEoyNEd3by1HNkRDR1d5LVROc05UdURfdmM5MC1oeWlreUR0SmxwSWJBcGFLbEVndGNsRlZRTGUtNHZ5VTVldHV5ZmdONm1kcVFwNnp0T2VTQlhyOE1STHBBX3V5U3FVLXVVYjAzXzRjNWM5YzlWY3lrd2tfdHlDU1dsTTJMREdKd0dwNFBFU0FkY2NkcVdKV1RhS3VlLVU?oc=5"
-    },
-    {
      "id": 1193,
      "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Birleşmiş Milletler Genel Sekreteri Antonio Guterres ile bir telefon görüşmesi gerçekleştirdi. Görüşmede, bölgesel ve küresel gelişmel…",
      "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Birleşmiş Milletler Genel Sekreteri Antonio Guterres ile bir telefon görüşmesi gerçekleştirdi. Görüşmede, bölgesel ve küresel gelişmeler ele alındı. Cumhurbaşkanı Erdoğan, Türkiye olarak Gazze ve Sudan başta olmak üzere dünyada yaşanan insani krizlerin çözümü konusunda gayret göstermeye devam ettiğimizi, Genel Sekreter Guterres’in bu konudaki gayretlerini de takdirle karşıladığımızı belirtti. Cumhurbaşkanımız, BM Genel Sekreterliği görevinin sonuna gelen Guterres’e görev süresi boyunca Türkiye ile uyumlu çalışmaları nedeniyle teşekkür ederek hayatının yeni döneminde başarı ve sağlık dileklerini ifade etti.",
@@ -3764,50 +3771,6 @@
      "seen_ank": "25.12.2026 07:52",
      "relevant": true,
      "url": "https://www.tccb.gov.tr/haberler/410/168420/-bu-topraklarda-yetisen-binlerce-sanatciyla-insanligin-ortak-defterine-imza-atmis-bir-milletiz-"
-    },
-    {
-     "id": 1006,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kabine Toplantısı sonrası açıklamalarda bulundu. https://t.co/NzJ8MwpsJd https://t.co/ajkuKwKAPo",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, Cumhurbaşkanlığı Kabine Toplantısı sonrası açıklamalarda bulundu. https://t.co/NzJ8MwpsJd https://t.co/ajkuKwKAPo",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 21:37",
-     "seen_ank": "22.12.2026 08:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135082251419599179"
-    },
-    {
-     "id": 873,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: “Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar li…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: “Aile ve Gençlik Fonu kapsamında genç çiftlerimize ilk iki yıl ödemesiz faizsiz evlilik kredisi veriyoruz. Bugüne kadar 26 milyar liralık bir katkıyla dünya evine giren 130.000 genç çiftimize destek olduk. Şimdi burada yeni bir https://t.co/kl76umfZKl",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 19:59",
-     "seen_ank": "21.12.2026 20:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135057595702423619"
-    },
-    {
-     "id": 874,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Dış politikada başarılı olmak istiyorsanız, önce kendinize güveneceksiniz, özgüven sahibi olacaksınız. Ardından mensubu olduğunuz mi…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Dış politikada başarılı olmak istiyorsanız, önce kendinize güveneceksiniz, özgüven sahibi olacaksınız. Ardından mensubu olduğunuz millete ve çıkarlarını savunduğunuz ülkeye güveneceksiniz. Olaylara başkalarının merceğinden değil, https://t.co/wIYz7wNjjQ",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 19:51",
-     "seen_ank": "21.12.2026 20:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135055533992288364"
-    },
-    {
-     "id": 875,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Türkiye’yi dışlayan bir yaklaşımın, Avrupa’nın sorunlarını çözmeye değil; yeni sorun alanlarının ortaya çıkmasına sebep olacağı gayet…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan: \"Türkiye’yi dışlayan bir yaklaşımın, Avrupa’nın sorunlarını çözmeye değil; yeni sorun alanlarının ortaya çıkmasına sebep olacağı gayet açıktır. Hem tedarik zincirlerini çeşitlendirmekten söz edeceksiniz hem de yıllardır birlikte https://t.co/bIF2BaSRgq",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "21.12.2026 19:48",
-     "seen_ank": "21.12.2026 20:31",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135054921808720048"
     },
     {
      "id": 872,
