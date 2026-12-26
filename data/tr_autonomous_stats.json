@@ -1,35 +1,28 @@
 {
  "schema_version": 3,
- "generated_at": "2026-12-26T15:21:03Z",
- "generated_ank": "26.12.2026 18:21",
+ "generated_at": "2026-12-26T17:33:31Z",
+ "generated_ank": "26.12.2026 20:33",
  "trial": {
   "from": "2026-12-21",
   "to": "2026-12-28"
  },
- "runs_total": 49,
+ "runs_total": 50,
  "last_run": {
-  "id": 49,
-  "started_ank": "26.12.2026 16:33",
-  "finished_ank": "26.12.2026 18:21",
-  "runner": "box",
-  "bp_ok": 0,
-  "bp_fail": 6,
-  "tg_ok": 30,
-  "tg_fail": 0,
-  "rss_ok": 34,
-  "rss_fail": 0,
-  "sites_ok": 1,
-  "sites_fail": 0,
-  "new_items": 63
+  "id": 50,
+  "started_ank": "26.12.2026 20:33",
+  "finished_ank": "26.12.2026 20:33",
+  "runner": "x-import",
+  "bp_ok": null,
+  "bp_fail": null,
+  "tg_ok": null,
+  "tg_fail": null,
+  "rss_ok": null,
+  "rss_fail": null,
+  "sites_ok": null,
+  "sites_fail": null,
+  "new_items": 2
  },
  "runs": [
-  {
-   "id": 2,
-   "started_ank": "21.12.2026 13:05",
-   "new_items": 13,
-   "ok": 71,
-   "fail": 0
-  },
   {
    "id": 3,
    "started_ank": "21.12.2026 13:12",
@@ -358,6 +351,13 @@
    "new_items": 63,
    "ok": 65,
    "fail": 6
+  },
+  {
+   "id": 50,
+   "started_ank": "26.12.2026 20:33",
+   "new_items": 2,
+   "ok": 0,
+   "fail": 0
   }
  ],
  "by_stream": {
@@ -378,8 +378,8 @@
    "relevant": 30
   },
   "x": {
-   "items": 58,
-   "relevant": 58
+   "items": 60,
+   "relevant": 60
   }
  },
  "by_person": {
@@ -425,8 +425,8 @@
     "relevant": 30
    },
    "x": {
-    "items": 33,
-    "relevant": 33
+    "items": 35,
+    "relevant": 35
    },
    "name_ru": "Реджеп Тайип Эрдоган",
    "name_en": "Recep Tayyip Erdoğan"
@@ -507,714 +507,364 @@
  "telegram_posts_seen": 2694,
  "sources_last_run": [
   {
-   "stream": "bp",
-   "source_id": "gn_bayraktaroglu_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Байрактароглу — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_erdogan_ru",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Эрдоган — Google News (ru)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_erdogan_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Эрдоган — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_fidan_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Фидан — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_guler_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Гюлер — Google News (tr)"
-  },
-  {
-   "stream": "bp",
-   "source_id": "gn_kalin_tr",
-   "status": 503,
-   "items_n": 0,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": "HTTP 503",
-   "name": "Калын — Google News (tr)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_en_live",
+   "stream": "x",
+   "source_id": "x__cevdetyilmaz",
    "status": 200,
-   "items_n": 30,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x__cevdetyilmaz"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_altinaysavunma",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_altinaysavunma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_aresshipyard",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_aresshipyard"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_aselsan",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_aselsan"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_baykartech",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_baykartech"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_bmcsavunma",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_bmcsavunma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_canikarms",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_canikarms"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_dearsanshipyard",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_dearsanshipyard"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_emniyetgm",
+   "status": 200,
+   "items_n": 2,
+   "new_n": 2,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_emniyetgm"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_fnss_savunma",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_fnss_savunma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_hakanfidan",
+   "status": 200,
+   "items_n": 0,
+   "new_n": 0,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_hakanfidan"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_havelsan",
+   "status": 200,
+   "items_n": 1,
    "new_n": 1,
    "matched_n": 0,
    "error": null,
-   "name": "Anadolu (EN live)"
+   "name": "x_havelsan"
   },
   {
-   "stream": "rss",
-   "source_id": "aa_tr_dunya",
+   "stream": "x",
+   "source_id": "x_iletisim",
    "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Anadolu (dünya)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_tr_guncel",
-   "status": 200,
-   "items_n": 30,
-   "new_n": 4,
-   "matched_n": 3,
-   "error": null,
-   "name": "Anadolu (güncel)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aa_tr_politika",
-   "status": 200,
-   "items_n": 30,
-   "new_n": 0,
-   "matched_n": 7,
-   "error": null,
-   "name": "Anadolu (politika)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "aydinlik",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 3,
-   "matched_n": 3,
-   "error": null,
-   "name": "Aydınlık"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cnnturk_all",
-   "status": 200,
-   "items_n": 35,
-   "new_n": 4,
-   "matched_n": 4,
-   "error": null,
-   "name": "CNN Türk"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cnnturk_turkiye",
-   "status": 200,
-   "items_n": 35,
-   "new_n": 0,
-   "matched_n": 4,
-   "error": null,
-   "name": "CNN Türk (Türkiye)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "cumhuriyet",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 5,
-   "matched_n": 5,
-   "error": null,
-   "name": "Cumhuriyet"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_defense",
-   "status": 200,
-   "items_n": 46,
+   "items_n": 3,
    "new_n": 2,
    "matched_n": 3,
    "error": null,
-   "name": "Daily Sabah (defense)"
+   "name": "x_iletisim"
   },
   {
-   "stream": "rss",
-   "source_id": "dailysabah_home",
+   "stream": "x",
+   "source_id": "x_jandarma",
    "status": 200,
-   "items_n": 46,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "Daily Sabah (homepage)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_politics",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 8,
-   "error": null,
-   "name": "Daily Sabah (politics)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "dailysabah_turkey",
-   "status": 200,
-   "items_n": 46,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "Daily Sabah (turkey)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "defenceturk",
-   "status": 200,
-   "items_n": 10,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Defence Turk"
-  },
-  {
-   "stream": "rss",
-   "source_id": "haber7",
-   "status": 200,
-   "items_n": 94,
-   "new_n": 5,
-   "matched_n": 4,
-   "error": null,
-   "name": "Haber7.com (son dakika)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "haberler",
-   "status": 200,
-   "items_n": 250,
-   "new_n": 5,
-   "matched_n": 3,
-   "error": null,
-   "name": "Haberler.com (son dakika)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "haberturk",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 4,
-   "matched_n": 3,
-   "error": null,
-   "name": "Habertürk"
-  },
-  {
-   "stream": "rss",
-   "source_id": "hdn_news",
-   "status": 200,
-   "items_n": 64,
+   "items_n": 1,
    "new_n": 1,
-   "matched_n": 2,
+   "matched_n": 0,
    "error": null,
-   "name": "Hürriyet Daily News"
+   "name": "x_jandarma"
   },
   {
-   "stream": "rss",
-   "source_id": "hdn_turkey",
+   "stream": "x",
+   "source_id": "x_meteksansavunma",
    "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 9,
-   "error": null,
-   "name": "Hürriyet Daily News (turkey)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "hurriyet_ana",
-   "status": 200,
-   "items_n": 73,
-   "new_n": 1,
-   "matched_n": 2,
-   "error": null,
-   "name": "Hürriyet (anasayfa)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "hurriyet_gundem",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 2,
-   "matched_n": 8,
-   "error": null,
-   "name": "Hürriyet (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "mfa_en",
-   "status": 200,
-   "items_n": 200,
-   "new_n": 0,
-   "matched_n": 28,
-   "error": null,
-   "name": "МИД Турции (пресс-релизы, EN)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "milliyet_gundem",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 2,
-   "matched_n": 3,
-   "error": null,
-   "name": "Milliyet (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "milliyet_siyaset",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "Milliyet (siyaset)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "ntv_gundem",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 2,
-   "matched_n": 3,
-   "error": null,
-   "name": "NTV (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "ntv_son",
-   "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "NTV (son dakika)"
+   "name": "x_meteksansavunma"
   },
   {
-   "stream": "rss",
-   "source_id": "ntv_turkiye",
+   "stream": "x",
+   "source_id": "x_mkegovtr",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "NTV (Türkiye)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "sabah_ana",
-   "status": 200,
-   "items_n": 10,
-   "new_n": 2,
-   "matched_n": 2,
-   "error": null,
-   "name": "Sabah (anasayfa)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "sabah_gundem",
-   "status": 200,
-   "items_n": 10,
-   "new_n": 2,
-   "matched_n": 3,
-   "error": null,
-   "name": "Sabah (gündem)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "savunmasanayist",
-   "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "SavunmaSanayiST"
+   "name": "x_mkegovtr"
   },
   {
-   "stream": "rss",
-   "source_id": "ssbulten",
+   "stream": "x",
+   "source_id": "x_msb_asfat",
    "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "SSBülten"
-  },
-  {
-   "stream": "rss",
-   "source_id": "trt_manset",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 0,
-   "matched_n": 7,
-   "error": null,
-   "name": "TRT Haber (manşet)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "trt_son",
-   "status": 200,
-   "items_n": 50,
-   "new_n": 4,
-   "matched_n": 3,
-   "error": null,
-   "name": "TRT Haber (son dakika)"
-  },
-  {
-   "stream": "rss",
-   "source_id": "trtworld",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 1,
-   "matched_n": 3,
-   "error": null,
-   "name": "TRT World"
-  },
-  {
-   "stream": "rss",
-   "source_id": "turkiyegazetesi",
-   "status": 200,
-   "items_n": 100,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Türkiye Gazetesi"
-  },
-  {
-   "stream": "sites",
-   "source_id": "tccb",
-   "status": 200,
-   "items_n": 17,
-   "new_n": 1,
-   "matched_n": 17,
-   "error": null,
-   "name": "Администрация Президента (tccb.gov.tr)"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_az_front",
-   "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "AZfront"
+   "name": "x_msb_asfat"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_bmpd_cast",
+   "stream": "x",
+   "source_id": "x_nurolmakina",
    "status": 200,
-   "items_n": 9,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "bmpd"
+   "name": "x_nurolmakina"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_boris_rozhin",
+   "stream": "x",
+   "source_id": "x_otokaras",
    "status": 200,
-   "items_n": 19,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Colonelcassad"
+   "name": "x_otokaras"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_caliber_az_official",
+   "stream": "x",
+   "source_id": "x_roketsan",
    "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Caliber"
+   "name": "x_roketsan"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_caucastower",
-   "status": 200,
-   "items_n": 18,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "БАШНЯ"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_cnnturkcomtr",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "CNN TÜRK"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_crystal_book",
+   "stream": "x",
+   "source_id": "x_rterdogan",
    "status": 200,
    "items_n": 8,
+   "new_n": 8,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_rterdogan"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_sahilguvkom",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "КРИСТАЛЛ РОСТА"
+   "name": "x_sahilguvkom"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_dntreadonme",
+   "stream": "x",
+   "source_id": "x_sarsilmazsilah",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "DTM"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_gundemedairhs",
-   "status": 200,
-   "items_n": 12,
-   "new_n": 6,
-   "matched_n": 6,
-   "error": null,
-   "name": "gdh"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_intellinews_russian",
-   "status": 200,
-   "items_n": 18,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ИнтеллиНьюз - Израиль и Ближний Восток. Все о безопасности"
+   "name": "x_sarsilmazsilah"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_levant24",
+   "stream": "x",
+   "source_id": "x_savunmasanayii",
    "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Levant24"
+   "name": "x_savunmasanayii"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_libya_morning",
+   "stream": "x",
+   "source_id": "x_sdtsavunma",
    "status": 200,
-   "items_n": 11,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Ливийское утро"
+   "name": "x_sdtsavunma"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_milinfolive",
+   "stream": "x",
+   "source_id": "x_skydaggerdrones",
    "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Военный Осведомитель"
+   "name": "x_skydaggerdrones"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_minval_az",
+   "stream": "x",
+   "source_id": "x_stmdefence",
    "status": 200,
-   "items_n": 20,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Minval — LIVE"
+   "name": "x_stmdefence"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_npasyria",
+   "stream": "x",
+   "source_id": "x_tbmmresmi",
    "status": 200,
-   "items_n": 6,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "North Press Agency English"
+   "name": "x_tbmmresmi"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_oleg_blokhin",
+   "stream": "x",
+   "source_id": "x_tc_disisleri",
    "status": 200,
-   "items_n": 16,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_tc_disisleri"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tc_icisleri",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Oleg Blokhin"
+   "name": "x_tc_icisleri"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_parstodayrussian",
+   "stream": "x",
+   "source_id": "x_tcsavunma",
    "status": 200,
-   "items_n": 18,
+   "items_n": 4,
+   "new_n": 3,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_tcsavunma"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tei_tusas",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ParsToday Russian 🇮🇷"
+   "name": "x_tei_tusas"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_rterdogan",
+   "stream": "x",
+   "source_id": "x_trpresidency",
    "status": 200,
-   "items_n": 18,
+   "items_n": 1,
+   "new_n": 1,
+   "matched_n": 0,
+   "error": null,
+   "name": "x_trpresidency"
+  },
+  {
+   "stream": "x",
+   "source_id": "x_tskgnkur",
+   "status": 200,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Recep Tayyip Erdoğan"
+   "name": "x_tskgnkur"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_russian_turkiye",
+   "stream": "x",
+   "source_id": "x_tubitakbilgem",
    "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 3,
-   "error": null,
-   "name": "Главные новости Турции"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_rybar",
-   "status": 200,
-   "items_n": 10,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "Рыбарь"
+   "name": "x_tubitakbilgem"
   },
   {
-   "stream": "telegram",
-   "source_id": "tg_rybar_mena",
+   "stream": "x",
+   "source_id": "x_tusas_tr",
    "status": 200,
-   "items_n": 14,
+   "items_n": 0,
    "new_n": 0,
    "matched_n": 0,
    "error": null,
-   "name": "ОРИЕНТАРЬ"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_svezhesti",
-   "status": 200,
-   "items_n": 19,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "СВЕЖЕСТИ"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_the_wrong_side",
-   "status": 200,
-   "items_n": 20,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "ИЗНАНКА"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_theatervd",
-   "status": 200,
-   "items_n": 18,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Театр Военных Действий | ТВД"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_trthaberdijital",
-   "status": 200,
-   "items_n": 13,
-   "new_n": 6,
-   "matched_n": 6,
-   "error": null,
-   "name": "TRT Haber"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_turkicstates",
-   "status": 200,
-   "items_n": 11,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Türk Devletleri Teşkilatı-Organization of Turkic States"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_ummatodayru",
-   "status": 200,
-   "items_n": 16,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Umma Today | Иран | Палестина"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_voiceof_syria",
-   "status": 200,
-   "items_n": 17,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "Голос Сирии | Сирия"
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_wamnews_ar",
-   "status": 200,
-   "items_n": 17,
-   "new_n": 0,
-   "matched_n": 0,
-   "error": null,
-   "name": "وكالة أنباء الإمارات \"وام\""
-  },
-  {
-   "stream": "telegram",
-   "source_id": "tg_yenisafak_ru",
-   "status": 200,
-   "items_n": 19,
-   "new_n": 0,
-   "matched_n": 1,
-   "error": null,
-   "name": "Yeni Şafak на русском"
+   "name": "x_tusas_tr"
   }
  ],
  "site_probes": [
@@ -1280,13 +930,13 @@
     "stories_rel": 706
    },
    "loop2": {
-    "records": 1213,
-    "records_rel": 946,
+    "records": 1215,
+    "records_rel": 948,
     "rel_share": 0.78,
     "outlets": 312,
     "shared": 295,
-    "unique": 380,
-    "stories_rel": 675
+    "unique": 382,
+    "stories_rel": 677
    }
   },
   "persons": [
@@ -1302,13 +952,13 @@
      "unique": 365
     },
     "loop2": {
-     "records": 952,
-     "records_rel": 718,
-     "rel_share": 0.754,
-     "stories_rel": 526,
+     "records": 954,
+     "records_rel": 720,
+     "rel_share": 0.755,
+     "stories_rel": 528,
      "outlets": 215,
      "shared": 217,
-     "unique": 309
+     "unique": 311
     },
     "name_ru": "Реджеп Тайип Эрдоган",
     "name_en": "Recep Tayyip Erdoğan"
@@ -1407,7 +1057,7 @@
    }
   ],
   "inoreader_last_ank": "26.12.2026 16:33",
-  "auto_last_ank": "26.12.2026 18:21",
+  "auto_last_ank": "26.12.2026 20:33",
   "period": {
    "from": "2026-12-21",
    "to": "2026-12-28"
@@ -1481,11 +1131,11 @@
     "type": "x",
     "url": "https://x.com/iletisim",
     "group": "ministry",
-    "records": 38,
-    "records_rel": 29,
-    "rel_share": 0.763,
-    "stories_rel": 29,
-    "unique": 28
+    "records": 40,
+    "records_rel": 31,
+    "rel_share": 0.775,
+    "stories_rel": 31,
+    "unique": 30
    },
    {
     "source_id": "x_tcsavunma",
@@ -1493,9 +1143,9 @@
     "type": "x",
     "url": "https://x.com/tcsavunma",
     "group": "ministry",
-    "records": 50,
+    "records": 53,
     "records_rel": 24,
-    "rel_share": 0.48,
+    "rel_share": 0.453,
     "stories_rel": 20,
     "unique": 19
    },
@@ -1847,9 +1497,9 @@
     "type": "x",
     "url": "https://x.com/trpresidency",
     "group": "ministry",
-    "records": 9,
+    "records": 10,
     "records_rel": 1,
-    "rel_share": 0.111,
+    "rel_share": 0.1,
     "stories_rel": 1,
     "unique": 1
    },
@@ -1915,7 +1565,7 @@
     "type": "x",
     "url": "https://x.com/RTErdogan",
     "group": "leader",
-    "records": 33,
+    "records": 41,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1939,7 +1589,7 @@
     "type": "x",
     "url": "https://x.com/jandarma",
     "group": "ministry",
-    "records": 21,
+    "records": 22,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1951,7 +1601,7 @@
     "type": "x",
     "url": "https://x.com/EmniyetGM",
     "group": "ministry",
-    "records": 20,
+    "records": 22,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -1963,7 +1613,7 @@
     "type": "x",
     "url": "https://x.com/TC_Disisleri",
     "group": "ministry",
-    "records": 18,
+    "records": 19,
     "records_rel": 0,
     "rel_share": 0.0,
     "stories_rel": 0,
@@ -2041,6 +1691,18 @@
     "unique": 0
    },
    {
+    "source_id": "x_havelsan",
+    "name": "HAVELSAN (@HAVELSAN)",
+    "type": "x",
+    "url": "https://x.com/HAVELSAN",
+    "group": "vpk",
+    "records": 5,
+    "records_rel": 0,
+    "rel_share": 0.0,
+    "stories_rel": 0,
+    "unique": 0
+   },
+   {
     "source_id": "x_roketsan",
     "name": "ROKETSAN (@roketsan)",
     "type": "x",
@@ -2081,18 +1743,6 @@
     "name": "CANiK (@canikarms)",
     "type": "x",
     "url": "https://x.com/canikarms",
-    "group": "vpk",
-    "records": 4,
-    "records_rel": 0,
-    "rel_share": 0.0,
-    "stories_rel": 0,
-    "unique": 0
-   },
-   {
-    "source_id": "x_havelsan",
-    "name": "HAVELSAN (@HAVELSAN)",
-    "type": "x",
-    "url": "https://x.com/HAVELSAN",
     "group": "vpk",
     "records": 4,
     "records_rel": 0,
@@ -2691,6 +2341,28 @@
      "seen_ank": "26.12.2026 16:33",
      "relevant": true,
      "url": "https://www.cnnturk.com/turkiye/son-dakika-cumhurbaskani-erdogandan-izmirde-aciklamalar-3513943"
+    },
+    {
+     "id": 1653,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu. https://t.co/kfEhLK2Xwe https://t.co/oLWjVas66j",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu. https://t.co/kfEhLK2Xwe https://t.co/oLWjVas66j",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 19:18",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136859087115841939"
+    },
+    {
+     "id": 1654,
+     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu: \"2026 şoklar karşısında direncimizi ispat ettiğimiz bir seneydi. 2027'nin ise ülkemiz için in…",
+     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, İzmir İş Dünyası Toplantısı’nda konuştu: \"2026 şoklar karşısında direncimizi ispat ettiğimiz bir seneydi. 2027'nin ise ülkemiz için inşallah çok daha iyi bir yıl olacağına inanıyoruz. Ticaret ortaklarımızda büyüme oranlarının 2027'de yüzde birden yüzde 3,3'e çıkması bekleniyor. Diğer taraftan uluslararası kuruluşlar enerji fiyatlarında gerileme olacağını öngörüyor. Şayet beklentiler gerçekleşirse bu gelişmelerin bizim için anlamı şudur: 2027'de pazarlarımız canlanacak, ihracatçımızın siparişleri artacak. Enerji faturası azalacak, sanayicimizin maliyeti düşecek, rekabet gücü yükselecek.\"",
+     "outlet": "@iletisim",
+     "stream": "x",
+     "published_ank": "26.12.2026 18:31",
+     "seen_ank": "26.12.2026 20:33",
+     "relevant": true,
+     "url": "https://x.com/iletisim/status/2136847269236191318"
     },
     {
      "id": 1623,
@@ -3727,17 +3399,6 @@
      "url": "https://www.sabah.com.tr/gundem/2026/12/26/turkiye-yuzyilini-medeniyet-mirasimiz-uzerinde-insa-ediyoruz"
     },
     {
-     "id": 1579,
-     "title": "Sivil Havacılık Genel Müdürü Kemal Yüksek görevden alındı",
-     "text": "Cumhurbaşkanı Recep Tayyip Erdoğan'ın imzasıyla Resmi Gazete'de yayımlanan kararla Sivil Havacılık Genel Müdürü Kemal Yüksek görevden alındı. Yüksek'in yerine Cengiz Paşaoğlu atandı.",
-     "outlet": "Haberler.com (son dakika)",
-     "stream": "rss",
-     "published_ank": "26.12.2026 00:29",
-     "seen_ank": "26.12.2026 07:31",
-     "relevant": false,
-     "url": "https://www.haberler.com/haberler/sivil-havacilik-genel-muduru-kemal-yuksek-20562764-haberi/"
-    },
-    {
      "id": 1261,
      "title": "Cumhurbaşkanı Erdoğan imzaladı! Kemal Yüksek görevden alındı",
      "text": "",
@@ -4044,28 +3705,6 @@
      "seen_ank": "22.12.2026 20:30",
      "relevant": true,
      "url": "https://x.com/iletisim/status/2135424073710645427"
-    },
-    {
-     "id": 1015,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın liderliğinde, Türkiye Yüzyılı’nı ailenin yüzyılı kılma hedefiyle Aile ve Gençlik Fonu aracılığıyla gençlerin yuva kurma hayalleri des…",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan’ın liderliğinde, Türkiye Yüzyılı’nı ailenin yüzyılı kılma hedefiyle Aile ve Gençlik Fonu aracılığıyla gençlerin yuva kurma hayalleri desteklenirken güçlü aile yapısı ve sağlıklı nesiller için geleceğe yatırım yapılıyor. https://t.co/r9DMJdkOVS",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "22.12.2026 18:11",
-     "seen_ank": "22.12.2026 20:30",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135392723721224212"
-    },
-    {
-     "id": 1016,
-     "title": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, eski Kuzey Kıbrıs Türk Cumhuriyeti (KKTC) Başbakanı Ünal Üstel’i Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/TwifYzwMV4",
-     "text": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan, eski Kuzey Kıbrıs Türk Cumhuriyeti (KKTC) Başbakanı Ünal Üstel’i Cumhurbaşkanlığı Külliyesi’nde kabul etti. https://t.co/TwifYzwMV4",
-     "outlet": "@iletisim",
-     "stream": "x",
-     "published_ank": "22.12.2026 17:46",
-     "seen_ank": "22.12.2026 20:30",
-     "relevant": true,
-     "url": "https://x.com/iletisim/status/2135386541715317134"
     },
     {
      "id": 1122,
