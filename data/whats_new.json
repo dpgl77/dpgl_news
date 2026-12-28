@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-28T20:45:17+03:00",
+ "generated": "2026-12-28T23:38:56+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/USV-12.html",
+    "status": "updated",
+    "date": "2026-12-28T23:38:56+03:00",
+    "section": "vvt",
+    "title": "USV-12"
+   },
    {
     "url": "news_letter/INTERESTS/TR.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-22T22:18:20+03:00",
     "section": "bulletins",
     "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
-   },
-   {
-    "url": "news_letter/VVT/GOKSUR.html",
-    "status": "updated",
-    "date": "2026-12-22T20:40:47+03:00",
-    "section": "vvt",
-    "title": "GÖKSUR (морская система ракетной обороны ближнего рубежа)"
    }
   ],
   "az": [
