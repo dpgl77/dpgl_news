@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-27T20:51:20+03:00",
+ "generated": "2026-12-28T20:22:35+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/KAAN.html",
+    "status": "updated",
+    "date": "2026-12-28T20:22:35+03:00",
+    "section": "vvt",
+    "title": "KAAN"
+   },
    {
     "url": "news_letter/VTS/USA.html",
     "status": "updated",
@@ -94,13 +101,6 @@
     "date": "2026-12-25T22:22:56+03:00",
     "section": "bulletins",
     "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
-   },
-   {
-    "url": "news_letter/VVT/KAAN.html",
-    "status": "updated",
-    "date": "2026-12-25T20:29:48+03:00",
-    "section": "vvt",
-    "title": "KAAN"
    },
    {
     "url": "news_letter/COMPANIES/TUSAS.html",
