@@ -1,13 +1,55 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-28T23:50:15+03:00",
+ "generated": "2026-12-29T00:19:09+03:00",
  "countries": {
   "tr": [
    {
+    "url": "news_letter/VTS/ITALY.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Италия"
+   },
+   {
+    "url": "news_letter/VTS/BULGARIA.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Болгария"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/SARSILMAZ.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "Sarsılmaz — стрелковое оружие, пулемёты и группа оборонных компаний"
+   },
+   {
+    "url": "news_letter/COMPANIES/HAVELSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/BAYKAR.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+   },
+   {
     "url": "news_letter/COMPANIES/ALTINAY.html",
-    "status": "new",
-    "date": "2026-12-28T23:50:15+03:00",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы"
    },
@@ -75,13 +117,6 @@
     "title": "Турция — энциклопедическая справка"
    },
    {
-    "url": "news_letter/COMPANIES/SARSILMAZ.html",
-    "status": "new",
-    "date": "2026-12-27T20:45:31+03:00",
-    "section": "vpk",
-    "title": "Sarsılmaz — стрелковое оружие, пулемёты и группа оборонных компаний"
-   },
-   {
     "url": "news_letter/VVT/ULAQ-6-KAMA.html",
     "status": "updated",
     "date": "2026-12-27T20:39:21+03:00",
@@ -136,13 +171,6 @@
     "date": "2026-12-25T22:22:56+03:00",
     "section": "bulletins",
     "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-25T20:29:48+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-24.html",
@@ -201,13 +229,6 @@
     "title": "ETE Teknoloji — программное обеспечение военных игр, учений и экспериментов"
    },
    {
-    "url": "news_letter/COMPANIES/HAVELSAN.html",
-    "status": "updated",
-    "date": "2026-12-23T23:43:28+03:00",
-    "section": "vpk",
-    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
-   },
-   {
     "url": "news_letter/VVT/T700-TEI-701D.html",
     "status": "updated",
     "date": "2026-12-23T23:40:28+03:00",
@@ -250,13 +271,6 @@
     "title": "SKYDAGGER — FPV-дроны-камикадзе и перехватчики"
    },
    {
-    "url": "news_letter/COMPANIES/BAYKAR.html",
-    "status": "updated",
-    "date": "2026-12-23T20:42:18+03:00",
-    "section": "vpk",
-    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
-   },
-   {
     "url": "news_letter/2026/HAVELSAN_AI_military_wargaming_2026-12-22_ru.html",
     "status": "new",
     "date": "2026-12-23T10:26:38+03:00",
@@ -269,20 +283,6 @@
     "date": "2026-12-23T10:24:03+03:00",
     "section": "bulletins",
     "title": "Новости ВПК Турции — 22 декабря 2026"
-   },
-   {
-    "url": "news_letter/COMPANIES/DELTAV.html",
-    "status": "new",
-    "date": "2026-12-23T10:21:41+03:00",
-    "section": "vpk",
-    "title": "DELTAV — гибридные ракетные двигатели, зондирующие ракеты и ракета F1"
-   },
-   {
-    "url": "news_letter/VVT/SIMSEK-2.html",
-    "status": "updated",
-    "date": "2026-12-23T10:20:43+03:00",
-    "section": "vvt",
-    "title": "ŞİMŞEK-2"
    }
   ],
   "az": [
@@ -452,10 +452,9 @@
    {
     "url": "news_letter/VTS/BULGARIA.html",
     "status": "updated",
-    "date": "2026-12-04T12:18:51+03:00",
+    "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Болгария",
-    "commit": "fa6b2da"
+    "title": "ВТС Турции: Болгария"
    }
   ],
   "cl": [
@@ -481,11 +480,10 @@
   "it": [
    {
     "url": "news_letter/VTS/ITALY.html",
-    "status": "new",
-    "date": "2026-12-07T11:58:19+03:00",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Италия",
-    "commit": "6741974"
+    "title": "ВТС Турции: Италия"
    }
   ],
   "us": [
