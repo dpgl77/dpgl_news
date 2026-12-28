@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-28T23:38:56+03:00",
+ "generated": "2026-12-28T23:42:16+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/AKSUNGUR.html",
+    "status": "new",
+    "date": "2026-12-28T23:42:16+03:00",
+    "section": "vvt",
+    "title": "AKSUNGUR"
+   },
    {
     "url": "news_letter/VVT/USV-12.html",
     "status": "updated",
@@ -276,13 +283,6 @@
     "date": "2026-12-23T10:18:45+03:00",
     "section": "vvt",
     "title": "SAS POD"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-gorgun.html",
-    "status": "new",
-    "date": "2026-12-22T22:18:20+03:00",
-    "section": "bulletins",
-    "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
    }
   ],
   "az": [
