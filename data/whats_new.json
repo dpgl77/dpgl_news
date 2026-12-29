@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T23:37:40+03:00",
+ "generated": "2026-12-29T23:40:08+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALKA.html",
+    "status": "new",
+    "date": "2026-12-29T23:40:08+03:00",
+    "section": "vvt",
+    "title": "ALKA"
+   },
    {
     "url": "news_letter/VVT/ALBATROS-S.html",
     "status": "new",
@@ -298,13 +305,6 @@
     "date": "2026-12-25T23:47:57+03:00",
     "section": "vvt",
     "title": "TEI-TS1400"
-   },
-   {
-    "url": "news_letter/COMPANIES/MOLEKULAS.html",
-    "status": "new",
-    "date": "2026-12-25T23:40:32+03:00",
-    "section": "vpk",
-    "title": "Molekulas Group — группа компаний инженерных систем для оборонной промышленности"
    }
   ],
   "az": [
