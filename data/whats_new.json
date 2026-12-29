@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T23:40:08+03:00",
+ "generated": "2026-12-29T23:42:00+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALP-300-G.html",
+    "status": "new",
+    "date": "2026-12-29T23:42:00+03:00",
+    "section": "vvt",
+    "title": "ALP 300-G"
+   },
    {
     "url": "news_letter/VVT/ALKA.html",
     "status": "new",
@@ -298,13 +305,6 @@
     "date": "2026-12-25T23:51:21+03:00",
     "section": "vvt",
     "title": "TOGAN"
-   },
-   {
-    "url": "news_letter/VVT/TEI-TS1400.html",
-    "status": "updated",
-    "date": "2026-12-25T23:47:57+03:00",
-    "section": "vvt",
-    "title": "TEI-TS1400"
    }
   ],
   "az": [
