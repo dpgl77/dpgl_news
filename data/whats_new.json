@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T00:19:09+03:00",
+ "generated": "2026-12-29T08:16:00+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COUNTRIES/TR.html",
+    "status": "updated",
+    "date": "2026-12-29T08:16:00+03:00",
+    "section": "bulletins",
+    "title": "Турция — энциклопедическая справка"
+   },
    {
     "url": "news_letter/VTS/ITALY.html",
     "status": "updated",
@@ -108,13 +115,6 @@
     "date": "2026-12-27T20:51:20+03:00",
     "section": "vts",
     "title": "ВТС Турции: Индонезия"
-   },
-   {
-    "url": "news_letter/COUNTRIES/TR.html",
-    "status": "updated",
-    "date": "2026-12-27T20:51:20+03:00",
-    "section": "bulletins",
-    "title": "Турция — энциклопедическая справка"
    },
    {
     "url": "news_letter/VVT/ULAQ-6-KAMA.html",
