@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T23:42:00+03:00",
+ "generated": "2026-12-29T23:47:15+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/CTECH.html",
+    "status": "new",
+    "date": "2026-12-29T23:47:15+03:00",
+    "section": "vpk",
+    "title": "CTech — спутниковая связь, линии связи прямой видимости и бортовые регистраторы"
+   },
    {
     "url": "news_letter/VVT/ALP-300-G.html",
     "status": "new",
@@ -298,13 +305,6 @@
     "date": "2026-12-25T23:53:57+03:00",
     "section": "vvt",
     "title": "TOLGA"
-   },
-   {
-    "url": "news_letter/VVT/TOGAN.html",
-    "status": "updated",
-    "date": "2026-12-25T23:51:21+03:00",
-    "section": "vvt",
-    "title": "TOGAN"
    }
   ],
   "az": [
