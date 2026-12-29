@@ -400,16 +400,12 @@ def detect_updates(sources, mass_limit=5, announce_catalogs=True, save=True):
         if record.get("update_pending_sha") != fp:
             changed.append((relative, record, fp))
         # else: the same change is already waiting for its post
-    if len(changed) > mass_limit:
-        result["mass"] = True
-        for relative, record, fp in changed:
-            record["content_sha"] = fp
-            record.pop("update_pending_sha", None)
-            result["mass_pages"].append(relative)
-    else:
-        for relative, record, fp in changed:
-            record["update_pending_sha"] = fp
-            result["flagged"].append(relative)
+    # 29.12.2026: no per-run threshold any more. Every changed page is flagged, however many
+    # changed in one run; publish_catalog.py moves them into the single daily digest.
+    # mass_limit is kept only for call compatibility and is ignored.
+    for relative, record, fp in changed:
+        record["update_pending_sha"] = fp
+        result["flagged"].append(relative)
     if save and (result["seeded"] or result["flagged"] or result["cleared"] or result["mass"]):
         save_state(state)
     return result

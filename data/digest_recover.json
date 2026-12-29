@@ -1,0 +1,95 @@
+{
+ "id": "2026-12-29-night-22",
+ "expires": "2026-12-31",
+ "note": "Страницы ночного обновления 42e797c, снятые порогом 5 старого гейта",
+ "pages": [
+  {
+   "path": "news_letter/COMPANIES/ALTINAY.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/ASELSAN.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/BAYKAR.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/BILGEM.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/FORTE.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/HAVELSAN.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/MILSOFT.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/ROKETSAN.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/SAGE.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/SARSILMAZ.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/TEI.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/TUSAS.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/COMPANIES/UOP.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/PERSONS/tr-gorgun.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/PERSONS/tr-yilmaz.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VTS/BULGARIA.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VTS/ITALY.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VVT/AKINCI.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VVT/BAYRAKTAR-TB2.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VVT/BAYRAKTAR-TB3.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VVT/HURJET.html",
+   "kind": "updated"
+  },
+  {
+   "path": "news_letter/VVT/SOM.html",
+   "kind": "updated"
+  }
+ ]
+}

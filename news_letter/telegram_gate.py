@@ -17,7 +17,9 @@ the raw file with a warning. Check the PC with:  python telegram_gate.py --check
 the site (and says «Обновлено: …» when the page was refreshed). The channel
 posts («Новый материал» / «Обновлено») are made by publish_catalog.py.
 Since 20.12.2026 publish_catalog.py buffers new/updated reference pages and posts them
-as ONE daily digest right after the morning news review («Итоги дня»); see its docstring.
+as ONE daily digest; see its docstring. Since 29.12.2026 the digest goes out once a day
+after the morning update pass (signal data/digest_morning.json, fallback 10:00 UTC+3),
+with no per-run threshold and no separate «Обновлено» posts or owner warnings.
 
 Successful subscriber downloads are counted in _private/download_stats.json
 (and a PII-free _private/download_counts.json). The channel owner gets a daily

@@ -76,10 +76,8 @@ CATALOG_SKIP = {"VVT", "VTS"}
 # run after the update rebuilds all PDFs once (no hash stored yet) over
 # several runs; pages whose HTML is newer than their PDF go first.
 MAX_PDF_PER_RUN = 12
-# «Обновлено» posts: at most one per page per run, at most this many per run.
-MAX_UPDATES_PER_RUN = 10
-# More changed pages than this in one run = site-wide technical edit: no posts.
-MASS_UPDATE_LIMIT = 5
+# 29.12.2026: no per-run limit on updates and no mass-edit threshold. Every changed
+# reference page goes into the single daily digest, however many changed in one run.
 # New and updated VVT / VTS / COMPANIES pages are announced (index.html never is).
 # False turns catalog announcements off and keeps the old silent behaviour.
 ANNOUNCE_CATALOG_UPDATES = True
@@ -501,7 +499,7 @@ def build_pdfs():
 # appears on the site. New news reviews / bulletins (Articles and the company
 # newsletter folders) keep their immediate «Новый материал» post.
 DIGEST_KEY = "digest"
-DIGEST_VERSION = 1
+DIGEST_VERSION = 2
 # Reference sections: folder under news_letter/ -> digest heading, in display order.
 REFERENCE_SECTIONS = (
     ("VVT", "ВВТ"),
@@ -519,17 +517,31 @@ NEWS_FOLDERS = {
     "Articles", "ASELSAN", "BAYKAR", "DefenceTurk", "FNSS", "HAVELSAN", "MKE",
     "ROKETSAN", "SAVUNMASANAYISI", "SSBulten", "STM", "TEI",
 }
+# Year folders news_letter/2026/, 2027/ … hold the news publications since 21.12.2026:
+# a NEW page there is a news publication and keeps its immediate «Новый материал» post.
+YEAR_FOLDER = re.compile(r"20\d{2}")
+
+
+def is_news_folder(folder):
+    return folder in NEWS_FOLDERS or bool(YEAR_FOLDER.fullmatch(str(folder or "")))
+
+
 SECTION_ORDER = [key for key, _ in REFERENCE_SECTIONS] + [ANALYTICS_SECTION[0], NEWS_SECTION[0]]
 SECTION_HEADING = dict(REFERENCE_SECTIONS + (ANALYTICS_SECTION, NEWS_SECTION))
 REFERENCE_FOLDERS = {key for key, _ in REFERENCE_SECTIONS}
 # Pages that are reference sections although they sit in a news-like place: none yet.
 DIGEST_TZ = timezone(timedelta(hours=3))  # Ankara / Istanbul, UTC+3
-# No morning review on a day (weekend / holiday / failure): the digest goes out once
-# at this time (UTC+3) if something is buffered; otherwise it waits for the next review.
+# 29.12.2026: the digest no longer follows the morning news review («Итоги дня»).
+# It goes out once a day after the morning update pass, which writes the signal file
+# data/digest_morning.json (day = the day of the pass) at its end, even when it
+# published nothing. If the signal of today has not arrived by the fallback time
+# (UTC+3), the digest goes out then.
 DIGEST_FALLBACK_HOUR = 10
 DIGEST_FALLBACK_MINUTE = 0
 DIGEST_CHAR_LIMIT = 3900  # Telegram allows 4096 (UTF-16 units); margin for the «часть i/n» labels
 ITOGI_INDEX = REPO / "data" / "itogi" / "index.json"
+MORNING_SIGNAL = REPO / "data" / "digest_morning.json"
+RECOVERY_FILE = REPO / "data" / "digest_recover.json"
 WHATS_NEW = REPO / "data" / "whats_new.json"
 DIGEST_LOG = PRIVATE / "digest_log.jsonl"
 
@@ -548,7 +560,7 @@ def is_reference_page(relative):
     if relative.startswith("analytics/"):
         return True
     folder = register_pdf.section_name(relative)
-    return folder not in NEWS_FOLDERS
+    return not is_news_folder(folder)
 
 
 def digest_section(relative):
@@ -558,7 +570,7 @@ def digest_section(relative):
     folder = register_pdf.section_name(relative)
     if folder in REFERENCE_FOLDERS:
         return folder
-    if folder in NEWS_FOLDERS:
+    if is_news_folder(folder):
         return NEWS_SECTION[0]
     return folder or NEWS_SECTION[0]
 
@@ -611,6 +623,16 @@ def latest_review_day():
                 days.append(path.stem)
     days = [d for d in days if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d)]
     return max(days) if days else None
+
+
+def morning_signal_day():
+    """Day (YYYY-MM-DD) of the latest finished morning update pass, from data/digest_morning.json."""
+    data = _read_json(MORNING_SIGNAL)
+    if isinstance(data, dict):
+        day = str(data.get("day") or "")
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            return day
+    return None
 
 
 def analytics_whats_new():
@@ -716,8 +738,9 @@ def digest_migrate(now=None):
         "migrated_at": now.strftime("%Y-%m-%d %H:%M"),
         "last_review_day": latest_review_day(),
         "last_digest_at": None,
-        "last_digest_day": None,
-        "last_trigger": None,
+        # a brand-new digest state never sends on its first day (no flood / no duplicate at install)
+        "last_digest_day": now.strftime("%Y-%m-%d"),
+        "last_trigger": "migration",
         "analytics_seen": (analytics_whats_new() or (None,))[0],
         "pending": {},
         "sending": None,
@@ -728,7 +751,7 @@ def digest_migrate(now=None):
     # section the Gate never registered) are old pages: accept them silently.
     tracked = tracked_html()
     for folder in sorted(path for path in ROOT.iterdir() if path.is_dir()):
-        if folder.name in SKIP_DIRS or folder.name.startswith(".") or folder.name in NEWS_FOLDERS:
+        if folder.name in SKIP_DIRS or folder.name.startswith(".") or is_news_folder(folder.name):
             continue
         for path in sorted(folder.glob("*.html")):
             relative = path.relative_to(ROOT).as_posix()
@@ -787,7 +810,7 @@ def digest_scan_new_references(now=None):
     tracked = tracked_html()
     added = []
     for folder in sorted(path for path in ROOT.iterdir() if path.is_dir()):
-        if folder.name in SKIP_DIRS or folder.name.startswith(".") or folder.name in NEWS_FOLDERS:
+        if folder.name in SKIP_DIRS or folder.name.startswith(".") or is_news_folder(folder.name):
             continue
         for path in sorted(folder.glob("*.html")):
             relative = path.relative_to(ROOT).as_posix()
@@ -842,6 +865,107 @@ def digest_scan_analytics(now=None):
     return True
 
 
+def digest_upgrade_v2(now=None):
+    """First run of the 29.12.2026 version on a Gate that already has the digest state.
+
+    Timing moves from «after the morning news review» to «after the morning update pass».
+    Nothing is sent and nothing is buffered here:
+      * the morning signal already on the site (if any) is remembered as seen;
+      * if today's digest already went out, or today's morning review already triggered the
+        old digest logic, today counts as done, so the switch never sends a second digest
+        on the same day; pages buffered after that stay for the next digest.
+    """
+    now = digest_now(now)
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    if digest is None or int(digest.get("version") or 1) >= 2:
+        return False
+    today = now.strftime("%Y-%m-%d")
+    signal = morning_signal_day()
+    digest["last_signal_day"] = signal
+    if digest.get("last_digest_day") != today and digest.get("last_review_day") == today:
+        digest["last_digest_day"] = today
+        digest["last_trigger"] = "upgrade: old review trigger already passed today"
+    # News publications in year folders (news_letter/2026/ …) were taken for reference
+    # pages by the 20.12 version. Existing ones are marked announced, so the switch does
+    # not post them as «Новый материал»; only publications that appear later are posted.
+    files = state.setdefault("files", {})
+    marked = 0
+    for folder in sorted(path for path in ROOT.iterdir() if path.is_dir()):
+        if not YEAR_FOLDER.fullmatch(folder.name):
+            continue
+        for path in sorted(folder.glob("*.html")):
+            relative = path.relative_to(ROOT).as_posix()
+            if register_pdf.is_index(relative):
+                continue
+            record = files.get(relative)
+            if not isinstance(record, dict):
+                try:
+                    raw = path.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                iso, label = register_pdf.parse_date(raw, path)
+                record = {"title": register_pdf.parse_title(raw, path), "date": iso, "date_label": label,
+                          "folder": folder.name, "token": register_pdf.token_for(relative),
+                          "content_sha": register_pdf.content_fingerprint(raw)}
+                files[relative] = record
+            if not record.get("telegram_posted"):
+                record["telegram_posted"] = True
+                marked += 1
+    digest["year_news_marked_at_upgrade"] = marked
+    digest["version"] = 2
+    digest["timing"] = "after_morning_pass"
+    digest["upgraded_at"] = now.strftime("%Y-%m-%d %H:%M")
+    _save_state_atomic(state)
+    print(f"digest: timing switched to 'after morning update pass' (signal day {signal}, "
+          f"last digest day {digest.get('last_digest_day')}); nothing sent")
+    return True
+
+
+def digest_apply_recovery(now=None):
+    """Optional bounded recovery list data/digest_recover.json published on the site.
+
+    {"id": "...", "expires": "YYYY-MM-DD", "pages": [{"path": "news_letter/VVT/X.html", "kind": "updated"}, ...]}
+    Applied once per id: pages that exist are added to the pending digest (one entry per page,
+    a page already buffered as «новая» stays «новая»). Nothing is sent here. An expired list
+    is ignored, so a forgotten file cannot bring old pages back later.
+    """
+    now = digest_now(now)
+    data = _read_json(RECOVERY_FILE)
+    if not isinstance(data, dict) or not data.get("id"):
+        return []
+    state = register_pdf.load_state()
+    digest = _digest_state(state)
+    if digest is None:
+        return []
+    done = digest.setdefault("recovery_applied", [])
+    rid = str(data["id"])
+    if rid in done:
+        return []
+    expires = str(data.get("expires") or "")
+    done.append(rid)
+    added = []
+    if not (expires and re.fullmatch(r"\d{4}-\d{2}-\d{2}", expires) and expires < now.strftime("%Y-%m-%d")):
+        files = state.setdefault("files", {})
+        for entry in data.get("pages") or []:
+            if isinstance(entry, dict):
+                rel, kind = str(entry.get("path") or ""), str(entry.get("kind") or "updated")
+            else:
+                rel, kind = str(entry), "updated"
+            rel = rel.replace("\\", "/")
+            if rel.startswith("news_letter/"):
+                rel = rel[len("news_letter/"):]
+            if not rel or register_pdf.is_index(rel) or not (ROOT / rel).is_file():
+                continue
+            record = files.get(rel) if isinstance(files.get(rel), dict) else {}
+            buffer_digest_item(digest, rel, "new" if kind == "new" else "updated",
+                               _record_title(rel, record), now)
+            added.append(rel)
+    _save_state_atomic(state)
+    print(f"digest: recovery list {rid} applied once, {len(added)} page(s) added to the digest")
+    return added
+
+
 def _drop_missing(digest):
     pending = digest.get("pending", {})
     gone = [rel for rel in pending if not rel.startswith("analytics/") and not (ROOT / rel).is_file()]
@@ -887,8 +1011,17 @@ def _period_label(digest, now):
     return f"по {end}"
 
 
+def tg_len(text):
+    """Length as Telegram counts it: UTF-16 code units (emoji outside the BMP count as 2)."""
+    return len(text.encode("utf-16-le")) // 2
+
+
 def build_digest_messages(digest, now=None, limit=DIGEST_CHAR_LIMIT):
-    """The consolidated digest, split into several messages only if it exceeds the limit."""
+    """The consolidated digest, split into several messages only if it exceeds the limit.
+
+    No item is ever dropped: when the list does not fit into one message it continues in
+    further messages «(продолжение, часть i/n)», split only between lines.
+    """
     now = digest_now(now)
     pending = digest.get("pending", {})
     if not pending:
@@ -902,10 +1035,12 @@ def build_digest_messages(digest, now=None, limit=DIGEST_CHAR_LIMIT):
     lines = digest_lines(digest)
     while lines and lines[-1] == "":
         lines.pop()
+    # room for the «часть i/n» labels added after splitting
+    body_limit = limit - 80
     chunks, current = [], header
     for line in lines:
         candidate = current + "\n" + line if current else line
-        if len(candidate) > limit and current:
+        if tg_len(candidate) > body_limit and current:
             chunks.append(current.rstrip())
             current = line
         else:
@@ -991,30 +1126,29 @@ def run_digest(bot_token, now=None, dry_run=False):
     if gone:
         _save_state_atomic(state)
     today = now.strftime("%Y-%m-%d")
-    latest = latest_review_day()
-    last_review = digest.get("last_review_day")
+    signal = morning_signal_day()
+    if digest.get("last_digest_day") == today:
+        # one digest per day: a later signal or the fallback time changes nothing today
+        if signal and signal != digest.get("last_signal_day"):
+            digest["last_signal_day"] = signal
+            _save_state_atomic(state)
+        pending = len(digest.get("pending", {}))
+        return f"done today ({pending} buffered for the next digest)"
     reason = None
-    if latest and (last_review is None or latest > last_review):
-        reason = "review"
-    elif (
-        (now.hour, now.minute) >= (DIGEST_FALLBACK_HOUR, DIGEST_FALLBACK_MINUTE)
-        and digest.get("last_digest_day") != today
-        and (latest is None or latest < today)
-    ):
+    if signal == today:
+        reason = "morning_pass"
+    elif (now.hour, now.minute) >= (DIGEST_FALLBACK_HOUR, DIGEST_FALLBACK_MINUTE):
         reason = "fallback"
     if reason is None:
         pending = len(digest.get("pending", {}))
-        return f"waiting ({pending} buffered)"
-    if reason == "review":
-        digest["last_review_day"] = latest
-        if digest.get("last_digest_day") == today and digest.get("last_trigger") == "fallback":
-            _save_state_atomic(state)
-            print("digest: morning review came after today's fallback digest; buffered pages wait for the next digest")
-            return "review: already sent by fallback today"
+        return f"waiting for morning pass ({pending} buffered)"
+    if signal:
+        digest["last_signal_day"] = signal
     pending = digest.get("pending", {})
     if not pending:
-        if reason == "fallback":
-            digest["last_digest_day"] = today
+        # the day's digest is closed even when there is nothing to announce
+        digest["last_digest_day"] = today
+        digest["last_trigger"] = reason + ": empty"
         _save_state_atomic(state)
         print(f"digest: {reason} trigger, nothing buffered, no message")
         return f"{reason}: empty"
@@ -1025,7 +1159,7 @@ def run_digest(bot_token, now=None, dry_run=False):
         "items": {rel: dict(item) for rel, item in pending.items()},
         "reason": reason,
         "day": today,
-        "review_day": latest,
+        "signal_day": signal,
         "started_at": now.strftime("%Y-%m-%d %H:%M"),
     }
     if dry_run:
@@ -1137,25 +1271,17 @@ def notify_owner(bot_token, text):
 
 
 def detect_updates(bot_token=None):
-    """Find pages whose text changed since they were announced (see register_pdf.detect_updates)."""
+    """Find pages whose text changed since they were announced (see register_pdf.detect_updates).
+
+    29.12.2026: no threshold per run and no owner warning; every changed page is flagged and
+    later moved into the daily digest."""
     result = register_pdf.detect_updates(
-        source_pairs(), mass_limit=MASS_UPDATE_LIMIT, announce_catalogs=ANNOUNCE_CATALOG_UPDATES,
+        source_pairs(), announce_catalogs=ANNOUNCE_CATALOG_UPDATES,
     )
     if result["seeded"]:
         print(f"updates: baseline stored silently for {len(result['seeded'])} page(s)")
-    for relative in result["flagged"]:
-        print(f"updates: text changed, post queued: {relative}")
-    if result["mass"]:
-        pages = result["mass_pages"]
-        print(f"updates: {len(pages)} pages changed at once (> {MASS_UPDATE_LIMIT}), "
-              "treated as a site-wide edit, nothing announced")
-        if bot_token:
-            notify_owner(bot_token, (
-                f"Гейт: за один прогон изменились {len(pages)} страниц "
-                f"(порог {MASS_UPDATE_LIMIT}). Похоже на общую правку шаблона, поэтому сообщения "
-                "«Обновлено» в канал не отправлены. Если какую-то страницу нужно объявить, "
-                "скажите ассистенту."
-            ))
+    if result["flagged"]:
+        print(f"updates: text changed on {len(result['flagged'])} page(s), queued for the daily digest")
     return result
 
 
@@ -1179,30 +1305,26 @@ def announce_updates(bot_token):
 
     The pending marker is cleared only after Telegram accepted the post, so a restart
     neither loses nor repeats it; a failed send is retried on the next run."""
+    # 29.12.2026: no separate «Обновлено» posts at all. Every changed page goes into the
+    # daily digest right away; its PDF is rebuilt independently (MAX_PDF_PER_RUN per run),
+    # so a large batch is never held back by the PDF queue.
     state = register_pdf.load_state()
-    if _digest_state(state) is not None:
-        # 20.12.2026: every «Обновлено» goes into the morning digest instead of a separate post.
-        digest = state[DIGEST_KEY]
-        items = register_pdf.pending_updates(ready=ready_for_update_post(), limit=10**6)
-        now = digest_now()
-        for item in items:
-            relative = item["relative"]
-            record = state.get("files", {}).get(relative, {})
-            buffer_digest_item(digest, relative, "updated", _record_title(relative, record), now, item["sha"])
-            if record.get("update_pending_sha") == item["sha"]:
-                record.pop("update_pending_sha", None)
-            record["content_sha"] = item["sha"]
-            print(f"digest: update buffered: {relative}")
-        if items:
-            _save_state_atomic(state)
+    digest = _digest_state(state)
+    if digest is None:
         return []
-    items = register_pdf.pending_updates(ready=ready_for_update_post(), limit=MAX_UPDATES_PER_RUN)
-    posted = []
+    items = register_pdf.pending_updates(ready=None, limit=10**6)
+    now = digest_now()
     for item in items:
-        if send_channel(bot_token, item["text"]):
-            register_pdf.mark_update_sent(item["token"], item["sha"])
-            posted.append(item["relative"])
-    return posted
+        relative = item["relative"]
+        record = state.get("files", {}).get(relative, {})
+        buffer_digest_item(digest, relative, "updated", _record_title(relative, record), now, item["sha"])
+        if record.get("update_pending_sha") == item["sha"]:
+            record.pop("update_pending_sha", None)
+        record["content_sha"] = item["sha"]
+        print(f"digest: update buffered: {relative}")
+    if items:
+        _save_state_atomic(state)
+    return []
 
 
 # ---------------------------------------------------------------- entry points
@@ -1221,6 +1343,7 @@ def publish_new(bot_token, now=None):
     seed_baseline()
     try:
         digest_migrate(now)  # after the baseline, so existing catalog pages are never queued as new
+        digest_upgrade_v2(now)
     except Exception as exc:
         print(f"digest: migration failed: {exc}")
     detect_updates(bot_token)
@@ -1231,6 +1354,7 @@ def publish_new(bot_token, now=None):
     try:
         digest_scan_new_references(now)
         digest_scan_analytics(now)
+        digest_apply_recovery(now)
         status = run_digest(bot_token, now)
     except Exception as exc:
         status = f"error: {exc}"
@@ -1273,7 +1397,7 @@ def dry_run():
     for relative in new:
         print(f"  {relative}")
     preview = register_pdf.detect_updates(
-        source_pairs(), mass_limit=MASS_UPDATE_LIMIT, announce_catalogs=ANNOUNCE_CATALOG_UPDATES, save=False,
+        source_pairs(), announce_catalogs=ANNOUNCE_CATALOG_UPDATES, save=False,
     )
     # The real run seeds catalog pages first, so they would not produce «Обновлено» posts
     # on that first run even if detect_updates (on the unsaved current state) flags them.
@@ -1281,12 +1405,9 @@ def dry_run():
     if not seed_preview["already"]:
         flagged = [r for r in flagged if not register_pdf.is_catalog_section(r)]
     print(f"updates: {len(preview['seeded'])} page(s) would get a silent baseline (first run of this version)")
-    if preview["mass"]:
-        print(f"updates: {len(preview['mass_pages'])} pages changed at once, would be treated as a site-wide edit (no posts)")
-    else:
-        print(f"updates: {len(flagged)} «Обновлено» post(s) would be queued")
-        for relative in flagged:
-            print(f"  {relative}")
+    print(f"updates: {len(flagged)} changed page(s) would go into the daily digest")
+    for relative in flagged:
+        print(f"  {relative}")
     print(f"git: the Gate does not commit or push (option A)")
 
 
