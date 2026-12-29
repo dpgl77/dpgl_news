@@ -1,9 +1,114 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T23:47:15+03:00",
+ "generated": "2026-12-29T23:58:51+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/MILGEM.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vvt",
+    "title": "MİLGEM"
+   },
+   {
+    "url": "news_letter/VVT/KARGU.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vvt",
+    "title": "KARGU"
+   },
+   {
+    "url": "news_letter/VVT/ADVENT.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vvt",
+    "title": "ADVENT"
+   },
+   {
+    "url": "news_letter/VTS/BANGLADESH.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vts",
+    "title": "ВТС Турции: Бангладеш"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-guler.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "bulletins",
+    "title": "Яшар Гюлер — министр национальной обороны Турции"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-gorgun.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "bulletins",
+    "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-bayraktaroglu.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "bulletins",
+    "title": "Селчук Байрактароглу — начальник Генерального штаба ВС Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/UOP.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "УОП — Управление оборонной промышленности Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/STM.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "STM — военно-морской инжиниринг и тактические БПЛА"
+   },
+   {
+    "url": "news_letter/COMPANIES/SEFINE.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "Sefine Shipyard — частная верфь (Ялова)"
+   },
+   {
+    "url": "news_letter/COMPANIES/ROKETSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "ROKETSAN — ракетостроительная компания Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/HAVELSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/BMC.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "BMC — серийное производство танка ALTAY, бронемашины Kirpi, Vuran, Altuğ, Tulga и двигатели BMC Power"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T23:58:51+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/COMPANIES/CTECH.html",
     "status": "new",
@@ -111,30 +216,6 @@
     "commit": "42e797c"
    },
    {
-    "url": "news_letter/PERSONS/tr-gorgun.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "bulletins",
-    "title": "Халук Гёргюн — председатель Управления оборонной промышленности",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/UOP.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "УОП — Управление оборонной промышленности Турции",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)",
-    "commit": "42e797c"
-   },
-   {
     "url": "news_letter/COMPANIES/TEI.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
@@ -159,27 +240,11 @@
     "commit": "42e797c"
    },
    {
-    "url": "news_letter/COMPANIES/ROKETSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "ROKETSAN — ракетостроительная компания Турции",
-    "commit": "42e797c"
-   },
-   {
     "url": "news_letter/COMPANIES/MILSOFT.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/HAVELSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции",
     "commit": "42e797c"
    },
    {
@@ -204,14 +269,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş.",
     "commit": "42e797c"
    },
    {
@@ -242,69 +299,6 @@
     "date": "2026-12-28T23:38:56+03:00",
     "section": "vvt",
     "title": "USV-12"
-   },
-   {
-    "url": "news_letter/INTERESTS/TR.html",
-    "status": "updated",
-    "date": "2026-12-28T20:45:17+03:00",
-    "section": "bulletins",
-    "title": "Турция: стратегические интересы"
-   },
-   {
-    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-28.html",
-    "status": "new",
-    "date": "2026-12-28T20:34:13+03:00",
-    "section": "bulletins",
-    "title": "Новости ВПК Турции — 28 декабря 2026"
-   },
-   {
-    "url": "news_letter/VVT/KAAN.html",
-    "status": "updated",
-    "date": "2026-12-28T20:22:35+03:00",
-    "section": "vvt",
-    "title": "KAAN"
-   },
-   {
-    "url": "news_letter/VTS/USA.html",
-    "status": "updated",
-    "date": "2026-12-27T20:51:20+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: США"
-   },
-   {
-    "url": "news_letter/VTS/INDONESIA.html",
-    "status": "updated",
-    "date": "2026-12-27T20:51:20+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Индонезия"
-   },
-   {
-    "url": "news_letter/VVT/ULAQ-6-KAMA.html",
-    "status": "updated",
-    "date": "2026-12-27T20:39:21+03:00",
-    "section": "vvt",
-    "title": "ULAQ-6 KAMA"
-   },
-   {
-    "url": "news_letter/VVT/TUNGA-X.html",
-    "status": "updated",
-    "date": "2026-12-27T20:37:34+03:00",
-    "section": "vvt",
-    "title": "TUNGA-X"
-   },
-   {
-    "url": "news_letter/VVT/TOLUN-P.html",
-    "status": "updated",
-    "date": "2026-12-27T20:35:25+03:00",
-    "section": "vvt",
-    "title": "TOLUN-P"
-   },
-   {
-    "url": "news_letter/VVT/TOLGA.html",
-    "status": "updated",
-    "date": "2026-12-25T23:53:57+03:00",
-    "section": "vvt",
-    "title": "TOLGA"
    }
   ],
   "az": [
@@ -434,10 +428,9 @@
    {
     "url": "news_letter/VTS/BANGLADESH.html",
     "status": "updated",
-    "date": "2026-12-04T12:18:51+03:00",
+    "date": "2026-12-29T23:58:51+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Бангладеш",
-    "commit": "fa6b2da"
+    "title": "ВТС Турции: Бангладеш"
    }
   ],
   "kz": [
