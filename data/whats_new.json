@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T20:27:36+03:00",
+ "generated": "2026-12-29T23:37:40+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALBATROS-S.html",
+    "status": "new",
+    "date": "2026-12-29T23:37:40+03:00",
+    "section": "vvt",
+    "title": "ALBATROS-S"
+   },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-29.html",
     "status": "new",
@@ -298,13 +305,6 @@
     "date": "2026-12-25T23:40:32+03:00",
     "section": "vpk",
     "title": "Molekulas Group — группа компаний инженерных систем для оборонной промышленности"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-ozel.html",
-    "status": "new",
-    "date": "2026-12-25T22:22:56+03:00",
-    "section": "bulletins",
-    "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
    }
   ],
   "az": [
