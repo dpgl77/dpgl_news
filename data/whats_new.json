@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T08:17:03+03:00",
+ "generated": "2026-12-29T20:27:36+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-29.html",
+    "status": "new",
+    "date": "2026-12-29T20:27:36+03:00",
+    "section": "bulletins",
+    "title": "Новости ВПК Турции — 29 декабря 2026"
+   },
    {
     "url": "news_letter/COUNTRIES/TR.html",
     "status": "updated",
@@ -298,13 +305,6 @@
     "date": "2026-12-25T22:22:56+03:00",
     "section": "bulletins",
     "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
-   },
-   {
-    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-24.html",
-    "status": "new",
-    "date": "2026-12-25T07:55:52+03:00",
-    "section": "bulletins",
-    "title": "Новости ВПК Турции — 24 декабря 2026"
    }
   ],
   "az": [
