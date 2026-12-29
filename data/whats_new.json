@@ -12,53 +12,180 @@
     "title": "Турция — энциклопедическая справка"
    },
    {
+    "url": "news_letter/VVT/SOM.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vvt",
+    "title": "SOM и SOM-J (крылатые ракеты «воздух–поверхность»)",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/VVT/HURJET.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vvt",
+    "title": "HÜRJET",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB3",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB2.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB2",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/VVT/AKINCI.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vvt",
+    "title": "Bayraktar AKINCI",
+    "commit": "42e797c"
+   },
+   {
     "url": "news_letter/VTS/ITALY.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Италия"
+    "title": "ВТС Турции: Италия",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/VTS/BULGARIA.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Болгария"
+    "title": "ВТС Турции: Болгария",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-yilmaz.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "bulletins",
+    "title": "Джевдет Йылмаз — вице-президент Турции",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-gorgun.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "bulletins",
+    "title": "Халук Гёргюн — председатель Управления оборонной промышленности",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/UOP.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "УОП — Управление оборонной промышленности Турции",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/COMPANIES/TUSAS.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/TEI.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "TEI — авиационные двигатели (Эскишехир)",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/COMPANIES/SARSILMAZ.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
-    "title": "Sarsılmaz — стрелковое оружие, пулемёты и группа оборонных компаний"
+    "title": "Sarsılmaz — стрелковое оружие, пулемёты и группа оборонных компаний",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/SAGE.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "TÜBİTAK SAGE — Институт исследований и разработок оборонной промышленности",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/ROKETSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "ROKETSAN — ракетостроительная компания Турции",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/MILSOFT.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/COMPANIES/HAVELSAN.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
-    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
+    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/FORTE.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "Forte Bilgi İletişim — публичная ИТ- и оборонная группа",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/BILGEM.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "TÜBİTAK BİLGEM — Центр исследований информационных технологий и информационной безопасности",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/COMPANIES/BAYKAR.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
-    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
+    "commit": "42e797c"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-29T00:19:09+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş.",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/COMPANIES/ALTINAY.html",
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
-    "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы"
+    "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы",
+    "commit": "42e797c"
    },
    {
     "url": "news_letter/VVT/AKYA.html",
@@ -178,111 +305,6 @@
     "date": "2026-12-25T07:55:52+03:00",
     "section": "bulletins",
     "title": "Новости ВПК Турции — 24 декабря 2026"
-   },
-   {
-    "url": "news_letter/COMPANIES/MASTTECH.html",
-    "status": "new",
-    "date": "2026-12-24T23:56:04+03:00",
-    "section": "vpk",
-    "title": "MASTTECH — телескопические мачты и электромеханические системы"
-   },
-   {
-    "url": "news_letter/VVT/TEI-TF6000.html",
-    "status": "updated",
-    "date": "2026-12-24T23:52:23+03:00",
-    "section": "vvt",
-    "title": "TEI-TF6000"
-   },
-   {
-    "url": "news_letter/VVT/TEI-TF10000.html",
-    "status": "updated",
-    "date": "2026-12-24T23:49:28+03:00",
-    "section": "vvt",
-    "title": "TEI-TF10000"
-   },
-   {
-    "url": "news_letter/VVT/TEI-PD170.html",
-    "status": "updated",
-    "date": "2026-12-24T23:44:23+03:00",
-    "section": "vvt",
-    "title": "TEI-PD170"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-bahceli.html",
-    "status": "new",
-    "date": "2026-12-24T22:18:51+03:00",
-    "section": "bulletins",
-    "title": "Девлет Бахчели — председатель ПНД"
-   },
-   {
-    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-23.html",
-    "status": "new",
-    "date": "2026-12-24T09:55:30+03:00",
-    "section": "bulletins",
-    "title": "Новости ВПК Турции — 23 декабря 2026"
-   },
-   {
-    "url": "news_letter/COMPANIES/ETE.html",
-    "status": "new",
-    "date": "2026-12-23T23:51:17+03:00",
-    "section": "vpk",
-    "title": "ETE Teknoloji — программное обеспечение военных игр, учений и экспериментов"
-   },
-   {
-    "url": "news_letter/VVT/T700-TEI-701D.html",
-    "status": "updated",
-    "date": "2026-12-23T23:40:28+03:00",
-    "section": "vvt",
-    "title": "T700-TEI-701D"
-   },
-   {
-    "url": "news_letter/VVT/NETA-300.html",
-    "status": "updated",
-    "date": "2026-12-23T23:37:10+03:00",
-    "section": "vvt",
-    "title": "STM NETA 300"
-   },
-   {
-    "url": "news_letter/VVT/SMASH-200.html",
-    "status": "updated",
-    "date": "2026-12-23T23:33:52+03:00",
-    "section": "vvt",
-    "title": "SMASH 200"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-kurtulmus.html",
-    "status": "new",
-    "date": "2026-12-23T22:14:19+03:00",
-    "section": "bulletins",
-    "title": "Нуман Куртулмуш — председатель ВНСТ"
-   },
-   {
-    "url": "news_letter/VVT/KIZILELMA.html",
-    "status": "updated",
-    "date": "2026-12-23T20:42:18+03:00",
-    "section": "vvt",
-    "title": "Bayraktar KIZILELMA — беспилотный боевой самолёт: справка"
-   },
-   {
-    "url": "news_letter/COMPANIES/SKYDAGGER.html",
-    "status": "updated",
-    "date": "2026-12-23T20:42:18+03:00",
-    "section": "vpk",
-    "title": "SKYDAGGER — FPV-дроны-камикадзе и перехватчики"
-   },
-   {
-    "url": "news_letter/2026/HAVELSAN_AI_military_wargaming_2026-12-22_ru.html",
-    "status": "new",
-    "date": "2026-12-23T10:26:38+03:00",
-    "section": "bulletins",
-    "title": "HAVELSAN: как ИИ меняет военные игры"
-   },
-   {
-    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-22.html",
-    "status": "new",
-    "date": "2026-12-23T10:24:03+03:00",
-    "section": "bulletins",
-    "title": "Новости ВПК Турции — 22 декабря 2026"
    }
   ],
   "az": [
@@ -454,7 +476,8 @@
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Болгария"
+    "title": "ВТС Турции: Болгария",
+    "commit": "42e797c"
    }
   ],
   "cl": [
@@ -483,7 +506,8 @@
     "status": "updated",
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
-    "title": "ВТС Турции: Италия"
+    "title": "ВТС Турции: Италия",
+    "commit": "42e797c"
    }
   ],
   "us": [
