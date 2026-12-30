@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T08:21:28+03:00",
+ "generated": "2026-12-30T20:32:55+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-30.html",
+    "status": "new",
+    "date": "2026-12-30T20:32:55+03:00",
+    "section": "bulletins",
+    "title": "Новости ВПК Турции — 30 декабря 2026"
+   },
    {
     "url": "news_letter/VTS/QATAR.html",
     "status": "updated",
@@ -290,14 +297,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/ALTINAY.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы",
     "commit": "42e797c"
    }
   ],
