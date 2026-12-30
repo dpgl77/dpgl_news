@@ -20,7 +20,7 @@
 <meta name="description" content="Источники Турции: сайты, RSS, Telegram-каналы, аккаунты X и список «Отслеживать» для «Первых лиц»; статистика параллельного сбора.">
 <link rel="canonical" href="https://dpgl77.github.io/dpgl_news/tr/sources.html">
 <link rel="icon" href="../favicon.ico" sizes="any">
-<title>Источники — Турция — DPGL NEWS</title>
+<title>Настройки — Турция — DPGL NEWS</title>
 <link rel="stylesheet" href="../style.css?v=20261219c">
 <!--protect-v1-->
 <link rel="stylesheet" href="../assets/copy500.protect.css?v=1">
@@ -156,6 +156,17 @@ details.src summary{cursor:pointer;font-weight:600;color:var(--navy)}
 #news-modal .nm-actions a.btn{border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:6px 12px;font-weight:600;text-decoration:none}
 table.cmp th{white-space:normal}
 @media (max-width:640px){table.cmp{font-size:12px}table.cmp th,table.cmp td{padding:4px 4px}table.cmp td.loop{white-space:normal;min-width:70px}table.cmp td.grp{max-width:64px}}
+/* Очереди (30.12.2026) */
+.q-dd>select{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:8px;padding:7px 10px;font:inherit;font-weight:700;cursor:pointer;max-width:100%}
+.q-dd.on>select{background:var(--navy);color:#fff;border-color:var(--navy)}
+.q-sum{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 8px;font-size:14.5px}
+.q-sum b{color:var(--navy)}
+table.qt td.n,table.qt th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.qt tr.next td{background:#fff6dc}
+table.qt tr.removed td{opacity:.6;text-decoration:line-through}
+table.qt tr.local td{background:#eef7ee}
+.q-st{white-space:nowrap}
+.q-acts button{margin:0 2px}
 </style>
 </head>
 <body>
@@ -164,7 +175,7 @@ table.cmp th{white-space:normal}
     <div class="title-row">
       <div class="brand-lockup">
         <a class="emblem" href="../index.html?c=tr" aria-label="DPGL NEWS"><img src="../img/dpgl77-shield.png" alt="DPGL77" width="39" height="52"></a>
-        <div class="brand-text"><p class="brand">DPGL NEWS</p><h1 class="pg" data-t="title">Источники — Турция</h1></div>
+        <div class="brand-text"><p class="brand">DPGL NEWS</p><h1 class="pg" data-t="title">Настройки — Турция</h1></div>
       </div>
       <div class="header-tools">
         <a class="back-btn" href="../index.html?c=tr" data-t="back">← Назад</a>
@@ -190,6 +201,9 @@ table.cmp th{white-space:normal}
     <div class="feed-dd" id="feed-dd">
       <button type="button" id="feed-dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="feed-menu"><span data-t="feed_dd">Лента сборщика ▾</span></button>
       <div class="feed-menu" id="feed-menu" role="menu" hidden></div>
+    </div>
+    <div class="feed-dd q-dd" id="q-dd">
+      <select id="q-select" aria-label="Очереди"><option value="" data-t="q_dd">Очереди ▾</option></select>
     </div>
   </nav>
 
@@ -248,6 +262,21 @@ table.cmp th{white-space:normal}
 
 <dialog id="dlg"><form method="dialog" id="dlg-form"><h3 id="dlg-title"></h3><div id="dlg-fields"></div>
   <div class="row"><button type="button" class="btn" id="dlg-cancel" data-t="cancel">Отмена</button><button type="submit" class="btn primary" data-t="save">Сохранить</button></div></form></dialog>
+<section class="card" id="queues-card" hidden>
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--navy)" id="q-title"></h2>
+    <div class="q-sum" id="q-sum"></div>
+    <div class="toolbar" id="q-toolbar">
+      <input type="search" id="q-filter" data-t-ph="filter_ph" placeholder="Поиск по вкладке…">
+      <button type="button" class="btn primary" id="q-add" data-t="add">+ Добавить</button>
+      <label style="font-size:14px"><input type="checkbox" id="q-done"> <span data-t="q_show_done">Показывать выполненные</span></label>
+      <button type="button" class="btn" id="q-dl" data-t="q_download">Скачать правки</button>
+      <button type="button" class="btn danger" id="q-reset" data-t="q_reset">Сбросить правки очередей</button>
+      <span class="small" id="q-state"></span>
+    </div>
+    <p class="hint" id="q-hint"></p>
+    <div class="tbl-wrap" style="margin-top:10px"><table class="tbl qt" id="q-tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
 <div id="toast"></div>
 
 <script>
@@ -258,7 +287,19 @@ table.cmp th{white-space:normal}
   var TABS = ['sites', 'rss', 'telegram', 'x', 'track'];
   var REQ = ['sites', 'rss', 'telegram', 'track'];
   var L = {
-    ru: {title:'Источники — Турция', back:'← Назад', published:'Дата публикации',
+    ru: {title:'Настройки — Турция', q_dd:'Очереди ▾', q_g_dev:'Разработка справок', q_g_ref:'Годовое полное обновление', q_g_led:'Журнал обновлений справок',
+      q_dev_vvt:'Разработка ВВТ', q_dev_vts:'Разработка ВТС', q_dev_vpk:'Разработка ВПК', q_dev_persons:'Разработка: Персоналии',
+      q_ref_vvt:'Годовое обновление: ВВТ', q_ref_vpk:'Годовое обновление: ВПК', q_ref_vts:'Годовое обновление: ВТС', q_ref_countries:'Годовое обновление: О стране', q_ref_security:'Годовое обновление: Силовой блок', q_ref_persons:'Годовое обновление: Персоналии', q_ledger:'Журнал обновлений справок',
+      q_show_done:'Показывать выполненные и отклонённые', q_download:'Скачать правки', q_reset:'Сбросить правки очередей',
+      q_total:'Всего', q_open:'В очереди', q_next:'Следующая', q_none:'нет', q_order:'№', q_name:'Название', q_cat:'Категория', q_kind:'Тип задачи', q_status:'Статус', q_due:'Срок', q_actions:'Действия',
+      k_new:'новая', k_upgrade:'доработка', k_refresh:'полное обновление', k_update:'обновление',
+      s_todo:'в очереди', s_done:'выполнено', s_removed:'удалено', s_ok:'в срок', s_due:'пора обновить', s_overdue:'просрочено', s_new:'ожидает', s_applied:'применено', s_rejected:'отклонено', s_blocked:'заблокировано',
+      q_hint_edit:'Можно добавлять и удалять записи. Правки сохраняются в этом браузере. Чтобы они попали в очередь для всех, нажмите «Скачать правки» и пришлите файл dpgl_queue_edits.json в чат. Удаление можно отменить кнопкой «Вернуть».',
+      q_hint_ro:'Только просмотр: эта очередь рассчитывается автоматически.', q_hint_ro_led:'Только просмотр: журнал пополняется автоматически.',
+      q_remove:'Удалить', q_restore:'Вернуть', q_local_add:'добавлено в этом браузере', q_loading:'Загрузка очередей…', q_err:'Не удалось загрузить очереди.', q_empty:'Записей нет.',
+      q_confirm_del:'Удалить запись из очереди?', q_confirm_reset:'Сбросить правки очередей в этом браузере?', q_dup:'Такая запись уже есть в очереди.', q_name_ph:'Название',
+      note_queues:'Очереди: разработка справок, годовое полное обновление и журнал обновлений справок.',
+       back:'← Назад', published:'Дата публикации',
       lead:'Источники, которые читает пробный автономный сборщик, и список «Отслеживать» — он определяет состав «Первых лиц» на странице Турции. Inoreader на сайте работает как раньше; статистика параллельного сбора — во вкладке «Статистика».',
       sch1:'Контур 1 — Inoreader (на сайте, без изменений)', sch1a:'Метки Inoreader по лицам (вариант A) и папка Google News в Inoreader (вариант B).', sch1b:'Ленты открываются из списка «Первые лица» на главной.',
       sch2:'Контур 2 — автономный сборщик (пробный, раз в час)', sch2a:'BP — прямые RSS-поиски Google News по лицам из «Отслеживать», без Inoreader.', sch2b:'Все включённые открытые Telegram-каналы через t.me/s/…', sch2c:'Прямые RSS СМИ и ведомств и список новостей сайта Президента.',
@@ -278,7 +319,19 @@ table.cmp th{white-space:normal}
       fs_all:'Все', fs_bp:'Google News', fs_rss:'RSS', fs_tg:'Telegram', fs_x:'X', fs_site:'Сайт',
       feed_has_text:'есть сохранённый текст', feed_no_text:'только заголовок', feed_orig:'оригинал', feed_pub:'опубликовано', feed_seen:'замечено сборщиком', feed_empty:'Записей по выбранному фильтру нет.', feed_none_persons:'Нет включённых лиц во вкладке «Отслеживать».', feed_count:'показано',
       nm_open:'Открыть оригинал', nm_no_text:'В ленте был только заголовок — отдельный текст записи при сборе не сохранился.', nm_close:'Закрыть', note_feed:'Лента новостей, собранных автономным сборщиком по выбранному лицу.'},
-    en: {title:'Sources — Turkey', back:'← Back', published:'Publication date',
+    en: {title:'Settings — Turkey', q_dd:'Queues ▾', q_g_dev:'Reference development', q_g_ref:'Annual full refresh', q_g_led:'Reference update log',
+      q_dev_vvt:'Development: VVT', q_dev_vts:'Development: defence cooperation (VTS)', q_dev_vpk:'Development: defence industry', q_dev_persons:'Development: officials',
+      q_ref_vvt:'Annual refresh: VVT', q_ref_vpk:'Annual refresh: defence industry', q_ref_vts:'Annual refresh: defence cooperation', q_ref_countries:'Annual refresh: country', q_ref_security:'Annual refresh: security forces', q_ref_persons:'Annual refresh: officials', q_ledger:'Reference update log',
+      q_show_done:'Show completed and rejected', q_download:'Download edits', q_reset:'Reset queue edits',
+      q_total:'Total', q_open:'Queued', q_next:'Next', q_none:'none', q_order:'#', q_name:'Name', q_cat:'Category', q_kind:'Task type', q_status:'Status', q_due:'Due', q_actions:'Actions',
+      k_new:'new', k_upgrade:'upgrade', k_refresh:'full refresh', k_update:'update',
+      s_todo:'queued', s_done:'done', s_removed:'removed', s_ok:'on schedule', s_due:'due', s_overdue:'overdue', s_new:'pending', s_applied:'applied', s_rejected:'rejected', s_blocked:'blocked',
+      q_hint_edit:'You can add and remove entries. Edits are saved in this browser. To apply them to the queue for everyone, click “Download edits” and send the dpgl_queue_edits.json file in the chat. A removal can be undone with “Restore”.',
+      q_hint_ro:'View only: this queue is calculated automatically.', q_hint_ro_led:'View only: the log is filled in automatically.',
+      q_remove:'Remove', q_restore:'Restore', q_local_add:'added in this browser', q_loading:'Loading queues…', q_err:'Could not load the queues.', q_empty:'No entries.',
+      q_confirm_del:'Remove this entry from the queue?', q_confirm_reset:'Reset queue edits in this browser?', q_dup:'This entry is already in the queue.', q_name_ph:'Name',
+      note_queues:'Queues: reference development, annual full refresh and the reference update log.',
+       back:'← Back', published:'Publication date',
       lead:'Sources read by the trial autonomous collector, and the “Track” list that defines “Key officials” on the Turkey page. Inoreader on the site works as before; parallel collection statistics are in the “Statistics” tab.',
       sch1:'Loop 1 — Inoreader (on the site, unchanged)', sch1a:'Inoreader tags per official (variant A) and the Google News folder in Inoreader (variant B).', sch1b:'Feeds open from the “Key officials” list on the home page.',
       sch2:'Loop 2 — autonomous collector (trial, hourly)', sch2a:'BP — direct Google News RSS searches for officials in “Track”, without Inoreader.', sch2b:'All enabled public Telegram channels via t.me/s/…', sch2c:'Direct RSS feeds of media and agencies and the Presidential website news list.',
@@ -345,6 +398,8 @@ table.cmp th{white-space:normal}
     buildFeedMenu();
     var isStats = tab === 'stats', isFeed = tab === 'feed';
     $('edit-card').hidden = isStats || isFeed; $('stats-card').hidden = !isStats; $('feed-card').hidden = !isFeed;
+    if (tab === 'queues') { renderQueues(); if (!qData && !qErr) qLoad().then(function () { qFillSelect(); renderQueues(); }); return; }
+    renderQueues();
     document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
     $('feed-dd').classList.toggle('on', tab === 'feed');
     $('tab-note').textContent = t('note_' + tab);
@@ -614,9 +669,162 @@ table.cmp th{white-space:normal}
     return fetch(STATS_URL + '?t=' + Date.now(), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { stats = j; if (tab === 'stats') renderStats(); if (tab === 'feed') renderFeed(); }).catch(function () { stats = false; if (tab === 'stats') renderStats(); if (tab === 'feed') renderFeed(); });
   }
+
+  // ---- Очереди (30.12.2026): публичный срез в analytics/data/dpgl.sqlite (queues_public, queues_public_items)
+  var QDB_URL = '../analytics/data/dpgl.sqlite', SQLJS_URL = '../analytics/vendor/sql-wasm.js';
+  var QLS = 'dpgl-queue-edits-v1';
+  var qData = null, qErr = false, qSel = '', qEdits = [];
+  var QSEC = {dev_vvt: 'VVT', dev_vts: 'VTS', dev_vpk: 'VPK', dev_persons: 'PERSONS'};
+  function qReadEdits() { try { var o = JSON.parse(localStorage.getItem(QLS) || '[]'); return Array.isArray(o) ? o : []; } catch (e) { return []; } }
+  function qSaveEdits() { try { localStorage.setItem(QLS, JSON.stringify(qEdits)); } catch (e) {} }
+  function qNorm(s) { return String(s || '').replace(/İ/g, 'I').replace(/ı/g, 'i').toLocaleLowerCase().replace(/\s+/g, ' ').trim(); }
+  function qLoadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  function qLoad() {
+    if (qData || qErr) return Promise.resolve();
+    return qLoadScript(SQLJS_URL).then(function () { return window.initSqlJs({locateFile: function (f) { return '../analytics/vendor/' + f; }}); })
+      .then(function (SQL) { return fetch(QDB_URL + '?t=' + Date.now(), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
+        var db = new SQL.Database(new Uint8Array(buf)), out = {queues: [], items: {}};
+        var rs = db.exec('SELECT queue_id, grp, ord, category, editable FROM queues_public ORDER BY ord');
+        if (rs.length) rs[0].values.forEach(function (v) { out.queues.push({id: v[0], grp: v[1], cat: v[3], editable: !!v[4]}); out.items[v[0]] = []; });
+        var ri = db.exec('SELECT queue_id, ord, name, category, kind, status, due FROM queues_public_items ORDER BY queue_id, ord');
+        if (ri.length) ri[0].values.forEach(function (v) { if (out.items[v[0]]) out.items[v[0]].push({ord: v[1], name: v[2] || '', cat: v[3] || '', kind: v[4] || '', status: v[5] || '', due: v[6] || ''}); });
+        db.close(); qData = out;
+      }); }).catch(function () { qErr = true; });
+  }
+  function qFillSelect() {
+    var sel = $('q-select'), cur = qSel;
+    var html = '<option value="">' + esc(t('q_dd')) + '</option>';
+    if (qData) {
+      [['dev', 'q_g_dev'], ['refresh', 'q_g_ref'], ['ledger', 'q_g_led']].forEach(function (g) {
+        var qs = qData.queues.filter(function (q) { return q.grp === g[0]; });
+        if (!qs.length) return;
+        html += '<optgroup label="' + esc(t(g[1])) + '">' + qs.map(function (q) { return '<option value="' + esc(q.id) + '">' + esc(t('q_' + q.id)) + '</option>'; }).join('') + '</optgroup>';
+      });
+    }
+    sel.innerHTML = html; sel.value = cur;
+    sel.setAttribute('aria-label', lang === 'en' ? 'Queues' : 'Очереди');
+  }
+  function qStatusLabel(q, st) {
+    var m = {'to do': 's_todo', done: 's_done', removed: 's_removed', ok: 's_ok', due: 's_due', overdue: 's_overdue', 'new': 's_new', pending: 's_new', applied: 's_applied', rejected: 's_rejected', blocked: 's_blocked'};
+    return m[st] ? t(m[st]) : st;
+  }
+  function qKindLabel(k) { var m = {'new': 'k_new', upgrade: 'k_upgrade', refresh: 'k_refresh', update: 'k_update'}; return m[k] ? t(m[k]) : k; }
+  function qCatLabel(c) { var m = {VVT: 'ВВТ', VPK: lang === 'en' ? 'Defence industry' : 'ВПК', VTS: lang === 'en' ? 'Defence cooperation' : 'ВТС', PERSONS: lang === 'en' ? 'Officials' : 'Персоналии', COUNTRIES: lang === 'en' ? 'Country' : 'О стране', SECURITY: lang === 'en' ? 'Security forces' : 'Силовой блок', INTERESTS: lang === 'en' ? 'Interests' : 'Интересы'}; return m[c] || c; }
+  function qRows(qid) {
+    var q = qData.queues.filter(function (x) { return x.id === qid; })[0];
+    var rows = (qData.items[qid] || []).map(function (r) { return Object.assign({}, r); });
+    if (q && q.editable) {
+      var sec = QSEC[qid];
+      qEdits.forEach(function (e) {
+        if (e.queue !== sec) return;
+        var m = rows.filter(function (r) { return qNorm(r.name) === qNorm(e.name); });
+        if (e.op === 'remove') m.forEach(function (r) { if (r.status !== 'done') { r.prev = r.status; r.status = 'removed'; r.local = true; } });
+        else if (e.op === 'restore') m.forEach(function (r) { if (r.status === 'removed') { r.status = r.prev || 'to do'; r.local = true; } });
+        else if (e.op === 'add' && !m.some(function (r) { return r.status !== 'removed'; })) {
+          if (m.length) m.forEach(function (r) { r.status = 'to do'; r.local = true; });
+          else rows.push({ord: 0, name: e.name, cat: sec, kind: e.kind || 'new', status: 'to do', due: '', local: true, added: true});
+        }
+      });
+      // порядок как в очереди: открытые (upgrade, затем new), затем выполненные; локально добавленные — в конец открытых
+      var open = rows.filter(function (r) { return r.status !== 'done' && !r.added; });
+      var added = rows.filter(function (r) { return r.added; });
+      var done = rows.filter(function (r) { return r.status === 'done'; });
+      var oi = open.filter(function (r) { return r.status !== 'removed'; }), lastOpen = oi.length ? open.indexOf(oi[oi.length - 1]) + 1 : open.length;
+      rows = open.slice(0, lastOpen).concat(added, open.slice(lastOpen), done);
+    }
+    rows.forEach(function (r, i) { r.n = i + 1; });
+    return {q: q, rows: rows};
+  }
+  function renderQueues() {
+    var card = $('queues-card');
+    $('q-dd').classList.toggle('on', tab === 'queues');
+    if (tab !== 'queues') { card.hidden = true; return; }
+    card.hidden = false;
+    $('edit-card').hidden = true; $('stats-card').hidden = true; $('feed-card').hidden = true;
+    $('tab-note').textContent = t('note_queues');
+    if (!qData) { $('q-title').textContent = ''; $('q-sum').textContent = qErr ? t('q_err') : t('q_loading'); $('q-tbl').tHead.innerHTML = ''; $('q-tbl').tBodies[0].innerHTML = ''; return; }
+    if (!qSel) qSel = qData.queues.length ? qData.queues[0].id : '';
+    qFillSelect();
+    var o = qRows(qSel), q = o.q, rows = o.rows;
+    if (!q) return;
+    $('q-title').textContent = t('q_' + q.id);
+    var isRef = q.grp === 'refresh', isLed = q.grp === 'ledger';
+    var openRows = rows.filter(function (r) { return isLed ? (r.status === 'new' || r.status === 'pending' || r.status === 'blocked') : (isRef ? true : r.status === 'to do'); });
+    var next = isRef ? rows[0] : openRows.filter(function (r) { return r.status !== 'removed'; })[0];
+    if (isLed) next = openRows[0];
+    $('q-sum').innerHTML = '<span>' + t('q_total') + ': <b>' + rows.filter(function (r) { return r.status !== 'removed'; }).length + '</b></span>' +
+      (isRef ? '' : '<span>' + t(isLed ? 's_new' : 'q_open') + ': <b>' + openRows.length + '</b></span>') +
+      '<span>' + t('q_next') + ': <b>' + esc(next ? next.name : t('q_none')) + '</b>' + (next && next.due ? ' (' + esc(next.due) + ')' : '') + '</span>';
+    $('q-add').hidden = !q.editable; $('q-dl').hidden = !qEdits.length; $('q-reset').hidden = !qEdits.length;
+    $('q-done').parentNode.hidden = isRef;
+    $('q-state').textContent = qEdits.length ? (lang === 'en' ? 'Unsent edits: ' : 'Неотправленных правок: ') + qEdits.length : '';
+    $('q-hint').textContent = q.editable ? t('q_hint_edit') : t(isLed ? 'q_hint_ro_led' : 'q_hint_ro');
+    var showDone = $('q-done').checked, f = ($('q-filter').value || '').toLowerCase();
+    var head = '<tr><th class="n">' + t('q_order') + '</th><th>' + t('q_name') + '</th><th>' + t('q_cat') + '</th><th>' + t('q_kind') + '</th><th>' + t('q_status') + '</th>' + (isRef ? '<th>' + t('q_due') + '</th>' : '') + (q.editable ? '<th>' + t('q_actions') + '</th>' : '') + '</tr>';
+    var body = '', shown = 0;
+    rows.forEach(function (r) {
+      var closed = isLed ? (r.status === 'applied' || r.status === 'rejected') : r.status === 'done';
+      if (closed && !showDone) return;
+      if (f && r.name.toLowerCase().indexOf(f) < 0) return;
+      shown++;
+      var cls = (next && r === next ? 'next' : '') + (r.status === 'removed' ? ' removed' : '') + (r.local && r.status !== 'removed' ? ' local' : '');
+      var acts = '';
+      if (q.editable) {
+        if (r.status === 'to do') acts = '<button type="button" class="btn" data-qact="remove" data-qn="' + esc(r.name) + '">' + t('q_remove') + '</button>';
+        else if (r.status === 'removed') acts = '<button type="button" class="btn" data-qact="restore" data-qn="' + esc(r.name) + '">' + t('q_restore') + '</button>';
+      }
+      body += '<tr class="' + cls.trim() + '"><td class="n">' + r.n + '</td><td>' + esc(r.name) + (r.added ? ' <span class="small">(' + t('q_local_add') + ')</span>' : '') + '</td><td>' + esc(qCatLabel(r.cat)) + '</td><td>' + esc(qKindLabel(r.kind)) + '</td><td class="q-st">' + esc(qStatusLabel(q, r.status)) + '</td>' + (isRef ? '<td>' + esc(r.due) + '</td>' : '') + (q.editable ? '<td class="q-acts">' + acts + '</td>' : '') + '</tr>';
+    });
+    $('q-tbl').tHead.innerHTML = head;
+    $('q-tbl').tBodies[0].innerHTML = body || '<tr><td colspan="7">' + t('q_empty') + '</td></tr>';
+  }
+  function qPush(op, name, kind) {
+    var sec = QSEC[qSel]; if (!sec) return;
+    qEdits.push({edit_id: 'qe-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8), queue: sec, op: op, name: name, kind: kind || undefined, at: new Date().toISOString()});
+    qSaveEdits(); renderQueues();
+  }
+  $('q-select').addEventListener('change', function () {
+    var v = this.value; if (!v) { this.value = qSel; return; }
+    qSel = v; tab = 'queues';
+    try { history.replaceState(null, '', '#queues=' + encodeURIComponent(v)); } catch (e) {}
+    render();
+  });
+  $('q-filter').addEventListener('input', renderQueues);
+  $('q-done').addEventListener('change', renderQueues);
+  $('q-tbl').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-qact]'); if (!b) return;
+    var act = b.getAttribute('data-qact'), name = b.getAttribute('data-qn');
+    if (act === 'remove') {
+      if (!confirm(t('q_confirm_del'))) return;
+      var loc = qEdits.filter(function (e) { return e.op === 'add' && e.queue === QSEC[qSel] && qNorm(e.name) === qNorm(name); });
+      if (loc.length) { qEdits = qEdits.filter(function (e) { return loc.indexOf(e) < 0; }); qSaveEdits(); renderQueues(); return; }
+      qPush('remove', name);
+    } else if (act === 'restore') {
+      var rem = qEdits.filter(function (e) { return e.op === 'remove' && e.queue === QSEC[qSel] && qNorm(e.name) === qNorm(name); });
+      if (rem.length) { qEdits = qEdits.filter(function (e) { return rem.indexOf(e) < 0; }); qSaveEdits(); renderQueues(); return; }
+      qPush('restore', name);
+    }
+  });
+  $('q-add').addEventListener('click', function () {
+    var name = prompt(t('q_name_ph')); if (name == null) return;
+    name = name.replace(/\s+/g, ' ').trim(); if (!name) return;
+    var rows = qRows(qSel).rows;
+    if (rows.some(function (r) { return qNorm(r.name) === qNorm(name) && r.status !== 'removed'; })) { alert(t('q_dup')); return; }
+    qPush('add', name, 'new');
+  });
+  $('q-dl').addEventListener('click', function () {
+    var doc = {format: 'dpgl-queue-edits', version: 1, created: new Date().toISOString(), edits: qEdits};
+    var blob = new Blob([JSON.stringify(doc, null, 1)], {type: 'application/json'});
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dpgl_queue_edits.json'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  $('q-reset').addEventListener('click', function () { if (!confirm(t('q_confirm_reset'))) return; qEdits = []; qSaveEdits(); renderQueues(); });
+
   var h0 = (location.hash || '').replace('#', '');
+  qEdits = qReadEdits();
   if (TABS.indexOf(h0) >= 0 || h0 === 'stats') tab = h0;
   if (h0.indexOf('feed=') === 0) { tab = 'feed'; feedPerson = decodeURIComponent(h0.slice(5)); }
+  if (h0 === 'queues' || h0.indexOf('queues=') === 0) { tab = 'queues'; if (h0.indexOf('queues=') === 0) qSel = decodeURIComponent(h0.slice(7)); }
   applyLang();
   fetch(BASE_URL, {cache: 'no-cache'}).then(function (r) { return r.json(); }).then(function (j) {
     base = j; var o = readLocal(); cfg = fillMissing(o || clone(base)); localDirty = !!o; render();

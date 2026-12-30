@@ -9,7 +9,9 @@
     I.lang = (l && I.dict[l]) ? l : 'ru';
     document.documentElement.lang = I.lang;
     document.querySelectorAll('[data-names]').forEach(el => { el.textContent = I.pick(JSON.parse(el.getAttribute('data-names'))); });
+    // 30.12.2026: значок «Настройки» — подпись только в aria-label/title, текст ссылки (шестерёнка) не заменяется
     document.querySelectorAll('[data-i18n]').forEach(el => {
+        if (el.classList.contains('settings-link')) { const lab = I.T(el.getAttribute('data-i18n')); el.setAttribute('aria-label', lab); el.setAttribute('title', lab); return; }
         const vars = {};
         const raw = el.getAttribute('data-i18n-vars');
         if (raw) { const o = JSON.parse(raw); Object.keys(o).forEach(k => { vars[k] = I.pick(o[k]); }); }
