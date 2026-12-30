@@ -640,6 +640,7 @@ async function boot() {
     loadRefs();
     S.cmp = defaultCmp();
     const h = location.hash.slice(1); if (['vvt', 'vts', 'companies', 'compare', 'glossary', 'platforms'].includes(h)) S.tab = h;
+    else if (/^platforms[=\/:]/.test(h) || (!h && new URLSearchParams(location.search).has('platform'))) S.tab = 'platforms';   // 30.12.2026: deep link to a platform
     if (window.DPGLPlatforms) {
       DPGLPlatforms.init({ all, one, esc, $, S, R, SITE, nf, pick, cname, coname, rubname, specLabel, lang: () => lang });
       await DPGLPlatforms.preload();

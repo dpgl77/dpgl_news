@@ -26,6 +26,14 @@ ru: {
  z_nose:'Нос / носовой отсек', z_wings_pylons:'Подкрыльевые пилоны', z_internal_bay:'Отсек вооружения (внутр.)', z_fuselage:'Фюзеляж / центральный узел', z_engine_bay:'Двигательный отсек', z_tail:'Хвостовая часть / оперение', z_turret:'Турель / башня', z_hull:'Корпус', z_mast:'Мачта / надстройка', z_deck:'Палуба / пусковые', z_vls:'УВП (вертикальные ячейки)',
  z_uav_male_nose:'Нос: SATCOM / ОЭС', z_uav_male_turret:'Подфюзеляжная турель ОЭС', z_uav_male_fuselage:'Фюзеляж / центр. узел', z_uav_male_engine_bay:'Двигатель (толкающий винт)', z_fighter_jet_nose:'Носовой отсек (БРЛС)', z_fighter_jet_fuselage:'Фюзеляж / отсек БРЭО', z_fighter_jet_engine_bay:'Двигательный отсек', z_launch_vehicle_nose:'Головной обтекатель', z_launch_vehicle_fuselage:'Ступени / баки', z_launch_vehicle_engine_bay:'Маршевый двигатель', z_launch_vehicle_tail:'Стабилизаторы', z_turboprop_engine_bay:'Силовая установка (нос)', z_turboprop_nose:'Носовая часть', z_warship_tail:'Корма / вертолётная площадка',
  cls_uav_male:'БПЛА класса MALE/HALE', cls_fighter_jet:'Реактивная платформа (истребитель / ударный БПЛА)', cls_helicopter:'Вертолёт', cls_warship:'Надводный корабль', cls_armored_vehicle:'Бронетехника', cls_launch_vehicle:'Ракета-носитель', cls_turboprop:'Турбовинтовой самолёт', cls_flying_wing:'Летающее крыло (бесхвостка)',
+ pl_pick_search:'Поиск платформы', pl_pick_ph:'Начните вводить название…', pl_pick_none:'По запросу ничего не найдено', pl_pick_n:'связей',
+ coop_title:'Военно-промышленная кооперация и зависимости', coop_none:'Данные будут добавлены по мере обновления справки.', coop_src:'Источник: раздел «Промышленная кооперация» справки ВВТ', coop_updated:'данные на',
+ coop_sum:'Звеньев кооперации: {n} · иностранных: {f} · критических: {c} · высоких: {h}',
+ coop_component:'Компонент / звено', coop_supplier:'Поставщик', coop_country:'Страна', coop_origin:'Происхождение', coop_crit:'Критичность прекращения поставок', coop_alt:'Риск / альтернатива',
+ coop_tr:'турецкий', coop_foreign:'иностранный', coop_joint:'совместный', coop_unknown:'не указано',
+ crit_critical:'критическая', crit_high:'высокая', crit_medium:'средняя', crit_low:'низкая', crit_unknown:'не оценена',
+ coop_bottlenecks:'Узкие места', coop_gaps:'Позиции «в сборе»', coop_links:'Связи комплектации (схема платформы)', coop_links_note:'Элементы комплектации из связей платформы; критичность по ним отдельно не оценивалась.',
+ coop_tier1:'направление', coop_open_ref:'Открыть справку ВВТ →',
  pl_title_block:'DPGL77 · РЕНТГЕН ПЛАТФОРМ', pl_svg_aria:'Схема комплектации платформы', pl_zone_click:'Клик по зоне выбирает первый элемент в ней',
  pl_pin:'элемент', pl_count:'связей', pl_unit_none:'', pl_more:'ещё',
 },
@@ -46,6 +54,14 @@ en: {
  z_nose:'Nose / forward bay', z_wings_pylons:'Wing pylons', z_internal_bay:'Internal weapons bay', z_fuselage:'Fuselage / centre station', z_engine_bay:'Engine bay', z_tail:'Tail / empennage', z_turret:'Turret', z_hull:'Hull', z_mast:'Mast / superstructure', z_deck:'Deck / launchers', z_vls:'VLS cells',
  z_uav_male_nose:'Nose: SATCOM / EO', z_uav_male_turret:'Belly EO turret', z_uav_male_fuselage:'Fuselage / centreline station', z_uav_male_engine_bay:'Powerplant (pusher propeller)', z_fighter_jet_nose:'Nose bay (radar)', z_fighter_jet_fuselage:'Fuselage / avionics bay', z_fighter_jet_engine_bay:'Engine bay (engines)', z_launch_vehicle_nose:'Payload fairing', z_launch_vehicle_fuselage:'Stages / tanks', z_launch_vehicle_engine_bay:'Main engine', z_launch_vehicle_tail:'Stabilising fins', z_turboprop_engine_bay:'Powerplant (nose)', z_turboprop_nose:'Nose section', z_warship_tail:'Stern / helideck',
  cls_uav_male:'MALE/HALE UAV', cls_fighter_jet:'Jet platform (fighter / strike UCAV)', cls_helicopter:'Helicopter', cls_warship:'Surface ship', cls_armored_vehicle:'Armoured vehicle', cls_launch_vehicle:'Launch vehicle', cls_turboprop:'Turboprop aircraft', cls_flying_wing:'Flying wing (tailless)',
+ pl_pick_search:'Search platform', pl_pick_ph:'Start typing a name…', pl_pick_none:'Nothing matches the search', pl_pick_n:'links',
+ coop_title:'Defence-industrial cooperation and dependencies', coop_none:'Data will be added as the reference page is updated.', coop_src:'Source: the “Industrial cooperation” section of the VVT page', coop_updated:'data as of',
+ coop_sum:'Cooperation nodes: {n} · foreign: {f} · critical: {c} · high: {h}',
+ coop_component:'Component / node', coop_supplier:'Supplier', coop_country:'Country', coop_origin:'Origin', coop_crit:'Supply-disruption criticality', coop_alt:'Risk / alternative',
+ coop_tr:'Turkish', coop_foreign:'foreign', coop_joint:'joint', coop_unknown:'not stated',
+ crit_critical:'critical', crit_high:'high', crit_medium:'medium', crit_low:'low', crit_unknown:'not assessed',
+ coop_bottlenecks:'Bottlenecks', coop_gaps:'Items being collected', coop_links:'Loadout links (platform schematic)', coop_links_note:'Loadout elements from the platform links; their criticality has not been assessed separately.',
+ coop_tier1:'area', coop_open_ref:'Open VVT page →',
  pl_title_block:'DPGL77 · PLATFORM X-RAY', pl_svg_aria:'Platform loadout schematic', pl_zone_click:'Click a zone to select its first element',
  pl_pin:'element', pl_count:'links', pl_unit_none:'', pl_more:'more',
 }};
@@ -309,7 +325,9 @@ let A = null;             // api from app.js
 const OVR = {};           // id -> parsed override {deco, zones}
 let OVR_IDS = [];
 const LIFE = {};
-const ST = { mode:'fwd', platform:null, layer:'all', sel:null, sub:null, q:'', subLayer:'all', focus:null };
+const ST = { mode:'fwd', platform:null, layer:'all', sel:null, sub:null, q:'', subLayer:'all', focus:null, pq:'', coopOpen:false };
+let DEEP = null;   // 30.12.2026: deep link ?platform=<vvt_id> (or #platforms=<vvt_id>)
+const COOP = {};   // platform id -> cooperation data (vvt_coop_node / vvt_coop_summary)
 let DATA = null;
 const MQ = window.matchMedia ? window.matchMedia('(max-width:760px)') : null;
 
@@ -548,9 +566,128 @@ function legend() {
     '<span><i class="lg-zone"></i>' + esc(tx('pl_lg_zone')) + '</span><span><i class="lg-sel"></i>' + esc(tx('pl_lg_sel')) + '</span><span>' + esc(tx('pl_lg_integr')) + '</span><span>' + esc(tx('pl_lg_tested')) + '</span><span>' + esc(tx('pl_lg_planned')) + '</span><span class="muted">' + esc(tx('pl_lg_note')) + '</span></div>';
 }
 
+/* ---------- platform picker: drop-down grouped by rubric + search (30.12.2026; replaces the row of buttons) ---------- */
+function platformPicker() {
+  const D = DATA, q = String(ST.pq || '').toLowerCase().trim();
+  const rubOrder = Object.keys(A.R.rubrics || {});
+  const groups = {};
+  D.platforms.forEach(p => {
+    const it = D.items[p.id] || {}, rub = it.rubric_code || '';
+    const hay = (it.name + ' ' + (it.name_ru || '') + ' ' + (it.name_en || '') + ' ' + p.id).toLowerCase();
+    if (q && p.id !== ST.platform && !hay.includes(q)) return;
+    (groups[rub] = groups[rub] || []).push(p);
+  });
+  const keys = Object.keys(groups).sort((a, b) => { const ia = rubOrder.indexOf(a), ib = rubOrder.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+  let shown = 0;
+  const opts = keys.map(k => {
+    const rub = A.R.rubrics[k], label = (rub ? (rub.num ? rub.num + '. ' : '') + (A.rubname(k) || k) : k) || '—';
+    const list = groups[k].slice().sort((a, b) => String(D.items[a.id].name).localeCompare(String(D.items[b.id].name), 'tr'));
+    shown += list.length;
+    return '<optgroup label="' + esc(label) + '">' + list.map(p => '<option value="' + esc(p.id) + '"' + (p.id === ST.platform ? ' selected' : '') + '>' + esc(D.items[p.id].name) + ' (' + p.n + ')</option>').join('') + '</optgroup>';
+  }).join('');
+  const hayOf = p => { const it = D.items[p.id] || {}; return (it.name + ' ' + (it.name_ru || '') + ' ' + (it.name_en || '') + ' ' + p.id).toLowerCase(); };
+  const matched = q ? D.platforms.filter(p => hayOf(p).includes(q)).length : D.platforms.length;
+  return '<div class="pl-picker" role="group" aria-label="' + esc(tx('pl_platforms')) + '">' +
+    '<label class="f pl-pick-q"><span>' + esc(tx('pl_pick_search')) + '</span><input id="plPlatQ" type="search" value="' + esc(ST.pq) + '" placeholder="' + esc(tx('pl_pick_ph')) + '" autocomplete="off"></label>' +
+    '<label class="f pl-pick-s"><span>' + esc(tx('pl_platform')) + ' <span class="muted">· ' + D.platforms.length + '</span></span><select id="plPlatformSel" aria-label="' + esc(tx('pl_platforms')) + '">' + opts + '</select></label>' +
+    (q && matched <= 0 ? '<span class="muted sm pl-pick-none">' + esc(tx('pl_pick_none')) + '</span>' : '') + '</div>';
+}
+
+/* ---------- cooperation & dependencies (30.12.2026) ---------- */
+function coopData(pid) {
+  if (COOP[pid]) return COOP[pid];
+  let nodes = [], sum = null;
+  try { nodes = A.all('SELECT node_id, parent_node_id, tier, grp, name, supplier, company_id, supplier_page, country_iso2, country_raw, origin, localization, criticality, risk, alternative, status, component_kind, component_id, sort_order FROM vvt_coop_node WHERE vvt_id=? ORDER BY sort_order, tier', [pid]); } catch (e) { /* schema without cooperation */ }
+  try { sum = A.one('SELECT updated, nodes, nodes_foreign, nodes_critical, nodes_high, bottlenecks_json, gaps_json FROM vvt_coop_summary WHERE vvt_id=?', [pid]) || null; } catch (e) { /* optional */ }
+  return (COOP[pid] = { nodes, sum });
+}
+const jparse = (s, d) => { try { const v = JSON.parse(s); return v == null ? d : v; } catch (e) { return d; } };
+function coopHref(p) {
+  p = String(p || '');
+  if (!p) return '';
+  if (/^https?:/i.test(p)) return p;
+  if (p.startsWith('../')) return '../news_letter/' + p.slice(3);
+  if (p.startsWith('/')) return p;
+  return '../news_letter/VVT/' + p;
+}
+const critPill = c => { c = c || 'unknown'; return '<span class="pl-crit cr-' + esc(c) + '">' + esc(tx('crit_' + c)) + '</span>'; };
+const originName = o => tx('coop_' + (o === 'TR' ? 'tr' : (o === 'foreign' || o === 'joint') ? o : 'unknown'));
+function supplierHtml(n) {
+  const s = String(n.supplier || '').trim();
+  if (!s) return '<span class="muted">—</span>';
+  const h = coopHref(n.supplier_page);
+  if (!h) return esc(s);
+  const i = s.indexOf(' ('), head = i > 0 ? s.slice(0, i) : s, tail = i > 0 ? s.slice(i) : '';
+  const ext = /^https?:/i.test(h) && !h.startsWith(A.SITE) ? ' target="_blank" rel="noopener noreferrer"' : '';
+  return '<a href="' + esc(h) + '"' + ext + '>' + esc(head) + '</a>' + esc(tail);
+}
+function coopSection(m) {
+  const it = m.it, pid = it.id, C = coopData(pid), ref = pageUrl(it);
+  const refLink = ref ? ' <a class="pl-coop-ref" href="' + esc(ref) + '" target="_blank" rel="noopener">' + esc(tx('coop_open_ref')) + '</a>' : '';
+  let body = '';
+  const nodes = C.nodes.filter(n => n.tier > 0);
+  if (nodes.length) {
+    const byId = {}; C.nodes.forEach(n => { byId[n.node_id] = n; });
+    const order = [], kids = {};
+    C.nodes.forEach(n => { (kids[n.parent_node_id || ''] = kids[n.parent_node_id || ''] || []).push(n); });
+    const walk = (id, depth) => { (kids[id] || []).forEach(n => { if (n.tier > 0) order.push({ n, depth }); walk(n.node_id, n.tier > 0 ? depth + 1 : depth); }); };
+    C.nodes.filter(n => n.tier === 0).forEach(n => walk(n.node_id, 0));
+    nodes.forEach(n => { if (!order.some(o => o.n === n)) order.push({ n, depth: Math.max(0, n.tier - 1) }); });
+    const sm = C.sum || {};
+    const cnt = k => nodes.filter(n => n.criticality === k).length;
+    const stat = tx('coop_sum').replace('{n}', nodes.length).replace('{f}', sm.nodes_foreign != null ? sm.nodes_foreign : nodes.filter(n => n.origin === 'foreign').length)
+      .replace('{c}', sm.nodes_critical != null ? sm.nodes_critical : cnt('critical')).replace('{h}', sm.nodes_high != null ? sm.nodes_high : cnt('high'));
+    body += '<p class="sm pl-coop-stat"><b>' + esc(stat) + '</b>' + (sm.updated ? ' <span class="muted">· ' + esc(tx('coop_updated')) + ' ' + esc(sm.updated) + '</span>' : '') + '</p>';
+    body += '<div class="tbl-wrap pl-coop-tbl"><table class="tbl"><thead><tr><th>' + esc(tx('coop_component')) + '</th><th>' + esc(tx('coop_supplier')) + '</th><th>' + esc(tx('coop_country')) + '</th><th>' + esc(tx('coop_origin')) + '</th><th>' + esc(tx('coop_crit')) + '</th><th>' + esc(tx('coop_alt')) + '</th></tr></thead><tbody>' +
+      order.map(({ n, depth }) => {
+        const grp = n.tier === 1;
+        const ctry = n.country_iso2 ? A.cname(n.country_iso2) : (n.country_raw || '');
+        const ra = [n.risk, n.alternative].filter(Boolean).map(esc).join('<br>');
+        return '<tr class="' + (grp ? 'pl-coop-grp' : '') + '"><td style="padding-left:' + (8 + Math.min(depth, 3) * 14) + 'px">' + (grp ? '<b>' + esc(n.name) + '</b>' : esc(n.name)) + '</td><td>' + (grp && !n.supplier ? '' : supplierHtml(n)) + '</td><td>' + esc(ctry) + '</td><td>' + (grp && (!n.origin || n.origin === 'unknown') ? '' : esc(originName(n.origin))) + '</td><td>' + critPill(n.criticality) + '</td><td class="sm">' + ra + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    const bn = jparse(sm.bottlenecks_json, []), gaps = jparse(sm.gaps_json, []);
+    if (bn.length) body += '<details class="pl-coop-sub"><summary>' + esc(tx('coop_bottlenecks')) + ' · ' + bn.length + '</summary><ul class="sm">' + bn.map(b => '<li>' + esc(typeof b === 'string' ? b : (b.text || '')) + '</li>').join('') + '</ul></details>';
+    if (gaps.length) body += '<details class="pl-coop-sub"><summary>' + esc(tx('coop_gaps')) + ' · ' + gaps.length + '</summary><ul class="sm">' + gaps.map(g => '<li>' + esc(typeof g === 'string' ? g : (g.text || '')) + '</li>').join('') + '</ul></details>';
+    const linked = new Set(C.nodes.map(n => n.component_id).filter(Boolean));
+    const rest = m.items.filter(r => !linked.has(String(r.child_vvt_id).replace(/^ext:/, '')));
+    if (rest.length) body += '<details class="pl-coop-sub"><summary>' + esc(tx('coop_links')) + ' · ' + rest.length + '</summary>' + linksTable(rest) + '</details>';
+    body += '<p class="muted sm">' + esc(tx('coop_src')) + '.' + refLink + '</p>';
+  } else if (m.items.length) {
+    body += linksTable(m.items) + '<p class="muted sm">' + esc(tx('coop_links_note')) + ' ' + esc(tx('coop_none')) + refLink + '</p>';
+  } else {
+    body += '<p>' + esc(tx('coop_none')) + refLink + '</p>';
+  }
+  return '<details class="pl-card pl-coop" id="plCoop"' + (ST.coopOpen ? ' open' : '') + '><summary><span class="pl-coop-t">' + esc(tx('coop_title')) + '</span>' +
+    (nodes.length ? ' <span class="badge">' + nodes.length + '</span>' : '') + '</summary><div class="pl-coop-body">' + body + '</div></details>';
+}
+function linksTable(items) {
+  return '<div class="tbl-wrap pl-coop-tbl"><table class="tbl"><thead><tr><th>' + esc(tx('coop_component')) + '</th><th>' + esc(tx('coop_supplier')) + '</th><th>' + esc(tx('coop_country')) + '</th><th>' + esc(tx('pl_role')) + '</th><th>' + esc(tx('coop_crit')) + '</th></tr></thead><tbody>' +
+    items.map(r => { const c = r.child || {}, mc = makerCountry(c); const u = pageUrl(c);
+      return '<tr><td>' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(c.name || r.child_vvt_id) + '</a>' : esc(c.name || r.child_vvt_id)) + '</td><td>' + esc(makerName(c)) + '</td><td>' + esc(mc ? A.cname(mc) : '') + '</td><td>' + esc(rtName(r.relation_type)) + '</td><td>' + critPill('unknown') + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+}
+
+/* ---------- deep links ---------- */
+function readDeep() {
+  try {
+    const q = new URLSearchParams(location.search).get('platform');
+    const h = /^#?platforms[=\/:](.+)$/.exec(location.hash || '');
+    return q || (h ? decodeURIComponent(h[1]) : null);
+  } catch (e) { return null; }
+}
+function writeDeep(id) {
+  try {
+    if (A.S.tab !== 'platforms' || !id) return;
+    const u = new URL(location.href); u.searchParams.set('platform', id);
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  } catch (e) { /* ignore */ }
+}
+
 /* ---------- forward mode ---------- */
 function renderForward() {
   const D = DATA;
+  if ((!ST.platform || !D.byParent[ST.platform]) && DEEP && D.byParent[DEEP]) { ST.platform = DEEP; ST.mode = 'fwd'; }
+  DEEP = null;
   if (!ST.platform || !D.byParent[ST.platform]) ST.platform = D.platforms[0].id;
   const m = platformModel(ST.platform);
   const vis = m.items.filter(r => ST.layer === 'all' || r.layer === ST.layer);
@@ -559,10 +696,10 @@ function renderForward() {
   if (!sel) { sel = vis[0]; ST.sel = sel ? sel.rid : null; }
   const out = svgMarkup(m, vis, ST.sel);
   const it = m.it;
-  const chips = '<div class="pl-plats" role="group" aria-label="' + esc(tx('pl_platforms')) + '">' + D.platforms.map(p => '<button type="button" class="pl-plat' + (p.id === ST.platform ? ' on' : '') + '" data-pl-act="platform" data-id="' + esc(p.id) + '">' + esc(D.items[p.id].name) + ' <span class="badge">' + p.n + '</span></button>').join('') + '</div>';
+  const chips = platformPicker();
   const head = '<div class="pl-card pl-head"><div class="pl-head-main"><h2 class="pl-h2">' + esc(it.name) + '</h2>' + (isub(it.id) ? '<p class="pl-sub">' + esc(isub(it.id)) + '</p>' : '') +
     '<div class="pl-badges">' + pill(A.rubname(it.rubric_code) || it.rubric_code, 'rub') + pill(tx('cls_' + m.cls), 'cls') + pill(tx('pl_life') + ': ' + lifeName(it.lcs), 'life') + pill(tx('pl_maker') + ': ' + makerName(it) + ' · ' + A.cname(makerCountry(it) || it.country_iso2), 'maker') + pageBtn(it, 'sm') + '</div></div>' + locStrip(m.items, it.country_iso2) + '</div>';
-  return chips + head +
+  return chips + head + coopSection(m) +
     '<div class="pl-grid"><div class="pl-left"><div class="pl-card pl-canvas"><div class="pl-cv-top"><span class="sr">' + esc(tx('pl_layers')) + '</span>' + layerChips(m.items, ST.layer, 'layer') + '</div>' +
     '<div class="pl-svgwrap" id="plSvgWrap">' + out.svg + '</div>' + legend() + '</div></div>' +
     '<aside class="pl-right">' + detailCard(m, sel) + '<div class="pl-card"><h4 class="pl-h4">' + esc(tx('pl_items')) + ' · ' + vis.length + '</h4>' + itemList(m, vis, ST.sel) + '</div></aside></div>';
@@ -611,8 +748,11 @@ function render() {
   if (!D.platforms.length) body = '<div class="pl-card pl-empty"><h3>' + esc(tx('pl_empty_h')) + '</h3><p>' + esc(tx('pl_empty_p')) + '</p><p class="muted sm">' + esc(A.cname(A.S.focus)) + '</p></div>';
   else body = ST.mode === 'fwd' ? renderForward() : renderReverse();
   const q = root.querySelector('#plQ'), keepQ = q && document.activeElement === q ? q.selectionStart : null;
+  const pq = root.querySelector('#plPlatQ'), keepPQ = pq && document.activeElement === pq ? pq.selectionStart : null;
   root.innerHTML = '<div class="pl-top"><div><h2 class="h2 pl-title">' + esc(tx('pl_title')) + ' <span class="pl-fc">· ' + esc(A.cname(A.S.focus)) + '</span></h2></div>' + (D.platforms.length ? seg : '') + '</div>' + body + '<p class="hint pl-intro">' + esc(tx('pl_intro')) + '</p>';
   if (keepQ != null) { const n = root.querySelector('#plQ'); if (n) { n.focus(); n.setSelectionRange(keepQ, keepQ); } }
+  if (keepPQ != null) { const n = root.querySelector('#plPlatQ'); if (n) { n.focus(); n.setSelectionRange(keepPQ, keepPQ); } }
+  if (D.platforms.length && ST.mode === 'fwd') writeDeep(ST.platform);
   window.__dpgl.pl = { mode:ST.mode, platform:ST.platform, sel:ST.sel, layer:ST.layer, sub:ST.sub };
 }
 function onClick(e) {
@@ -679,10 +819,14 @@ function init(api) {
   document.addEventListener('keydown', onKey);
   root.addEventListener('mouseover', e => hl(true, e)); root.addEventListener('mouseout', e => hl(false, e));
   root.addEventListener('focusin', e => hl(true, e)); root.addEventListener('focusout', e => hl(false, e));
-  root.addEventListener('input', e => { if (e.target.id === 'plQ') { ST.q = e.target.value; render(); } });
+  root.addEventListener('input', e => { if (e.target.id === 'plQ') { ST.q = e.target.value; render(); } else if (e.target.id === 'plPlatQ') { ST.pq = e.target.value; render(); } });
+  root.addEventListener('change', e => { if (e.target.id === 'plPlatformSel' && e.target.value) { ST.platform = e.target.value; ST.layer = 'all'; ST.sel = null; render(); } });
+  root.addEventListener('toggle', e => { if (e.target && e.target.id === 'plCoop') ST.coopOpen = e.target.open; }, true);
+  DEEP = readDeep();
+  window.addEventListener('hashchange', () => { const d = readDeep(); if (d && /^#?platforms[=\/:]/.test(location.hash)) { DEEP = d; ST.platform = null; ST.mode = 'fwd'; if (A.S.tab === 'platforms') render(); } });
   if (MQ && MQ.addEventListener) MQ.addEventListener('change', () => { if (A.S.tab === 'platforms') render(); });
 }
-function reset() { DATA = null; ST.platform = null; ST.sel = null; ST.sub = null; ST.layer = 'all'; ST.q = ''; ST.subLayer = 'all'; }
+function reset() { DATA = null; Object.keys(COOP).forEach(k => delete COOP[k]); ST.pq = ''; ST.platform = null; ST.sel = null; ST.sub = null; ST.layer = 'all'; ST.q = ''; ST.subLayer = 'all'; }
 
 window.DPGLPlatforms = { i18n:I18N, init, preload, render, reset, _t:{ TPL_BUILDERS, classOf, resolveZone, BYTYPE, LAYERS, prof:() => PROF } };
 })();

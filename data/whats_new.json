@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-29T23:58:51+03:00",
+ "generated": "2026-12-30T06:56:59+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "analytics/",
+    "status": "updated",
+    "date": "2026-12-30T06:56:59+03:00",
+    "section": "analytics",
+    "title": "Аналитика ВВТ и ВТС"
+   },
    {
     "url": "news_letter/VVT/MILGEM.html",
     "status": "updated",
@@ -292,13 +299,6 @@
     "date": "2026-12-28T23:42:16+03:00",
     "section": "vvt",
     "title": "AKSUNGUR"
-   },
-   {
-    "url": "news_letter/VVT/USV-12.html",
-    "status": "updated",
-    "date": "2026-12-28T23:38:56+03:00",
-    "section": "vvt",
-    "title": "USV-12"
    }
   ],
   "az": [
