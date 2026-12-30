@@ -439,7 +439,7 @@ table.qt tr.local td{background:#eef7ee}
     buildFeedMenu();
     var isStats = tab === 'stats', isFeed = tab === 'feed';
     $('edit-card').hidden = isStats || isFeed; $('stats-card').hidden = !isStats; $('feed-card').hidden = !isFeed;
-    if (tab === 'queues') { renderQueues(); if (!qData && !qErr) qLoad().then(function () { qFillSelect(); renderQueues(); }); return; }
+    if (tab === 'queues') { document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', 'false'); }); $('feed-dd').classList.remove('on'); renderQueues(); if (!qData && !qErr) qLoad().then(function () { qFillSelect(); renderQueues(); }); return; }
     renderQueues();
     document.querySelectorAll('.tabs button[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
     $('feed-dd').classList.toggle('on', tab === 'feed');
@@ -715,6 +715,9 @@ table.qt tr.local td{background:#eef7ee}
   var QDB_URL = '../analytics/data/dpgl.sqlite', SQLJS_URL = '../analytics/vendor/sql-wasm.js';
   var QLS = 'dpgl-queue-edits-v1';
   var qData = null, qErr = false, qSel = '', qEdits = [];
+  // список очередей известен сразу; база загружается только после выбора
+  var QLIST = [['dev_vvt', 'dev'], ['dev_vts', 'dev'], ['dev_vpk', 'dev'], ['dev_persons', 'dev'], ['ref_vvt', 'refresh'], ['ref_vpk', 'refresh'], ['ref_vts', 'refresh'], ['ref_countries', 'refresh'], ['ref_security', 'refresh'], ['ref_persons', 'refresh'], ['ledger', 'ledger']].map(function (a) { return {id: a[0], grp: a[1]}; });
+  var qLoading = null;
   var QSEC = {dev_vvt: 'VVT', dev_vts: 'VTS', dev_vpk: 'VPK', dev_persons: 'PERSONS'};
   function qReadEdits() { try { var o = JSON.parse(localStorage.getItem(QLS) || '[]'); return Array.isArray(o) ? o : []; } catch (e) { return []; } }
   function qSaveEdits() { try { localStorage.setItem(QLS, JSON.stringify(qEdits)); } catch (e) {} }
@@ -722,7 +725,8 @@ table.qt tr.local td{background:#eef7ee}
   function qLoadScript(src) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function qLoad() {
     if (qData || qErr) return Promise.resolve();
-    return qLoadScript(SQLJS_URL).then(function () { return window.initSqlJs({locateFile: function (f) { return '../analytics/vendor/' + f; }}); })
+    if (qLoading) return qLoading;
+    qLoading = qLoadScript(SQLJS_URL).then(function () { return window.initSqlJs({locateFile: function (f) { return '../analytics/vendor/' + f; }}); })
       .then(function (SQL) { return fetch(QDB_URL + '?t=' + Date.now(), {cache: 'no-cache'}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(function (buf) {
         var db = new SQL.Database(new Uint8Array(buf)), out = {queues: [], items: {}};
         var rs = db.exec('SELECT queue_id, grp, ord, category, editable FROM queues_public ORDER BY ord');
@@ -730,18 +734,17 @@ table.qt tr.local td{background:#eef7ee}
         var ri = db.exec('SELECT queue_id, ord, name, category, kind, status, due FROM queues_public_items ORDER BY queue_id, ord');
         if (ri.length) ri[0].values.forEach(function (v) { if (out.items[v[0]]) out.items[v[0]].push({ord: v[1], name: v[2] || '', cat: v[3] || '', kind: v[4] || '', status: v[5] || '', due: v[6] || ''}); });
         db.close(); qData = out;
-      }); }).catch(function () { qErr = true; });
+      }); }).catch(function () { qErr = true; }).then(function () { qLoading = null; });
+    return qLoading;
   }
   function qFillSelect() {
-    var sel = $('q-select'), cur = qSel;
+    var sel = $('q-select'), cur = tab === 'queues' ? qSel : '', list = qData ? qData.queues : QLIST;
     var html = '<option value="">' + esc(t('q_dd')) + '</option>';
-    if (qData) {
       [['dev', 'q_g_dev'], ['refresh', 'q_g_ref'], ['ledger', 'q_g_led']].forEach(function (g) {
-        var qs = qData.queues.filter(function (q) { return q.grp === g[0]; });
+        var qs = list.filter(function (q) { return q.grp === g[0]; });
         if (!qs.length) return;
         html += '<optgroup label="' + esc(t(g[1])) + '">' + qs.map(function (q) { return '<option value="' + esc(q.id) + '">' + esc(t('q_' + q.id)) + '</option>'; }).join('') + '</optgroup>';
       });
-    }
     sel.innerHTML = html; sel.value = cur;
     sel.setAttribute('aria-label', lang === 'en' ? 'Queues' : 'Очереди');
   }
@@ -781,11 +784,12 @@ table.qt tr.local td{background:#eef7ee}
   function renderQueues() {
     var card = $('queues-card');
     $('q-dd').classList.toggle('on', tab === 'queues');
+    qFillSelect();
     if (tab !== 'queues') { card.hidden = true; return; }
     card.hidden = false;
     $('edit-card').hidden = true; $('stats-card').hidden = true; $('feed-card').hidden = true;
     $('tab-note').textContent = t('note_queues');
-    if (!qData) { $('q-title').textContent = ''; $('q-sum').textContent = qErr ? t('q_err') : t('q_loading'); $('q-tbl').tHead.innerHTML = ''; $('q-tbl').tBodies[0].innerHTML = ''; return; }
+    if (!qData) { $('q-title').textContent = qSel ? t('q_' + qSel) : ''; $('q-sum').textContent = qErr ? t('q_err') : t('q_loading'); $('q-tbl').tHead.innerHTML = ''; $('q-tbl').tBodies[0].innerHTML = ''; return; }
     if (!qSel) qSel = qData.queues.length ? qData.queues[0].id : '';
     qFillSelect();
     var o = qRows(qSel), q = o.q, rows = o.rows;
@@ -828,7 +832,7 @@ table.qt tr.local td{background:#eef7ee}
   }
   $('q-select').addEventListener('change', function () {
     var v = this.value; if (!v) { this.value = qSel; return; }
-    qSel = v; tab = 'queues';
+    qSel = v; tab = 'queues'; qErr = false;
     try { history.replaceState(null, '', '#queues=' + encodeURIComponent(v)); } catch (e) {}
     render();
   });
