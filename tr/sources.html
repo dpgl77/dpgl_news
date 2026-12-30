@@ -167,6 +167,12 @@ table.qt tr.removed td{opacity:.6;text-decoration:line-through}
 table.qt tr.local td{background:#eef7ee}
 .q-st{white-space:nowrap}
 .q-acts button{margin:0 2px}
+/* Сохранение через GitHub (30.12.2026) */
+.sv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.sv-row input[type=password]{flex:1 1 260px;min-width:0;max-width:460px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit}
+.sv-status{font-size:14px;margin:6px 0 0}
+.sv-status.ok{color:#1d6b2f}.sv-status.err{color:#a00000}
+.sv-sent{font-size:12px;color:#1d6b2f;font-weight:700}
 </style>
 </head>
 <body>
@@ -248,6 +254,21 @@ table.qt tr.local td{background:#eef7ee}
     <ul class="feed-list" id="feed-list"></ul>
     <p class="hint" data-t="feed_note">Записи автономного сборщика (Контур 2) по выбранному лицу: прямые поиски Google News, RSS, Telegram, X и сайт Президента. Нажмите на запись — откроется зафиксированный при сборе текст. Время — Анкара (UTC+3).</p>
   </section>
+<section class="card" id="save-card">
+    <h2 style="margin:0 0 4px;font-size:19px;color:var(--navy)" data-t="sv_title">Сохранение на сайте</h2>
+    <p class="hint" data-t="sv_lead">Подключите ключ GitHub, чтобы кнопка «Сохранить» отправляла правки очередей и источников. Ключ хранится только в этом браузере.</p>
+    <div class="sv-row">
+      <input type="password" id="sv-key" class="ym-disable-keys" autocomplete="off" autocapitalize="off" spellcheck="false" data-t-ph="sv_key_ph" placeholder="Ключ GitHub" aria-label="Ключ GitHub" data-t-aria="sv_key_ph">
+      <button type="button" class="btn primary" id="sv-connect" data-t="sv_connect">Подключить</button>
+      <button type="button" class="btn" id="sv-disconnect" data-t="sv_disconnect">Отключить</button>
+      <label style="font-size:14px"><input type="checkbox" id="sv-remember"> <span data-t="sv_remember">Запомнить на этом устройстве</span></label>
+    </div>
+    <div class="sv-row">
+      <button type="button" class="btn primary" id="sv-save" data-t="sv_save">Сохранить</button>
+      <span class="small" id="sv-pending"></span>
+    </div>
+    <p class="sv-status" id="sv-status" role="status" aria-live="polite"></p>
+  </section>
 </main>
 
 <dialog id="news-modal" aria-labelledby="nm-title">
@@ -287,7 +308,16 @@ table.qt tr.local td{background:#eef7ee}
   var TABS = ['sites', 'rss', 'telegram', 'x', 'track'];
   var REQ = ['sites', 'rss', 'telegram', 'track'];
   var L = {
-    ru: {title:'Настройки — Турция', q_dd:'Очереди ▾', q_g_dev:'Разработка справок', q_g_ref:'Годовое полное обновление', q_g_led:'Журнал обновлений справок',
+    ru: {title:'Настройки — Турция', sv_title:'Сохранение на сайте', sv_lead:'Подключите ключ GitHub, чтобы кнопка «Сохранить» отправляла правки очередей и источников («Сайты», RSS, «Телеграм», X, «Отслеживать»). Ключ хранится только в этом браузере. Без ключа всё работает как раньше: скачайте файл и пришлите его в чат.',
+      sv_key_ph:'Ключ GitHub', sv_connect:'Подключить', sv_disconnect:'Отключить', sv_remember:'Запомнить на этом устройстве', sv_save:'Сохранить',
+      sv_off:'Ключ не подключён. Правки хранятся в этом браузере; чтобы применить их для всех, скачайте файл и пришлите его в чат.',
+      sv_on:'Ключ подключён', sv_on_dev:' (запомнен на этом устройстве)', sv_checking:'Проверка ключа…', sv_disconnected:'Ключ удалён из этого браузера.',
+      sv_empty_key:'Введите ключ.', sv_saved:'Сохранено и отправлено. На сайте изменения появятся после ближайшей обработки и публикации.',
+      sv_nothing:'Нет новых правок для отправки.', sv_sending:'Отправка…', sv_need_key:'Сначала подключите ключ. Пока можно скачать файл и прислать его в чат.',
+      sv_e_bad:'Ключ неверный или истёк. Создайте новый ключ и подключите его снова.', sv_e_perm:'У ключа нет права записи в хранилище настроек или нет доступа к нему.',
+      sv_e_net:'Нет связи с GitHub. Проверьте подключение к сети и повторите.', sv_e_limit:'GitHub временно ограничил число запросов. Повторите позже.',
+      sv_e_other:'GitHub ответил ошибкой', sv_sent:'отправлено', sv_pending:'Неотправленных правок',
+       q_dd:'Очереди ▾', q_g_dev:'Разработка справок', q_g_ref:'Годовое полное обновление', q_g_led:'Журнал обновлений справок',
       q_dev_vvt:'Разработка ВВТ', q_dev_vts:'Разработка ВТС', q_dev_vpk:'Разработка ВПК', q_dev_persons:'Разработка: Персоналии',
       q_ref_vvt:'Годовое обновление: ВВТ', q_ref_vpk:'Годовое обновление: ВПК', q_ref_vts:'Годовое обновление: ВТС', q_ref_countries:'Годовое обновление: О стране', q_ref_security:'Годовое обновление: Силовой блок', q_ref_persons:'Годовое обновление: Персоналии', q_ledger:'Журнал обновлений справок',
       q_show_done:'Показывать выполненные и отклонённые', q_download:'Скачать правки', q_reset:'Сбросить правки очередей',
@@ -319,7 +349,16 @@ table.qt tr.local td{background:#eef7ee}
       fs_all:'Все', fs_bp:'Google News', fs_rss:'RSS', fs_tg:'Telegram', fs_x:'X', fs_site:'Сайт',
       feed_has_text:'есть сохранённый текст', feed_no_text:'только заголовок', feed_orig:'оригинал', feed_pub:'опубликовано', feed_seen:'замечено сборщиком', feed_empty:'Записей по выбранному фильтру нет.', feed_none_persons:'Нет включённых лиц во вкладке «Отслеживать».', feed_count:'показано',
       nm_open:'Открыть оригинал', nm_no_text:'В ленте был только заголовок — отдельный текст записи при сборе не сохранился.', nm_close:'Закрыть', note_feed:'Лента новостей, собранных автономным сборщиком по выбранному лицу.'},
-    en: {title:'Settings — Turkey', q_dd:'Queues ▾', q_g_dev:'Reference development', q_g_ref:'Annual full refresh', q_g_led:'Reference update log',
+    en: {title:'Settings — Turkey', sv_title:'Saving to the site', sv_lead:'Connect a GitHub key so that the “Save” button sends edits to queues and sources (Websites, RSS, Telegram, X, Track). The key is stored only in this browser. Without a key everything works as before: download the file and send it in the chat.',
+      sv_key_ph:'GitHub key', sv_connect:'Connect', sv_disconnect:'Disconnect', sv_remember:'Remember on this device', sv_save:'Save',
+      sv_off:'No key connected. Edits are kept in this browser; to apply them for everyone, download the file and send it in the chat.',
+      sv_on:'Key connected', sv_on_dev:' (remembered on this device)', sv_checking:'Checking the key…', sv_disconnected:'The key has been removed from this browser.',
+      sv_empty_key:'Enter the key.', sv_saved:'Saved and sent. Changes will appear on the site after the next processing and publication.',
+      sv_nothing:'No new edits to send.', sv_sending:'Sending…', sv_need_key:'Connect a key first. Meanwhile you can download the file and send it in the chat.',
+      sv_e_bad:'The key is invalid or has expired. Create a new key and connect it again.', sv_e_perm:'The key has no write permission for the settings storage or no access to it.',
+      sv_e_net:'Cannot reach GitHub. Check the network connection and try again.', sv_e_limit:'GitHub has temporarily limited the number of requests. Try again later.',
+      sv_e_other:'GitHub returned an error', sv_sent:'sent', sv_pending:'Unsent edits',
+       q_dd:'Queues ▾', q_g_dev:'Reference development', q_g_ref:'Annual full refresh', q_g_led:'Reference update log',
       q_dev_vvt:'Development: VVT', q_dev_vts:'Development: defence cooperation (VTS)', q_dev_vpk:'Development: defence industry', q_dev_persons:'Development: officials',
       q_ref_vvt:'Annual refresh: VVT', q_ref_vpk:'Annual refresh: defence industry', q_ref_vts:'Annual refresh: defence cooperation', q_ref_countries:'Annual refresh: country', q_ref_security:'Annual refresh: security forces', q_ref_persons:'Annual refresh: officials', q_ledger:'Reference update log',
       q_show_done:'Show completed and rejected', q_download:'Download edits', q_reset:'Reset queue edits',
@@ -383,6 +422,7 @@ table.qt tr.local td{background:#eef7ee}
     document.title = t('title') + ' — DPGL NEWS';
     document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
     document.querySelectorAll('[data-t-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-t-ph')); });
+    document.querySelectorAll('[data-t-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-t-aria'))); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
   }
   function listVal(v) { return Array.isArray(v) ? v.join('; ') : (v || ''); }
@@ -394,7 +434,8 @@ table.qt tr.local td{background:#eef7ee}
       var arr = cfg[k] || [], on = arr.filter(function (x) { return x.enabled !== false; }).length;
       $('cnt-' + k).textContent = '(' + on + '/' + arr.length + ')';
     });
-    $('state-lbl').textContent = localDirty ? t('state_local') : t('state_base');
+    $('state-lbl').textContent = localDirty ? t('state_local') + (svSrcSig() && svGet(localStorage, SV_SENT_SRC) === svSrcSig() ? ' (' + t('sv_sent') + ')' : '') : t('state_base');
+    svRefresh();
     buildFeedMenu();
     var isStats = tab === 'stats', isFeed = tab === 'feed';
     $('edit-card').hidden = isStats || isFeed; $('stats-card').hidden = !isStats; $('feed-card').hidden = !isFeed;
@@ -733,6 +774,8 @@ table.qt tr.local td{background:#eef7ee}
       rows = open.slice(0, lastOpen).concat(added, open.slice(lastOpen), done);
     }
     rows.forEach(function (r, i) { r.n = i + 1; });
+    if (q && q.editable) { var sentIds = svSentQ(), sec2 = QSEC[qid];
+      qEdits.forEach(function (e) { if (e.queue === sec2 && sentIds.indexOf(e.edit_id) >= 0) rows.forEach(function (r) { if (qNorm(r.name) === qNorm(e.name)) r.sent = true; }); }); }
     return {q: q, rows: rows};
   }
   function renderQueues() {
@@ -773,7 +816,7 @@ table.qt tr.local td{background:#eef7ee}
         if (r.status === 'to do') acts = '<button type="button" class="btn" data-qact="remove" data-qn="' + esc(r.name) + '">' + t('q_remove') + '</button>';
         else if (r.status === 'removed') acts = '<button type="button" class="btn" data-qact="restore" data-qn="' + esc(r.name) + '">' + t('q_restore') + '</button>';
       }
-      body += '<tr class="' + cls.trim() + '"><td class="n">' + r.n + '</td><td>' + esc(r.name) + (r.added ? ' <span class="small">(' + t('q_local_add') + ')</span>' : '') + '</td><td>' + esc(qCatLabel(r.cat)) + '</td><td>' + esc(qKindLabel(r.kind)) + '</td><td class="q-st">' + esc(qStatusLabel(q, r.status)) + '</td>' + (isRef ? '<td>' + esc(r.due) + '</td>' : '') + (q.editable ? '<td class="q-acts">' + acts + '</td>' : '') + '</tr>';
+      body += '<tr class="' + cls.trim() + '"><td class="n">' + r.n + '</td><td>' + esc(r.name) + (r.added ? ' <span class="small">(' + t('q_local_add') + ')</span>' : '') + (r.sent ? ' <span class="sv-sent">(' + t('sv_sent') + ')</span>' : '') + '</td><td>' + esc(qCatLabel(r.cat)) + '</td><td>' + esc(qKindLabel(r.kind)) + '</td><td class="q-st">' + esc(qStatusLabel(q, r.status)) + '</td>' + (isRef ? '<td>' + esc(r.due) + '</td>' : '') + (q.editable ? '<td class="q-acts">' + acts + '</td>' : '') + '</tr>';
     });
     $('q-tbl').tHead.innerHTML = head;
     $('q-tbl').tBodies[0].innerHTML = body || '<tr><td colspan="7">' + t('q_empty') + '</td></tr>';
@@ -820,6 +863,99 @@ table.qt tr.local td{background:#eef7ee}
   });
   $('q-reset').addEventListener('click', function () { if (!confirm(t('q_confirm_reset'))) return; qEdits = []; qSaveEdits(); renderQueues(); });
 
+
+  // ---- Сохранение через GitHub (30.12.2026). Ключ хранится только в браузере и никуда, кроме api.github.com, не передаётся.
+  var SV_REPO = 'dpgl77/dpgl_news_settings', SV_SS = 'dpgl-settings-gh-s', SV_LS = 'dpgl-settings-gh-l';
+  var SV_SENT_Q = 'dpgl-queue-edits-sent-v1', SV_SENT_SRC = 'dpgl-tr-sources-sent-v1';
+  function svGet(st, k) { try { return st.getItem(k); } catch (e) { return null; } }
+  function svSet(st, k, v) { try { st.setItem(k, v); } catch (e) {} }
+  function svDel(st, k) { try { st.removeItem(k); } catch (e) {} }
+  function svKey() { return svGet(sessionStorage, SV_SS) || svGet(localStorage, SV_LS) || ''; }
+  function svRemembered() { return !svGet(sessionStorage, SV_SS) && !!svGet(localStorage, SV_LS); }
+  function svStatus(msg, cls) { var el = $('sv-status'); el.textContent = msg; el.className = 'sv-status' + (cls ? ' ' + cls : ''); }
+  function svSentQ() { try { var o = JSON.parse(localStorage.getItem(SV_SENT_Q) || '[]'); return Array.isArray(o) ? o : []; } catch (e) { return []; } }
+  function svSrcSig() { try { return localDirty && cfg ? JSON.stringify(cfg) : ''; } catch (e) { return ''; } }
+  function svSrcPending() { var sig = svSrcSig(); return !!sig && svGet(localStorage, SV_SENT_SRC) !== sig; }
+  function svUnsentQ() { var sent = svSentQ(); return qEdits.filter(function (e) { return sent.indexOf(e.edit_id) < 0; }); }
+  function svRefresh() {
+    var k = svKey();
+    $('sv-disconnect').hidden = !k;
+    $('sv-remember').checked = svRemembered();
+    var n = svUnsentQ().length + (svSrcPending() ? 1 : 0);
+    $('sv-pending').textContent = n ? t('sv_pending') + ': ' + n : '';
+    if (!$('sv-status').getAttribute('data-hold')) svStatus(k ? t('sv_on') + (svRemembered() ? t('sv_on_dev') : '') : t('sv_off'), k ? 'ok' : '');
+  }
+  function svHold(msg, cls) { $('sv-status').setAttribute('data-hold', '1'); svStatus(msg, cls); }
+  function svErr(status, body) {
+    if (status === 401) return t('sv_e_bad');
+    if (status === 403 || status === 404) {
+      if (/rate limit/i.test(body || '')) return t('sv_e_limit');
+      return t('sv_e_perm');
+    }
+    if (status === 429) return t('sv_e_limit');
+    return t('sv_e_other') + ' (' + status + ')';
+  }
+  function svApi(method, path, key, body) {
+    var opt = {method: method, cache: 'no-store', headers: {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + key, 'X-GitHub-Api-Version': '2022-11-28'}};
+    if (body) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch('https://api.github.com/repos/' + SV_REPO + path, opt).then(function (r) {
+      return r.text().then(function (txt) { return {status: r.status, ok: r.ok, text: txt}; });
+    });
+  }
+  function svB64(str) { var bytes = new TextEncoder().encode(str), bin = ''; for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]); return btoa(bin); }
+  function svFileName() {
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    var ts = d.getUTCFullYear() + z(d.getUTCMonth() + 1) + z(d.getUTCDate()) + 'T' + z(d.getUTCHours()) + z(d.getUTCMinutes()) + z(d.getUTCSeconds()) + 'Z';
+    var rnd = '', abc = 'abcdefghijklmnopqrstuvwxyz0123456789', a = new Uint8Array(10);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var j = 0; j < 10; j++) a[j] = Math.floor(Math.random() * 256);
+    for (var i = 0; i < 10; i++) rnd += abc[a[i] % abc.length];
+    return 'inbox/' + ts + '-' + rnd + '.json';
+  }
+  $('sv-connect').addEventListener('click', function () {
+    var key = ($('sv-key').value || '').trim();
+    if (!key) { svHold(t('sv_empty_key'), 'err'); return; }
+    svHold(t('sv_checking'), '');
+    svApi('GET', '', key).then(function (r) {
+      if (r.ok) {
+        var rem = $('sv-remember').checked;
+        svDel(sessionStorage, SV_SS); svDel(localStorage, SV_LS);
+        svSet(rem ? localStorage : sessionStorage, rem ? SV_LS : SV_SS, key);
+        $('sv-key').value = '';
+        $('sv-status').removeAttribute('data-hold'); svRefresh();
+      } else { $('sv-key').value = ''; svHold(svErr(r.status, r.text), 'err'); }
+    }).catch(function () { svHold(t('sv_e_net'), 'err'); });
+  });
+  $('sv-disconnect').addEventListener('click', function () {
+    svDel(sessionStorage, SV_SS); svDel(localStorage, SV_LS); $('sv-key').value = '';
+    svHold(t('sv_disconnected'), ''); svRefresh(); svHold(t('sv_disconnected'), '');
+  });
+  $('sv-remember').addEventListener('change', function () {
+    var k = svKey(); if (!k) return;
+    svDel(sessionStorage, SV_SS); svDel(localStorage, SV_LS);
+    if (this.checked) svSet(localStorage, SV_LS, k); else svSet(sessionStorage, SV_SS, k);
+    $('sv-status').removeAttribute('data-hold'); svRefresh();
+  });
+  $('sv-save').addEventListener('click', function () {
+    var key = svKey();
+    if (!key) { svHold(t('sv_need_key'), 'err'); return; }
+    var q = svUnsentQ(), srcOn = svSrcPending();
+    if (!q.length && !srcOn) { svHold(t('sv_nothing'), ''); return; }
+    var doc = {format: 'dpgl-settings-edits', version: 1, created: new Date().toISOString(), page: 'tr/sources.html'};
+    if (q.length) doc.queue_edits = q.map(function (e) { var o = {edit_id: e.edit_id, queue: e.queue, op: e.op, name: e.name}; if (e.kind) o.kind = e.kind; if (e.at) o.at = e.at; return o; });
+    var srcSig = srcOn ? svSrcSig() : '';
+    if (srcOn) doc.sources = JSON.parse(srcSig);
+    var name = svFileName();
+    svHold(t('sv_sending'), '');
+    svApi('PUT', '/contents/' + name, key, {message: 'settings edits ' + name.slice(6), content: svB64(JSON.stringify(doc, null, 1))}).then(function (r) {
+      if (r.status === 201 || r.status === 200) {
+        var sent = svSentQ(); q.forEach(function (e) { if (sent.indexOf(e.edit_id) < 0) sent.push(e.edit_id); });
+        try { localStorage.setItem(SV_SENT_Q, JSON.stringify(sent)); } catch (e) {}
+        if (srcOn) svSet(localStorage, SV_SENT_SRC, srcSig);
+        svHold(t('sv_saved'), 'ok');
+        render(); svRefresh(); svHold(t('sv_saved'), 'ok');
+      } else { svHold(svErr(r.status, r.text), 'err'); }
+    }).catch(function () { svHold(t('sv_e_net'), 'err'); });
+  });
   var h0 = (location.hash || '').replace('#', '');
   qEdits = qReadEdits();
   if (TABS.indexOf(h0) >= 0 || h0 === 'stats') tab = h0;
