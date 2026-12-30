@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T23:39:16+03:00",
+ "generated": "2026-12-30T23:41:21+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALTAY.html",
+    "status": "new",
+    "date": "2026-12-30T23:41:21+03:00",
+    "section": "vvt",
+    "title": "ALTAY"
+   },
    {
     "url": "news_letter/VVT/ALPAY-II.html",
     "status": "new",
@@ -287,14 +294,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/FORTE.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "Forte Bilgi İletişim — публичная ИТ- и оборонная группа",
     "commit": "42e797c"
    }
   ],
