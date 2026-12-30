@@ -1,64 +1,64 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T23:57:17+03:00",
+ "generated": "2026-12-30T23:58:39+03:00",
  "countries": {
   "tr": [
    {
-    "url": "news_letter/SECURITY/TR.html",
-    "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
-    "section": "bulletins",
-    "title": "Турция — силовой блок"
-   },
-   {
     "url": "news_letter/COMPANIES/UOP.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "УОП — Управление оборонной промышленности Турции"
    },
    {
     "url": "news_letter/COMPANIES/TUSAS.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/COMPANIES/MKE.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "MKE — машиностроительная и химическая промышленность Турции"
    },
    {
     "url": "news_letter/COMPANIES/METEKSAN.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "Meteksan Savunma — радары Retinar и MİLSAR, сонары YAKAMOS, средства РЭБ и тренажёры группы Bilkent"
    },
    {
     "url": "news_letter/COMPANIES/BAYKAR.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
    },
    {
     "url": "news_letter/COMPANIES/ASELSAN.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "ASELSAN A.Ş."
    },
    {
     "url": "news_letter/COMPANIES/ALTINAY.html",
     "status": "updated",
-    "date": "2026-12-30T23:57:17+03:00",
+    "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы"
+   },
+   {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
    },
    {
     "url": "news_letter/COMPANIES/DASAL.html",
