@@ -1,9 +1,65 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T23:47:40+03:00",
+ "generated": "2026-12-30T23:57:17+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
+   },
+   {
+    "url": "news_letter/COMPANIES/UOP.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "УОП — Управление оборонной промышленности Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/MKE.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "MKE — машиностроительная и химическая промышленность Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/METEKSAN.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "Meteksan Savunma — радары Retinar и MİLSAR, сонары YAKAMOS, средства РЭБ и тренажёры группы Bilkent"
+   },
+   {
+    "url": "news_letter/COMPANIES/BAYKAR.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
+   {
+    "url": "news_letter/COMPANIES/ALTINAY.html",
+    "status": "updated",
+    "date": "2026-12-30T23:57:17+03:00",
+    "section": "vpk",
+    "title": "Altınay Savunma — системы управления движением, авиационные подсистемы и беспилотные системы"
+   },
    {
     "url": "news_letter/COMPANIES/DASAL.html",
     "status": "new",
@@ -52,20 +108,6 @@
     "date": "2026-12-30T08:21:28+03:00",
     "section": "vts",
     "title": "ВТС Турции: Бангладеш"
-   },
-   {
-    "url": "news_letter/SECURITY/TR.html",
-    "status": "updated",
-    "date": "2026-12-30T08:21:28+03:00",
-    "section": "bulletins",
-    "title": "Турция — силовой блок"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2026-12-30T08:21:28+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "analytics/",
@@ -117,13 +159,6 @@
     "title": "Селчук Байрактароглу — начальник Генерального штаба ВС Турции"
    },
    {
-    "url": "news_letter/COMPANIES/UOP.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "УОП — Управление оборонной промышленности Турции"
-   },
-   {
     "url": "news_letter/COMPANIES/STM.html",
     "status": "updated",
     "date": "2026-12-29T23:58:51+03:00",
@@ -157,13 +192,6 @@
     "date": "2026-12-29T23:58:51+03:00",
     "section": "vpk",
     "title": "BMC — серийное производство танка ALTAY, бронемашины Kirpi, Vuran, Altuğ, Tulga и двигатели BMC Power"
-   },
-   {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
    },
    {
     "url": "news_letter/COMPANIES/CTECH.html",
@@ -261,38 +289,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vts",
     "title": "ВТС Турции: Болгария",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-yilmaz.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "bulletins",
-    "title": "Джевдет Йылмаз — вице-президент Турции",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/TEI.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "TEI — авиационные двигатели (Эскишехир)",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/SARSILMAZ.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "Sarsılmaz — стрелковое оружие, пулемёты и группа оборонных компаний",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/SAGE.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "TÜBİTAK SAGE — Институт исследований и разработок оборонной промышленности",
     "commit": "42e797c"
    }
   ],
