@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T23:41:21+03:00",
+ "generated": "2026-12-30T23:47:40+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/COMPANIES/DASAL.html",
+    "status": "new",
+    "date": "2026-12-30T23:47:40+03:00",
+    "section": "vpk",
+    "title": "DASAL Havacılık Teknolojileri — многороторные беспилотные авиационные системы"
+   },
    {
     "url": "news_letter/VVT/ALTAY.html",
     "status": "new",
@@ -286,14 +293,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "TÜBİTAK SAGE — Институт исследований и разработок оборонной промышленности",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/MILSOFT.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных",
     "commit": "42e797c"
    }
   ],
