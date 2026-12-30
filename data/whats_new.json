@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-30T20:32:55+03:00",
+ "generated": "2026-12-30T23:37:00+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALPAR.html",
+    "status": "new",
+    "date": "2026-12-30T23:37:00+03:00",
+    "section": "vvt",
+    "title": "ALPAR"
+   },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-30.html",
     "status": "new",
@@ -289,14 +296,6 @@
     "date": "2026-12-29T00:19:09+03:00",
     "section": "vpk",
     "title": "TÜBİTAK BİLGEM — Центр исследований информационных технологий и информационной безопасности",
-    "commit": "42e797c"
-   },
-   {
-    "url": "news_letter/COMPANIES/BAYKAR.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vpk",
-    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)",
     "commit": "42e797c"
    }
   ],
