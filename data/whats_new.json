@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-31T20:36:37+03:00",
+ "generated": "2026-12-31T23:35:50+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ALTUG.html",
+    "status": "new",
+    "date": "2026-12-31T23:35:50+03:00",
+    "section": "vvt",
+    "title": "Altuğ 8×8"
+   },
    {
     "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-31.html",
     "status": "new",
@@ -276,14 +283,6 @@
     "date": "2026-12-29T20:27:36+03:00",
     "section": "bulletins",
     "title": "Новости ВПК Турции — 29 декабря 2026"
-   },
-   {
-    "url": "news_letter/VVT/SOM.html",
-    "status": "updated",
-    "date": "2026-12-29T00:19:09+03:00",
-    "section": "vvt",
-    "title": "SOM и SOM-J (крылатые ракеты «воздух–поверхность»)",
-    "commit": "42e797c"
    }
   ],
   "az": [
