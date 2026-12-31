@@ -1,9 +1,184 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-31T23:45:42+03:00",
+ "generated": "2026-12-31T23:57:07+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/UMTAS.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "UMTAS · L-UMTAS · LUMTAS-GM (семейство ПТРК Roketsan)"
+   },
+   {
+    "url": "news_letter/VVT/TOLUN-P.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "TOLUN-P"
+   },
+   {
+    "url": "news_letter/VVT/SIPER.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "SİPER"
+   },
+   {
+    "url": "news_letter/VVT/MPT-76-MH.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "MPT-76 MH"
+   },
+   {
+    "url": "news_letter/VVT/LGK.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "LGK"
+   },
+   {
+    "url": "news_letter/VVT/KORKUT.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "KORKUT"
+   },
+   {
+    "url": "news_letter/VVT/HURJET.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "HÜRJET"
+   },
+   {
+    "url": "news_letter/VVT/HISAR-A.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "HİSAR-A"
+   },
+   {
+    "url": "news_letter/VVT/FIRTINA.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "Fırtına"
+   },
+   {
+    "url": "news_letter/VVT/CELIK-KUBBE.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "ÇELİK KUBBE"
+   },
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB3"
+   },
+   {
+    "url": "news_letter/VVT/ALTAY.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "ALTAY"
+   },
+   {
+    "url": "news_letter/VVT/ALP-300-G.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "ALP 300-G"
+   },
+   {
+    "url": "news_letter/VVT/ALP-100.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vvt",
+    "title": "ALP 100"
+   },
+   {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-guler.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "bulletins",
+    "title": "Яшар Гюлер — министр национальной обороны Турции"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-gorgun.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "bulletins",
+    "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
+   },
+   {
+    "url": "news_letter/COMPANIES/UOP.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "УОП — Управление оборонной промышленности Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/ROKETSAN.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "ROKETSAN — ракетостроительная компания Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/OTOKAR.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "Otokar — колёсные и гусеничные бронемашины COBRA II, ARMA и TULPAR группы Koç"
+   },
+   {
+    "url": "news_letter/COMPANIES/MKE.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "MKE — машиностроительная и химическая промышленность Турции"
+   },
+   {
+    "url": "news_letter/COMPANIES/MILSOFT.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "MilSOFT — разработчик ПО C4I и тактических линий передачи данных"
+   },
+   {
+    "url": "news_letter/COMPANIES/FORTE.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "Forte Bilgi İletişim — публичная ИТ- и оборонная группа"
+   },
+   {
+    "url": "news_letter/COMPANIES/BAYKAR.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+   },
+   {
+    "url": "news_letter/COMPANIES/ASELSAN.html",
+    "status": "updated",
+    "date": "2026-12-31T23:57:07+03:00",
+    "section": "vpk",
+    "title": "ASELSAN A.Ş."
+   },
    {
     "url": "news_letter/COMPANIES/GES.html",
     "status": "new",
@@ -68,20 +243,6 @@
     "title": "ВТС Турции: США"
    },
    {
-    "url": "news_letter/SECURITY/TR.html",
-    "status": "updated",
-    "date": "2026-12-31T08:18:16+03:00",
-    "section": "bulletins",
-    "title": "Турция — силовой блок"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-guler.html",
-    "status": "updated",
-    "date": "2026-12-31T08:18:16+03:00",
-    "section": "bulletins",
-    "title": "Яшар Гюлер — министр национальной обороны Турции"
-   },
-   {
     "url": "news_letter/INTERESTS/TR.html",
     "status": "updated",
     "date": "2026-12-31T08:18:16+03:00",
@@ -96,20 +257,6 @@
     "title": "Турция — энциклопедическая справка"
    },
    {
-    "url": "news_letter/COMPANIES/ASELSAN.html",
-    "status": "updated",
-    "date": "2026-12-31T08:18:16+03:00",
-    "section": "vpk",
-    "title": "ASELSAN A.Ş."
-   },
-   {
-    "url": "news_letter/COMPANIES/UOP.html",
-    "status": "updated",
-    "date": "2026-12-30T23:58:39+03:00",
-    "section": "vpk",
-    "title": "УОП — Управление оборонной промышленности Турции"
-   },
-   {
     "url": "news_letter/COMPANIES/TUSAS.html",
     "status": "updated",
     "date": "2026-12-30T23:58:39+03:00",
@@ -117,25 +264,11 @@
     "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
-    "url": "news_letter/COMPANIES/MKE.html",
-    "status": "updated",
-    "date": "2026-12-30T23:58:39+03:00",
-    "section": "vpk",
-    "title": "MKE — машиностроительная и химическая промышленность Турции"
-   },
-   {
     "url": "news_letter/COMPANIES/METEKSAN.html",
     "status": "updated",
     "date": "2026-12-30T23:58:39+03:00",
     "section": "vpk",
     "title": "Meteksan Savunma — радары Retinar и MİLSAR, сонары YAKAMOS, средства РЭБ и тренажёры группы Bilkent"
-   },
-   {
-    "url": "news_letter/COMPANIES/BAYKAR.html",
-    "status": "updated",
-    "date": "2026-12-30T23:58:39+03:00",
-    "section": "vpk",
-    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
    },
    {
     "url": "news_letter/COMPANIES/ALTINAY.html",
@@ -150,139 +283,6 @@
     "date": "2026-12-30T23:47:40+03:00",
     "section": "vpk",
     "title": "DASAL Havacılık Teknolojileri — многороторные беспилотные авиационные системы"
-   },
-   {
-    "url": "news_letter/VVT/ALTAY.html",
-    "status": "new",
-    "date": "2026-12-30T23:41:21+03:00",
-    "section": "vvt",
-    "title": "ALTAY"
-   },
-   {
-    "url": "news_letter/VVT/ALPAY-II.html",
-    "status": "new",
-    "date": "2026-12-30T23:39:16+03:00",
-    "section": "vvt",
-    "title": "ALPAY-II"
-   },
-   {
-    "url": "news_letter/VVT/ALPAR.html",
-    "status": "new",
-    "date": "2026-12-30T23:37:00+03:00",
-    "section": "vvt",
-    "title": "ALPAR"
-   },
-   {
-    "url": "news_letter/2026/VPK_Turcii_novosti_2026-12-30.html",
-    "status": "new",
-    "date": "2026-12-30T20:32:55+03:00",
-    "section": "bulletins",
-    "title": "Новости ВПК Турции — 30 декабря 2026"
-   },
-   {
-    "url": "news_letter/VTS/QATAR.html",
-    "status": "updated",
-    "date": "2026-12-30T08:21:28+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Катар"
-   },
-   {
-    "url": "news_letter/VTS/BANGLADESH.html",
-    "status": "updated",
-    "date": "2026-12-30T08:21:28+03:00",
-    "section": "vts",
-    "title": "ВТС Турции: Бангладеш"
-   },
-   {
-    "url": "analytics/",
-    "status": "updated",
-    "date": "2026-12-30T06:56:59+03:00",
-    "section": "analytics",
-    "title": "Аналитика ВВТ и ВТС"
-   },
-   {
-    "url": "news_letter/VVT/MILGEM.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vvt",
-    "title": "MİLGEM"
-   },
-   {
-    "url": "news_letter/VVT/KARGU.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vvt",
-    "title": "KARGU"
-   },
-   {
-    "url": "news_letter/VVT/ADVENT.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vvt",
-    "title": "ADVENT"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-gorgun.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "bulletins",
-    "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-bayraktaroglu.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "bulletins",
-    "title": "Селчук Байрактароглу — начальник Генерального штаба ВС Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/STM.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "STM — военно-морской инжиниринг и тактические БПЛА"
-   },
-   {
-    "url": "news_letter/COMPANIES/SEFINE.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "Sefine Shipyard — частная верфь (Ялова)"
-   },
-   {
-    "url": "news_letter/COMPANIES/ROKETSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "ROKETSAN — ракетостроительная компания Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/HAVELSAN.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "HAVELSAN — программные и командно-управляющие системы ВПК Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/BMC.html",
-    "status": "updated",
-    "date": "2026-12-29T23:58:51+03:00",
-    "section": "vpk",
-    "title": "BMC — серийное производство танка ALTAY, бронемашины Kirpi, Vuran, Altuğ, Tulga и двигатели BMC Power"
-   },
-   {
-    "url": "news_letter/COMPANIES/CTECH.html",
-    "status": "new",
-    "date": "2026-12-29T23:47:15+03:00",
-    "section": "vpk",
-    "title": "CTech — спутниковая связь, линии связи прямой видимости и бортовые регистраторы"
-   },
-   {
-    "url": "news_letter/VVT/ALP-300-G.html",
-    "status": "new",
-    "date": "2026-12-29T23:42:00+03:00",
-    "section": "vvt",
-    "title": "ALP 300-G"
    }
   ],
   "az": [
