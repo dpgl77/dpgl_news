@@ -1,15 +1,57 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2027-01-01T11:17:55+03:00",
+ "generated": "2027-01-01T18:52:17+03:00",
  "countries": {
   "tr": [
    {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-ozel.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Озгюр Озель — председатель «Новой партии» (Yeni Parti)"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-guler.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Яшар Гюлер — министр национальной обороны Турции"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-fidan.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Хакан Фидан — министр иностранных дел Турции"
+   },
+   {
+    "url": "news_letter/PERSONS/tr-erdogan.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Реджеп Тайип Эрдоган — президент Турции"
+   },
+   {
     "url": "news_letter/INTERESTS/TR.html",
     "status": "updated",
-    "date": "2027-01-01T11:17:55+03:00",
+    "date": "2027-01-01T18:52:17+03:00",
     "section": "bulletins",
     "title": "Турция: стратегические интересы"
+   },
+   {
+    "url": "news_letter/COUNTRIES/TR.html",
+    "status": "updated",
+    "date": "2027-01-01T18:52:17+03:00",
+    "section": "bulletins",
+    "title": "Турция — энциклопедическая справка"
    },
    {
     "url": "news_letter/COMPANIES/YONCA.html",
@@ -241,48 +283,6 @@
     "date": "2026-12-31T23:57:07+03:00",
     "section": "vvt",
     "title": "ALP 300-G"
-   },
-   {
-    "url": "news_letter/VVT/ALP-100.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vvt",
-    "title": "ALP 100"
-   },
-   {
-    "url": "news_letter/SECURITY/TR.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "bulletins",
-    "title": "Турция — силовой блок"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-guler.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "bulletins",
-    "title": "Яшар Гюлер — министр национальной обороны Турции"
-   },
-   {
-    "url": "news_letter/PERSONS/tr-gorgun.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "bulletins",
-    "title": "Халук Гёргюн — председатель Управления оборонной промышленности"
-   },
-   {
-    "url": "news_letter/COMPANIES/UOP.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vpk",
-    "title": "УОП — Управление оборонной промышленности Турции"
-   },
-   {
-    "url": "news_letter/COMPANIES/ROKETSAN.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vpk",
-    "title": "ROKETSAN — ракетостроительная компания Турции"
    }
   ],
   "az": [
