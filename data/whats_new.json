@@ -1,9 +1,16 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2026-12-31T23:57:07+03:00",
+ "generated": "2027-01-01T08:07:44+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
+    "status": "updated",
+    "date": "2027-01-01T08:07:44+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB3"
+   },
    {
     "url": "news_letter/VVT/UMTAS.html",
     "status": "updated",
@@ -73,13 +80,6 @@
     "date": "2026-12-31T23:57:07+03:00",
     "section": "vvt",
     "title": "ÇELİK KUBBE"
-   },
-   {
-    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vvt",
-    "title": "Bayraktar TB3"
    },
    {
     "url": "news_letter/VVT/ALTAY.html",
