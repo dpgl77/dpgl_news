@@ -1,9 +1,23 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2027-01-01T08:07:44+03:00",
+ "generated": "2027-01-01T09:39:39+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/ARMA.html",
+    "status": "updated",
+    "date": "2027-01-01T09:39:39+03:00",
+    "section": "vvt",
+    "title": "ARMA 6×6 / 8×8"
+   },
+   {
+    "url": "news_letter/VVT/ALTAY.html",
+    "status": "updated",
+    "date": "2027-01-01T09:39:39+03:00",
+    "section": "vvt",
+    "title": "ALTAY"
+   },
    {
     "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
     "status": "updated",
@@ -80,13 +94,6 @@
     "date": "2026-12-31T23:57:07+03:00",
     "section": "vvt",
     "title": "ÇELİK KUBBE"
-   },
-   {
-    "url": "news_letter/VVT/ALTAY.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vvt",
-    "title": "ALTAY"
    },
    {
     "url": "news_letter/VVT/ALP-300-G.html",
@@ -185,13 +192,6 @@
     "date": "2026-12-31T23:45:42+03:00",
     "section": "vpk",
     "title": "GES Mühendislik — телескопические мачты, системы горизонтирования, военные прицепы и кузова"
-   },
-   {
-    "url": "news_letter/VVT/ARMA.html",
-    "status": "new",
-    "date": "2026-12-31T23:41:04+03:00",
-    "section": "vvt",
-    "title": "ARMA 6×6 / 8×8"
    },
    {
     "url": "news_letter/VVT/AR-1071-MALAZGIRT.html",
