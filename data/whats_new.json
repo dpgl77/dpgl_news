@@ -1,9 +1,44 @@
 {
  "schema": 1,
  "limit": 40,
- "generated": "2027-01-01T23:49:18+03:00",
+ "generated": "2027-01-01T23:54:48+03:00",
  "countries": {
   "tr": [
+   {
+    "url": "news_letter/VVT/KAAN.html",
+    "status": "updated",
+    "date": "2027-01-01T23:54:48+03:00",
+    "section": "vvt",
+    "title": "KAAN"
+   },
+   {
+    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
+    "status": "updated",
+    "date": "2027-01-01T23:54:48+03:00",
+    "section": "vvt",
+    "title": "Bayraktar TB3"
+   },
+   {
+    "url": "news_letter/SECURITY/TR.html",
+    "status": "updated",
+    "date": "2027-01-01T23:54:48+03:00",
+    "section": "bulletins",
+    "title": "Турция — силовой блок"
+   },
+   {
+    "url": "news_letter/COMPANIES/TUSAS.html",
+    "status": "updated",
+    "date": "2027-01-01T23:54:48+03:00",
+    "section": "vpk",
+    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
+   },
+   {
+    "url": "news_letter/COMPANIES/BAYKAR.html",
+    "status": "updated",
+    "date": "2027-01-01T23:54:48+03:00",
+    "section": "vpk",
+    "title": "Baykar (Baykar Makine Sanayi ve Ticaret A.Ş.)"
+   },
    {
     "url": "news_letter/COMPANIES/KAYI.html",
     "status": "new",
@@ -38,13 +73,6 @@
     "date": "2027-01-01T20:37:16+03:00",
     "section": "bulletins",
     "title": "Новости ВПК Турции — 1 января 2027"
-   },
-   {
-    "url": "news_letter/SECURITY/TR.html",
-    "status": "updated",
-    "date": "2027-01-01T18:52:17+03:00",
-    "section": "bulletins",
-    "title": "Турция — силовой блок"
    },
    {
     "url": "news_letter/PERSONS/tr-ozel.html",
@@ -108,13 +136,6 @@
     "date": "2027-01-01T11:17:55+03:00",
     "section": "vpk",
     "title": "ULAQ Global — разработчик безэкипажных катеров ULAQ"
-   },
-   {
-    "url": "news_letter/COMPANIES/TUSAS.html",
-    "status": "updated",
-    "date": "2027-01-01T11:17:55+03:00",
-    "section": "vpk",
-    "title": "Турецкая аэрокосмическая корпорация (TUSAŞ)"
    },
    {
     "url": "news_letter/COMPANIES/TSKGV.html",
@@ -236,13 +257,6 @@
     "title": "ALTAY"
    },
    {
-    "url": "news_letter/VVT/BAYRAKTAR-TB3.html",
-    "status": "updated",
-    "date": "2027-01-01T08:07:44+03:00",
-    "section": "vvt",
-    "title": "Bayraktar TB3"
-   },
-   {
     "url": "news_letter/VVT/UMTAS.html",
     "status": "updated",
     "date": "2026-12-31T23:57:07+03:00",
@@ -269,20 +283,6 @@
     "date": "2026-12-31T23:57:07+03:00",
     "section": "vvt",
     "title": "MPT-76 MH"
-   },
-   {
-    "url": "news_letter/VVT/LGK.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vvt",
-    "title": "LGK"
-   },
-   {
-    "url": "news_letter/VVT/KORKUT.html",
-    "status": "updated",
-    "date": "2026-12-31T23:57:07+03:00",
-    "section": "vvt",
-    "title": "KORKUT"
    }
   ],
   "az": [
